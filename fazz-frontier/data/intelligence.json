@@ -1,0 +1,441 @@
+{
+  "reviewedAt": "2026-11-30",
+  "method": "ChatGPT session research of current public Fazz and StraitsX services. No runtime AI. Public product claims are company-reported; internal performance and project status remain unavailable.",
+  "signals": [
+    {
+      "id": "ocbc-pilot",
+      "entity": "StraitsX",
+      "category": "Company",
+      "region": "Singapore",
+      "date": "2026-11-23",
+      "evidence": "Company-reported",
+      "priority": "Review",
+      "title": "Stablecoin collections meet business bank accounts",
+      "summary": "StraitsX announced an OCBC pilot connecting B2B stablecoin settlement to participating business bank accounts.",
+      "implication": "The published B2B pilot creates a relevant delivery case for onboarding, settlement identification, reconciliation and fiat off-ramp coordination. Broad rollout and internal performance are unverified.",
+      "action": "Map the documented settlement flow and define exception-handling and operational acceptance evidence.",
+      "sourceName": "StraitsX newsroom",
+      "sourceUrl": "https://www.straitsx.com/blog-post/straitsx-and-ocbc-pilot-cross-border-stablecoin-payments-into-business-bank-accounts",
+      "logo": "straitsx",
+      "workstreamId": "rails"
+    },
+    {
+      "id": "mas-2026",
+      "entity": "MAS",
+      "category": "Regulatory",
+      "region": "Singapore",
+      "date": "2026-09-01",
+      "evidence": "Primary source",
+      "priority": "Decision gate",
+      "title": "Stablecoin legislative implementation remains a review gate",
+      "summary": "MAS published proposed Payment Services Act amendments to implement its stablecoin framework. This source is a consultation, not proof of commencement.",
+      "implication": "Stablecoin infrastructure work needs a current activity and entity permission map. Framework design and legal commencement are separate evidence checks.",
+      "action": "Confirm enacted text, commencement and entity-specific permissions before a launch gate.",
+      "sourceName": "MAS consultation",
+      "sourceUrl": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation",
+      "workstreamId": "governance"
+    },
+    {
+      "id": "ojk-amendment",
+      "entity": "OJK",
+      "category": "Regulatory",
+      "region": "Indonesia",
+      "date": "2025-11-10",
+      "evidence": "Primary source",
+      "priority": "Decision gate",
+      "title": "Read the crypto trading framework with its amendment",
+      "summary": "POJK 23/2025 amends POJK 27/2024, including the scope and mechanics of digital financial asset trading. The government register lists the amendment as in force.",
+      "implication": "Any Indonesia-facing digital-asset integration needs review against the amended framework, with clear separation of payment and asset activities.",
+      "action": "Review current asset eligibility, entity permissions and custody responsibilities.",
+      "sourceName": "Government legal register / BPK",
+      "sourceUrl": "https://peraturan.bpk.go.id/Details/343935/peraturan-ojk-no-23-tahun-2025",
+      "workstreamId": "governance"
+    },
+    {
+      "id": "bi-payment",
+      "entity": "Bank Indonesia",
+      "category": "Regulatory",
+      "region": "Indonesia",
+      "date": "2018-01-13",
+      "evidence": "Historical primary source",
+      "priority": "Decision gate",
+      "title": "Keep asset conversion and payment permissions distinct",
+      "summary": "BI's historical statement prohibits virtual currency as a payment instrument and requires rupiah for domestic payments. Later legislation and implementing rules need separate review.",
+      "implication": "A stablecoin integration touching Indonesian payments requires a current permission review. This historical statement does not establish the full 2026 position.",
+      "action": "Reconcile the historical BI position, Law 4/2026 and current implementing rules before approving a payment flow.",
+      "sourceName": "Bank Indonesia",
+      "sourceUrl": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/pages/sp_200418.aspx",
+      "workstreamId": "governance"
+    },
+    {
+      "id": "law-2026",
+      "entity": "Indonesia",
+      "category": "Regulatory",
+      "region": "Indonesia",
+      "date": null,
+      "evidence": "Primary source",
+      "priority": "Decision gate",
+      "title": "New P2SK amendment needs activity-level legal mapping",
+      "summary": "Law 4/2026 includes provisions on financial-sector innovation involving digital assets and payment processes. Enabling language does not establish a product-specific licence.",
+      "implication": "Infrastructure delivery needs an activity-level permission matrix and explicit dependencies on implementing rules.",
+      "action": "Obtain a current permission matrix and identify rules still awaiting implementation.",
+      "sourceName": "State Secretariat · Law 4/2026",
+      "sourceUrl": "https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+UU+Nomor+4+Tahun+2026.pdf&fl=P20589&l=uploads",
+      "workstreamId": "governance"
+    },
+    {
+      "id": "circle-reserves",
+      "entity": "Circle",
+      "category": "Benchmark",
+      "region": "Global",
+      "date": null,
+      "evidence": "Company-reported",
+      "priority": "Review",
+      "title": "Reserve transparency is part of the operating model",
+      "summary": "Circle publishes USDC reserve information and independent assurance reports through its transparency page.",
+      "implication": "Reserve reporting and redemption evidence can inform StraitsX counterparty and liquidity review without implying internal exposure.",
+      "action": "Add reserve evidence, report date and redemption eligibility to counterparty diligence.",
+      "sourceName": "Circle transparency",
+      "sourceUrl": "https://www.circle.com/transparency",
+      "workstreamId": "rails"
+    },
+    {
+      "id": "payfazz-brand",
+      "entity": "Payfazz",
+      "category": "Product",
+      "region": "Indonesia",
+      "date": null,
+      "evidence": "Company-reported",
+      "priority": "Review",
+      "title": "Payfazz identity is restored across agent services",
+      "summary": "Payfazz's official support page describes the return from Fazz Agen to Payfazz and says existing accounts, balances and services continue.",
+      "implication": "The existing agent service needs a consistent product identity across research, support and app-store monitoring.",
+      "action": "Track the existing package and validate any review themes against a dated sample.",
+      "sourceName": "Payfazz support",
+      "sourceUrl": "https://fazz.freshdesk.com/support/solutions/articles/157000371936-fazz-agen-kembali-menjadi-payfazz-apakah-ada-perubahan-",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "fazz-payments",
+      "entity": "Fazz",
+      "category": "Product",
+      "region": "Indonesia",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Existing Accept and Send APIs anchor payment delivery",
+      "summary": "Fazz documents payment acceptance through virtual accounts, QRIS, retail outlets and e-wallets, plus bulk bank payouts.",
+      "implication": "A PMO can coordinate payment state handling, reconciliation exceptions and operational acceptance across Product, Engineering, Compliance and Operations. No current failure rate or backlog is known.",
+      "action": "Define an end-to-end acceptance checklist and obtain actual exception and delivery baselines.",
+      "workstreamId": "payments",
+      "sourceName": "Fazz official documentation",
+      "sourceUrl": "https://docs.fazz.com/docs/home",
+      "logo": "fazz"
+    },
+    {
+      "id": "stx-integration",
+      "entity": "StraitsX",
+      "category": "Product",
+      "region": "Singapore",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Integration model is a launch dependency",
+      "summary": "StraitsX documents first-party, third-party and regular transfer models according to the approved use case.",
+      "implication": "The delivery plan must align customer profiles, permitted money flows, engineering endpoints and operational responsibilities. A common API does not imply common permissions.",
+      "action": "Select the approved integration model and map every technical and operational dependency.",
+      "workstreamId": "rails",
+      "sourceName": "StraitsX official documentation",
+      "sourceUrl": "https://docs.straitsx.com/docs/introduction",
+      "logo": "straitsx"
+    },
+    {
+      "id": "stx-mint",
+      "entity": "StraitsX",
+      "category": "Product",
+      "region": "Singapore",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Minting joins bank, identity and blockchain workflows",
+      "summary": "StraitsX Mint documentation describes verified bank-account funding that mints XSGD to a selected, whitelisted blockchain address.",
+      "implication": "The PMO delivery boundary includes account verification, network and address controls, bank reconciliation and exception ownership. The documentation does not establish internal service levels.",
+      "action": "Define minting acceptance evidence, mismatch handling and the supported-network release checklist.",
+      "workstreamId": "rails",
+      "sourceName": "StraitsX official documentation",
+      "sourceUrl": "https://straitsx.freshdesk.com/support/solutions/articles/157000365667-what-is-straitsx-mint-",
+      "logo": "straitsx"
+    },
+    {
+      "id": "stx-redemption",
+      "entity": "StraitsX",
+      "category": "Product",
+      "region": "Singapore",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Redemption has distinct eligibility and operating conditions",
+      "summary": "StraitsX publishes purchasing and redemption terms for XSGD and XUSD, with onboarding and procedural conditions.",
+      "implication": "Redemption planning needs a legal and operational review of the relevant entity, funding route, liquidity and customer eligibility. Advertised on-chain speed does not establish fiat payout time.",
+      "action": "Document the applicable redemption route, eligibility checks and escalation owner.",
+      "workstreamId": "rails",
+      "sourceName": "StraitsX official documentation",
+      "sourceUrl": "https://www.straitsx.com/legal/purchasing-and-redemption",
+      "logo": "straitsx"
+    },
+    {
+      "id": "fazz-rail-model",
+      "entity": "Fazz",
+      "category": "Product",
+      "region": "Indonesia",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Current Fazz proposition connects fiat and stablecoin rails",
+      "summary": "Fazz presents payment gateway, PPOB aggregation and StraitsX stablecoin infrastructure as its payment-rail offering.",
+      "implication": "Cross-functional orchestration should align product, legal, integration and operating responsibilities across the existing rail stack. This is an external product map, not an internal organization chart.",
+      "action": "Create a current service dependency map and validate the responsible teams.",
+      "workstreamId": "governance",
+      "sourceName": "Fazz official documentation",
+      "sourceUrl": "https://fazz.com/",
+      "logo": "fazz"
+    },
+    {
+      "id": "fazz-fazza",
+      "entity": "Fazz",
+      "category": "Product",
+      "region": "Indonesia",
+      "date": null,
+      "evidence": "Company-reported documentation",
+      "priority": "Review",
+      "title": "Fazza provides an existing consumer payment journey",
+      "summary": "The Indonesian product page lists transfers, top-ups and bills, QRIS, and savings-related services.",
+      "implication": "Operational and AI transformation assessments can start from real support and payment journeys, using a verified baseline and customer-data controls. No asset-swap product is assumed.",
+      "action": "Obtain consented support and exception samples to identify a bounded process-improvement assessment.",
+      "workstreamId": "automation",
+      "sourceName": "Fazz official documentation",
+      "sourceUrl": "https://fazz.com/fazza/",
+      "logo": "fazz"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "rails",
+      "name": "Stablecoin infrastructure",
+      "job": "Digital assets",
+      "market": "StraitsX",
+      "question": "How should minting, settlement, on/off-ramping and wallet interfaces reach a controlled release?",
+      "gate": "Approved integration model, network/address controls, reconciliation evidence, Legal sign-off and Operations handover.",
+      "teams": [
+        "Product",
+        "Engineering",
+        "Legal & Compliance",
+        "Operations"
+      ],
+      "evidenceIds": [
+        "stx-integration",
+        "stx-mint",
+        "stx-redemption",
+        "ocbc-pilot"
+      ],
+      "metrics": [
+        "Mint / redeem success rate",
+        "Reconciliation exception rate",
+        "Settlement time by rail",
+        "Incident recovery time"
+      ],
+      "sourceUrl": "https://docs.straitsx.com/docs/introduction"
+    },
+    {
+      "id": "payments",
+      "name": "Payment operations",
+      "job": "Existing products",
+      "market": "Fazz / Payfazz",
+      "question": "How can the existing payment and payout journey be delivered and monitored consistently?",
+      "gate": "Payment-state contract, idempotency and callback tests, reconciliation controls, exception ownership and operational acceptance.",
+      "teams": [
+        "Business Unit",
+        "Product",
+        "Engineering",
+        "Operations"
+      ],
+      "evidenceIds": [
+        "fazz-payments",
+        "payfazz-brand"
+      ],
+      "metrics": [
+        "Payment success rate",
+        "Payout exception rate",
+        "Reconciliation age",
+        "Customer issue resolution time"
+      ],
+      "sourceUrl": "https://docs.fazz.com/docs/home"
+    },
+    {
+      "id": "automation",
+      "name": "AI workflow transformation",
+      "job": "AI & operations",
+      "market": "Group-wide",
+      "question": "Which existing workflow can be safely improved after measuring its baseline?",
+      "gate": "Consented data, manual baseline, quality evaluation, human approval, rollback and cost measurement before scale.",
+      "teams": [
+        "Operations",
+        "Product",
+        "Engineering",
+        "Data / Privacy"
+      ],
+      "evidenceIds": [
+        "fazz-payments",
+        "fazz-fazza"
+      ],
+      "metrics": [
+        "Handling time per case",
+        "Rework / error rate",
+        "Human escalation rate",
+        "Measured cost per case"
+      ],
+      "sourceUrl": "https://docs.fazz.com/docs/home"
+    },
+    {
+      "id": "governance",
+      "name": "Cross-functional governance",
+      "job": "PMO execution",
+      "market": "Fazz ecosystem",
+      "question": "Which permission, dependency or decision can block the next release?",
+      "gate": "Named accountable owner, dated evidence, milestone dependencies, decision log and approved go / no-go criteria.",
+      "teams": [
+        "BU Leaders",
+        "PMO",
+        "Legal & Compliance",
+        "Engineering",
+        "Operations"
+      ],
+      "evidenceIds": [
+        "mas-2026",
+        "ojk-amendment",
+        "law-2026",
+        "fazz-rail-model"
+      ],
+      "metrics": [
+        "Milestone variance",
+        "Unresolved critical dependencies",
+        "Decision age",
+        "Acceptance evidence completeness"
+      ],
+      "sourceUrl": "https://fazz.com/"
+    }
+  ],
+  "products": [
+    {
+      "id": "fazz-payment",
+      "name": "Fazz Payments API",
+      "entity": "Fazz",
+      "logo": "fazz",
+      "scope": "Indonesia payment acceptance and bank payouts",
+      "capabilities": [
+        "Virtual accounts",
+        "QRIS",
+        "Retail / e-wallet acceptance",
+        "Bulk bank payouts"
+      ],
+      "sourceUrl": "https://docs.fazz.com/docs/home",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "payfazz",
+      "name": "Payfazz",
+      "entity": "Payfazz",
+      "logo": "fazz",
+      "scope": "Agent financial services, top-ups and bill payments",
+      "capabilities": [
+        "PPOB",
+        "Agent payment journey",
+        "QRIS / EDC product research"
+      ],
+      "sourceUrl": "https://support.payfazz.com/support/solutions/articles/157000361931-bagaimana-cara-transaksi-di-payfazz-",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "straitsx",
+      "name": "StraitsX",
+      "entity": "StraitsX",
+      "logo": "straitsx",
+      "scope": "Fiat and stablecoin infrastructure",
+      "capabilities": [
+        "Mint / redeem",
+        "Accept and send",
+        "QR payments",
+        "Card issuance",
+        "Wallet / OTC"
+      ],
+      "sourceUrl": "https://www.straitsx.com/",
+      "workstreamId": "rails"
+    },
+    {
+      "id": "fazza",
+      "name": "Fazza",
+      "entity": "Fazz",
+      "logo": "fazz",
+      "scope": "Consumer transfers, top-ups, bills and QRIS",
+      "capabilities": [
+        "Transfers",
+        "Top-up & bills",
+        "QRIS"
+      ],
+      "sourceUrl": "https://fazz.com/fazza/",
+      "workstreamId": "automation"
+    }
+  ],
+  "risks": [
+    {
+      "name": "Integration / payment state mismatch",
+      "owner": "Engineering & Operations (proposed)",
+      "trigger": "No verified state contract or exception runbook",
+      "workstreamId": "rails / payments"
+    },
+    {
+      "name": "Network / address / custody interface",
+      "owner": "Engineering & Risk (proposed)",
+      "trigger": "Unsupported route, unverified address or unclear custody responsibility",
+      "workstreamId": "rails"
+    },
+    {
+      "name": "Permission / entity mismatch",
+      "owner": "Legal & Compliance (proposed)",
+      "trigger": "Approved use case and current licence scope not evidenced",
+      "workstreamId": "governance"
+    },
+    {
+      "name": "Reconciliation / settlement exceptions",
+      "owner": "Operations & Finance (proposed)",
+      "trigger": "Unmatched items or aged exceptions without owner",
+      "workstreamId": "rails / payments"
+    },
+    {
+      "name": "AI quality / privacy / rollback",
+      "owner": "Product, Engineering & Privacy (proposed)",
+      "trigger": "No representative evaluation, approval boundary or fallback",
+      "workstreamId": "automation"
+    },
+    {
+      "name": "Release dependency / handover",
+      "owner": "PMO & BU leader (proposed)",
+      "trigger": "Critical dependency, sign-off or operating owner missing",
+      "workstreamId": "governance"
+    }
+  ],
+  "role": {
+    "title": "PMO Manager - Digital Assets and AI",
+    "employer": "PT. Fazz Financial Group",
+    "basis": "Job description supplied by the user; published 11 November 2026.",
+    "responsibilities": [
+      "Frontier execution",
+      "Cross-functional orchestration",
+      "AI workflow transformation",
+      "Stablecoin infrastructure delivery",
+      "Governance and risk",
+      "Executive visibility"
+    ],
+    "note": "The dashboard demonstrates an evidence-led PMO method. Assessment templates are not existing Fazz projects, staff assignments or approved commitments."
+  }
+}

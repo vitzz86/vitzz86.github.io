@@ -1,0 +1,5112 @@
+{
+  "schemaVersion": 1,
+  "collectedAt": "2026-11-30T08:22:48.664827+00:00",
+  "feeds": {
+    "chains": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "stablecoins": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "supplyHistory": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "usdidr": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "usdsgd": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "btc": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "eth": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "ust10y": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "org.owline.kasirpintar": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "com.payfazz.android": {
+      "status": "retrieved",
+      "attemptedAt": "2026-11-30T08:22:48.664827+00:00"
+    }
+  },
+  "data": {
+    "chains": [
+      {
+        "name": "Ethereum",
+        "layer": "L1",
+        "tvl": 78207435153.16411,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Solana",
+        "layer": "L1",
+        "tvl": 10301475885.317162,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Base",
+        "layer": "L2",
+        "tvl": 7479518948.872229,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Tron",
+        "layer": "L1",
+        "tvl": 7231261780.708487,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Arbitrum",
+        "layer": "L2",
+        "tvl": 1838775414.8320367,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Optimism",
+        "layer": "L2",
+        "tvl": 1075541575.001634,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Avalanche",
+        "layer": "L1",
+        "tvl": 1018275706.2390288,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      },
+      {
+        "name": "Polygon",
+        "layer": "Sidechain",
+        "tvl": 602521014.844978,
+        "sourceUrl": "https://api.llama.fi/chains",
+        "observedAt": null,
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+      }
+    ],
+    "stablecoins": [
+      {
+        "id": "1",
+        "name": "Tether",
+        "symbol": "USDT",
+        "peg": "USD",
+        "priceUsd": 0.99882,
+        "supplyUsd": 173462087599.6106,
+        "supply7dPct": -0.6526134665010952,
+        "pegDeviationPct": -0.11799999999999589,
+        "chains": [
+          "Tron",
+          "Ethereum",
+          "BSC",
+          "Solana",
+          "Arbitrum",
+          "Polygon",
+          "Plasma",
+          "TON",
+          "Aptos",
+          "Mantle",
+          "Avalanche",
+          "OP Mainnet",
+          "Kaia",
+          "X Layer",
+          "Celo",
+          "Ink",
+          "Hyperliquid L1",
+          "Near",
+          "Polkadot",
+          "Unichain",
+          "Kava",
+          "Tezos",
+          "Monad",
+          "Conflux",
+          "Flare",
+          "Stable",
+          "Morph",
+          "KCC",
+          "Tempo",
+          "Sui",
+          "Linea",
+          "Berachain",
+          "Scroll",
+          "PulseChain",
+          "Injective",
+          "Rootstock",
+          "Starknet",
+          "Anubis",
+          "Katana",
+          "MegaETH",
+          "ZKsync Era",
+          "Manta",
+          "ICP",
+          "Vaulta",
+          "Sei",
+          "Aurora",
+          "Metis",
+          "IoTeX",
+          "Gnosis",
+          "Algorand",
+          "Redbelly",
+          "CORE",
+          "Osmosis",
+          "Peaq",
+          "Etherlink",
+          "Bittorrent",
+          "Oasis Emerald",
+          "Abstract",
+          "IOTA EVM",
+          "Kusama",
+          "Mode",
+          "Astar",
+          "Hemi",
+          "Movement",
+          "Waves",
+          "Boba",
+          "Hedera",
+          "Zircuit",
+          "Soneium",
+          "Base",
+          "Fuse",
+          "Cardano",
+          "XDC",
+          "ApeChain",
+          "Taiko",
+          "Immutable zkEVM",
+          "GOAT",
+          "Wanchain",
+          "Viction",
+          "LightLink",
+          "Somnia",
+          "Plume Mainnet",
+          "Citrea",
+          "Data Network",
+          "EDU Chain",
+          "Fantom",
+          "MANTRA",
+          "Flow",
+          "Theta",
+          "Vana",
+          "Nibiru",
+          "Arbitrum Nova",
+          "Rayls",
+          "0G",
+          "Stacks",
+          "Zora",
+          "ThunderCore",
+          "Shiden",
+          "Corn",
+          "Zilliqa",
+          "Evmos",
+          "Milkomeda C1",
+          "SX Network",
+          "DefiChain",
+          "EthereumClassic",
+          "Rari",
+          "Kardia",
+          "Crab",
+          "MultiversX",
+          "Glue",
+          "Harmony",
+          "Dogechain",
+          "Heco",
+          "Telos",
+          "ZKsync Lite",
+          "Moonbeam",
+          "Gravity by Galxe",
+          "Canto",
+          "Moonriver",
+          "Mixin",
+          "Meter",
+          "OKTChain",
+          "Terra Classic",
+          "NEO",
+          "Syscoin",
+          "Swellchain",
+          "Everscale",
+          "Loopring",
+          "Reinetwork",
+          "Statemine",
+          "Omni"
+        ],
+        "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+        "observedAt": null
+      },
+      {
+        "id": "2",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "peg": "USD",
+        "priceUsd": 0.9998437794500001,
+        "supplyUsd": 69284185636.05676,
+        "supply7dPct": 0.8879819901713049,
+        "pegDeviationPct": -0.015622054999986368,
+        "chains": [
+          "Ethereum",
+          "Solana",
+          "Hyperliquid L1",
+          "Base",
+          "Arbitrum",
+          "Arc",
+          "Polygon",
+          "BSC",
+          "Sui",
+          "Aptos",
+          "Avalanche",
+          "Stellar",
+          "Monad",
+          "OP Mainnet",
+          "X Layer",
+          "Algorand",
+          "Near",
+          "Sonic",
+          "Injective",
+          "Ink",
+          "Cronos",
+          "XDC",
+          "Sei",
+          "Cardano",
+          "Starknet",
+          "Polkadot",
+          "ZKsync Era",
+          "Tron",
+          "Hedera",
+          "Tempo",
+          "RISE",
+          "Linea",
+          "Morph",
+          "Unichain",
+          "World Chain",
+          "Celo",
+          "Mantle",
+          "Osmosis",
+          "Pharos",
+          "Gnosis",
+          "Ronin",
+          "Plume Mainnet",
+          "PulseChain",
+          "Etherlink",
+          "Katana",
+          "Stacks",
+          "ALEO",
+          "XRPL",
+          "Codex",
+          "Noble",
+          "ADI",
+          "Elysium",
+          "Plasma",
+          "Berachain",
+          "Metis",
+          "Scroll",
+          "edgeX L1",
+          "Kaia",
+          "Flare",
+          "IoTeX",
+          "Soneium",
+          "Aurora",
+          "Immutable zkEVM",
+          "Flow",
+          "KCC",
+          "Abstract",
+          "WEMIX3.0",
+          "ICP",
+          "Manta",
+          "Doma",
+          "Astar",
+          "0G",
+          "Boba",
+          "Gensyn",
+          "Fogo",
+          "Somnia",
+          "Mode",
+          "Data Network",
+          "Hemi",
+          "Bittensor EVM",
+          "Wanchain",
+          "Fantom",
+          "Zircuit",
+          "Rootstock",
+          "Arbitrum Nova",
+          "ApeChain",
+          "GateLayer",
+          "Taiko",
+          "Peaq",
+          "Movement",
+          "BSquared",
+          "Redbelly",
+          "CORE",
+          "Anubis",
+          "Fuse",
+          "Elastos",
+          "MANTRA",
+          "Shape",
+          "Zkfair",
+          "IOTA EVM",
+          "Vana",
+          "Oasis Emerald",
+          "BOB",
+          "Citrea",
+          "Karura",
+          "Kava",
+          "Somnia Tokyo",
+          "Bitlayer",
+          "Rayls",
+          "LightLink",
+          "Theta",
+          "Waves",
+          "Ault",
+          "GOAT",
+          "EDU Chain",
+          "Nibiru",
+          "Stable",
+          "Horizen L3",
+          "Viction",
+          "MemeCore",
+          "Camp Network",
+          "Apex Fusion",
+          "Orderly Network",
+          "Xai",
+          "Moca",
+          "IOPn",
+          "ThunderCore",
+          "Superposition",
+          "Corn",
+          "Botanix",
+          "Evmos",
+          "Milkomeda C1",
+          "SX Network",
+          "DefiChain",
+          "Lisk",
+          "EthereumClassic",
+          "Rari",
+          "Kardia",
+          "Crab",
+          "MultiversX",
+          "Glue",
+          "Kadena",
+          "DFK",
+          "Harmony",
+          "Dogechain",
+          "Telos",
+          "ZKsync Lite",
+          "Degen",
+          "Moonbeam",
+          "Gravity by Galxe",
+          "Canto",
+          "Moonriver",
+          "Mixin",
+          "Meter",
+          "Polygon zkEVM",
+          "OKTChain",
+          "Terra Classic",
+          "Syscoin",
+          "Perennial",
+          "Everscale",
+          "Edu_chain",
+          "Loopring",
+          "Reinetwork",
+          "Xc",
+          "Nero"
+        ],
+        "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+        "observedAt": null
+      },
+      {
+        "id": "290",
+        "name": "StraitsX XUSD",
+        "symbol": "XUSD",
+        "peg": "USD",
+        "priceUsd": 1.0002134276576142,
+        "supplyUsd": 37139729.295023486,
+        "supply7dPct": -9.72483474548872,
+        "pegDeviationPct": 0.02134276576142291,
+        "chains": [
+          "BSC",
+          "Ethereum"
+        ],
+        "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+        "observedAt": null
+      },
+      {
+        "id": "289",
+        "name": "XSGD",
+        "symbol": "XSGD",
+        "peg": "SGD",
+        "priceUsd": 0.7747291894181949,
+        "supplyUsd": null,
+        "supply7dPct": null,
+        "pegDeviationPct": null,
+        "chains": [
+          "Ethereum",
+          "Polygon",
+          "Avalanche",
+          "Zilliqa",
+          "Hedera",
+          "Arbitrum",
+          "XRPL"
+        ],
+        "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+        "observedAt": null
+      },
+      {
+        "id": "462",
+        "name": "StraitsX XIDR",
+        "symbol": "XIDR",
+        "peg": "IDR",
+        "priceUsd": 5.451978950026382e-05,
+        "supplyUsd": null,
+        "supply7dPct": null,
+        "pegDeviationPct": null,
+        "chains": [
+          "Ethereum",
+          "Polygon"
+        ],
+        "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
+        "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+        "observedAt": null
+      }
+    ],
+    "supplyHistory": {
+      "points": [
+        {
+          "date": "2025-11-30",
+          "value": 301141843462
+        },
+        {
+          "date": "2025-12-01",
+          "value": 300827777590
+        },
+        {
+          "date": "2025-12-02",
+          "value": 301686337514
+        },
+        {
+          "date": "2025-12-03",
+          "value": 302458013996
+        },
+        {
+          "date": "2025-12-04",
+          "value": 302697761408
+        },
+        {
+          "date": "2025-12-05",
+          "value": 303116535972
+        },
+        {
+          "date": "2025-12-06",
+          "value": 303307801686
+        },
+        {
+          "date": "2025-12-07",
+          "value": 303260244523
+        },
+        {
+          "date": "2025-12-08",
+          "value": 303458451821
+        },
+        {
+          "date": "2025-12-09",
+          "value": 303810580017
+        },
+        {
+          "date": "2025-12-10",
+          "value": 304113414571
+        },
+        {
+          "date": "2025-12-11",
+          "value": 304208743748
+        },
+        {
+          "date": "2025-12-12",
+          "value": 305187246075
+        },
+        {
+          "date": "2025-12-13",
+          "value": 305262687573
+        },
+        {
+          "date": "2025-12-14",
+          "value": 305141318308
+        },
+        {
+          "date": "2025-12-15",
+          "value": 304846261975
+        },
+        {
+          "date": "2025-12-16",
+          "value": 304610007574
+        },
+        {
+          "date": "2025-12-17",
+          "value": 304618481277
+        },
+        {
+          "date": "2025-12-18",
+          "value": 304549523486
+        },
+        {
+          "date": "2025-12-19",
+          "value": 304003601767
+        },
+        {
+          "date": "2025-12-20",
+          "value": 304506311777
+        },
+        {
+          "date": "2025-12-21",
+          "value": 305580854300
+        },
+        {
+          "date": "2025-12-22",
+          "value": 304341430929
+        },
+        {
+          "date": "2025-12-23",
+          "value": 304430669897
+        },
+        {
+          "date": "2025-12-24",
+          "value": 303939413212
+        },
+        {
+          "date": "2025-12-25",
+          "value": 303434312872
+        },
+        {
+          "date": "2025-12-26",
+          "value": 303598554875
+        },
+        {
+          "date": "2025-12-27",
+          "value": 303538362957
+        },
+        {
+          "date": "2025-12-28",
+          "value": 303419604578
+        },
+        {
+          "date": "2025-12-29",
+          "value": 303257047866
+        },
+        {
+          "date": "2025-12-30",
+          "value": 303138380148
+        },
+        {
+          "date": "2025-12-31",
+          "value": 302794058589
+        },
+        {
+          "date": "2026-01-01",
+          "value": 302075784007
+        },
+        {
+          "date": "2026-01-02",
+          "value": 302106866490
+        },
+        {
+          "date": "2026-01-03",
+          "value": 302882393108
+        },
+        {
+          "date": "2026-01-04",
+          "value": 302777878543
+        },
+        {
+          "date": "2026-01-05",
+          "value": 303125331558
+        },
+        {
+          "date": "2026-01-06",
+          "value": 303669798792
+        },
+        {
+          "date": "2026-01-07",
+          "value": 303244385441
+        },
+        {
+          "date": "2026-01-08",
+          "value": 302986376030
+        },
+        {
+          "date": "2026-01-09",
+          "value": 302630668006
+        },
+        {
+          "date": "2026-01-10",
+          "value": 302944507190
+        },
+        {
+          "date": "2026-01-11",
+          "value": 302799081547
+        },
+        {
+          "date": "2026-01-12",
+          "value": 302806356497
+        },
+        {
+          "date": "2026-01-13",
+          "value": 302289532783
+        },
+        {
+          "date": "2026-01-14",
+          "value": 303671381249
+        },
+        {
+          "date": "2026-01-15",
+          "value": 304524366121
+        },
+        {
+          "date": "2026-01-16",
+          "value": 305339889474
+        },
+        {
+          "date": "2026-01-17",
+          "value": 305831254020
+        },
+        {
+          "date": "2026-01-18",
+          "value": 306121902898
+        },
+        {
+          "date": "2026-01-19",
+          "value": 305936046587
+        },
+        {
+          "date": "2026-01-20",
+          "value": 305742751409
+        },
+        {
+          "date": "2026-01-21",
+          "value": 303966722803
+        },
+        {
+          "date": "2026-01-22",
+          "value": 303248312005
+        },
+        {
+          "date": "2026-01-23",
+          "value": 302684374442
+        },
+        {
+          "date": "2026-01-24",
+          "value": 303034837294
+        },
+        {
+          "date": "2026-01-25",
+          "value": 303003169693
+        },
+        {
+          "date": "2026-01-26",
+          "value": 302993078323
+        },
+        {
+          "date": "2026-01-27",
+          "value": 302421387664
+        },
+        {
+          "date": "2026-01-28",
+          "value": 302307345002
+        },
+        {
+          "date": "2026-01-29",
+          "value": 301874953396
+        },
+        {
+          "date": "2026-01-30",
+          "value": 300565920044
+        },
+        {
+          "date": "2026-01-31",
+          "value": 299522880989
+        },
+        {
+          "date": "2026-02-01",
+          "value": 298908516150
+        },
+        {
+          "date": "2026-02-02",
+          "value": 299216978000
+        },
+        {
+          "date": "2026-02-03",
+          "value": 299436619561
+        },
+        {
+          "date": "2026-02-04",
+          "value": 299636542928
+        },
+        {
+          "date": "2026-02-05",
+          "value": 299804629219
+        },
+        {
+          "date": "2026-02-06",
+          "value": 299049559500
+        },
+        {
+          "date": "2026-02-07",
+          "value": 299419434433
+        },
+        {
+          "date": "2026-02-08",
+          "value": 299948116161
+        },
+        {
+          "date": "2026-02-09",
+          "value": 301176576919
+        },
+        {
+          "date": "2026-02-10",
+          "value": 300886609393
+        },
+        {
+          "date": "2026-02-11",
+          "value": 300793874445
+        },
+        {
+          "date": "2026-02-12",
+          "value": 300676442186
+        },
+        {
+          "date": "2026-02-13",
+          "value": 300461248457
+        },
+        {
+          "date": "2026-02-14",
+          "value": 300781866916
+        },
+        {
+          "date": "2026-02-15",
+          "value": 300854865033
+        },
+        {
+          "date": "2026-02-16",
+          "value": 300986643086
+        },
+        {
+          "date": "2026-02-17",
+          "value": 301135347214
+        },
+        {
+          "date": "2026-02-18",
+          "value": 300696783582
+        },
+        {
+          "date": "2026-02-19",
+          "value": 300905264478
+        },
+        {
+          "date": "2026-02-20",
+          "value": 300905041651
+        },
+        {
+          "date": "2026-02-21",
+          "value": 300458640946
+        },
+        {
+          "date": "2026-02-22",
+          "value": 300398572446
+        },
+        {
+          "date": "2026-02-23",
+          "value": 301551617096
+        },
+        {
+          "date": "2026-02-24",
+          "value": 301367391154
+        },
+        {
+          "date": "2026-02-25",
+          "value": 301591675302
+        },
+        {
+          "date": "2026-02-26",
+          "value": 302141778213
+        },
+        {
+          "date": "2026-02-27",
+          "value": 301681790680
+        },
+        {
+          "date": "2026-02-28",
+          "value": 301835706401
+        },
+        {
+          "date": "2026-03-01",
+          "value": 302123602595
+        },
+        {
+          "date": "2026-03-02",
+          "value": 301748792232
+        },
+        {
+          "date": "2026-03-03",
+          "value": 302715377938
+        },
+        {
+          "date": "2026-03-04",
+          "value": 302977842763
+        },
+        {
+          "date": "2026-03-05",
+          "value": 303945687942
+        },
+        {
+          "date": "2026-03-06",
+          "value": 304999224387
+        },
+        {
+          "date": "2026-03-07",
+          "value": 305059267375
+        },
+        {
+          "date": "2026-03-08",
+          "value": 305076281974
+        },
+        {
+          "date": "2026-03-09",
+          "value": 305238926694
+        },
+        {
+          "date": "2026-03-10",
+          "value": 306270875251
+        },
+        {
+          "date": "2026-03-11",
+          "value": 306593072918
+        },
+        {
+          "date": "2026-03-12",
+          "value": 306811424089
+        },
+        {
+          "date": "2026-03-13",
+          "value": 307249952877
+        },
+        {
+          "date": "2026-03-14",
+          "value": 307690115307
+        },
+        {
+          "date": "2026-03-15",
+          "value": 307609636534
+        },
+        {
+          "date": "2026-03-16",
+          "value": 307579154204
+        },
+        {
+          "date": "2026-03-17",
+          "value": 307633363137
+        },
+        {
+          "date": "2026-03-18",
+          "value": 307645724031
+        },
+        {
+          "date": "2026-03-19",
+          "value": 307173431500
+        },
+        {
+          "date": "2026-03-20",
+          "value": 307526965429
+        },
+        {
+          "date": "2026-03-21",
+          "value": 307625325443
+        },
+        {
+          "date": "2026-03-22",
+          "value": 307624732417
+        },
+        {
+          "date": "2026-03-23",
+          "value": 307573649296
+        },
+        {
+          "date": "2026-03-24",
+          "value": 306965348715
+        },
+        {
+          "date": "2026-03-25",
+          "value": 307062530756
+        },
+        {
+          "date": "2026-03-26",
+          "value": 307021501406
+        },
+        {
+          "date": "2026-03-27",
+          "value": 306159619314
+        },
+        {
+          "date": "2026-03-28",
+          "value": 306023729089
+        },
+        {
+          "date": "2026-03-29",
+          "value": 305942562349
+        },
+        {
+          "date": "2026-03-30",
+          "value": 306074891162
+        },
+        {
+          "date": "2026-03-31",
+          "value": 306105948049
+        },
+        {
+          "date": "2026-04-01",
+          "value": 306714875308
+        },
+        {
+          "date": "2026-04-02",
+          "value": 306775480099
+        },
+        {
+          "date": "2026-04-03",
+          "value": 306907185171
+        },
+        {
+          "date": "2026-04-04",
+          "value": 307290386945
+        },
+        {
+          "date": "2026-04-05",
+          "value": 307231554527
+        },
+        {
+          "date": "2026-04-06",
+          "value": 307228030350
+        },
+        {
+          "date": "2026-04-07",
+          "value": 306756347006
+        },
+        {
+          "date": "2026-04-08",
+          "value": 307377501913
+        },
+        {
+          "date": "2026-04-09",
+          "value": 307381407936
+        },
+        {
+          "date": "2026-04-10",
+          "value": 307825329411
+        },
+        {
+          "date": "2026-04-11",
+          "value": 308479548284
+        },
+        {
+          "date": "2026-04-12",
+          "value": 308557561063
+        },
+        {
+          "date": "2026-04-13",
+          "value": 308659588907
+        },
+        {
+          "date": "2026-04-14",
+          "value": 308744363755
+        },
+        {
+          "date": "2026-04-15",
+          "value": 309811885253
+        },
+        {
+          "date": "2026-04-16",
+          "value": 309657012168
+        },
+        {
+          "date": "2026-04-17",
+          "value": 310166382783
+        },
+        {
+          "date": "2026-04-18",
+          "value": 310978567520
+        },
+        {
+          "date": "2026-04-19",
+          "value": 311098790497
+        },
+        {
+          "date": "2026-04-20",
+          "value": 310152915182
+        },
+        {
+          "date": "2026-04-21",
+          "value": 310216907466
+        },
+        {
+          "date": "2026-04-22",
+          "value": 310962129313
+        },
+        {
+          "date": "2026-04-23",
+          "value": 310537034281
+        },
+        {
+          "date": "2026-04-24",
+          "value": 310573364271
+        },
+        {
+          "date": "2026-04-25",
+          "value": 310345173902
+        },
+        {
+          "date": "2026-04-26",
+          "value": 310443021068
+        },
+        {
+          "date": "2026-04-27",
+          "value": 310435112681
+        },
+        {
+          "date": "2026-04-28",
+          "value": 310209200350
+        },
+        {
+          "date": "2026-04-29",
+          "value": 310335488968
+        },
+        {
+          "date": "2026-04-30",
+          "value": 309539685425
+        },
+        {
+          "date": "2026-05-01",
+          "value": 310219424090
+        },
+        {
+          "date": "2026-05-02",
+          "value": 310461767501
+        },
+        {
+          "date": "2026-05-03",
+          "value": 310862882425
+        },
+        {
+          "date": "2026-05-04",
+          "value": 310877574214
+        },
+        {
+          "date": "2026-05-05",
+          "value": 311386474921
+        },
+        {
+          "date": "2026-05-06",
+          "value": 312185502391
+        },
+        {
+          "date": "2026-05-07",
+          "value": 312352737805
+        },
+        {
+          "date": "2026-05-08",
+          "value": 312599190466
+        },
+        {
+          "date": "2026-05-09",
+          "value": 311221760304
+        },
+        {
+          "date": "2026-05-10",
+          "value": 311964695502
+        },
+        {
+          "date": "2026-05-11",
+          "value": 312248134491
+        },
+        {
+          "date": "2026-05-12",
+          "value": 312613218555
+        },
+        {
+          "date": "2026-05-13",
+          "value": 312266922480
+        },
+        {
+          "date": "2026-05-14",
+          "value": 311937741449
+        },
+        {
+          "date": "2026-05-15",
+          "value": 311893028747
+        },
+        {
+          "date": "2026-05-16",
+          "value": 312367574434
+        },
+        {
+          "date": "2026-05-17",
+          "value": 312658952757
+        },
+        {
+          "date": "2026-05-18",
+          "value": 312558408822
+        },
+        {
+          "date": "2026-05-19",
+          "value": 312352636067
+        },
+        {
+          "date": "2026-05-20",
+          "value": 311861919151
+        },
+        {
+          "date": "2026-05-21",
+          "value": 311412417316
+        },
+        {
+          "date": "2026-05-22",
+          "value": 312155393272
+        },
+        {
+          "date": "2026-05-23",
+          "value": 312203066463
+        },
+        {
+          "date": "2026-05-24",
+          "value": 312132476223
+        },
+        {
+          "date": "2026-05-25",
+          "value": 311872547957
+        },
+        {
+          "date": "2026-05-26",
+          "value": 312021238486
+        },
+        {
+          "date": "2026-05-27",
+          "value": 311709816262
+        },
+        {
+          "date": "2026-05-28",
+          "value": 311118841723
+        },
+        {
+          "date": "2026-05-29",
+          "value": 310182304975
+        },
+        {
+          "date": "2026-05-30",
+          "value": 309728349453
+        },
+        {
+          "date": "2026-05-31",
+          "value": 309520960240
+        },
+        {
+          "date": "2026-06-01",
+          "value": 309318076614
+        },
+        {
+          "date": "2026-06-02",
+          "value": 309334935198
+        },
+        {
+          "date": "2026-06-03",
+          "value": 308651919391
+        },
+        {
+          "date": "2026-06-04",
+          "value": 307967630562
+        },
+        {
+          "date": "2026-06-05",
+          "value": 306800976838
+        },
+        {
+          "date": "2026-06-06",
+          "value": 306193186268
+        },
+        {
+          "date": "2026-06-07",
+          "value": 305717907479
+        },
+        {
+          "date": "2026-06-08",
+          "value": 305830831999
+        },
+        {
+          "date": "2026-06-09",
+          "value": 306154822833
+        },
+        {
+          "date": "2026-06-10",
+          "value": 305117513645
+        },
+        {
+          "date": "2026-06-11",
+          "value": 304963327123
+        },
+        {
+          "date": "2026-06-12",
+          "value": 304782112345
+        },
+        {
+          "date": "2026-06-13",
+          "value": 304489328583
+        },
+        {
+          "date": "2026-06-14",
+          "value": 304547870392
+        },
+        {
+          "date": "2026-06-15",
+          "value": 304461022749
+        },
+        {
+          "date": "2026-06-16",
+          "value": 304847347422
+        },
+        {
+          "date": "2026-06-17",
+          "value": 304714563744
+        },
+        {
+          "date": "2026-06-18",
+          "value": 304373775919
+        },
+        {
+          "date": "2026-06-19",
+          "value": 304535623101
+        },
+        {
+          "date": "2026-06-20",
+          "value": 304567071833
+        },
+        {
+          "date": "2026-06-21",
+          "value": 304632450583
+        },
+        {
+          "date": "2026-06-22",
+          "value": 304681084286
+        },
+        {
+          "date": "2026-06-23",
+          "value": 304676874620
+        },
+        {
+          "date": "2026-06-24",
+          "value": 304034182839
+        },
+        {
+          "date": "2026-06-25",
+          "value": 303607725909
+        },
+        {
+          "date": "2026-06-26",
+          "value": 303728764576
+        },
+        {
+          "date": "2026-06-27",
+          "value": 302517773742
+        },
+        {
+          "date": "2026-06-28",
+          "value": 302510346362
+        },
+        {
+          "date": "2026-06-29",
+          "value": 302179629068
+        },
+        {
+          "date": "2026-06-30",
+          "value": 301515154005
+        },
+        {
+          "date": "2026-07-01",
+          "value": 300765414431
+        },
+        {
+          "date": "2026-07-02",
+          "value": 300917974522
+        },
+        {
+          "date": "2026-07-03",
+          "value": 300712945304
+        },
+        {
+          "date": "2026-07-04",
+          "value": 300543200288
+        },
+        {
+          "date": "2026-07-05",
+          "value": 300478323400
+        },
+        {
+          "date": "2026-07-06",
+          "value": 301468283024
+        },
+        {
+          "date": "2026-07-07",
+          "value": 301003263853
+        },
+        {
+          "date": "2026-07-08",
+          "value": 298817903613
+        },
+        {
+          "date": "2026-07-09",
+          "value": 298816971479
+        },
+        {
+          "date": "2026-07-10",
+          "value": 299578189554
+        },
+        {
+          "date": "2026-07-11",
+          "value": 299472396543
+        },
+        {
+          "date": "2026-07-12",
+          "value": 299402196568
+        },
+        {
+          "date": "2026-07-13",
+          "value": 299206803548
+        },
+        {
+          "date": "2026-07-14",
+          "value": 297928144709
+        },
+        {
+          "date": "2026-07-15",
+          "value": 298204741603
+        },
+        {
+          "date": "2026-07-16",
+          "value": 297770797434
+        },
+        {
+          "date": "2026-07-17",
+          "value": 297981279358
+        },
+        {
+          "date": "2026-07-18",
+          "value": 298255206705
+        },
+        {
+          "date": "2026-07-19",
+          "value": 298266543707
+        },
+        {
+          "date": "2026-07-20",
+          "value": 298079585592
+        },
+        {
+          "date": "2026-07-21",
+          "value": 297943483907
+        },
+        {
+          "date": "2026-07-22",
+          "value": 298109893213
+        },
+        {
+          "date": "2026-07-23",
+          "value": 297740443794
+        },
+        {
+          "date": "2026-07-24",
+          "value": 298508647912
+        },
+        {
+          "date": "2026-07-25",
+          "value": 298470612308
+        },
+        {
+          "date": "2026-07-26",
+          "value": 298308954645
+        },
+        {
+          "date": "2026-07-27",
+          "value": 297913110256
+        },
+        {
+          "date": "2026-07-28",
+          "value": 296803363922
+        },
+        {
+          "date": "2026-07-29",
+          "value": 296462832777
+        },
+        {
+          "date": "2026-07-30",
+          "value": 296181146291
+        },
+        {
+          "date": "2026-07-31",
+          "value": 295435152499
+        },
+        {
+          "date": "2026-08-01",
+          "value": 295437542941
+        },
+        {
+          "date": "2026-08-02",
+          "value": 295347967949
+        },
+        {
+          "date": "2026-08-03",
+          "value": 295234852439
+        },
+        {
+          "date": "2026-08-04",
+          "value": 295503591787
+        },
+        {
+          "date": "2026-08-05",
+          "value": 295704124621
+        },
+        {
+          "date": "2026-08-06",
+          "value": 295813093309
+        },
+        {
+          "date": "2026-08-07",
+          "value": 295949126645
+        },
+        {
+          "date": "2026-08-08",
+          "value": 295990891425
+        },
+        {
+          "date": "2026-08-09",
+          "value": 295986568496
+        },
+        {
+          "date": "2026-08-10",
+          "value": 296060371302
+        },
+        {
+          "date": "2026-08-11",
+          "value": 295132419980
+        },
+        {
+          "date": "2026-08-12",
+          "value": 296070769639
+        },
+        {
+          "date": "2026-08-13",
+          "value": 296151743115
+        },
+        {
+          "date": "2026-08-14",
+          "value": 296043880228
+        },
+        {
+          "date": "2026-08-15",
+          "value": 296211113318
+        },
+        {
+          "date": "2026-08-16",
+          "value": 296112469921
+        },
+        {
+          "date": "2026-08-17",
+          "value": 296113654562
+        },
+        {
+          "date": "2026-08-18",
+          "value": 296236915163
+        },
+        {
+          "date": "2026-08-19",
+          "value": 296203237404
+        },
+        {
+          "date": "2026-08-20",
+          "value": 296898395486
+        },
+        {
+          "date": "2026-08-21",
+          "value": 297946067779
+        },
+        {
+          "date": "2026-08-22",
+          "value": 298349186858
+        },
+        {
+          "date": "2026-08-23",
+          "value": 298459861603
+        },
+        {
+          "date": "2026-08-24",
+          "value": 298537024423
+        },
+        {
+          "date": "2026-08-25",
+          "value": 298618993856
+        },
+        {
+          "date": "2026-08-26",
+          "value": 298729015393
+        },
+        {
+          "date": "2026-08-27",
+          "value": 299103444292
+        },
+        {
+          "date": "2026-08-28",
+          "value": 299155239457
+        },
+        {
+          "date": "2026-08-29",
+          "value": 298870011645
+        },
+        {
+          "date": "2026-08-30",
+          "value": 298767596756
+        },
+        {
+          "date": "2026-08-31",
+          "value": 298904769308
+        },
+        {
+          "date": "2026-09-01",
+          "value": 298846929547
+        },
+        {
+          "date": "2026-09-02",
+          "value": 298922842077
+        },
+        {
+          "date": "2026-09-03",
+          "value": 299284840106
+        },
+        {
+          "date": "2026-09-04",
+          "value": 300313766705
+        },
+        {
+          "date": "2026-09-05",
+          "value": 300539051743
+        },
+        {
+          "date": "2026-09-06",
+          "value": 300581262375
+        },
+        {
+          "date": "2026-09-07",
+          "value": 300601141319
+        },
+        {
+          "date": "2026-09-08",
+          "value": 300462909158
+        },
+        {
+          "date": "2026-09-09",
+          "value": 300737085557
+        },
+        {
+          "date": "2026-09-10",
+          "value": 300618400868
+        },
+        {
+          "date": "2026-09-11",
+          "value": 300267616579
+        },
+        {
+          "date": "2026-09-12",
+          "value": 300486275568
+        },
+        {
+          "date": "2026-09-13",
+          "value": 300476294169
+        },
+        {
+          "date": "2026-09-14",
+          "value": 300358444977
+        },
+        {
+          "date": "2026-09-15",
+          "value": 300558216558
+        },
+        {
+          "date": "2026-09-16",
+          "value": 299794149552
+        },
+        {
+          "date": "2026-09-17",
+          "value": 299911102055
+        },
+        {
+          "date": "2026-09-18",
+          "value": 300233941666
+        },
+        {
+          "date": "2026-09-19",
+          "value": 300813896067
+        },
+        {
+          "date": "2026-09-20",
+          "value": 300789555138
+        },
+        {
+          "date": "2026-09-21",
+          "value": 300994336676
+        },
+        {
+          "date": "2026-09-22",
+          "value": 301725583848
+        },
+        {
+          "date": "2026-09-23",
+          "value": 302144807150
+        },
+        {
+          "date": "2026-09-24",
+          "value": 301906753400
+        },
+        {
+          "date": "2026-09-25",
+          "value": 302302771889
+        },
+        {
+          "date": "2026-09-26",
+          "value": 302574826399
+        },
+        {
+          "date": "2026-09-27",
+          "value": 302603860980
+        },
+        {
+          "date": "2026-09-28",
+          "value": 304072298277
+        },
+        {
+          "date": "2026-09-29",
+          "value": 303704780658
+        },
+        {
+          "date": "2026-09-30",
+          "value": 303640329203
+        },
+        {
+          "date": "2026-10-01",
+          "value": 303150086226
+        },
+        {
+          "date": "2026-10-02",
+          "value": 303949352829
+        },
+        {
+          "date": "2026-10-03",
+          "value": 304321971977
+        },
+        {
+          "date": "2026-10-04",
+          "value": 304409959465
+        },
+        {
+          "date": "2026-10-05",
+          "value": 304645454821
+        },
+        {
+          "date": "2026-10-06",
+          "value": 305101295393
+        },
+        {
+          "date": "2026-10-07",
+          "value": 305229236350
+        },
+        {
+          "date": "2026-10-08",
+          "value": 304690114410
+        },
+        {
+          "date": "2026-10-09",
+          "value": 303991922021
+        },
+        {
+          "date": "2026-10-10",
+          "value": 303342350571
+        },
+        {
+          "date": "2026-10-11",
+          "value": 303434391606
+        },
+        {
+          "date": "2026-10-12",
+          "value": 303502958114
+        },
+        {
+          "date": "2026-10-13",
+          "value": 303470113523
+        },
+        {
+          "date": "2026-10-14",
+          "value": 303555616779
+        },
+        {
+          "date": "2026-10-15",
+          "value": 302971868831
+        },
+        {
+          "date": "2026-10-16",
+          "value": 302637707639
+        },
+        {
+          "date": "2026-10-17",
+          "value": 302305383826
+        },
+        {
+          "date": "2026-10-18",
+          "value": 302091501930
+        },
+        {
+          "date": "2026-10-19",
+          "value": 302060401894
+        },
+        {
+          "date": "2026-10-20",
+          "value": 301182369532
+        },
+        {
+          "date": "2026-10-21",
+          "value": 300969283148
+        },
+        {
+          "date": "2026-10-22",
+          "value": 301136837350
+        },
+        {
+          "date": "2026-10-23",
+          "value": 300699595729
+        },
+        {
+          "date": "2026-10-24",
+          "value": 300251562977
+        },
+        {
+          "date": "2026-10-25",
+          "value": 300048760152
+        },
+        {
+          "date": "2026-10-26",
+          "value": 299730053032
+        },
+        {
+          "date": "2026-10-27",
+          "value": 299032056946
+        },
+        {
+          "date": "2026-10-28",
+          "value": 299049814721
+        },
+        {
+          "date": "2026-10-29",
+          "value": 297544788065
+        },
+        {
+          "date": "2026-10-30",
+          "value": 297205919956
+        },
+        {
+          "date": "2026-10-31",
+          "value": 296511018086
+        },
+        {
+          "date": "2026-11-01",
+          "value": 295918611280
+        },
+        {
+          "date": "2026-11-02",
+          "value": 295179844674
+        },
+        {
+          "date": "2026-11-03",
+          "value": 294224049763
+        },
+        {
+          "date": "2026-11-04",
+          "value": 293369060331
+        },
+        {
+          "date": "2026-11-05",
+          "value": 292885313494
+        },
+        {
+          "date": "2026-11-06",
+          "value": 291867583262
+        },
+        {
+          "date": "2026-11-07",
+          "value": 290983238502
+        },
+        {
+          "date": "2026-11-08",
+          "value": 291025611666
+        },
+        {
+          "date": "2026-11-09",
+          "value": 290759059256
+        },
+        {
+          "date": "2026-11-10",
+          "value": 289913349184
+        },
+        {
+          "date": "2026-11-11",
+          "value": 289010232158
+        },
+        {
+          "date": "2026-11-12",
+          "value": 288593794380
+        },
+        {
+          "date": "2026-11-13",
+          "value": 287725359270
+        },
+        {
+          "date": "2026-11-14",
+          "value": 287001449501
+        },
+        {
+          "date": "2026-11-15",
+          "value": 287044235113
+        },
+        {
+          "date": "2026-11-16",
+          "value": 287038204882
+        },
+        {
+          "date": "2026-11-17",
+          "value": 286382530531
+        },
+        {
+          "date": "2026-11-18",
+          "value": 286197967598
+        },
+        {
+          "date": "2026-11-19",
+          "value": 285168710184
+        },
+        {
+          "date": "2026-11-20",
+          "value": 283364361960
+        },
+        {
+          "date": "2026-11-21",
+          "value": 282435609314
+        },
+        {
+          "date": "2026-11-22",
+          "value": 282419135709
+        },
+        {
+          "date": "2026-11-23",
+          "value": 282667914481
+        },
+        {
+          "date": "2026-11-24",
+          "value": 283178548144
+        },
+        {
+          "date": "2026-11-25",
+          "value": 282401668604
+        },
+        {
+          "date": "2026-11-26",
+          "value": 282151785919
+        },
+        {
+          "date": "2026-11-27",
+          "value": 281867851495
+        },
+        {
+          "date": "2026-11-28",
+          "value": 281317379458
+        },
+        {
+          "date": "2026-11-29",
+          "value": 280749725976
+        },
+        {
+          "date": "2026-11-30",
+          "value": 280405445603.18
+        }
+      ],
+      "unit": "USD",
+      "scope": "USD-pegged stablecoins; provider aggregate",
+      "sourceUrl": "https://stablecoins.llama.fi/stablecoincharts/all",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00"
+    },
+    "usdidr": {
+      "id": "usdidr",
+      "label": "USD / IDR",
+      "unit": "IDR per USD",
+      "value": 18385.0,
+      "observedAt": "2026-11-30T07:57:40+00:00",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/IDR%3DX",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/IDR%3DX?range=6mo&interval=1d",
+      "points": [
+        {
+          "date": "2026-05-31",
+          "value": 17817.0
+        },
+        {
+          "date": "2026-06-01",
+          "value": 17864.0
+        },
+        {
+          "date": "2026-06-02",
+          "value": 17858.0
+        },
+        {
+          "date": "2026-06-03",
+          "value": 18004.19921875
+        },
+        {
+          "date": "2026-06-04",
+          "value": 17955.5
+        },
+        {
+          "date": "2026-06-07",
+          "value": 18029.0
+        },
+        {
+          "date": "2026-06-08",
+          "value": 18190.30078125
+        },
+        {
+          "date": "2026-06-09",
+          "value": 18031.0
+        },
+        {
+          "date": "2026-06-10",
+          "value": 17875.900390625
+        },
+        {
+          "date": "2026-06-11",
+          "value": 17921.0
+        },
+        {
+          "date": "2026-06-14",
+          "value": 17772.0
+        },
+        {
+          "date": "2026-06-15",
+          "value": 17716.0
+        },
+        {
+          "date": "2026-06-16",
+          "value": 17730.0
+        },
+        {
+          "date": "2026-06-17",
+          "value": 17891.0
+        },
+        {
+          "date": "2026-06-18",
+          "value": 17794.400390625
+        },
+        {
+          "date": "2026-06-21",
+          "value": 17788.0
+        },
+        {
+          "date": "2026-06-22",
+          "value": 17862.0
+        },
+        {
+          "date": "2026-06-23",
+          "value": 17916.0
+        },
+        {
+          "date": "2026-06-24",
+          "value": 17990.0
+        },
+        {
+          "date": "2026-06-25",
+          "value": 17995.0
+        },
+        {
+          "date": "2026-06-28",
+          "value": 17830.0
+        },
+        {
+          "date": "2026-06-29",
+          "value": 17925.0
+        },
+        {
+          "date": "2026-06-30",
+          "value": 17935.0
+        },
+        {
+          "date": "2026-07-01",
+          "value": 17998.0
+        },
+        {
+          "date": "2026-07-02",
+          "value": 17787.900390625
+        },
+        {
+          "date": "2026-07-05",
+          "value": 17998.0
+        },
+        {
+          "date": "2026-07-06",
+          "value": 18046.0
+        },
+        {
+          "date": "2026-07-07",
+          "value": 17979.0
+        },
+        {
+          "date": "2026-07-08",
+          "value": 18125.0
+        },
+        {
+          "date": "2026-07-09",
+          "value": 18125.0
+        },
+        {
+          "date": "2026-07-12",
+          "value": 18065.0
+        },
+        {
+          "date": "2026-07-13",
+          "value": 18111.0
+        },
+        {
+          "date": "2026-07-14",
+          "value": 18157.0
+        },
+        {
+          "date": "2026-07-15",
+          "value": 18068.80078125
+        },
+        {
+          "date": "2026-07-16",
+          "value": 17985.0
+        },
+        {
+          "date": "2026-07-19",
+          "value": 17934.0
+        },
+        {
+          "date": "2026-07-20",
+          "value": 17931.0
+        },
+        {
+          "date": "2026-07-21",
+          "value": 17911.0
+        },
+        {
+          "date": "2026-07-22",
+          "value": 17917.0
+        },
+        {
+          "date": "2026-07-23",
+          "value": 17967.0
+        },
+        {
+          "date": "2026-07-26",
+          "value": 17958.0
+        },
+        {
+          "date": "2026-07-27",
+          "value": 18053.0
+        },
+        {
+          "date": "2026-07-28",
+          "value": 18053.0
+        },
+        {
+          "date": "2026-07-29",
+          "value": 18079.0
+        },
+        {
+          "date": "2026-07-30",
+          "value": 18040.099609375
+        },
+        {
+          "date": "2026-08-02",
+          "value": 18030.0
+        },
+        {
+          "date": "2026-08-03",
+          "value": 17963.30078125
+        },
+        {
+          "date": "2026-08-04",
+          "value": 17963.0
+        },
+        {
+          "date": "2026-08-05",
+          "value": 17873.0
+        },
+        {
+          "date": "2026-08-06",
+          "value": 17912.0
+        },
+        {
+          "date": "2026-08-09",
+          "value": 17794.0
+        },
+        {
+          "date": "2026-08-10",
+          "value": 17791.0
+        },
+        {
+          "date": "2026-08-11",
+          "value": 17822.0
+        },
+        {
+          "date": "2026-08-12",
+          "value": 17853.0
+        },
+        {
+          "date": "2026-08-13",
+          "value": 17863.0
+        },
+        {
+          "date": "2026-08-16",
+          "value": 17830.0
+        },
+        {
+          "date": "2026-08-17",
+          "value": 17824.0
+        },
+        {
+          "date": "2026-08-18",
+          "value": 17768.5
+        },
+        {
+          "date": "2026-08-19",
+          "value": 17807.0
+        },
+        {
+          "date": "2026-08-20",
+          "value": 17755.0
+        },
+        {
+          "date": "2026-08-23",
+          "value": 17655.0
+        },
+        {
+          "date": "2026-08-24",
+          "value": 17714.599609375
+        },
+        {
+          "date": "2026-08-25",
+          "value": 17695.0
+        },
+        {
+          "date": "2026-08-26",
+          "value": 17778.0
+        },
+        {
+          "date": "2026-08-27",
+          "value": 17749.0
+        },
+        {
+          "date": "2026-08-30",
+          "value": 17749.0
+        },
+        {
+          "date": "2026-08-31",
+          "value": 17689.900390625
+        },
+        {
+          "date": "2026-09-01",
+          "value": 17697.19921875
+        },
+        {
+          "date": "2026-09-02",
+          "value": 17723.0
+        },
+        {
+          "date": "2026-09-03",
+          "value": 17618.099609375
+        },
+        {
+          "date": "2026-09-06",
+          "value": 17638.0
+        },
+        {
+          "date": "2026-09-07",
+          "value": 17664.0
+        },
+        {
+          "date": "2026-09-08",
+          "value": 17588.0
+        },
+        {
+          "date": "2026-09-09",
+          "value": 17501.0
+        },
+        {
+          "date": "2026-09-10",
+          "value": 17588.099609375
+        },
+        {
+          "date": "2026-09-13",
+          "value": 17630.0
+        },
+        {
+          "date": "2026-09-14",
+          "value": 17636.0
+        },
+        {
+          "date": "2026-09-15",
+          "value": 17665.0
+        },
+        {
+          "date": "2026-09-16",
+          "value": 17718.0
+        },
+        {
+          "date": "2026-09-17",
+          "value": 17757.0
+        },
+        {
+          "date": "2026-09-20",
+          "value": 17806.0
+        },
+        {
+          "date": "2026-09-21",
+          "value": 17846.0
+        },
+        {
+          "date": "2026-09-22",
+          "value": 17805.0
+        },
+        {
+          "date": "2026-09-23",
+          "value": 17837.30078125
+        },
+        {
+          "date": "2026-09-24",
+          "value": 17559.5
+        },
+        {
+          "date": "2026-09-27",
+          "value": 17950.0
+        },
+        {
+          "date": "2026-09-28",
+          "value": 17980.30078125
+        },
+        {
+          "date": "2026-09-29",
+          "value": 17736.400390625
+        },
+        {
+          "date": "2026-09-30",
+          "value": 17884.80078125
+        },
+        {
+          "date": "2026-10-01",
+          "value": 17922.80078125
+        },
+        {
+          "date": "2026-10-04",
+          "value": 17909.0
+        },
+        {
+          "date": "2026-10-05",
+          "value": 17887.900390625
+        },
+        {
+          "date": "2026-10-06",
+          "value": 17829.0
+        },
+        {
+          "date": "2026-10-07",
+          "value": 17877.5
+        },
+        {
+          "date": "2026-10-08",
+          "value": 17807.5
+        },
+        {
+          "date": "2026-10-11",
+          "value": 17910.0
+        },
+        {
+          "date": "2026-10-12",
+          "value": 17913.0
+        },
+        {
+          "date": "2026-10-13",
+          "value": 17866.5
+        },
+        {
+          "date": "2026-10-14",
+          "value": 17823.69921875
+        },
+        {
+          "date": "2026-10-15",
+          "value": 18020.099609375
+        },
+        {
+          "date": "2026-10-18",
+          "value": 18056.0
+        },
+        {
+          "date": "2026-10-19",
+          "value": 18041.0
+        },
+        {
+          "date": "2026-10-20",
+          "value": 17985.400390625
+        },
+        {
+          "date": "2026-10-21",
+          "value": 18008.0
+        },
+        {
+          "date": "2026-10-22",
+          "value": 18053.0
+        },
+        {
+          "date": "2026-10-26",
+          "value": 18081.0
+        },
+        {
+          "date": "2026-10-27",
+          "value": 18144.0
+        },
+        {
+          "date": "2026-10-28",
+          "value": 18139.5
+        },
+        {
+          "date": "2026-10-29",
+          "value": 18065.400390625
+        },
+        {
+          "date": "2026-10-30",
+          "value": 18070.400390625
+        },
+        {
+          "date": "2026-11-02",
+          "value": 18113.900390625
+        },
+        {
+          "date": "2026-11-03",
+          "value": 17472.19921875
+        },
+        {
+          "date": "2026-11-04",
+          "value": 17536.099609375
+        },
+        {
+          "date": "2026-11-05",
+          "value": 17509.19921875
+        },
+        {
+          "date": "2026-11-06",
+          "value": 17479.19921875
+        },
+        {
+          "date": "2026-11-09",
+          "value": 18095.400390625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 18058.30078125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 18140.0
+        },
+        {
+          "date": "2026-11-12",
+          "value": 17489.5
+        },
+        {
+          "date": "2026-11-13",
+          "value": 17633.099609375
+        },
+        {
+          "date": "2026-11-16",
+          "value": 18222.400390625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 17595.400390625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 17660.0
+        },
+        {
+          "date": "2026-11-19",
+          "value": 17637.19921875
+        },
+        {
+          "date": "2026-11-20",
+          "value": 18254.0
+        },
+        {
+          "date": "2026-11-23",
+          "value": 18286.0
+        },
+        {
+          "date": "2026-11-24",
+          "value": 18182.0
+        },
+        {
+          "date": "2026-11-25",
+          "value": 18214.0
+        },
+        {
+          "date": "2026-11-26",
+          "value": 18242.80078125
+        },
+        {
+          "date": "2026-11-27",
+          "value": 17708.0
+        },
+        {
+          "date": "2026-11-30",
+          "value": 18385.0
+        }
+      ],
+      "changePct": 3.8231307883442422,
+      "marketState": "Provider daily observations; may be delayed"
+    },
+    "usdsgd": {
+      "id": "usdsgd",
+      "label": "USD / SGD",
+      "unit": "SGD per USD",
+      "value": 1.2898,
+      "observedAt": "2026-11-30T08:22:48+00:00",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/SGD%3DX",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/SGD%3DX?range=6mo&interval=1d",
+      "points": [
+        {
+          "date": "2026-05-31",
+          "value": 1.2768700122833252
+        },
+        {
+          "date": "2026-06-01",
+          "value": 1.278309941291809
+        },
+        {
+          "date": "2026-06-02",
+          "value": 1.2798000574111938
+        },
+        {
+          "date": "2026-06-03",
+          "value": 1.282960057258606
+        },
+        {
+          "date": "2026-06-04",
+          "value": 1.284690022468567
+        },
+        {
+          "date": "2026-06-07",
+          "value": 1.2905000448226929
+        },
+        {
+          "date": "2026-06-08",
+          "value": 1.2887799739837646
+        },
+        {
+          "date": "2026-06-09",
+          "value": 1.2873899936676025
+        },
+        {
+          "date": "2026-06-10",
+          "value": 1.288100004196167
+        },
+        {
+          "date": "2026-06-11",
+          "value": 1.2840800285339355
+        },
+        {
+          "date": "2026-06-14",
+          "value": 1.281209945678711
+        },
+        {
+          "date": "2026-06-15",
+          "value": 1.2822999954223633
+        },
+        {
+          "date": "2026-06-16",
+          "value": 1.2822500467300415
+        },
+        {
+          "date": "2026-06-17",
+          "value": 1.2879600524902344
+        },
+        {
+          "date": "2026-06-18",
+          "value": 1.2904399633407593
+        },
+        {
+          "date": "2026-06-21",
+          "value": 1.2924200296401978
+        },
+        {
+          "date": "2026-06-22",
+          "value": 1.2935199737548828
+        },
+        {
+          "date": "2026-06-23",
+          "value": 1.2967400550842285
+        },
+        {
+          "date": "2026-06-24",
+          "value": 1.297379970550537
+        },
+        {
+          "date": "2026-06-25",
+          "value": 1.2968100309371948
+        },
+        {
+          "date": "2026-06-28",
+          "value": 1.294510006904602
+        },
+        {
+          "date": "2026-06-29",
+          "value": 1.292099952697754
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1.2941499948501587
+        },
+        {
+          "date": "2026-07-01",
+          "value": 1.2955600023269653
+        },
+        {
+          "date": "2026-07-02",
+          "value": 1.2926900386810303
+        },
+        {
+          "date": "2026-07-05",
+          "value": 1.291700005531311
+        },
+        {
+          "date": "2026-07-06",
+          "value": 1.2916799783706665
+        },
+        {
+          "date": "2026-07-07",
+          "value": 1.293619990348816
+        },
+        {
+          "date": "2026-07-08",
+          "value": 1.293429970741272
+        },
+        {
+          "date": "2026-07-09",
+          "value": 1.2920000553131104
+        },
+        {
+          "date": "2026-07-12",
+          "value": 1.2925100326538086
+        },
+        {
+          "date": "2026-07-13",
+          "value": 1.2940900325775146
+        },
+        {
+          "date": "2026-07-14",
+          "value": 1.2906800508499146
+        },
+        {
+          "date": "2026-07-15",
+          "value": 1.2883599996566772
+        },
+        {
+          "date": "2026-07-16",
+          "value": 1.2900700569152832
+        },
+        {
+          "date": "2026-07-19",
+          "value": 1.2921199798583984
+        },
+        {
+          "date": "2026-07-20",
+          "value": 1.2908600568771362
+        },
+        {
+          "date": "2026-07-21",
+          "value": 1.2919000387191772
+        },
+        {
+          "date": "2026-07-22",
+          "value": 1.2910100221633911
+        },
+        {
+          "date": "2026-07-23",
+          "value": 1.2927600145339966
+        },
+        {
+          "date": "2026-07-26",
+          "value": 1.2892400026321411
+        },
+        {
+          "date": "2026-07-27",
+          "value": 1.291100025177002
+        },
+        {
+          "date": "2026-07-28",
+          "value": 1.2924000024795532
+        },
+        {
+          "date": "2026-07-29",
+          "value": 1.2886899709701538
+        },
+        {
+          "date": "2026-07-30",
+          "value": 1.282039999961853
+        },
+        {
+          "date": "2026-08-02",
+          "value": 1.2811199426651
+        },
+        {
+          "date": "2026-08-03",
+          "value": 1.282099962234497
+        },
+        {
+          "date": "2026-08-04",
+          "value": 1.2818100452423096
+        },
+        {
+          "date": "2026-08-05",
+          "value": 1.2806799411773682
+        },
+        {
+          "date": "2026-08-06",
+          "value": 1.2834299802780151
+        },
+        {
+          "date": "2026-08-09",
+          "value": 1.2786200046539307
+        },
+        {
+          "date": "2026-08-10",
+          "value": 1.2803200483322144
+        },
+        {
+          "date": "2026-08-11",
+          "value": 1.2796900272369385
+        },
+        {
+          "date": "2026-08-12",
+          "value": 1.2798800468444824
+        },
+        {
+          "date": "2026-08-13",
+          "value": 1.280269980430603
+        },
+        {
+          "date": "2026-08-16",
+          "value": 1.2790000438690186
+        },
+        {
+          "date": "2026-08-17",
+          "value": 1.2773499488830566
+        },
+        {
+          "date": "2026-08-18",
+          "value": 1.278290033340454
+        },
+        {
+          "date": "2026-08-19",
+          "value": 1.2713099718093872
+        },
+        {
+          "date": "2026-08-20",
+          "value": 1.271440029144287
+        },
+        {
+          "date": "2026-08-23",
+          "value": 1.269219994544983
+        },
+        {
+          "date": "2026-08-24",
+          "value": 1.2698800563812256
+        },
+        {
+          "date": "2026-08-25",
+          "value": 1.2688599824905396
+        },
+        {
+          "date": "2026-08-26",
+          "value": 1.2714099884033203
+        },
+        {
+          "date": "2026-08-27",
+          "value": 1.270799994468689
+        },
+        {
+          "date": "2026-08-30",
+          "value": 1.2746100425720215
+        },
+        {
+          "date": "2026-08-31",
+          "value": 1.2707699537277222
+        },
+        {
+          "date": "2026-09-01",
+          "value": 1.2730599641799927
+        },
+        {
+          "date": "2026-09-02",
+          "value": 1.270900011062622
+        },
+        {
+          "date": "2026-09-03",
+          "value": 1.2667100429534912
+        },
+        {
+          "date": "2026-09-06",
+          "value": 1.2669800519943237
+        },
+        {
+          "date": "2026-09-07",
+          "value": 1.2654500007629395
+        },
+        {
+          "date": "2026-09-08",
+          "value": 1.2644200325012207
+        },
+        {
+          "date": "2026-09-09",
+          "value": 1.2642099857330322
+        },
+        {
+          "date": "2026-09-10",
+          "value": 1.268049955368042
+        },
+        {
+          "date": "2026-09-13",
+          "value": 1.2671300172805786
+        },
+        {
+          "date": "2026-09-14",
+          "value": 1.2702699899673462
+        },
+        {
+          "date": "2026-09-15",
+          "value": 1.2731300592422485
+        },
+        {
+          "date": "2026-09-16",
+          "value": 1.277809977531433
+        },
+        {
+          "date": "2026-09-17",
+          "value": 1.2759100198745728
+        },
+        {
+          "date": "2026-09-20",
+          "value": 1.2760200500488281
+        },
+        {
+          "date": "2026-09-21",
+          "value": 1.276129961013794
+        },
+        {
+          "date": "2026-09-22",
+          "value": 1.2749500274658203
+        },
+        {
+          "date": "2026-09-23",
+          "value": 1.2802200317382812
+        },
+        {
+          "date": "2026-09-24",
+          "value": 1.2797499895095825
+        },
+        {
+          "date": "2026-09-27",
+          "value": 1.278480052947998
+        },
+        {
+          "date": "2026-09-28",
+          "value": 1.2772799730300903
+        },
+        {
+          "date": "2026-09-29",
+          "value": 1.2777400016784668
+        },
+        {
+          "date": "2026-09-30",
+          "value": 1.2778799533843994
+        },
+        {
+          "date": "2026-10-01",
+          "value": 1.2801899909973145
+        },
+        {
+          "date": "2026-10-04",
+          "value": 1.2794400453567505
+        },
+        {
+          "date": "2026-10-05",
+          "value": 1.2792999744415283
+        },
+        {
+          "date": "2026-10-06",
+          "value": 1.2775100469589233
+        },
+        {
+          "date": "2026-10-07",
+          "value": 1.2796499729156494
+        },
+        {
+          "date": "2026-10-08",
+          "value": 1.280650019645691
+        },
+        {
+          "date": "2026-10-11",
+          "value": 1.2804399728775024
+        },
+        {
+          "date": "2026-10-12",
+          "value": 1.280769944190979
+        },
+        {
+          "date": "2026-10-13",
+          "value": 1.2796200513839722
+        },
+        {
+          "date": "2026-10-14",
+          "value": 1.2837200164794922
+        },
+        {
+          "date": "2026-10-15",
+          "value": 1.281540036201477
+        },
+        {
+          "date": "2026-10-18",
+          "value": 1.2792400121688843
+        },
+        {
+          "date": "2026-10-19",
+          "value": 1.2797399759292603
+        },
+        {
+          "date": "2026-10-20",
+          "value": 1.2779200077056885
+        },
+        {
+          "date": "2026-10-21",
+          "value": 1.2770700454711914
+        },
+        {
+          "date": "2026-10-22",
+          "value": 1.2767000198364258
+        },
+        {
+          "date": "2026-10-26",
+          "value": 1.2777899503707886
+        },
+        {
+          "date": "2026-10-27",
+          "value": 1.2808300256729126
+        },
+        {
+          "date": "2026-10-28",
+          "value": 1.281309962272644
+        },
+        {
+          "date": "2026-10-29",
+          "value": 1.2809900045394897
+        },
+        {
+          "date": "2026-10-30",
+          "value": 1.2796599864959717
+        },
+        {
+          "date": "2026-11-02",
+          "value": 1.278059959411621
+        },
+        {
+          "date": "2026-11-03",
+          "value": 1.279129981994629
+        },
+        {
+          "date": "2026-11-04",
+          "value": 1.2804299592971802
+        },
+        {
+          "date": "2026-11-05",
+          "value": 1.278730034828186
+        },
+        {
+          "date": "2026-11-06",
+          "value": 1.2779899835586548
+        },
+        {
+          "date": "2026-11-09",
+          "value": 1.2824699878692627
+        },
+        {
+          "date": "2026-11-10",
+          "value": 1.2788200378417969
+        },
+        {
+          "date": "2026-11-11",
+          "value": 1.2815699577331543
+        },
+        {
+          "date": "2026-11-12",
+          "value": 1.2838000059127808
+        },
+        {
+          "date": "2026-11-13",
+          "value": 1.2868200540542603
+        },
+        {
+          "date": "2026-11-16",
+          "value": 1.2877600193023682
+        },
+        {
+          "date": "2026-11-17",
+          "value": 1.2890299558639526
+        },
+        {
+          "date": "2026-11-18",
+          "value": 1.2885700464248657
+        },
+        {
+          "date": "2026-11-19",
+          "value": 1.2892999649047852
+        },
+        {
+          "date": "2026-11-20",
+          "value": 1.2915500402450562
+        },
+        {
+          "date": "2026-11-23",
+          "value": 1.2895400524139404
+        },
+        {
+          "date": "2026-11-24",
+          "value": 1.2911200523376465
+        },
+        {
+          "date": "2026-11-25",
+          "value": 1.2893500328063965
+        },
+        {
+          "date": "2026-11-26",
+          "value": 1.2899999618530273
+        },
+        {
+          "date": "2026-11-27",
+          "value": 1.2902400493621826
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1.2898399829864502
+        }
+      ],
+      "changePct": -0.031007127389215405,
+      "marketState": "Provider daily observations; may be delayed"
+    },
+    "btc": {
+      "id": "btc",
+      "label": "Bitcoin",
+      "unit": "USD",
+      "value": 59455.52,
+      "observedAt": "2026-11-30T08:22:47+00:00",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/BTC-USD",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=6mo&interval=1d",
+      "points": [
+        {
+          "date": "2026-05-30",
+          "value": 73754.8359375
+        },
+        {
+          "date": "2026-05-31",
+          "value": 73579.6875
+        },
+        {
+          "date": "2026-06-01",
+          "value": 71319.7734375
+        },
+        {
+          "date": "2026-06-02",
+          "value": 66703.65625
+        },
+        {
+          "date": "2026-06-03",
+          "value": 64014.3671875
+        },
+        {
+          "date": "2026-06-04",
+          "value": 63801.57421875
+        },
+        {
+          "date": "2026-06-05",
+          "value": 60922.66796875
+        },
+        {
+          "date": "2026-06-06",
+          "value": 60867.4140625
+        },
+        {
+          "date": "2026-06-07",
+          "value": 63239.51953125
+        },
+        {
+          "date": "2026-06-08",
+          "value": 63090.58984375
+        },
+        {
+          "date": "2026-06-09",
+          "value": 61643.78125
+        },
+        {
+          "date": "2026-06-10",
+          "value": 61449.2890625
+        },
+        {
+          "date": "2026-06-11",
+          "value": 63561.0546875
+        },
+        {
+          "date": "2026-06-12",
+          "value": 63543.19921875
+        },
+        {
+          "date": "2026-06-13",
+          "value": 64421.32421875
+        },
+        {
+          "date": "2026-06-14",
+          "value": 65710.3984375
+        },
+        {
+          "date": "2026-06-15",
+          "value": 66289.5
+        },
+        {
+          "date": "2026-06-16",
+          "value": 65600.640625
+        },
+        {
+          "date": "2026-06-17",
+          "value": 64418.4453125
+        },
+        {
+          "date": "2026-06-18",
+          "value": 62896.47265625
+        },
+        {
+          "date": "2026-06-19",
+          "value": 63540.8359375
+        },
+        {
+          "date": "2026-06-20",
+          "value": 64239.67578125
+        },
+        {
+          "date": "2026-06-21",
+          "value": 63237.5390625
+        },
+        {
+          "date": "2026-06-22",
+          "value": 63952.10546875
+        },
+        {
+          "date": "2026-06-23",
+          "value": 62668.01953125
+        },
+        {
+          "date": "2026-06-24",
+          "value": 60995.1328125
+        },
+        {
+          "date": "2026-06-25",
+          "value": 59721.67578125
+        },
+        {
+          "date": "2026-06-26",
+          "value": 60016.4296875
+        },
+        {
+          "date": "2026-06-27",
+          "value": 59940.09765625
+        },
+        {
+          "date": "2026-06-28",
+          "value": 59532.33984375
+        },
+        {
+          "date": "2026-06-29",
+          "value": 60138.37890625
+        },
+        {
+          "date": "2026-06-30",
+          "value": 58558.859375
+        },
+        {
+          "date": "2026-07-01",
+          "value": 60003.7578125
+        },
+        {
+          "date": "2026-07-02",
+          "value": 61485.30078125
+        },
+        {
+          "date": "2026-07-03",
+          "value": 62544.19921875
+        },
+        {
+          "date": "2026-07-04",
+          "value": 63088.3046875
+        },
+        {
+          "date": "2026-07-05",
+          "value": 63547.8828125
+        },
+        {
+          "date": "2026-07-06",
+          "value": 63995.015625
+        },
+        {
+          "date": "2026-07-07",
+          "value": 63297.39453125
+        },
+        {
+          "date": "2026-07-08",
+          "value": 62257.57421875
+        },
+        {
+          "date": "2026-07-09",
+          "value": 63193.1484375
+        },
+        {
+          "date": "2026-07-10",
+          "value": 64127.140625
+        },
+        {
+          "date": "2026-07-11",
+          "value": 63802.02734375
+        },
+        {
+          "date": "2026-07-12",
+          "value": 63758.21875
+        },
+        {
+          "date": "2026-07-13",
+          "value": 62239.12109375
+        },
+        {
+          "date": "2026-07-14",
+          "value": 64956.11328125
+        },
+        {
+          "date": "2026-07-15",
+          "value": 64712.375
+        },
+        {
+          "date": "2026-07-16",
+          "value": 63789.28125
+        },
+        {
+          "date": "2026-07-17",
+          "value": 63899.4609375
+        },
+        {
+          "date": "2026-07-18",
+          "value": 64796.6015625
+        },
+        {
+          "date": "2026-07-19",
+          "value": 64690.8046875
+        },
+        {
+          "date": "2026-07-20",
+          "value": 65230.02734375
+        },
+        {
+          "date": "2026-07-21",
+          "value": 66505.125
+        },
+        {
+          "date": "2026-07-22",
+          "value": 66100.796875
+        },
+        {
+          "date": "2026-07-23",
+          "value": 65044.8125
+        },
+        {
+          "date": "2026-07-24",
+          "value": 64098.49609375
+        },
+        {
+          "date": "2026-07-25",
+          "value": 64311.8125
+        },
+        {
+          "date": "2026-07-26",
+          "value": 65340.30078125
+        },
+        {
+          "date": "2026-07-27",
+          "value": 63724.8984375
+        },
+        {
+          "date": "2026-07-28",
+          "value": 63871.36328125
+        },
+        {
+          "date": "2026-07-29",
+          "value": 63908.16796875
+        },
+        {
+          "date": "2026-07-30",
+          "value": 64725.30859375
+        },
+        {
+          "date": "2026-07-31",
+          "value": 62813.74609375
+        },
+        {
+          "date": "2026-08-01",
+          "value": 62763.3203125
+        },
+        {
+          "date": "2026-08-02",
+          "value": 63482.0
+        },
+        {
+          "date": "2026-08-03",
+          "value": 63460.8984375
+        },
+        {
+          "date": "2026-08-04",
+          "value": 64055.953125
+        },
+        {
+          "date": "2026-08-05",
+          "value": 64597.5
+        },
+        {
+          "date": "2026-08-06",
+          "value": 64262.11328125
+        },
+        {
+          "date": "2026-08-07",
+          "value": 64880.19140625
+        },
+        {
+          "date": "2026-08-08",
+          "value": 64904.6875
+        },
+        {
+          "date": "2026-08-09",
+          "value": 64844.88671875
+        },
+        {
+          "date": "2026-08-10",
+          "value": 63910.5859375
+        },
+        {
+          "date": "2026-08-11",
+          "value": 63551.875
+        },
+        {
+          "date": "2026-08-12",
+          "value": 63402.43359375
+        },
+        {
+          "date": "2026-08-13",
+          "value": 63402.171875
+        },
+        {
+          "date": "2026-08-14",
+          "value": 62975.59375
+        },
+        {
+          "date": "2026-08-15",
+          "value": 63024.3203125
+        },
+        {
+          "date": "2026-08-16",
+          "value": 62818.65234375
+        },
+        {
+          "date": "2026-08-17",
+          "value": 64506.25390625
+        },
+        {
+          "date": "2026-08-18",
+          "value": 64680.7109375
+        },
+        {
+          "date": "2026-08-19",
+          "value": 69266.1875
+        },
+        {
+          "date": "2026-08-20",
+          "value": 73032.7578125
+        },
+        {
+          "date": "2026-08-21",
+          "value": 78335.1875
+        },
+        {
+          "date": "2026-08-22",
+          "value": 77083.4140625
+        },
+        {
+          "date": "2026-08-23",
+          "value": 77755.265625
+        },
+        {
+          "date": "2026-08-24",
+          "value": 78964.484375
+        },
+        {
+          "date": "2026-08-25",
+          "value": 78564.9765625
+        },
+        {
+          "date": "2026-08-26",
+          "value": 79027.421875
+        },
+        {
+          "date": "2026-08-27",
+          "value": 80257.5390625
+        },
+        {
+          "date": "2026-08-28",
+          "value": 77830.2890625
+        },
+        {
+          "date": "2026-08-29",
+          "value": 78245.8125
+        },
+        {
+          "date": "2026-08-30",
+          "value": 77667.5703125
+        },
+        {
+          "date": "2026-08-31",
+          "value": 78548.6328125
+        },
+        {
+          "date": "2026-09-01",
+          "value": 77403.625
+        },
+        {
+          "date": "2026-09-02",
+          "value": 77300.4765625
+        },
+        {
+          "date": "2026-09-03",
+          "value": 81271.7421875
+        },
+        {
+          "date": "2026-09-04",
+          "value": 79671.96875
+        },
+        {
+          "date": "2026-09-05",
+          "value": 79823.8671875
+        },
+        {
+          "date": "2026-09-06",
+          "value": 80350.046875
+        },
+        {
+          "date": "2026-09-07",
+          "value": 79115.8515625
+        },
+        {
+          "date": "2026-09-08",
+          "value": 78438.578125
+        },
+        {
+          "date": "2026-09-09",
+          "value": 78259.5234375
+        },
+        {
+          "date": "2026-09-10",
+          "value": 76568.125
+        },
+        {
+          "date": "2026-09-11",
+          "value": 77173.796875
+        },
+        {
+          "date": "2026-09-12",
+          "value": 77270.46875
+        },
+        {
+          "date": "2026-09-13",
+          "value": 76838.15625
+        },
+        {
+          "date": "2026-09-14",
+          "value": 78163.3828125
+        },
+        {
+          "date": "2026-09-15",
+          "value": 75612.5078125
+        },
+        {
+          "date": "2026-09-16",
+          "value": 76150.3203125
+        },
+        {
+          "date": "2026-09-17",
+          "value": 76403.7734375
+        },
+        {
+          "date": "2026-09-18",
+          "value": 80901.4609375
+        },
+        {
+          "date": "2026-09-19",
+          "value": 81233.6796875
+        },
+        {
+          "date": "2026-09-20",
+          "value": 81142.609375
+        },
+        {
+          "date": "2026-09-21",
+          "value": 86602.9140625
+        },
+        {
+          "date": "2026-09-22",
+          "value": 86172.28125
+        },
+        {
+          "date": "2026-09-23",
+          "value": 84383.0078125
+        },
+        {
+          "date": "2026-09-24",
+          "value": 84379.0625
+        },
+        {
+          "date": "2026-09-25",
+          "value": 84034.921875
+        },
+        {
+          "date": "2026-09-26",
+          "value": 84406.453125
+        },
+        {
+          "date": "2026-09-27",
+          "value": 84458.0859375
+        },
+        {
+          "date": "2026-09-28",
+          "value": 83502.609375
+        },
+        {
+          "date": "2026-09-29",
+          "value": 83622.4296875
+        },
+        {
+          "date": "2026-09-30",
+          "value": 83553.8515625
+        },
+        {
+          "date": "2026-10-01",
+          "value": 84853.1015625
+        },
+        {
+          "date": "2026-10-02",
+          "value": 84497.2109375
+        },
+        {
+          "date": "2026-10-03",
+          "value": 84763.578125
+        },
+        {
+          "date": "2026-10-04",
+          "value": 86480.3046875
+        },
+        {
+          "date": "2026-10-05",
+          "value": 85786.59375
+        },
+        {
+          "date": "2026-10-06",
+          "value": 85557.5625
+        },
+        {
+          "date": "2026-10-07",
+          "value": 83275.9296875
+        },
+        {
+          "date": "2026-10-08",
+          "value": 81676.3359375
+        },
+        {
+          "date": "2026-10-09",
+          "value": 82546.3203125
+        },
+        {
+          "date": "2026-10-10",
+          "value": 82912.2265625
+        },
+        {
+          "date": "2026-10-11",
+          "value": 83679.46875
+        },
+        {
+          "date": "2026-10-12",
+          "value": 81762.5625
+        },
+        {
+          "date": "2026-10-13",
+          "value": 83095.125
+        },
+        {
+          "date": "2026-10-14",
+          "value": 81562.4921875
+        },
+        {
+          "date": "2026-10-15",
+          "value": 82141.4609375
+        },
+        {
+          "date": "2026-10-16",
+          "value": 81500.8046875
+        },
+        {
+          "date": "2026-10-17",
+          "value": 81382.1484375
+        },
+        {
+          "date": "2026-10-18",
+          "value": 82017.6015625
+        },
+        {
+          "date": "2026-10-19",
+          "value": 81853.5390625
+        },
+        {
+          "date": "2026-10-20",
+          "value": 82941.0
+        },
+        {
+          "date": "2026-10-21",
+          "value": 84011.96875
+        },
+        {
+          "date": "2026-10-22",
+          "value": 81311.890625
+        },
+        {
+          "date": "2026-10-23",
+          "value": 81074.1875
+        },
+        {
+          "date": "2026-10-24",
+          "value": 80790.8359375
+        },
+        {
+          "date": "2026-10-25",
+          "value": 80024.0078125
+        },
+        {
+          "date": "2026-10-26",
+          "value": 80006.65625
+        },
+        {
+          "date": "2026-10-27",
+          "value": 80805.078125
+        },
+        {
+          "date": "2026-10-28",
+          "value": 81267.5859375
+        },
+        {
+          "date": "2026-10-29",
+          "value": 77775.109375
+        },
+        {
+          "date": "2026-10-30",
+          "value": 77198.2109375
+        },
+        {
+          "date": "2026-10-31",
+          "value": 77434.75
+        },
+        {
+          "date": "2026-11-01",
+          "value": 78248.453125
+        },
+        {
+          "date": "2026-11-02",
+          "value": 76677.296875
+        },
+        {
+          "date": "2026-11-03",
+          "value": 77345.046875
+        },
+        {
+          "date": "2026-11-04",
+          "value": 80405.2890625
+        },
+        {
+          "date": "2026-11-05",
+          "value": 75942.125
+        },
+        {
+          "date": "2026-11-06",
+          "value": 75746.9296875
+        },
+        {
+          "date": "2026-11-07",
+          "value": 75747.578125
+        },
+        {
+          "date": "2026-11-08",
+          "value": 74584.6484375
+        },
+        {
+          "date": "2026-11-09",
+          "value": 75223.1484375
+        },
+        {
+          "date": "2026-11-10",
+          "value": 73720.1171875
+        },
+        {
+          "date": "2026-11-11",
+          "value": 73964.46875
+        },
+        {
+          "date": "2026-11-12",
+          "value": 71342.96875
+        },
+        {
+          "date": "2026-11-13",
+          "value": 68249.2734375
+        },
+        {
+          "date": "2026-11-14",
+          "value": 64128.05078125
+        },
+        {
+          "date": "2026-11-15",
+          "value": 65305.0625
+        },
+        {
+          "date": "2026-11-16",
+          "value": 64855.84375
+        },
+        {
+          "date": "2026-11-17",
+          "value": 64893.9453125
+        },
+        {
+          "date": "2026-11-18",
+          "value": 62987.265625
+        },
+        {
+          "date": "2026-11-19",
+          "value": 61901.8203125
+        },
+        {
+          "date": "2026-11-20",
+          "value": 58798.98046875
+        },
+        {
+          "date": "2026-11-21",
+          "value": 60094.08984375
+        },
+        {
+          "date": "2026-11-22",
+          "value": 61161.91015625
+        },
+        {
+          "date": "2026-11-23",
+          "value": 61210.984375
+        },
+        {
+          "date": "2026-11-24",
+          "value": 59747.765625
+        },
+        {
+          "date": "2026-11-25",
+          "value": 60378.19921875
+        },
+        {
+          "date": "2026-11-26",
+          "value": 60494.7109375
+        },
+        {
+          "date": "2026-11-27",
+          "value": 59866.37109375
+        },
+        {
+          "date": "2026-11-28",
+          "value": 59321.421875
+        },
+        {
+          "date": "2026-11-29",
+          "value": 59959.484375
+        },
+        {
+          "date": "2026-11-30",
+          "value": 59455.51953125
+        }
+      ],
+      "changePct": -0.8405089686864042,
+      "marketState": "Provider daily observations; may be delayed"
+    },
+    "eth": {
+      "id": "eth",
+      "label": "Ethereum",
+      "unit": "USD",
+      "value": 1657.75,
+      "observedAt": "2026-11-30T08:22:45+00:00",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/ETH-USD",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?range=6mo&interval=1d",
+      "points": [
+        {
+          "date": "2026-05-30",
+          "value": 2019.458251953125
+        },
+        {
+          "date": "2026-05-31",
+          "value": 2004.341552734375
+        },
+        {
+          "date": "2026-06-01",
+          "value": 2003.22119140625
+        },
+        {
+          "date": "2026-06-02",
+          "value": 1857.71630859375
+        },
+        {
+          "date": "2026-06-03",
+          "value": 1811.7322998046875
+        },
+        {
+          "date": "2026-06-04",
+          "value": 1769.58056640625
+        },
+        {
+          "date": "2026-06-05",
+          "value": 1580.86083984375
+        },
+        {
+          "date": "2026-06-06",
+          "value": 1568.7677001953125
+        },
+        {
+          "date": "2026-06-07",
+          "value": 1686.396240234375
+        },
+        {
+          "date": "2026-06-08",
+          "value": 1690.1485595703125
+        },
+        {
+          "date": "2026-06-09",
+          "value": 1637.7066650390625
+        },
+        {
+          "date": "2026-06-10",
+          "value": 1620.1376953125
+        },
+        {
+          "date": "2026-06-11",
+          "value": 1672.2806396484375
+        },
+        {
+          "date": "2026-06-12",
+          "value": 1665.1278076171875
+        },
+        {
+          "date": "2026-06-13",
+          "value": 1680.214599609375
+        },
+        {
+          "date": "2026-06-14",
+          "value": 1724.61328125
+        },
+        {
+          "date": "2026-06-15",
+          "value": 1794.961181640625
+        },
+        {
+          "date": "2026-06-16",
+          "value": 1790.398193359375
+        },
+        {
+          "date": "2026-06-17",
+          "value": 1747.885498046875
+        },
+        {
+          "date": "2026-06-18",
+          "value": 1709.533447265625
+        },
+        {
+          "date": "2026-06-19",
+          "value": 1710.982421875
+        },
+        {
+          "date": "2026-06-20",
+          "value": 1739.3013916015625
+        },
+        {
+          "date": "2026-06-21",
+          "value": 1704.58056640625
+        },
+        {
+          "date": "2026-06-22",
+          "value": 1726.5108642578125
+        },
+        {
+          "date": "2026-06-23",
+          "value": 1665.436767578125
+        },
+        {
+          "date": "2026-06-24",
+          "value": 1619.9249267578125
+        },
+        {
+          "date": "2026-06-25",
+          "value": 1564.816650390625
+        },
+        {
+          "date": "2026-06-26",
+          "value": 1576.6160888671875
+        },
+        {
+          "date": "2026-06-27",
+          "value": 1571.5882568359375
+        },
+        {
+          "date": "2026-06-28",
+          "value": 1570.3612060546875
+        },
+        {
+          "date": "2026-06-29",
+          "value": 1610.205810546875
+        },
+        {
+          "date": "2026-06-30",
+          "value": 1569.5838623046875
+        },
+        {
+          "date": "2026-07-01",
+          "value": 1608.960693359375
+        },
+        {
+          "date": "2026-07-02",
+          "value": 1698.16943359375
+        },
+        {
+          "date": "2026-07-03",
+          "value": 1756.5186767578125
+        },
+        {
+          "date": "2026-07-04",
+          "value": 1779.032958984375
+        },
+        {
+          "date": "2026-07-05",
+          "value": 1783.0059814453125
+        },
+        {
+          "date": "2026-07-06",
+          "value": 1797.57373046875
+        },
+        {
+          "date": "2026-07-07",
+          "value": 1768.511474609375
+        },
+        {
+          "date": "2026-07-08",
+          "value": 1742.6776123046875
+        },
+        {
+          "date": "2026-07-09",
+          "value": 1744.484619140625
+        },
+        {
+          "date": "2026-07-10",
+          "value": 1795.6932373046875
+        },
+        {
+          "date": "2026-07-11",
+          "value": 1788.099609375
+        },
+        {
+          "date": "2026-07-12",
+          "value": 1805.7880859375
+        },
+        {
+          "date": "2026-07-13",
+          "value": 1773.500732421875
+        },
+        {
+          "date": "2026-07-14",
+          "value": 1889.4798583984375
+        },
+        {
+          "date": "2026-07-15",
+          "value": 1916.9437255859375
+        },
+        {
+          "date": "2026-07-16",
+          "value": 1863.193359375
+        },
+        {
+          "date": "2026-07-17",
+          "value": 1840.9881591796875
+        },
+        {
+          "date": "2026-07-18",
+          "value": 1861.39208984375
+        },
+        {
+          "date": "2026-07-19",
+          "value": 1871.508544921875
+        },
+        {
+          "date": "2026-07-20",
+          "value": 1903.7589111328125
+        },
+        {
+          "date": "2026-07-21",
+          "value": 1928.3837890625
+        },
+        {
+          "date": "2026-07-22",
+          "value": 1933.4901123046875
+        },
+        {
+          "date": "2026-07-23",
+          "value": 1877.1002197265625
+        },
+        {
+          "date": "2026-07-24",
+          "value": 1860.1767578125
+        },
+        {
+          "date": "2026-07-25",
+          "value": 1873.222412109375
+        },
+        {
+          "date": "2026-07-26",
+          "value": 1953.4112548828125
+        },
+        {
+          "date": "2026-07-27",
+          "value": 1890.613525390625
+        },
+        {
+          "date": "2026-07-28",
+          "value": 1919.948486328125
+        },
+        {
+          "date": "2026-07-29",
+          "value": 1908.51904296875
+        },
+        {
+          "date": "2026-07-30",
+          "value": 1917.3729248046875
+        },
+        {
+          "date": "2026-07-31",
+          "value": 1860.345947265625
+        },
+        {
+          "date": "2026-08-01",
+          "value": 1843.417724609375
+        },
+        {
+          "date": "2026-08-02",
+          "value": 1882.52197265625
+        },
+        {
+          "date": "2026-08-03",
+          "value": 1858.2564697265625
+        },
+        {
+          "date": "2026-08-04",
+          "value": 1868.3858642578125
+        },
+        {
+          "date": "2026-08-05",
+          "value": 1906.5260009765625
+        },
+        {
+          "date": "2026-08-06",
+          "value": 1902.0574951171875
+        },
+        {
+          "date": "2026-08-07",
+          "value": 1913.2794189453125
+        },
+        {
+          "date": "2026-08-08",
+          "value": 1915.532958984375
+        },
+        {
+          "date": "2026-08-09",
+          "value": 1908.6827392578125
+        },
+        {
+          "date": "2026-08-10",
+          "value": 1871.2786865234375
+        },
+        {
+          "date": "2026-08-11",
+          "value": 1881.37353515625
+        },
+        {
+          "date": "2026-08-12",
+          "value": 1878.135009765625
+        },
+        {
+          "date": "2026-08-13",
+          "value": 1883.9913330078125
+        },
+        {
+          "date": "2026-08-14",
+          "value": 1880.6500244140625
+        },
+        {
+          "date": "2026-08-15",
+          "value": 1880.9083251953125
+        },
+        {
+          "date": "2026-08-16",
+          "value": 1873.9429931640625
+        },
+        {
+          "date": "2026-08-17",
+          "value": 1912.2021484375
+        },
+        {
+          "date": "2026-08-18",
+          "value": 1916.4595947265625
+        },
+        {
+          "date": "2026-08-19",
+          "value": 2251.4580078125
+        },
+        {
+          "date": "2026-08-20",
+          "value": 2326.384765625
+        },
+        {
+          "date": "2026-08-21",
+          "value": 2515.28173828125
+        },
+        {
+          "date": "2026-08-22",
+          "value": 2424.251220703125
+        },
+        {
+          "date": "2026-08-23",
+          "value": 2463.81591796875
+        },
+        {
+          "date": "2026-08-24",
+          "value": 2481.831298828125
+        },
+        {
+          "date": "2026-08-25",
+          "value": 2443.159423828125
+        },
+        {
+          "date": "2026-08-26",
+          "value": 2506.260986328125
+        },
+        {
+          "date": "2026-08-27",
+          "value": 2510.41015625
+        },
+        {
+          "date": "2026-08-28",
+          "value": 2442.535888671875
+        },
+        {
+          "date": "2026-08-29",
+          "value": 2457.686279296875
+        },
+        {
+          "date": "2026-08-30",
+          "value": 2417.938720703125
+        },
+        {
+          "date": "2026-08-31",
+          "value": 2466.8203125
+        },
+        {
+          "date": "2026-09-01",
+          "value": 2417.842041015625
+        },
+        {
+          "date": "2026-09-02",
+          "value": 2391.5009765625
+        },
+        {
+          "date": "2026-09-03",
+          "value": 2508.020751953125
+        },
+        {
+          "date": "2026-09-04",
+          "value": 2456.078125
+        },
+        {
+          "date": "2026-09-05",
+          "value": 2480.735595703125
+        },
+        {
+          "date": "2026-09-06",
+          "value": 2514.548828125
+        },
+        {
+          "date": "2026-09-07",
+          "value": 2490.9580078125
+        },
+        {
+          "date": "2026-09-08",
+          "value": 2484.94140625
+        },
+        {
+          "date": "2026-09-09",
+          "value": 2466.913818359375
+        },
+        {
+          "date": "2026-09-10",
+          "value": 2437.0986328125
+        },
+        {
+          "date": "2026-09-11",
+          "value": 2514.73388671875
+        },
+        {
+          "date": "2026-09-12",
+          "value": 2525.944580078125
+        },
+        {
+          "date": "2026-09-13",
+          "value": 2477.020751953125
+        },
+        {
+          "date": "2026-09-14",
+          "value": 2514.406982421875
+        },
+        {
+          "date": "2026-09-15",
+          "value": 2399.0869140625
+        },
+        {
+          "date": "2026-09-16",
+          "value": 2416.119873046875
+        },
+        {
+          "date": "2026-09-17",
+          "value": 2447.106689453125
+        },
+        {
+          "date": "2026-09-18",
+          "value": 2611.34716796875
+        },
+        {
+          "date": "2026-09-19",
+          "value": 2631.962646484375
+        },
+        {
+          "date": "2026-09-20",
+          "value": 2642.99755859375
+        },
+        {
+          "date": "2026-09-21",
+          "value": 2776.46826171875
+        },
+        {
+          "date": "2026-09-22",
+          "value": 2752.632568359375
+        },
+        {
+          "date": "2026-09-23",
+          "value": 2684.69189453125
+        },
+        {
+          "date": "2026-09-24",
+          "value": 2687.301513671875
+        },
+        {
+          "date": "2026-09-25",
+          "value": 2690.4755859375
+        },
+        {
+          "date": "2026-09-26",
+          "value": 2695.213134765625
+        },
+        {
+          "date": "2026-09-27",
+          "value": 2686.9267578125
+        },
+        {
+          "date": "2026-09-28",
+          "value": 2688.668701171875
+        },
+        {
+          "date": "2026-09-29",
+          "value": 2676.72216796875
+        },
+        {
+          "date": "2026-09-30",
+          "value": 2683.679443359375
+        },
+        {
+          "date": "2026-10-01",
+          "value": 2705.537109375
+        },
+        {
+          "date": "2026-10-02",
+          "value": 2668.151123046875
+        },
+        {
+          "date": "2026-10-03",
+          "value": 2687.25537109375
+        },
+        {
+          "date": "2026-10-04",
+          "value": 2726.509033203125
+        },
+        {
+          "date": "2026-10-05",
+          "value": 2711.031494140625
+        },
+        {
+          "date": "2026-10-06",
+          "value": 2697.516357421875
+        },
+        {
+          "date": "2026-10-07",
+          "value": 2573.52734375
+        },
+        {
+          "date": "2026-10-08",
+          "value": 2471.91259765625
+        },
+        {
+          "date": "2026-10-09",
+          "value": 2485.53857421875
+        },
+        {
+          "date": "2026-10-10",
+          "value": 2504.02783203125
+        },
+        {
+          "date": "2026-10-11",
+          "value": 2534.69921875
+        },
+        {
+          "date": "2026-10-12",
+          "value": 2444.357421875
+        },
+        {
+          "date": "2026-10-13",
+          "value": 2496.62548828125
+        },
+        {
+          "date": "2026-10-14",
+          "value": 2418.20703125
+        },
+        {
+          "date": "2026-10-15",
+          "value": 2440.47998046875
+        },
+        {
+          "date": "2026-10-16",
+          "value": 2419.767333984375
+        },
+        {
+          "date": "2026-10-17",
+          "value": 2399.799072265625
+        },
+        {
+          "date": "2026-10-18",
+          "value": 2408.741455078125
+        },
+        {
+          "date": "2026-10-19",
+          "value": 2404.815185546875
+        },
+        {
+          "date": "2026-10-20",
+          "value": 2446.730712890625
+        },
+        {
+          "date": "2026-10-21",
+          "value": 2470.76611328125
+        },
+        {
+          "date": "2026-10-22",
+          "value": 2386.189208984375
+        },
+        {
+          "date": "2026-10-23",
+          "value": 2384.077392578125
+        },
+        {
+          "date": "2026-10-24",
+          "value": 2355.95361328125
+        },
+        {
+          "date": "2026-10-25",
+          "value": 2326.920166015625
+        },
+        {
+          "date": "2026-10-26",
+          "value": 2320.28125
+        },
+        {
+          "date": "2026-10-27",
+          "value": 2347.72998046875
+        },
+        {
+          "date": "2026-10-28",
+          "value": 2357.6240234375
+        },
+        {
+          "date": "2026-10-29",
+          "value": 2249.498291015625
+        },
+        {
+          "date": "2026-10-30",
+          "value": 2241.054443359375
+        },
+        {
+          "date": "2026-10-31",
+          "value": 2252.747802734375
+        },
+        {
+          "date": "2026-11-01",
+          "value": 2273.05224609375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 2248.88623046875
+        },
+        {
+          "date": "2026-11-03",
+          "value": 2272.725830078125
+        },
+        {
+          "date": "2026-11-04",
+          "value": 2422.311767578125
+        },
+        {
+          "date": "2026-11-05",
+          "value": 2234.476318359375
+        },
+        {
+          "date": "2026-11-06",
+          "value": 2235.04736328125
+        },
+        {
+          "date": "2026-11-07",
+          "value": 2236.315185546875
+        },
+        {
+          "date": "2026-11-08",
+          "value": 2120.980224609375
+        },
+        {
+          "date": "2026-11-09",
+          "value": 2131.49853515625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 2050.180908203125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 2055.876220703125
+        },
+        {
+          "date": "2026-11-12",
+          "value": 2016.8297119140625
+        },
+        {
+          "date": "2026-11-13",
+          "value": 1927.5888671875
+        },
+        {
+          "date": "2026-11-14",
+          "value": 1769.1204833984375
+        },
+        {
+          "date": "2026-11-15",
+          "value": 1835.4952392578125
+        },
+        {
+          "date": "2026-11-16",
+          "value": 1819.27587890625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 1822.9613037109375
+        },
+        {
+          "date": "2026-11-18",
+          "value": 1774.7491455078125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 1755.1898193359375
+        },
+        {
+          "date": "2026-11-20",
+          "value": 1619.43212890625
+        },
+        {
+          "date": "2026-11-21",
+          "value": 1682.20458984375
+        },
+        {
+          "date": "2026-11-22",
+          "value": 1721.07568359375
+        },
+        {
+          "date": "2026-11-23",
+          "value": 1708.851318359375
+        },
+        {
+          "date": "2026-11-24",
+          "value": 1677.69482421875
+        },
+        {
+          "date": "2026-11-25",
+          "value": 1690.76904296875
+        },
+        {
+          "date": "2026-11-26",
+          "value": 1687.7418212890625
+        },
+        {
+          "date": "2026-11-27",
+          "value": 1661.083251953125
+        },
+        {
+          "date": "2026-11-28",
+          "value": 1645.990966796875
+        },
+        {
+          "date": "2026-11-29",
+          "value": 1654.6524658203125
+        },
+        {
+          "date": "2026-11-30",
+          "value": 1657.75
+        }
+      ],
+      "changePct": 0.1872014966086466,
+      "marketState": "Provider daily observations; may be delayed"
+    },
+    "ust10y": {
+      "id": "ust10y",
+      "label": "US Treasury 10Y",
+      "unit": "%",
+      "value": 4.936,
+      "observedAt": "2026-11-27T19:59:54+00:00",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "sourceUrl": "https://finance.yahoo.com/quote/%5ETNX",
+      "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=6mo&interval=1d",
+      "points": [
+        {
+          "date": "2026-05-27",
+          "value": 4.480999946594238
+        },
+        {
+          "date": "2026-05-28",
+          "value": 4.454999923706055
+        },
+        {
+          "date": "2026-05-29",
+          "value": 4.453000068664551
+        },
+        {
+          "date": "2026-06-01",
+          "value": 4.474999904632568
+        },
+        {
+          "date": "2026-06-02",
+          "value": 4.454999923706055
+        },
+        {
+          "date": "2026-06-03",
+          "value": 4.491000175476074
+        },
+        {
+          "date": "2026-06-04",
+          "value": 4.4770002365112305
+        },
+        {
+          "date": "2026-06-05",
+          "value": 4.535999774932861
+        },
+        {
+          "date": "2026-06-08",
+          "value": 4.552000045776367
+        },
+        {
+          "date": "2026-06-09",
+          "value": 4.5279998779296875
+        },
+        {
+          "date": "2026-06-10",
+          "value": 4.541999816894531
+        },
+        {
+          "date": "2026-06-11",
+          "value": 4.4629998207092285
+        },
+        {
+          "date": "2026-06-12",
+          "value": 4.486999988555908
+        },
+        {
+          "date": "2026-06-15",
+          "value": 4.468999862670898
+        },
+        {
+          "date": "2026-06-16",
+          "value": 4.427999973297119
+        },
+        {
+          "date": "2026-06-17",
+          "value": 4.4629998207092285
+        },
+        {
+          "date": "2026-06-18",
+          "value": 4.451000213623047
+        },
+        {
+          "date": "2026-06-22",
+          "value": 4.508999824523926
+        },
+        {
+          "date": "2026-06-23",
+          "value": 4.493000030517578
+        },
+        {
+          "date": "2026-06-24",
+          "value": 4.4019999504089355
+        },
+        {
+          "date": "2026-06-25",
+          "value": 4.392000198364258
+        },
+        {
+          "date": "2026-06-26",
+          "value": 4.372000217437744
+        },
+        {
+          "date": "2026-06-29",
+          "value": 4.374000072479248
+        },
+        {
+          "date": "2026-06-30",
+          "value": 4.418000221252441
+        },
+        {
+          "date": "2026-07-01",
+          "value": 4.474999904632568
+        },
+        {
+          "date": "2026-07-02",
+          "value": 4.485000133514404
+        },
+        {
+          "date": "2026-07-06",
+          "value": 4.479000091552734
+        },
+        {
+          "date": "2026-07-07",
+          "value": 4.5289998054504395
+        },
+        {
+          "date": "2026-07-08",
+          "value": 4.568999767303467
+        },
+        {
+          "date": "2026-07-09",
+          "value": 4.539000034332275
+        },
+        {
+          "date": "2026-07-10",
+          "value": 4.568999767303467
+        },
+        {
+          "date": "2026-07-13",
+          "value": 4.609000205993652
+        },
+        {
+          "date": "2026-07-14",
+          "value": 4.585000038146973
+        },
+        {
+          "date": "2026-07-15",
+          "value": 4.545000076293945
+        },
+        {
+          "date": "2026-07-16",
+          "value": 4.568999767303467
+        },
+        {
+          "date": "2026-07-17",
+          "value": 4.540999889373779
+        },
+        {
+          "date": "2026-07-20",
+          "value": 4.5980000495910645
+        },
+        {
+          "date": "2026-07-21",
+          "value": 4.627999782562256
+        },
+        {
+          "date": "2026-07-22",
+          "value": 4.6570000648498535
+        },
+        {
+          "date": "2026-07-23",
+          "value": 4.703000068664551
+        },
+        {
+          "date": "2026-07-24",
+          "value": 4.678999900817871
+        },
+        {
+          "date": "2026-07-27",
+          "value": 4.640999794006348
+        },
+        {
+          "date": "2026-07-28",
+          "value": 4.604000091552734
+        },
+        {
+          "date": "2026-07-29",
+          "value": 4.622000217437744
+        },
+        {
+          "date": "2026-07-30",
+          "value": 4.663000106811523
+        },
+        {
+          "date": "2026-07-31",
+          "value": 4.744999885559082
+        },
+        {
+          "date": "2026-08-03",
+          "value": 4.685999870300293
+        },
+        {
+          "date": "2026-08-04",
+          "value": 4.626999855041504
+        },
+        {
+          "date": "2026-08-05",
+          "value": 4.617000102996826
+        },
+        {
+          "date": "2026-08-06",
+          "value": 4.670000076293945
+        },
+        {
+          "date": "2026-08-07",
+          "value": 4.659999847412109
+        },
+        {
+          "date": "2026-08-10",
+          "value": 4.698999881744385
+        },
+        {
+          "date": "2026-08-11",
+          "value": 4.684000015258789
+        },
+        {
+          "date": "2026-08-12",
+          "value": 4.682000160217285
+        },
+        {
+          "date": "2026-08-13",
+          "value": 4.640999794006348
+        },
+        {
+          "date": "2026-08-14",
+          "value": 4.696000099182129
+        },
+        {
+          "date": "2026-08-17",
+          "value": 4.723999977111816
+        },
+        {
+          "date": "2026-08-18",
+          "value": 4.705999851226807
+        },
+        {
+          "date": "2026-08-19",
+          "value": 4.6529998779296875
+        },
+        {
+          "date": "2026-08-20",
+          "value": 4.696000099182129
+        },
+        {
+          "date": "2026-08-21",
+          "value": 4.73799991607666
+        },
+        {
+          "date": "2026-08-24",
+          "value": 4.703999996185303
+        },
+        {
+          "date": "2026-08-25",
+          "value": 4.638999938964844
+        },
+        {
+          "date": "2026-08-26",
+          "value": 4.664000034332275
+        },
+        {
+          "date": "2026-08-27",
+          "value": 4.671999931335449
+        },
+        {
+          "date": "2026-08-28",
+          "value": 4.71999979019165
+        },
+        {
+          "date": "2026-08-31",
+          "value": 4.757999897003174
+        },
+        {
+          "date": "2026-09-01",
+          "value": 4.796000003814697
+        },
+        {
+          "date": "2026-09-02",
+          "value": 4.796000003814697
+        },
+        {
+          "date": "2026-09-03",
+          "value": 4.76200008392334
+        },
+        {
+          "date": "2026-09-04",
+          "value": 4.783999919891357
+        },
+        {
+          "date": "2026-09-08",
+          "value": 4.806000232696533
+        },
+        {
+          "date": "2026-09-09",
+          "value": 4.836999893188477
+        },
+        {
+          "date": "2026-09-10",
+          "value": 4.943999767303467
+        },
+        {
+          "date": "2026-09-11",
+          "value": 4.974999904632568
+        },
+        {
+          "date": "2026-09-14",
+          "value": 4.960999965667725
+        },
+        {
+          "date": "2026-09-15",
+          "value": 4.995999813079834
+        },
+        {
+          "date": "2026-09-16",
+          "value": 5.00600004196167
+        },
+        {
+          "date": "2026-09-17",
+          "value": 4.947000026702881
+        },
+        {
+          "date": "2026-09-18",
+          "value": 4.998000144958496
+        },
+        {
+          "date": "2026-09-21",
+          "value": 4.9629998207092285
+        },
+        {
+          "date": "2026-09-22",
+          "value": 4.9679999351501465
+        },
+        {
+          "date": "2026-09-23",
+          "value": 5.113999843597412
+        },
+        {
+          "date": "2026-09-24",
+          "value": 5.1620001792907715
+        },
+        {
+          "date": "2026-09-25",
+          "value": 5.184000015258789
+        },
+        {
+          "date": "2026-09-28",
+          "value": 5.239999771118164
+        },
+        {
+          "date": "2026-09-29",
+          "value": 5.255000114440918
+        },
+        {
+          "date": "2026-09-30",
+          "value": 5.293000221252441
+        },
+        {
+          "date": "2026-10-01",
+          "value": 5.236999988555908
+        },
+        {
+          "date": "2026-10-02",
+          "value": 5.2769999504089355
+        },
+        {
+          "date": "2026-10-05",
+          "value": 5.310999870300293
+        },
+        {
+          "date": "2026-10-06",
+          "value": 5.269000053405762
+        },
+        {
+          "date": "2026-10-07",
+          "value": 5.2769999504089355
+        },
+        {
+          "date": "2026-10-08",
+          "value": 5.230999946594238
+        },
+        {
+          "date": "2026-10-09",
+          "value": 5.24399995803833
+        },
+        {
+          "date": "2026-10-12",
+          "value": 5.239999771118164
+        },
+        {
+          "date": "2026-10-13",
+          "value": 5.2170000076293945
+        },
+        {
+          "date": "2026-10-14",
+          "value": 5.190000057220459
+        },
+        {
+          "date": "2026-10-15",
+          "value": 5.089000225067139
+        },
+        {
+          "date": "2026-10-16",
+          "value": 5.0980000495910645
+        },
+        {
+          "date": "2026-10-19",
+          "value": 5.136000156402588
+        },
+        {
+          "date": "2026-10-20",
+          "value": 5.117000102996826
+        },
+        {
+          "date": "2026-10-21",
+          "value": 5.145999908447266
+        },
+        {
+          "date": "2026-10-22",
+          "value": 4.953000068664551
+        },
+        {
+          "date": "2026-10-23",
+          "value": 4.98799991607666
+        },
+        {
+          "date": "2026-10-26",
+          "value": 4.986000061035156
+        },
+        {
+          "date": "2026-10-27",
+          "value": 4.993000030517578
+        },
+        {
+          "date": "2026-10-28",
+          "value": 5.045000076293945
+        },
+        {
+          "date": "2026-10-29",
+          "value": 4.988999843597412
+        },
+        {
+          "date": "2026-10-30",
+          "value": 4.928999900817871
+        },
+        {
+          "date": "2026-11-02",
+          "value": 4.894000053405762
+        },
+        {
+          "date": "2026-11-03",
+          "value": 4.952000141143799
+        },
+        {
+          "date": "2026-11-04",
+          "value": 4.894000053405762
+        },
+        {
+          "date": "2026-11-05",
+          "value": 4.836999893188477
+        },
+        {
+          "date": "2026-11-06",
+          "value": 4.859000205993652
+        },
+        {
+          "date": "2026-11-09",
+          "value": 4.863999843597412
+        },
+        {
+          "date": "2026-11-10",
+          "value": 4.982999801635742
+        },
+        {
+          "date": "2026-11-11",
+          "value": 4.998000144958496
+        },
+        {
+          "date": "2026-11-12",
+          "value": 5.103000164031982
+        },
+        {
+          "date": "2026-11-13",
+          "value": 5.1539998054504395
+        },
+        {
+          "date": "2026-11-16",
+          "value": 5.120999813079834
+        },
+        {
+          "date": "2026-11-17",
+          "value": 5.103000164031982
+        },
+        {
+          "date": "2026-11-18",
+          "value": 5.065999984741211
+        },
+        {
+          "date": "2026-11-19",
+          "value": 5.052000045776367
+        },
+        {
+          "date": "2026-11-20",
+          "value": 4.9120001792907715
+        },
+        {
+          "date": "2026-11-23",
+          "value": 4.918000221252441
+        },
+        {
+          "date": "2026-11-24",
+          "value": 4.9039998054504395
+        },
+        {
+          "date": "2026-11-25",
+          "value": 4.8480000495910645
+        },
+        {
+          "date": "2026-11-27",
+          "value": 4.935999870300293
+        }
+      ],
+      "changePct": 1.8151778013420383,
+      "marketState": "Provider daily observations; may be delayed"
+    },
+    "org.owline.kasirpintar": {
+      "name": "Kasir Pintar",
+      "storeName": "Kasir Pintar® - POS",
+      "appId": "org.owline.kasirpintar",
+      "rating": 4.833583354949951,
+      "ratingCount": 53786,
+      "reviews": [],
+      "sentiment": null,
+      "sourceUrl": "https://play.google.com/store/apps/details?id=org.owline.kasirpintar&hl=id&gl=ID",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "observedAt": null,
+      "scope": "Google Play Indonesia; aggregate rating, not sentiment. Review sample unavailable.",
+      "logo": "assets/org.owline.kasirpintar.png"
+    },
+    "com.payfazz.android": {
+      "name": "Payfazz",
+      "storeName": "Payfazz: Pulsa PPOB QRIS EDC",
+      "appId": "com.payfazz.android",
+      "rating": 4.5763654708862305,
+      "ratingCount": 273205,
+      "reviews": [],
+      "sentiment": null,
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID",
+      "retrievedAt": "2026-11-30T08:22:48.664827+00:00",
+      "observedAt": null,
+      "scope": "Google Play Indonesia; aggregate rating, not sentiment. Review sample unavailable.",
+      "logo": "assets/com.payfazz.android.png"
+    }
+  }
+}

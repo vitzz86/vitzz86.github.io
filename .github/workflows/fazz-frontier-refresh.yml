@@ -1,0 +1,32 @@
+name: Fazz Frontier public evidence refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: fazz-frontier-public-evidence
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: fazz-frontier
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Collect direct public sources without secrets or AI APIs
+        run: python fazz-frontier/collectors/refresh.py
+      - name: Commit only Fazz public data
+        run: |
+          git config user.name 'fazz-frontier-data'
+          git config user.email 'actions@github.com'
+          git add fazz-frontier/data fazz-frontier/assets
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'fazz-frontier: refresh public evidence'
+          git pull --rebase origin main
+          git push origin HEAD:main

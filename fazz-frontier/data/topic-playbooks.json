@@ -1,0 +1,267 @@
+{
+  "Stablecoins": {
+    "workstreamId": "rails",
+    "lens": "Verify the full mint-to-redemption operating model before changing a payment journey.",
+    "assessmentTitle": "Assess issuer, liquidity and settlement controls for the current service",
+    "checks": [
+      "Confirm the legal entity, permitted activity, asset and network.",
+      "Map reserve evidence, redemption terms, custody and partner responsibilities.",
+      "Define reconciliation, exception ownership, monitoring and release evidence."
+    ],
+    "reviewers": "Product + Engineering + Treasury / Operations + Legal / Compliance",
+    "regulationIds": [
+      "sg-scs-2026",
+      "sg-psg03",
+      "sg-psn02",
+      "id-pbi10"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Payments": {
+    "workstreamId": "payments",
+    "lens": "Connect a development to payment-state reliability, customer experience and settlement handoffs.",
+    "assessmentTitle": "Review the affected payment journey and operating dependencies",
+    "checks": [
+      "Identify the current payment or payout flow and actual affected users.",
+      "Verify partner, ledger, settlement and recovery states.",
+      "Agree acceptance criteria with Product, Engineering and Operations."
+    ],
+    "reviewers": "Product + Engineering + Operations + Legal / Compliance",
+    "regulationIds": [
+      "id-pbi10",
+      "sg-psa"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "AI agents": {
+    "workstreamId": "automation",
+    "lens": "Separate data access, proposal authority and execution authority before automating work.",
+    "assessmentTitle": "Evaluate a bounded operating workflow with explicit agent permissions",
+    "checks": [
+      "Measure actual handling time, quality and rework.",
+      "Define permitted tools, data rights, escalation and human approvals.",
+      "Evaluate representative cases, cost and rollback before scaling."
+    ],
+    "reviewers": "Operations + Product + Engineering + Security + Legal / Privacy",
+    "regulationIds": [
+      "id-pdp",
+      "sg-psa"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Tokenization": {
+    "workstreamId": "governance",
+    "lens": "The asset\u2019s legal claim and operating lifecycle matter as much as its token interface.",
+    "assessmentTitle": "Review the legal and operational lifecycle of a tokenized-asset dependency",
+    "checks": [
+      "Identify the underlying claim, issuer and eligible user.",
+      "Verify transfer restrictions, custody and corporate-action dependencies.",
+      "Test settlement, reconciliation, disclosures and recovery."
+    ],
+    "reviewers": "Product + Engineering + Operations + Legal / Compliance",
+    "regulationIds": [
+      "sg-psa",
+      "id-pojk27",
+      "id-pojk23"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Custody": {
+    "workstreamId": "rails",
+    "lens": "Establish who controls keys, signing policy, recovery and customer obligations.",
+    "assessmentTitle": "Map custody-interface responsibilities and exception ownership",
+    "checks": [
+      "Identify custody, technology and legal roles separately.",
+      "Verify signing authority, approvals, whitelists and recovery.",
+      "Agree incident handoffs, reconciled records and exit conditions."
+    ],
+    "reviewers": "Engineering + Security + Operations + Legal / Compliance",
+    "regulationIds": [
+      "sg-psg03",
+      "sg-psn02",
+      "global-fatf"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Lending": {
+    "workstreamId": "governance",
+    "lens": "A liquidity or yield proposition requires its own risk and permission assessment.",
+    "assessmentTitle": "Evaluate liquidity, collateral and withdrawal risks before any lending proposal",
+    "checks": [
+      "Identify the exact market, collateral, oracle and legal model.",
+      "Evaluate stressed withdrawals, caps and concentration.",
+      "Review disclosures, eligibility, incident recovery and governance."
+    ],
+    "reviewers": "Product + Treasury / Risk + Engineering + Legal / Compliance",
+    "regulationIds": [
+      "sg-psa",
+      "id-pojk27",
+      "id-pojk23"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Regulation": {
+    "workstreamId": "governance",
+    "lens": "A consultation, enacted rule and guidance have different delivery consequences.",
+    "assessmentTitle": "Determine whether a verified regulatory development changes a delivery gate",
+    "checks": [
+      "Confirm official text, status, dates and version.",
+      "Map the actual entity, activity, jurisdiction and transition requirements.",
+      "Obtain compliance interpretation and assign evidence owners."
+    ],
+    "reviewers": "Legal / Compliance + Product + Operations + Engineering",
+    "regulationIds": [
+      "id-pbi10",
+      "sg-scs-2026",
+      "id-pojk23"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Liquidity": {
+    "workstreamId": "rails",
+    "lens": "Distinguish aggregate supply and TVL from executable depth and committed funding.",
+    "assessmentTitle": "Review redemption and route liquidity against an actual service requirement",
+    "checks": [
+      "Obtain the asset, network, transaction size and settlement window.",
+      "Validate executable quotes, redemption and funding commitments.",
+      "Test concentration, stress, contingency lines and limits."
+    ],
+    "reviewers": "Treasury / Risk + Operations + Product + Engineering",
+    "regulationIds": [
+      "sg-psg03",
+      "sg-scs-2026",
+      "global-fatf"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Settlement": {
+    "workstreamId": "rails",
+    "lens": "Finality, ledger posting and customer completion are separate operating states.",
+    "assessmentTitle": "Review settlement finality, reconciliation and recovery controls",
+    "checks": [
+      "Map the end-to-end asset and payment state machine.",
+      "Verify cutoffs, finality assumptions, idempotency and ledger records.",
+      "Test failed, delayed and ambiguous outcomes with explicit owners."
+    ],
+    "reviewers": "Engineering + Operations + Product + Risk",
+    "regulationIds": [
+      "id-pbi10",
+      "sg-psa",
+      "sg-psg03"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Security": {
+    "workstreamId": "governance",
+    "lens": "An external report is a diligence trigger; it does not establish an internal incident.",
+    "assessmentTitle": "Assess whether a verified security development affects an actual dependency",
+    "checks": [
+      "Verify the original advisory and affected component or version.",
+      "Confirm whether the dependency is actually used.",
+      "Record mitigation, recovery, evidence owners and release criteria."
+    ],
+    "reviewers": "Security + Engineering + Operations + Legal / Compliance",
+    "regulationIds": [
+      "id-pdp",
+      "sg-psn02"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Wallets": {
+    "workstreamId": "rails",
+    "lens": "A wallet experience needs clear control, recovery and operating responsibilities.",
+    "assessmentTitle": "Review wallet-interface controls and recovery journeys",
+    "checks": [
+      "Verify custody model, permissions and signing authority.",
+      "Test onboarding, recovery, whitelists and exception handling.",
+      "Agree reconciled records and safe escalation."
+    ],
+    "reviewers": "Product + Engineering + Security + Operations + Compliance",
+    "regulationIds": [
+      "sg-psg03",
+      "sg-psn02"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Partnerships": {
+    "workstreamId": "payments",
+    "lens": "An announcement is not proof of a live integration, permission or operating commitment.",
+    "assessmentTitle": "Validate a partner dependency before incorporating it in a delivery plan",
+    "checks": [
+      "Distinguish MOU, pilot, commercial launch and current availability.",
+      "Confirm entity, geography, obligations and actual interfaces.",
+      "Agree service levels, exception ownership and exit conditions."
+    ],
+    "reviewers": "Business Unit + Product + Engineering + Operations + Legal",
+    "regulationIds": [
+      "id-pbi10",
+      "sg-psa"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "APIs": {
+    "workstreamId": "automation",
+    "lens": "A documented interface, preview and production-supported API are different dependencies.",
+    "assessmentTitle": "Validate API maturity, access and operational support for an integration",
+    "checks": [
+      "Confirm version, availability, access terms and data rights.",
+      "Test schemas, rate limits, idempotency and failure behavior.",
+      "Agree migration, monitoring, audit and rollback ownership."
+    ],
+    "reviewers": "Engineering + Product + Operations + Security",
+    "regulationIds": [
+      "id-pdp",
+      "sg-psa"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Treasury": {
+    "workstreamId": "payments",
+    "lens": "Public treasury claims do not reveal internal balances, liquidity needs or approved limits.",
+    "assessmentTitle": "Measure the actual treasury operating problem before proposing a change",
+    "checks": [
+      "Obtain balances, obligations, cutoffs and baseline workload.",
+      "Verify counterparties, product terms and permissions.",
+      "Agree reconciliation, concentration limits and contingency actions."
+    ],
+    "reviewers": "Treasury / Finance + Operations + Product + Legal",
+    "regulationIds": [
+      "sg-psg03",
+      "id-pbi10"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Networks": {
+    "workstreamId": "rails",
+    "lens": "Chain activity does not establish finality, uptime, bridge security or suitability.",
+    "assessmentTitle": "Review network dependencies and recovery requirements for an actual route",
+    "checks": [
+      "Identify the L1/L2, bridge, sequencer and data-availability model.",
+      "Verify upgrade authority, finality assumptions and incident evidence.",
+      "Test route recovery and owner escalation before release."
+    ],
+    "reviewers": "Engineering + Security + Operations + Product + Risk",
+    "regulationIds": [
+      "sg-psa",
+      "global-fatf"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  },
+  "Compliance": {
+    "workstreamId": "governance",
+    "lens": "Controls must follow the actual transaction, user, entity and jurisdiction.",
+    "assessmentTitle": "Validate AML, sanctions and safeguarding controls across the service flow",
+    "checks": [
+      "Identify regulated roles and control owners.",
+      "Verify screening, transaction monitoring, travel-rule and evidence requirements.",
+      "Test exceptions, escalation, auditability and periodic review."
+    ],
+    "reviewers": "Legal / Compliance + Operations + Engineering + Product",
+    "regulationIds": [
+      "sg-psn02",
+      "global-fatf",
+      "id-pojk27"
+    ],
+    "basis": "Proposed PMO review framework, not a finding of internal exposure or an assigned project."
+  }
+}

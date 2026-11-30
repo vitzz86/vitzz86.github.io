@@ -1,0 +1,283 @@
+{
+  "reviewedAt": "2026-11-30",
+  "method": "Primary company product pages reviewed in this ChatGPT session. Capabilities are company-reported, not independent performance or licensing verification. No comparative revenue, user counts, market shares or rankings assumed.",
+  "items": [
+    {
+      "id": "ripple",
+      "name": "Ripple",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "Stablecoins",
+      "focus": "Institutional stablecoin & payments",
+      "model": "Ripple presents RLUSD for institutional payment, trading, custody and collateral workflows. Availability depends on jurisdiction.",
+      "lesson": "Map issuer, custody, liquidity, redemption and payout responsibilities separately across the service lifecycle.",
+      "barrier": "RLUSD is not XRP. A product page does not establish a Fazz integration, a corridor permission or executable liquidity.",
+      "sourceUrl": "https://ripple.com/products/stablecoin/",
+      "sourceName": "Ripple official documentation",
+      "workstreamId": "rails",
+      "capabilities": [
+        "Stablecoin infrastructure",
+        "Custody interfaces"
+      ]
+    },
+    {
+      "id": "aave",
+      "name": "Aave",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "DeFi & liquidity",
+      "focus": "Lending liquidity & risk controls",
+      "model": "Aave documents collateralised liquidity markets and risks including smart contracts, oracles, collateral, liquidity, liquidation and network dependencies.",
+      "lesson": "Treat any stablecoin liquidity or yield assessment as a separate governed workstream: withdrawal stress, collateral, oracle, caps and incident response.",
+      "barrier": "A lending protocol is not a payment rail or a guaranteed savings product. No Fazz allocation, protocol yield or deposit protection is assumed.",
+      "sourceUrl": "https://aave.com/docs/resources/risks",
+      "sourceName": "Aave official documentation",
+      "workstreamId": "governance",
+      "capabilities": [
+        "Onchain liquidity",
+        "Risk controls"
+      ]
+    },
+    {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "kind": "Competitor",
+      "region": "Singapore / global",
+      "job": "Payments",
+      "focus": "Business finance platform",
+      "model": "Business accounts combine payments, FX, spend tools and a yield proposition.",
+      "capabilities": [
+        "Business accounts",
+        "Payments & FX",
+        "Treasury / yield",
+        "Spend management"
+      ],
+      "lesson": "Compare how account, cross-border and financial operations journeys connect; use verified operating requirements rather than advertised returns.",
+      "barrier": "Confirm geography, entity, product availability, integration effort and user eligibility.",
+      "sourceUrl": "https://www.airwallex.com/en-sg/business-account/yield",
+      "sourceName": "Airwallex Singapore product page",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "aspire",
+      "name": "Aspire",
+      "kind": "Competitor",
+      "region": "Singapore / multi-market",
+      "job": "Payments",
+      "focus": "Business account & finance operations",
+      "model": "Company navigation combines business accounts, cards, yield / treasury and finance operations.",
+      "capabilities": [
+        "Business accounts",
+        "Payments & FX",
+        "Treasury / yield",
+        "Spend management"
+      ],
+      "lesson": "Connect business-account and finance-operations workflows with clear user roles and operational handoffs.",
+      "barrier": "Confirm the Singapore-specific entity, product and user eligibility before drawing a direct comparison.",
+      "sourceUrl": "https://aspireapp.com/",
+      "sourceName": "Aspire official product navigation",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "xendit",
+      "name": "Xendit",
+      "kind": "Competitor",
+      "region": "Southeast Asia",
+      "job": "Payments",
+      "focus": "Payments and embedded finance",
+      "model": "Payment acceptance, payouts, cross-border flows, treasury and financing are offered as connected product categories.",
+      "capabilities": [
+        "Payments & FX",
+        "Financing",
+        "Treasury / yield"
+      ],
+      "lesson": "Compare payment-state handling, payout integration and merchant onboarding requirements across current products.",
+      "barrier": "Treasury capabilities are not assumed to be a yield product. Confirm each geography and credit / partner role.",
+      "sourceUrl": "https://www.xendit.co/en/",
+      "sourceName": "Xendit official product page",
+      "workstreamId": "payments"
+    },
+    {
+      "id": "circle",
+      "name": "Circle",
+      "kind": "Competitor",
+      "region": "Global",
+      "job": "Stablecoins",
+      "focus": "Stablecoin reserve transparency",
+      "model": "USDC reserve disclosures and independent assurance form a visible part of the issuer's operating process.",
+      "capabilities": [
+        "Stablecoin infrastructure",
+        "Reserve transparency"
+      ],
+      "lesson": "Make reserve evidence, report dates, redemption and issuer identity part of treasury monitoring.",
+      "barrier": "Reserve assurance does not eliminate issuer, banking or liquidity risk; no Fazz exposure is inferred.",
+      "sourceUrl": "https://www.circle.com/transparency",
+      "sourceName": "Circle transparency",
+      "workstreamId": "rails",
+      "signalId": "circle-reserves"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe / Bridge",
+      "kind": "Benchmark",
+      "region": "Global",
+      "job": "Stablecoins",
+      "focus": "Stablecoin payment orchestration",
+      "model": "Stripe presents stablecoin acceptance, wallets, issuing and on/off-ramp infrastructure alongside its payment platform.",
+      "capabilities": [
+        "Payments & FX",
+        "Stablecoin infrastructure",
+        "Onchain distribution"
+      ],
+      "lesson": "Model the complete fiat–stablecoin–fiat journey, with explicit responsibilities and exception states.",
+      "barrier": "Commercial availability and compliance vary by market. No Fazz partnership or implementation is assumed.",
+      "workstreamId": "rails",
+      "sourceUrl": "https://stripe.com/use-cases/crypto",
+      "sourceName": "Stripe / Bridge official product page"
+    },
+    {
+      "id": "fireblocks",
+      "name": "Fireblocks",
+      "kind": "Benchmark",
+      "region": "Global",
+      "job": "Stablecoins",
+      "focus": "Wallet policy and payment operations",
+      "model": "Fireblocks presents wallet infrastructure, payments, policy controls, compliance integrations and automation.",
+      "capabilities": [
+        "Stablecoin infrastructure",
+        "Workflow automation",
+        "Custody interfaces"
+      ],
+      "lesson": "Use explicit transaction policy, approval boundaries, exception handling and custody-interface responsibilities.",
+      "barrier": "A wallet interface is not proof of custody permission. Validate the exact provider role and security model.",
+      "workstreamId": "rails",
+      "sourceUrl": "https://www.fireblocks.com/products/payments",
+      "sourceName": "Fireblocks official product page"
+    },
+    {
+      "id": "moderntreasury",
+      "name": "Modern Treasury",
+      "kind": "Benchmark",
+      "region": "Global",
+      "job": "Payments",
+      "focus": "Payment-state and ledger control",
+      "model": "The company presents a ledger API to track balances and money movement with double-entry records and auditability.",
+      "capabilities": [
+        "Payments & FX",
+        "Workflow automation"
+      ],
+      "lesson": "Require a reconciled system of record and traceable state transitions before scaling a rail integration.",
+      "barrier": "This is an operating-model benchmark, not an endorsement, deployment or measured Fazz performance.",
+      "workstreamId": "payments",
+      "sourceUrl": "https://www.moderntreasury.com/products/ledgers",
+      "sourceName": "Modern Treasury official product page"
+    },
+    {
+      "id": "fin",
+      "name": "Fin / Intercom",
+      "kind": "Benchmark",
+      "region": "Global",
+      "job": "AI & operations",
+      "focus": "AI customer-operations lifecycle",
+      "model": "Fin presents an AI customer agent with training, testing, deployment and analysis workflows.",
+      "capabilities": [
+        "Workflow automation"
+      ],
+      "lesson": "Start a bounded support workflow with representative evaluation, escalation, privacy review and rollback.",
+      "barrier": "Vendor performance claims are not imported as Fazz savings. No service is purchased or connected.",
+      "workstreamId": "automation",
+      "sourceUrl": "https://fin.ai/",
+      "sourceName": "Fin / Intercom official product page"
+    },
+    {
+      "id": "paxos",
+      "name": "Paxos",
+      "kind": "Competitor",
+      "region": "United States / multi-market",
+      "job": "Stablecoins",
+      "focus": "Stablecoin issuance and access",
+      "model": "Paxos presents stablecoin issuance, pay-ins and payouts, and wallet / custody services; its USDP page publishes reserve and redemption claims.",
+      "capabilities": [
+        "Stablecoin infrastructure",
+        "Custody interfaces"
+      ],
+      "lesson": "Compare issuer identity, reserve evidence, redemption conditions, network support and integration responsibilities.",
+      "barrier": "Company claims and US permissions do not establish suitability or permission for a Singapore or Indonesian service.",
+      "workstreamId": "rails",
+      "sourceUrl": "https://www.paxos.com/assets/usdp",
+      "sourceName": "Paxos USDP official product page"
+    },
+    {
+      "id": "uniswap",
+      "name": "Uniswap",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "DeFi & liquidity",
+      "focus": "AMM execution & pool depth",
+      "model": "Uniswap documents automated market makers that use liquidity pools to enable token exchange.",
+      "lesson": "Evaluate price impact, pool depth, slippage bounds and execution failure states for an actual asset and network pair.",
+      "barrier": "Aggregate protocol liquidity does not establish executable depth for a particular stablecoin, trade size or market.",
+      "sourceUrl": "https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works",
+      "sourceName": "Uniswap official documentation",
+      "workstreamId": "rails",
+      "capabilities": [
+        "Onchain liquidity",
+        "Execution controls"
+      ]
+    },
+    {
+      "id": "morpho",
+      "name": "Morpho",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "DeFi & liquidity",
+      "focus": "Curated lending & vault responsibilities",
+      "model": "Morpho documentation covers lending markets, vaults, positions and data interfaces.",
+      "lesson": "Separate market parameters, curator decisions, allocator actions and end-user disclosures; monitor concentration and withdrawal conditions.",
+      "barrier": "A vault label is not a safety rating. Risk depends on specific collateral, oracle, liquidity, contract and governance configuration.",
+      "sourceUrl": "https://docs.morpho.org/get-started/",
+      "sourceName": "Morpho official documentation",
+      "workstreamId": "governance",
+      "capabilities": [
+        "Onchain liquidity",
+        "Risk controls"
+      ]
+    },
+    {
+      "id": "chainlink",
+      "name": "Chainlink",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "Interoperability",
+      "focus": "Cross-chain messaging & transfer controls",
+      "model": "CCIP documentation describes cross-chain messaging and token transfer infrastructure.",
+      "lesson": "Create a cross-chain dependency map: supported route, token model, message state, rate limits, recovery and monitoring.",
+      "barrier": "Trust assumptions and controls depend on the exact implementation. No universal security guarantee or support for a Fazz route is inferred.",
+      "sourceUrl": "https://docs.chain.link/ccip/overview",
+      "sourceName": "Chainlink official documentation",
+      "workstreamId": "rails",
+      "capabilities": [
+        "Stablecoin infrastructure",
+        "Interoperability"
+      ]
+    },
+    {
+      "id": "visa",
+      "name": "Visa",
+      "kind": "Benchmark",
+      "region": "Global / deployment-specific",
+      "job": "Payment networks",
+      "focus": "Multi-chain stablecoin settlement",
+      "model": "Visa announced an expansion of its stablecoin settlement support to additional blockchains in April 2026.",
+      "lesson": "Plan partner onboarding, ledger reconciliation, cutoffs and exception ownership alongside the network integration.",
+      "barrier": "A network announcement does not establish availability for a specific Fazz entity, partner, currency or corridor.",
+      "sourceUrl": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-expands-stablecoin-settlement-adds-five-blockchains.html",
+      "sourceName": "Visa official documentation",
+      "workstreamId": "payments",
+      "capabilities": [
+        "Payments & FX",
+        "Stablecoin infrastructure"
+      ]
+    }
+  ]
+}

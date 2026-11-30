@@ -1,0 +1,419 @@
+{
+  "reviewedAt": "2026-11-30",
+  "scope": "Curated Indonesia and Singapore directory, with a global AML reference. Not an exhaustive legal inventory or a legal opinion. Current consolidated text, amendments and entity-specific applicability require Legal review. Publication and effective dates are distinct.",
+  "items": [
+    {
+      "id": "sg-psa",
+      "code": "Payment Services Act 2019",
+      "title": "Payment-service licensing and activity perimeter",
+      "jurisdiction": "Singapore",
+      "authority": "Singapore Statutes Online / MAS",
+      "topic": "Licensing",
+      "status": "Current statute source; version review required",
+      "publishedAt": null,
+      "effectiveAt": null,
+      "summary": "Primary statute for the licensing and regulation of payment-service providers and payment systems. Use the legislation timeline to confirm the relevant version.",
+      "question": "Which legal entity performs each collection, transfer, token or custody-related activity?",
+      "evidenceNeeded": [
+        "Entity/activity permission matrix",
+        "Applicable current statutory version",
+        "Legal sign-off on the proposed flow"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://sso.agc.gov.sg/act/psa2019",
+      "explanation": {
+        "plainEnglish": "Singapore’s payment-service licensing statute defines the regulatory perimeter. A product name such as stablecoin payment does not settle which regulated activity a particular legal entity performs.",
+        "keyPoints": [
+          "Map the legal entity and each activity in the collection, transfer, account and token flow.",
+          "Read the applicable consolidated statutory version and subsidiary requirements.",
+          "The statute source blocked automated retrieval in this review; no article-specific conclusion is asserted."
+        ],
+        "application": "Before expanding a StraitsX or Fazz payment flow, build an entity-by-activity permission matrix and have Legal confirm the actual licence scope and exemptions.",
+        "caution": "A group company’s licence is not automatically permission for every affiliate, corridor or activity.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "sg-scs-2026",
+      "code": "MAS P015-2026",
+      "title": "Stablecoin framework implementation consultation",
+      "jurisdiction": "Singapore",
+      "authority": "MAS",
+      "topic": "Stablecoins",
+      "status": "Consultation closed; enactment not established here",
+      "publishedAt": "2026-09-01",
+      "effectiveAt": null,
+      "summary": "Consultation on proposed Payment Services Act amendments to implement the stablecoin framework. The consultation page is closed; this does not itself establish commencement.",
+      "question": "Which obligations are enacted and commenced, and which remain proposals for this entity and token?",
+      "evidenceNeeded": [
+        "Enacted and commenced provisions",
+        "Issuer and intermediary permissions",
+        "Approved customer and product disclosures"
+      ],
+      "workstreamId": "rails",
+      "sourceUrl": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation",
+      "explanation": {
+        "plainEnglish": "MAS proposed amendments to the Payment Services Act to implement Singapore’s stablecoin framework. The consultation ran from 1 September to 16 October 2026 and is marked closed.",
+        "keyPoints": [
+          "The page describes proposed legislative changes and additional requirements following developments since 2023.",
+          "A draft amendment and a consultation paper accompany the publication.",
+          "Closing consultation does not demonstrate enactment or commencement."
+        ],
+        "application": "Track proposals separately from applicable duties. Before an issuance or distribution change, obtain the enacted text, commencement date and affected entity and token analysis.",
+        "caution": "Do not present this consultation as a currently commenced stablecoin law.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "sg-scs-2023",
+      "code": "MAS SCS framework",
+      "title": "Finalised framework design announcement",
+      "jurisdiction": "Singapore",
+      "authority": "MAS",
+      "topic": "Stablecoins",
+      "status": "Framework announcement; implementation review required",
+      "publishedAt": "2023-08-15",
+      "effectiveAt": null,
+      "summary": "MAS announced a single-currency stablecoin framework. Framework design must be read with later legislation and implementation developments.",
+      "question": "Are reserve, redemption and disclosure controls mapped to the currently applicable legal instruments?",
+      "evidenceNeeded": [
+        "Current implementation text",
+        "Reserve and redemption control mapping"
+      ],
+      "workstreamId": "rails",
+      "sourceUrl": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+      "explanation": {
+        "plainEnglish": "MAS announced a framework for Singapore-issued single-currency stablecoins pegged to SGD or a G10 currency. This announcement describes the framework design; later implementation must also be checked.",
+        "keyPoints": [
+          "The framework addresses reserves, capital, redemption and user disclosures.",
+          "The design specifies par redemption within five business days of a request.",
+          "The MAS-regulated stablecoin label is reserved for issuers meeting the framework requirements and obtaining recognition."
+        ],
+        "application": "For an issuer assessment, request reserve assurance, custody arrangements, redemption operating procedures and approved disclosures. Trace the framework to current implementing law.",
+        "caution": "Substantive compliance, a payment institution licence and formal token recognition are different claims.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "sg-psn02",
+      "code": "MAS Notice PSN02",
+      "title": "AML/CFT for digital payment token services",
+      "jurisdiction": "Singapore",
+      "authority": "MAS",
+      "topic": "AML / CFT",
+      "status": "Notice; amendment effective 1 July 2025 per source",
+      "publishedAt": "2025-06-30",
+      "effectiveAt": "2025-07-01",
+      "summary": "The notice covers risk assessment, customer due diligence, monitoring, transfers, records and suspicious-transaction reporting for DPT service providers.",
+      "question": "Are the actual entity, customer-profile model and transaction flows covered by approved controls?",
+      "evidenceNeeded": [
+        "CDD and screening controls",
+        "Transfer-information and monitoring process",
+        "Escalation and reporting ownership"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://www.mas.gov.sg/regulation/notices/psn02-aml-cft-notice---digital-payment-token-service",
+      "explanation": {
+        "plainEnglish": "MAS Notice PSN02 sets AML/CFT requirements for digital payment token service providers. The source page identifies standard and major payment institutions as in scope.",
+        "keyPoints": [
+          "Controls include risk assessment, customer and beneficial-owner due diligence, monitoring, records and suspicious-transaction reporting.",
+          "The notice addresses reliance on third parties and transfer-related controls.",
+          "The page lists the June 2025 amendment as effective from 1 July 2025; use the current notice and amendment."
+        ],
+        "application": "Map responsibility at wallet onboarding, payment screening, transfer-information exchange and exception handling. Obtain operating evidence and an accountable control owner.",
+        "caution": "A blockchain transaction hash or a vendor screening result alone does not establish completion of all AML obligations.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "sg-psg03",
+      "code": "MAS PS-G03",
+      "title": "DPT consumer protection and safeguarding",
+      "jurisdiction": "Singapore",
+      "authority": "MAS",
+      "topic": "Custody / safeguarding",
+      "status": "Guideline; current revision review required",
+      "publishedAt": "2024-09-19",
+      "effectiveAt": null,
+      "summary": "MAS guidelines address consumer-protection safeguards for DPT service providers. Confirm the current revision and the precise requirements for the relevant activity.",
+      "question": "Which safeguarding, asset-access, disclosure and recovery controls apply to the custody interface?",
+      "evidenceNeeded": [
+        "Safeguarding responsibility map",
+        "Access and recovery controls",
+        "Applicable customer disclosures"
+      ],
+      "workstreamId": "rails",
+      "sourceUrl": "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/pso/ps-g03-guidelines-on-consumer-protection-measures-by-digital-payment-token-service-providers/guidelines-on-provision-of-consumer-protection-safeguards-by-digital-payment-token-service-providers.pdf",
+      "explanation": {
+        "plainEnglish": "MAS PS-G03 explains consumer-protection safeguards for DPT service providers. The reviewed PDF is last revised 19 September 2024.",
+        "keyPoints": [
+          "Its sections address customer-asset segregation, safeguarding arrangements, risk controls and disclosures.",
+          "It also covers account statements, retail access measures and business conduct.",
+          "Check the relevant sections, customer class and transition provisions against the actual service."
+        ],
+        "application": "For wallet or custody-interface delivery, request an asset-flow diagram, safeguarding responsibilities, reconciliation evidence, customer statements and approved risk disclosures.",
+        "caution": "Treat this as guidance with a defined scope. Do not infer that every safeguard applies identically to every customer or product.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "sg-dtsp",
+      "code": "MAS DTSP clarification",
+      "title": "Scope of digital token service-provider regime",
+      "jurisdiction": "Singapore",
+      "authority": "MAS",
+      "topic": "Licensing",
+      "status": "Regulator clarification; scope assessment required",
+      "publishedAt": "2025-06-06",
+      "effectiveAt": null,
+      "summary": "MAS distinguishes the DTSP regime from existing regulation of services to Singapore customers under the relevant financial legislation.",
+      "question": "Where are the entity, customers and services located, and which regime applies?",
+      "evidenceNeeded": [
+        "Cross-border activity map",
+        "Customer geography",
+        "Legal scope assessment"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://www.mas.gov.sg/news/media-releases/2025/mas-clarifies-regulatory-regime-for-digital-token-service-providers",
+      "explanation": {
+        "plainEnglish": "MAS clarified the licensing treatment of Singapore-based digital token service providers serving only overseas customers. The clarification distinguishes this regime from existing regulation of services to Singapore customers.",
+        "keyPoints": [
+          "From 30 June 2025, the specified overseas-only DTSP activity requires a licence.",
+          "MAS states it generally will not issue such licences because of supervisory and money-laundering risks.",
+          "Existing providers serving Singapore customers remain subject to the relevant financial legislation."
+        ],
+        "application": "Before proposing a cross-border operating model, map where the provider operates, whom it serves and which regime governs its actual activities.",
+        "caution": "Overseas customers do not by themselves place an activity outside Singapore regulation. This clarification is not a group-wide licence determination.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "id-pbi10",
+      "code": "PBI 10/2025",
+      "title": "Payment-industry regulatory framework",
+      "jurisdiction": "Indonesia",
+      "authority": "Bank Indonesia",
+      "topic": "Payments",
+      "status": "In force per BI register",
+      "publishedAt": "2025-12-24",
+      "effectiveAt": "2026-03-31",
+      "summary": "BI's payment-industry framework is effective from 31 March 2026, with transitional arrangements. Review the current framework rather than relying only on earlier payment-system rules.",
+      "question": "How do classification, permissions and transition provisions affect the existing payment entity and integration?",
+      "evidenceNeeded": [
+        "Current BI entity permissions",
+        "Transition applicability",
+        "Approved operating responsibilities"
+      ],
+      "workstreamId": "payments",
+      "sourceUrl": "https://www.bi.go.id/id/publikasi/peraturan/pages/pbi_102025.aspx",
+      "explanation": {
+        "plainEnglish": "Bank Indonesia’s payment-industry framework took effect on 31 March 2026. It reorganises requirements for payment providers, infrastructure and supporting relationships, with transition arrangements.",
+        "keyPoints": [
+          "The official summary addresses provider classification, licensing, business plans and development of products and cooperation.",
+          "It covers supporting-provider categories and operating requirements across payment processing.",
+          "Existing permissions and transitions have specific provisions; do not assume every earlier permission ceased immediately."
+        ],
+        "application": "For Fazz Payments or Payfazz changes, map the Indonesian entity, payment-processing stage, supporting partner and required approval or reporting path before setting a release date.",
+        "caution": "A crypto trading permission or a foreign stablecoin issuer’s status does not establish Indonesian payment-service permission.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "id-pojk27",
+      "code": "POJK 27/2024",
+      "title": "Digital financial asset and crypto trading",
+      "jurisdiction": "Indonesia",
+      "authority": "OJK",
+      "topic": "Digital assets",
+      "status": "Amended by POJK 23/2025",
+      "publishedAt": null,
+      "effectiveAt": "2025-01-10",
+      "summary": "OJK's framework covers digital financial asset trading, including crypto. Read it with the 2025 amendment and implementing instruments.",
+      "question": "Does a proposed integration involve a regulated digital-asset activity, and which authorised party performs it?",
+      "evidenceNeeded": [
+        "Consolidated framework",
+        "Activity and entity roles",
+        "Eligible asset and custody assessment"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/POJK-27-2024-AKD-AK.aspx",
+      "explanation": {
+        "plainEnglish": "POJK 27/2024 governs digital financial asset trading, including crypto assets, under OJK supervision. Its activity perimeter differs from payment-system regulation.",
+        "keyPoints": [
+          "The source covers eligible traded assets, operator institutions and licensing.",
+          "It also addresses governance, trading operations, supporting activities, reporting and supervision.",
+          "Read it together with POJK 23/2025 and applicable implementation instruments."
+        ],
+        "application": "If an assessment introduces trading, brokerage or custody-related functions, ask Legal to classify each activity and verify the relevant operator and permission.",
+        "caution": "A digital-asset trading framework is not a blanket authorisation to use crypto assets as a payment instrument.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "id-pojk23",
+      "code": "POJK 23/2025",
+      "title": "Amendment to the digital-asset trading framework",
+      "jurisdiction": "Indonesia",
+      "authority": "OJK / BPK register",
+      "topic": "Digital assets",
+      "status": "In force per government register",
+      "publishedAt": "2025-11-10",
+      "effectiveAt": "2025-11-10",
+      "summary": "The amendment changes provisions in POJK 27/2024. The original regulation alone is insufficient for a current activity review.",
+      "question": "Are the current activity perimeter, eligible assets and operating duties reflected in the permission matrix?",
+      "evidenceNeeded": [
+        "Amended text",
+        "Current eligible activity / asset review",
+        "Partner authorisation evidence"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://peraturan.bpk.go.id/Details/343935/peraturan-ojk-no-23-tahun-2025",
+      "explanation": {
+        "plainEnglish": "POJK 23/2025 amends POJK 27/2024. The government register records it as effective from 10 November 2025.",
+        "keyPoints": [
+          "The register identifies changes to asset criteria, listing and evaluation, discontinuation and settlement.",
+          "Changes also concern exchange and storage-operator responsibilities, supporting activities and administrative sanctions.",
+          "The current position requires the original regulation plus the amendment."
+        ],
+        "application": "Maintain a change matrix linking amended provisions to the actual operator, asset and workflow. Record any affected acceptance criteria and obtain Legal review.",
+        "caution": "A summary of POJK 27/2024 alone is insufficient to establish the current trading framework.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "id-seojk20",
+      "code": "SEOJK 20/2024",
+      "title": "Implementation of digital-asset trading requirements",
+      "jurisdiction": "Indonesia",
+      "authority": "OJK",
+      "topic": "Digital assets",
+      "status": "Implementing circular; current applicability review required",
+      "publishedAt": "2024-12-19",
+      "effectiveAt": "2025-01-10",
+      "summary": "The circular provides implementation details for the digital-asset trading framework, including reporting and related procedures. Reconcile with later amendments.",
+      "question": "Which reports, notifications and operational evidence does the authorised partner need to maintain?",
+      "evidenceNeeded": [
+        "Reporting and notification responsibilities",
+        "Current amended-framework mapping"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://ojk.go.id/id/regulasi/Pages/SEOJK-20-SEOJK07-2024-Penyelenggaraan-Perdagangan-Aset-Keuangan-Digital-Termasuk-Aset-Kripto.aspx",
+      "explanation": {
+        "plainEnglish": "SEOJK 20/2024 provides implementing detail for digital financial asset trading, including crypto assets. It complements the regulation rather than replacing the licensing framework.",
+        "keyPoints": [
+          "The official OJK page links the circular and attachments.",
+          "Read implementation procedures and reporting requirements in the actual attached instrument.",
+          "Reconcile this 2024 instrument with later changes to the parent regulation."
+        ],
+        "application": "Translate applicable procedures into a reporting calendar, required evidence, responsible role and dependency in any relevant trading-service assessment.",
+        "caution": "The circular’s title alone cannot establish an exact filing obligation or deadline. Confirm those against its current text.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "id-law4",
+      "code": "Law 4/2026",
+      "title": "P2SK amendment and financial-sector innovation",
+      "jurisdiction": "Indonesia",
+      "authority": "State Secretariat",
+      "topic": "Digital assets",
+      "status": "Statute source; implementation mapping required",
+      "publishedAt": null,
+      "effectiveAt": null,
+      "summary": "Law 4/2026 amends Law 4/2023 on financial-sector development and strengthening. The State Secretariat register records promulgation on 17 June 2026.",
+      "question": "Which implementing rules, permissions and transition provisions apply to the actual service?",
+      "evidenceNeeded": [
+        "Current law and implementing rules",
+        "Entity-specific legal assessment"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+UU+Nomor+4+Tahun+2026.pdf&fl=P20589&l=uploads",
+      "explanation": {
+        "plainEnglish": "Law 4/2026 amends Law 4/2023 on financial-sector development and strengthening. The State Secretariat register records promulgation on 17 June 2026.",
+        "keyPoints": [
+          "This is a statutory amendment, not a product-specific operating licence.",
+          "Read amended provisions alongside the base law and implementing rules.",
+          "The full 13 MB statutory PDF was not retrieved by this web review; article-specific innovation or stablecoin permissions are not asserted here."
+        ],
+        "application": "Ask Legal to identify the precise amended provisions affecting a proposed product and trace them to implementing rules before treating the law as an enabling permission.",
+        "caution": "Do not infer approval for stablecoin payments or a new product merely from broad financial-sector reform language.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits.",
+        "supportingSourceUrl": "https://jdih.setneg.go.id/detailperaturan?jns=UU&no=4&thn=2026"
+      }
+    },
+    {
+      "id": "id-pdp",
+      "code": "Law 27/2022",
+      "title": "Personal data protection",
+      "jurisdiction": "Indonesia",
+      "authority": "BPK legal register",
+      "topic": "Data / AI governance",
+      "status": "Statute with legal developments; current-text review required",
+      "publishedAt": null,
+      "effectiveAt": null,
+      "summary": "The law governs personal-data processing, controller and processor responsibilities, rights and transfers. The government register also notes legal developments affecting provisions.",
+      "question": "Can the operational data be used for the proposed automation, and with which access, retention and transfer controls?",
+      "evidenceNeeded": [
+        "Processing basis and data inventory",
+        "Controller / processor responsibilities",
+        "Retention, access and transfer controls"
+      ],
+      "workstreamId": "automation",
+      "sourceUrl": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022",
+      "explanation": {
+        "plainEnglish": "Law 27/2022 governs personal-data protection, including processing, individual rights and controller and processor responsibilities. The register lists it as effective from 17 October 2022.",
+        "keyPoints": [
+          "The official abstract covers personal-data types, rights, processing obligations, transfers and sanctions.",
+          "The register notes a Constitutional Court development affecting wording in Article 53.",
+          "Use the current legal position and relevant implementing requirements for a specific workflow."
+        ],
+        "application": "Before an AI operations pilot, map data fields, purpose, lawful basis, access, retention, processors and transfers. Use approved or de-identified evaluation cases and an accountable privacy reviewer.",
+        "caution": "Public app reviews do not authorise collection of private customer records or transfer of those records to an AI service.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    },
+    {
+      "id": "global-fatf",
+      "code": "FATF VA/VASP update",
+      "title": "Global virtual-asset AML implementation reference",
+      "jurisdiction": "Global reference",
+      "authority": "FATF",
+      "topic": "AML / CFT",
+      "status": "International reference; local law determines obligations",
+      "publishedAt": null,
+      "effectiveAt": null,
+      "summary": "FATF's targeted update discusses implementation of virtual-asset and VASP standards. It is not a substitute for local binding requirements.",
+      "question": "Are local transfer-information and AML controls aligned with the applicable jurisdiction's implementation?",
+      "evidenceNeeded": [
+        "Local implementation mapping",
+        "Compliance approval of transfer-information controls"
+      ],
+      "workstreamId": "governance",
+      "sourceUrl": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/targeted-update-virtual-assets-vasps-2025.html",
+      "explanation": {
+        "plainEnglish": "FATF’s 2025 targeted update reviews implementation of virtual-asset and VASP standards across jurisdictions. It highlights continuing gaps in supervision and Travel Rule implementation.",
+        "keyPoints": [
+          "The report concerns global implementation of AML/CFT standards, not a licence granted to a business.",
+          "Travel Rule implementation and supervision differ between jurisdictions.",
+          "Use local binding rules and the counterparty’s actual legal perimeter to operationalise the standard."
+        ],
+        "application": "For a cross-border rail assessment, document counterparty due diligence, transfer-data compatibility, unhosted-wallet handling and escalation responsibilities for each corridor.",
+        "caution": "A FATF publication is an international reference. It does not itself determine a local legal obligation or a partner’s compliance.",
+        "reviewedAt": "2026-11-30T13:49:02.361223+00:00",
+        "basis": "Primary-source plain-language summary; application and caution are analyst interpretation. Scope is bounded to retrieved source content and explicit retrieval limits."
+      }
+    }
+  ]
+}

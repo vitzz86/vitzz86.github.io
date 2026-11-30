@@ -1,0 +1,40 @@
+"""Public evidence only. Runs on a standard free GitHub-hosted runner; no keys or AI."""
+import concurrent.futures,datetime as dt,hashlib,json,re,runpy,urllib.request
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'data';NOW=dt.datetime.now(dt.timezone.utc).isoformat()
+def load(name,default):
+ try:return json.loads((DATA/(name+'.json')).read_text())
+ except FileNotFoundError:return default
+prior=load('public-monitor',{'news':{'items':[],'updates':[],'runs':[]},'regulations':{'checks':[],'updates':[]}})
+known={r['sourceUrl'] for r in load('news',{'items':[]})['items']}
+for collector in ['market','news']:
+ mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
+news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
+updates=prior['news']['updates'][:]
+if not baseline:
+ for row in new:
+  uid='news-change-'+hashlib.sha256(row['sourceUrl'].encode()).hexdigest()[:22]
+  if not any(x['id']==uid for x in updates):updates.insert(0,{'id':uid,'item_id':row['id'],'detected_at':NOW,'item':row})
+run={'id':'github-'+NOW,'checked_at':NOW,'detail':{'collector':'GitHub Actions · direct free public sources','baseline':baseline,'newHeadlines':0 if baseline else len(new),'headlines':len(news['items']),'feeds':news['feeds']}}
+checks={x['source_id']:x for x in prior['regulations']['checks']};changes=prior['regulations']['updates'][:]
+def check(rule):
+ sid=rule['id'];old=checks.get(sid,{})
+ try:
+  req=urllib.request.Request(rule['sourceUrl'],headers={'User-Agent':'FazzFrontier/1.0 public source monitor'})
+  with urllib.request.urlopen(req,timeout=18) as response:
+   body=response.read(8_000_001);pdf='pdf' in response.headers.get('content-type','')
+  if len(body)>8_000_000:raise ValueError('Source exceeds bounded size')
+  if not pdf:
+   text=body.decode('utf-8','replace');text=re.sub(r'<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?</\1>',' ',text,flags=re.I);text=re.sub(r'<[^>]+>',' ',text);text=re.sub(r'\s+',' ',text).strip()
+   if len(text)<150 or re.search(r'access denied|verify.{0,20}(robot|human)|just a moment',text,re.I):raise ValueError('No valid source body')
+   body=text.encode()
+  digest=hashlib.sha256(body).hexdigest();status='baseline' if not old.get('content_hash') else 'unchanged' if old['content_hash']==digest else 'changed'
+  return {'source_id':sid,'checked_at':NOW,'content_hash':digest,'last_success_at':NOW,'status':status,'error':None}
+ except Exception as err:return {**old,'source_id':sid,'checked_at':NOW,'status':'unavailable','error':str(err)[:160]}
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ for row in pool.map(check,load('regulations',{'items':[]})['items']):
+  old=checks.get(row['source_id'],{});checks[row['source_id']]=row
+  if row['status']=='changed':changes.insert(0,{'id':'reg-'+row['source_id']+'-'+row['content_hash'][:16],'source_id':row['source_id'],'detected_at':NOW,'previous_hash':old.get('content_hash'),'new_hash':row['content_hash']})
+out={'updatedAt':NOW,'news':{'items':news['items'],'updates':updates[:200],'runs':[run,*prior['news']['runs']][:30]},'regulations':{'checks':list(checks.values()),'updates':changes[:100]},'scope':'Public evidence only. Human review notes are stored in each visitor browser. A fingerprint difference is not a legal conclusion.'}
+(DATA/'public-monitor.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'runAt':NOW,'newsFeeds':len(news['feeds']),'retrieved':sum(x['status']=='retrieved' for x in news['feeds']),'newHeadlines':run['detail']['newHeadlines'],'regulatoryChecks':len(checks)}))

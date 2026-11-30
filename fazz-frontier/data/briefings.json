@@ -1,0 +1,177 @@
+{
+  "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+  "items": [
+    {
+      "id": "brief-straitsx-ocbc",
+      "companyId": "straitsx",
+      "title": "StraitsX pilots stablecoin collections into existing OCBC business accounts",
+      "date": "2026-11-23",
+      "eventType": "Selected-flow pilot",
+      "fact": "StraitsX announced a cross-border B2B pilot with OCBC. Dedicated Wallet Addresses support payment identification, compliance and reconciliation; OCBC provides the recipient bank relationship and fiat off-ramp. NTT DOCOMO ASIA is the first participating customer.",
+      "why": "The delivery boundary spans onchain collection, reconciliation and fiat credit. A PMO acceptance plan should test those handoffs and the recovery path before expanding a corridor.",
+      "decision": "Define the end-to-end acceptance and exception matrix for a stablecoin-to-bank payment flow.",
+      "owners": "Product + Engineering + Operations + Legal / Compliance + bank integration counterpart",
+      "evidenceNeeded": "Actual supported entities and corridors; wallet-to-customer mapping; screening responsibility; bank cutoffs; confirmation-to-fiat-credit timestamps; reconciliation evidence; rejected and delayed payment recovery; named owners and launch conditions.",
+      "limit": "The announcement describes a pilot for selected flows, subject to regulatory, compliance and operating requirements. No general availability, volume, speed, cost saving or internal project status is established.",
+      "sourceUrl": "https://www.straitsx.com/blog-post/straitsx-and-ocbc-pilot-cross-border-stablecoin-payments-into-business-bank-accounts",
+      "workstreamId": "rails",
+      "regulationIds": [
+        "sg-psa",
+        "sg-psn02"
+      ],
+      "serviceIds": [
+        "straitsx"
+      ],
+      "reviewedAt": "2026-11-30T13:43:33.460975+00:00",
+      "basis": "ChatGPT-session review of the primary StraitsX announcement. Published facts are issuer-reported. Relevance, proposed reviewers and acceptance checks are analyst interpretation."
+    },
+    {
+      "id": "brief-aave-app",
+      "companyId": "aave",
+      "title": "Aave moves from protocol infrastructure into a consumer savings app",
+      "date": "2026-11-25",
+      "eventType": "Product launch",
+      "fact": "Aave Labs announced general iOS and Android availability. The app routes deposits into Aave lending markets and supports stablecoin deposits. Its disclosure says rates vary and funds have no government insurance.",
+      "why": "Fazza competes for an understandable savings experience. The useful benchmark is onboarding, funding, withdrawal and risk disclosure\u2014not copying an advertised return.",
+      "decision": "Commission a journey comparison of Fazza and Aave App before proposing a digital-asset savings feature.",
+      "owners": "Product + Operations + Legal / Compliance",
+      "evidenceNeeded": "Actual eligibility by jurisdiction; safeguarding and custody roles; redemption and withdrawal failure states; user comprehension; complaints and support baseline.",
+      "limit": "Aave App and Fazza have different product and legal models. No Indonesian eligibility, yield equivalence, Fazz plan or recommendation is established.",
+      "sourceUrl": "https://aave.com/blog/aave-app-launch",
+      "workstreamId": "payments",
+      "regulationIds": [
+        "id-pbi10",
+        "id-pdp",
+        "id-pojk27"
+      ],
+      "serviceIds": [
+        "fazza"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    },
+    {
+      "id": "brief-stripe-agents",
+      "companyId": "stripe",
+      "title": "Stripe adds controlled write actions for financial agents",
+      "date": "2026-11-19",
+      "eventType": "Product capability announcement",
+      "fact": "Stripe announced agent access to financial write actions with configurable limits and human-approval conditions. The publication describes connecting compatible assistants through its MCP server.",
+      "why": "The PMO must define operating authority before automating reconciliation, treasury or payment workflows. Read access, proposal creation and money movement require different controls.",
+      "decision": "Agree an agent permission matrix and evaluate one read-only or proposal-only operating workflow first.",
+      "owners": "Operations + Engineering + Security + Legal / Privacy",
+      "evidenceNeeded": "Task baseline; least-privilege scopes; approval rules; evaluation cases; audit receipts; failure recovery and rollback.",
+      "limit": "Stripe availability does not prove Fazz permission or cost savings. This application does not connect Stripe accounts or move funds.",
+      "sourceUrl": "https://stripe.com/blog/give-your-agents-controlled-access-to-analyze-your-data-and-move-funds",
+      "workstreamId": "automation",
+      "regulationIds": [
+        "id-pdp",
+        "sg-psa"
+      ],
+      "serviceIds": [
+        "payments",
+        "payfazz"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    },
+    {
+      "id": "brief-morpho-api",
+      "companyId": "morpho",
+      "title": "Morpho separates live read APIs from forthcoming transaction APIs",
+      "date": "2026-11-18",
+      "eventType": "Developer platform update",
+      "fact": "Morpho announced REST read APIs as live, with Action and Monetize APIs forthcoming. Its post describes an intended transition from GraphQL reads in early 2027.",
+      "why": "An integration plan must distinguish available interfaces from a roadmap promise and budget for migrations and transaction verification.",
+      "decision": "Require API maturity, supported versions and migration acceptance criteria in any onchain-liquidity assessment.",
+      "owners": "Engineering + Product + Risk / Compliance",
+      "evidenceNeeded": "Current API documentation; contract and oracle review; production access terms; version support; transaction simulation; user-signature boundary.",
+      "limit": "Forthcoming APIs are not treated as live. No Morpho integration or lending allocation is proposed by default.",
+      "sourceUrl": "https://morpho.org/blog/revamping-the-morpho-developer-platform",
+      "workstreamId": "rails",
+      "regulationIds": [
+        "sg-psa",
+        "id-pojk27"
+      ],
+      "serviceIds": [
+        "straitsx"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    },
+    {
+      "id": "brief-uniswap-routing",
+      "companyId": "uniswap",
+      "title": "Uniswap extends routing across external liquidity sources",
+      "date": "2026-10-22",
+      "eventType": "Product launch",
+      "fact": "Uniswap Labs announced Aggregator Hooks in its app and API on specified networks. The mechanism wraps external liquidity sources into the v4 routing model.",
+      "why": "A route can inherit dependencies beyond the apparent front-end protocol. Total TVL does not answer whether a stablecoin trade can execute within acceptable limits.",
+      "decision": "Require route-level liquidity, slippage, failure and dependency evidence before evaluating an asset-conversion path.",
+      "owners": "Treasury / Operations + Engineering + Risk",
+      "evidenceNeeded": "Actual token pair, chain and trade size; executable quotes; slippage limits; external venue dependencies; transaction simulation and fallback.",
+      "limit": "Protocol TVL is not executable pair liquidity or a Fazz treasury exposure. No trading connection is installed.",
+      "sourceUrl": "https://blog.uniswap.org/aggregator-hooks-are-now-live",
+      "workstreamId": "rails",
+      "regulationIds": [
+        "sg-psa",
+        "id-pojk27"
+      ],
+      "serviceIds": [
+        "straitsx"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    },
+    {
+      "id": "brief-ripple-custody",
+      "companyId": "ripple",
+      "title": "Ripple frames custody as a governance and integration layer",
+      "date": "2026-10-21",
+      "eventType": "Company-commissioned research",
+      "fact": "Ripple published findings from a commissioned BCG report emphasising custody policy, interoperability and integration alongside key security. This is a research publication, not a new product launch.",
+      "why": "Minting, settlement and custody interfaces need a clear responsibility model. Procurement comparisons should examine signing authority, recovery and integration\u2014not only the asset supported.",
+      "decision": "Define the custody-interface responsibility map and exception runbook for any stablecoin-rail assessment.",
+      "owners": "Engineering + Operations + Legal / Compliance",
+      "evidenceNeeded": "Entity and custody role; key and signing control; policy approvals; recovery tests; partner responsibilities; reconciliation and incident handoffs.",
+      "limit": "Commissioned research is not independent proof of a Fazz business case. Report forecasts and vendor economics are not imported.",
+      "sourceUrl": "https://ripple.com/insights/why-custody-is-the-foundation-of-digital-finance/",
+      "workstreamId": "rails",
+      "regulationIds": [
+        "sg-psg03",
+        "sg-psn02",
+        "global-fatf"
+      ],
+      "serviceIds": [
+        "straitsx"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    },
+    {
+      "id": "brief-aave-mcp",
+      "companyId": "aave",
+      "title": "Aave publishes a tool interface with user-controlled signing",
+      "date": "2026-09-08",
+      "eventType": "Developer infrastructure announcement",
+      "fact": "Aave Labs introduced an MCP server for protocol reads and transaction preparation. The post says prepared transactions are unsigned and require the user\u2019s wallet signature.",
+      "why": "Agent readiness is an execution contract: verified reads, constrained proposals, simulation, explicit authority and traceable receipts.",
+      "decision": "Evaluate tool boundaries and reproducible evidence retrieval before adding any transaction capability.",
+      "owners": "Engineering + Security + Product + Compliance",
+      "evidenceNeeded": "Tool schemas; authenticated scope; validation; simulation; approval boundary; replay protection; receipt and failure tests.",
+      "limit": "The Aave connector is not installed. Frontier tools can propose assessments, but cannot sign or move assets.",
+      "sourceUrl": "https://aave.com/blog/introducing-aave-mcp-server",
+      "workstreamId": "automation",
+      "regulationIds": [
+        "id-pdp",
+        "sg-psa"
+      ],
+      "serviceIds": [
+        "straitsx",
+        "payments"
+      ],
+      "reviewedAt": "2026-11-30T11:56:30.298961+00:00",
+      "basis": "ChatGPT-session review of the linked primary publication. Fact is publisher-reported; relevance and proposed decision are analyst interpretation."
+    }
+  ]
+}
