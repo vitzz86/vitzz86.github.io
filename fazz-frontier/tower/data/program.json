@@ -1,0 +1,1867 @@
+{
+  "meta": {
+    "title": "Frontier Control Tower",
+    "asOf": "2026-11-30",
+    "scenario": "Week 6 in role",
+    "disclaimer": "Illustrative portfolio built from public information and candidate assumptions. Statuses, owners and dates are a simulation of how the role would be run, not Fazz internal data. Independent candidate work sample; no Fazz affiliation or endorsement.",
+    "candidate": "Vito Christian Samudra",
+    "role": "PMO Manager – Digital Assets & AI",
+    "deckUrl": null,
+    "cvUrl": null,
+    "researchUrl": "../"
+  },
+  "stages": [
+    "Proposed",
+    "Discovery",
+    "Build",
+    "Pilot",
+    "Scale"
+  ],
+  "tracks": {
+    "rails": {
+      "name": "Stablecoin rails",
+      "short": "Rails"
+    },
+    "ai": {
+      "name": "Practical AI",
+      "short": "AI"
+    }
+  },
+  "functions": [
+    "Business Unit",
+    "Product",
+    "Engineering",
+    "Legal & Compliance",
+    "Operations"
+  ],
+  "initiatives": [
+    {
+      "id": "collect",
+      "code": "R1",
+      "flagship": true,
+      "name": "Stablecoin collections into business bank accounts",
+      "track": "rails",
+      "stage": "Build",
+      "rag": "amber",
+      "ragLastWeek": "green",
+      "progress": 45,
+      "owner": "PMO (delivery lead) · Head of StraitsX Payments (sponsor)",
+      "objective": "Take the published OCBC pilot pattern — stablecoin B2B collections credited to the recipient's business bank account — from a single participating customer to a controlled cohort of Fazz Business clients.",
+      "why": "Turns a company-reported pilot (23 Nov 2026) into repeatable delivery: onboarding, settlement identification, reconciliation and fiat off-ramp across BU, Product, Engineering, Compliance and Ops.",
+      "nextGate": {
+        "name": "G2 · Controlled cohort go-live",
+        "date": "2027-01-20",
+        "criteria": [
+          "Bank partner onboarding SLA agreed in writing",
+          "Reconciliation exception rate < 0.5% over 2 weeks of shadow runs",
+          "Compliance sign-off on recipient KYB and travel-rule data",
+          "Ops runbook signed by on-call owner",
+          "Rollback rehearsed end to end"
+        ],
+        "baseline": "2027-01-06",
+        "slipCause": "external",
+        "slipReason": "Bank partner onboarding SLA"
+      },
+      "blocker": "Bank partner has not confirmed onboarding SLA for new recipient accounts (needed for G2).",
+      "metrics": [
+        "Collections settled to bank account (count, value)",
+        "Median time from on-chain receipt to fiat credit",
+        "Reconciliation exception rate",
+        "Unmatched-payment ageing > 24h"
+      ],
+      "milestones": [
+        {
+          "name": "Discovery & flow mapping",
+          "start": "2026-10-19",
+          "end": "2026-11-06",
+          "status": "done"
+        },
+        {
+          "name": "Integration model & permission map",
+          "start": "2026-11-02",
+          "end": "2026-11-27",
+          "status": "done"
+        },
+        {
+          "name": "Dedicated wallet address + reconciliation build",
+          "start": "2026-11-16",
+          "end": "2026-12-18",
+          "status": "active"
+        },
+        {
+          "name": "Shadow runs with 3 internal entities",
+          "start": "2026-12-14",
+          "end": "2027-01-08",
+          "status": "planned"
+        },
+        {
+          "name": "Compliance & Ops readiness",
+          "start": "2026-12-01",
+          "end": "2027-01-15",
+          "status": "at-risk"
+        },
+        {
+          "name": "G2 · Cohort go-live (10 clients)",
+          "start": "2027-01-20",
+          "end": "2027-01-20",
+          "status": "gate",
+          "baseline": "2027-01-06"
+        },
+        {
+          "name": "Hypercare & scale decision",
+          "start": "2027-01-20",
+          "end": "2027-03-05",
+          "status": "planned"
+        }
+      ],
+      "raci": {
+        "Business Unit": {
+          "role": "A",
+          "note": "Owns commercial target and client cohort"
+        },
+        "Product": {
+          "role": "R",
+          "note": "Flow design, client communications"
+        },
+        "Engineering": {
+          "role": "R",
+          "note": "Wallet addressing, reconciliation, bank API"
+        },
+        "Legal & Compliance": {
+          "role": "C",
+          "note": "KYB, travel rule, permission map; sign-off at G2"
+        },
+        "Operations": {
+          "role": "R",
+          "note": "Exception queue, runbook, client support"
+        }
+      },
+      "dependencies": [
+        {
+          "id": "d1",
+          "from": "Bank partner",
+          "to": "Recipient account onboarding",
+          "label": "Onboarding SLA",
+          "status": "blocked"
+        },
+        {
+          "id": "d2",
+          "from": "Legal & Compliance",
+          "to": "Cohort go-live",
+          "label": "KYB + travel-rule sign-off",
+          "status": "at-risk"
+        },
+        {
+          "id": "d3",
+          "from": "Engineering",
+          "to": "Shadow runs",
+          "label": "Reconciliation service v1",
+          "status": "on-track"
+        },
+        {
+          "id": "d4",
+          "from": "Operations",
+          "to": "Cohort go-live",
+          "label": "Exception runbook + on-call",
+          "status": "on-track"
+        },
+        {
+          "id": "d5",
+          "from": "Multi-chain ops (R3)",
+          "to": "Shadow runs",
+          "label": "Network/address allow-list",
+          "status": "on-track"
+        }
+      ],
+      "acceptance": [
+        {
+          "area": "Minting / funding",
+          "test": "Payer funds via supported network; receipt matched to dedicated wallet address within SLA",
+          "status": "pass"
+        },
+        {
+          "area": "Settlement",
+          "test": "On-chain receipt → fiat credit posted with traceable reference",
+          "status": "in-test"
+        },
+        {
+          "area": "Off-ramp",
+          "test": "FX and fee disclosed before credit; amount reconciles to the cent",
+          "status": "in-test"
+        },
+        {
+          "area": "Custody interface",
+          "test": "No funds held outside segregated accounts at end of day",
+          "status": "pass"
+        },
+        {
+          "area": "Exception",
+          "test": "Wrong network / unsupported token → quarantine + refund path",
+          "status": "not-started"
+        },
+        {
+          "area": "Exception",
+          "test": "Account-name mismatch → hold, client contact, documented release",
+          "status": "not-started"
+        },
+        {
+          "area": "Exception",
+          "test": "Late or partial settlement → ageing alert at 24h, escalation at 48h",
+          "status": "in-test"
+        },
+        {
+          "area": "Recovery",
+          "test": "Rollback to manual settlement within 2h of a bank-API outage",
+          "status": "not-started"
+        }
+      ],
+      "decisions": [
+        {
+          "date": "2026-11-06",
+          "decision": "Use dedicated wallet addresses per client rather than memo/reference matching",
+          "by": "Product + Engineering",
+          "basis": "Lower reconciliation exception risk; matches published pilot design"
+        },
+        {
+          "date": "2026-11-20",
+          "decision": "First cohort limited to existing Fazz Business clients already KYB-verified",
+          "by": "BU sponsor",
+          "basis": "Removes new-onboarding risk from the first gate"
+        }
+      ],
+      "regs": [
+        "sg-psa",
+        "sg-psn02",
+        "sg-psg03",
+        "sg-scs-2026"
+      ],
+      "keywords": [
+        "ocbc",
+        "bank account",
+        "collection",
+        "b2b",
+        "cross-border",
+        "stablecoin payment",
+        "settlement"
+      ],
+      "sources": [
+        {
+          "label": "StraitsX × OCBC pilot (23 Nov 2026)",
+          "url": "https://www.straitsx.com/blog-post/straitsx-and-ocbc-pilot-cross-border-stablecoin-payments-into-business-bank-accounts"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-10-26",
+          "health": "green",
+          "summary": "Discovery kicked off with BU, Product, Engineering, Compliance and Ops; current pilot flow mapped end to end.",
+          "next": "Agree integration model and draft permission map."
+        },
+        {
+          "week": "2026-11-02",
+          "health": "green",
+          "summary": "Flow map signed off by all five functions; 11 handoffs and 6 failure points identified.",
+          "next": "Decide wallet-address model; brief bank partner on cohort volumes."
+        },
+        {
+          "week": "2026-11-09",
+          "health": "green",
+          "summary": "Decision: dedicated wallet address per client (decision log 06 Nov). Engineering estimate accepted.",
+          "next": "Start reconciliation build; request onboarding SLA from bank partner."
+        },
+        {
+          "week": "2026-11-16",
+          "health": "green",
+          "summary": "Reconciliation service v1 in build; permission map reviewed by counsel with no blockers.",
+          "next": "Draft acceptance matrix; confirm first cohort."
+        },
+        {
+          "week": "2026-11-23",
+          "health": "green",
+          "summary": "Acceptance matrix agreed (8 tests). First cohort restricted to KYB-verified clients (decision log 20 Nov).",
+          "next": "Chase bank SLA; begin shadow-run preparation."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "amber",
+          "summary": "Bank partner has not confirmed the recipient-account onboarding SLA after two requests. Gate G2 forecast moved 06 Jan → 20 Jan.",
+          "next": "Escalate at relationship level; prepare fallback cohort of clients with existing accounts.",
+          "ask": "BU sponsor to escalate SLA with the bank relationship lead by 05 Dec."
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "code": "R2",
+      "name": "Trade-settlement corridor: from MOU to first live flow",
+      "track": "rails",
+      "stage": "Discovery",
+      "rag": "green",
+      "ragLastWeek": "green",
+      "progress": 15,
+      "owner": "BU lead, StraitsX enterprise",
+      "objective": "Convert the semiconductor trade-settlement MOU into one live, reconciled cross-border flow with a named buyer and seller.",
+      "why": "MOUs are cheap; a first reconciled flow proves the corridor and sets the template for future trade partners.",
+      "nextGate": {
+        "name": "G1 · Corridor business case",
+        "date": "2026-12-18",
+        "criteria": [
+          "Named buyer/seller pair",
+          "Flow-of-funds and entity map",
+          "Permission map per jurisdiction",
+          "Target volume and unit economics"
+        ],
+        "baseline": "2026-12-18"
+      },
+      "blocker": null,
+      "milestones": [
+        {
+          "name": "Counterparty discovery",
+          "start": "2026-11-20",
+          "end": "2026-12-12",
+          "status": "active"
+        },
+        {
+          "name": "G1 · Business case",
+          "start": "2026-12-18",
+          "end": "2026-12-18",
+          "status": "gate",
+          "baseline": "2026-12-18"
+        },
+        {
+          "name": "Legal structuring",
+          "start": "2026-12-18",
+          "end": "2027-02-05",
+          "status": "planned"
+        },
+        {
+          "name": "First live flow",
+          "start": "2027-02-15",
+          "end": "2027-03-15",
+          "status": "planned"
+        }
+      ],
+      "regs": [
+        "sg-psa",
+        "global-fatf"
+      ],
+      "keywords": [
+        "adata",
+        "trade",
+        "semiconductor",
+        "trade finance",
+        "invoice"
+      ],
+      "sources": [
+        {
+          "label": "StraitsX × ADATA MOU (19 Nov 2026)",
+          "url": "https://www.straitsx.com/blog-category/announcements"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-11-23",
+          "health": "green",
+          "summary": "Initiative opened from the 19 Nov MOU. Corridor hypothesis and counterparty long-list drafted.",
+          "next": "Shortlist buyer/seller pairs with BU."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "green",
+          "summary": "Three candidate buyer/seller pairs shortlisted; entity and flow-of-funds map in draft.",
+          "next": "Business case for G1 on 18 Dec."
+        }
+      ]
+    },
+    {
+      "id": "multichain",
+      "code": "R3",
+      "name": "Multi-chain operations readiness (Solana, Monad)",
+      "track": "rails",
+      "stage": "Build",
+      "rag": "green",
+      "ragLastWeek": "amber",
+      "progress": 60,
+      "owner": "Head of Engineering, StraitsX",
+      "objective": "One operating standard for every supported network: address allow-lists, reconciliation, incident runbooks and chain-risk monitoring before volume grows on new chains.",
+      "why": "XSGD/XUSD went live on Solana (Apr 2026) and XSGD is planned for Monad (Oct 2026 announcement). Each chain adds failure modes between base layer, bridge and application.",
+      "nextGate": {
+        "name": "G3 · Network operating standard sign-off",
+        "date": "2026-12-15",
+        "criteria": [
+          "Runbook per network",
+          "Allow-list enforced in payout API",
+          "Chain-halt drill completed",
+          "Monitoring alerts routed to on-call"
+        ],
+        "baseline": "2026-12-08",
+        "slipCause": "internal",
+        "slipReason": "Runbook owner unassigned for one week"
+      },
+      "blocker": null,
+      "milestones": [
+        {
+          "name": "Network risk inventory",
+          "start": "2026-10-26",
+          "end": "2026-11-13",
+          "status": "done"
+        },
+        {
+          "name": "Runbooks & allow-lists",
+          "start": "2026-11-09",
+          "end": "2026-12-11",
+          "status": "active"
+        },
+        {
+          "name": "G3 · Standard sign-off",
+          "start": "2026-12-15",
+          "end": "2026-12-15",
+          "status": "gate",
+          "baseline": "2026-12-08"
+        },
+        {
+          "name": "Monad readiness review",
+          "start": "2027-01-05",
+          "end": "2027-02-12",
+          "status": "planned"
+        }
+      ],
+      "regs": [
+        "sg-psg03"
+      ],
+      "keywords": [
+        "solana",
+        "monad",
+        "chain",
+        "network",
+        "bridge",
+        "ccip",
+        "layer 2",
+        "l2",
+        "outage",
+        "exploit"
+      ],
+      "sources": [
+        {
+          "label": "XSGD on Monad (1 Oct 2026)",
+          "url": "https://www.straitsx.com/blog-category/announcements"
+        },
+        {
+          "label": "XSGD/XUSD on Solana",
+          "url": "https://www.straitsx.com/blog-post/straitsx-to-launch-both-xsgd-and-xusd-on-solanas-public-blockchain"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-10-26",
+          "health": "green",
+          "summary": "Network risk inventory started for Solana and the planned Monad deployment.",
+          "next": "Finish inventory; assign runbook owners."
+        },
+        {
+          "week": "2026-11-02",
+          "health": "green",
+          "summary": "Inventory complete: 14 failure modes across chain, bridge and application layers.",
+          "next": "Write runbooks per network."
+        },
+        {
+          "week": "2026-11-09",
+          "health": "amber",
+          "summary": "Runbook owner for chain-halt scenarios unassigned; G3 at risk by one week.",
+          "next": "Assign owner at engineering staff meeting."
+        },
+        {
+          "week": "2026-11-16",
+          "health": "amber",
+          "summary": "Owner assigned; G3 forecast moved 08 Dec → 15 Dec.",
+          "next": "Allow-list enforcement in payout API."
+        },
+        {
+          "week": "2026-11-23",
+          "health": "amber",
+          "summary": "Allow-list merged; chain-halt drill scheduled 10 Dec.",
+          "next": "Run drill; route alerts to on-call."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "green",
+          "summary": "Alerts routed to on-call; drill prep complete. Back on track for the re-baselined 15 Dec gate.",
+          "next": "Run drill 10 Dec; G3 sign-off 15 Dec."
+        }
+      ]
+    },
+    {
+      "id": "idramp",
+      "code": "R4",
+      "name": "Rupiah on/off-ramp readiness for OJK stablecoin rules",
+      "track": "rails",
+      "stage": "Discovery",
+      "rag": "red",
+      "ragLastWeek": "amber",
+      "progress": 10,
+      "owner": "Head of Legal & Compliance (ID) · PMO",
+      "objective": "Be ready to act within 30 days of OJK's stablecoin regulation: entity, licence and flow options pre-assessed so the decision is about choosing, not discovering.",
+      "why": "OJK has publicly targeted a stablecoin POJK around January 2027 (secondary reporting). Bank Indonesia keeps the rupiah as the only legal tender for domestic payments, so the payment use case is constrained.",
+      "nextGate": {
+        "name": "G1 · Option paper to ExCo",
+        "date": "2027-01-29",
+        "criteria": [
+          "Three entity/licence options costed",
+          "BI payment-perimeter analysis",
+          "Counsel opinion on draft text (if published)",
+          "Go / wait recommendation"
+        ],
+        "baseline": "2027-01-15",
+        "slipCause": "external",
+        "slipReason": "OJK regulation text not yet published"
+      },
+      "blocker": "External dependency: regulation text not yet published — scope cannot be fixed. Red reflects schedule risk, not team performance.",
+      "milestones": [
+        {
+          "name": "Perimeter & option analysis",
+          "start": "2026-11-23",
+          "end": "2027-01-15",
+          "status": "active"
+        },
+        {
+          "name": "OJK POJK expected (target)",
+          "start": "2027-01-15",
+          "end": "2027-01-15",
+          "status": "external"
+        },
+        {
+          "name": "G1 · Option paper",
+          "start": "2027-01-29",
+          "end": "2027-01-29",
+          "status": "gate",
+          "baseline": "2027-01-15"
+        }
+      ],
+      "regs": [
+        "id-pojk27",
+        "id-pojk23",
+        "id-seojk20",
+        "id-law4",
+        "id-pbi10"
+      ],
+      "keywords": [
+        "ojk",
+        "rupiah",
+        "idr",
+        "stablecoin rule",
+        "pojk",
+        "bank indonesia",
+        "idrp",
+        "xidr",
+        "indonesia"
+      ],
+      "sources": [
+        {
+          "label": "Tempo: stablecoin rules by early 2027",
+          "url": "https://en.tempo.co/read/2121273/indonesia-targets-stablecoin-regulations-by-early-2027-ojk-says"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-11-23",
+          "health": "amber",
+          "summary": "Perimeter analysis started. OJK publicly targets a stablecoin regulation around Jan 2027; text not yet published.",
+          "next": "Draft three entity/licence options."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "red",
+          "summary": "No draft text available; option paper cannot be finalised. G1 moved 15 Jan → 29 Jan to allow two weeks after expected publication. Red = schedule risk from an external dependency.",
+          "next": "Hold engineering spend at zero; complete options on current law.",
+          "ask": "ExCo to confirm \"prepare, don't build\" stance by 10 Dec."
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "code": "R5",
+      "name": "Stablecoin-backed card programme: operations & disputes",
+      "track": "rails",
+      "stage": "Discovery",
+      "rag": "amber",
+      "ragLastWeek": "amber",
+      "progress": 20,
+      "owner": "Product lead, Cards",
+      "objective": "Design the operating model behind stablecoin-backed card issuance: funding, authorisation holds, chargebacks and refunds back to stablecoin balances.",
+      "why": "StraitsX announced a Visa partnership for stablecoin-backed card programmes across 100+ markets (15 Oct 2026). Disputes and refunds are where card ops fail quietly.",
+      "nextGate": {
+        "name": "G1 · Ops model approval",
+        "date": "2027-01-12",
+        "criteria": [
+          "Dispute and refund flow agreed with issuer processor",
+          "Funding/authorisation hold model",
+          "Support staffing estimate"
+        ],
+        "baseline": "2027-01-05",
+        "slipCause": "external",
+        "slipReason": "Processor documentation late"
+      },
+      "blocker": "Processor dispute-flow documentation outstanding.",
+      "milestones": [
+        {
+          "name": "Ops model design",
+          "start": "2026-11-16",
+          "end": "2027-01-08",
+          "status": "active"
+        },
+        {
+          "name": "G1 · Ops model",
+          "start": "2027-01-12",
+          "end": "2027-01-12",
+          "status": "gate",
+          "baseline": "2027-01-05"
+        }
+      ],
+      "regs": [
+        "sg-psa",
+        "sg-psn02"
+      ],
+      "keywords": [
+        "visa",
+        "card",
+        "issuing",
+        "mastercard"
+      ],
+      "sources": [
+        {
+          "label": "StraitsX × Visa (15 Oct 2026)",
+          "url": "https://www.straitsx.com/blog-category/announcements"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-11-16",
+          "health": "green",
+          "summary": "Ops model design started for the stablecoin-backed card programme.",
+          "next": "Request dispute and refund flow documentation from issuer processor."
+        },
+        {
+          "week": "2026-11-23",
+          "health": "amber",
+          "summary": "Processor dispute-flow documentation not received; G1 forecast moved 05 Jan → 12 Jan.",
+          "next": "Chase processor; draft refund-to-stablecoin flow in parallel."
+        }
+      ],
+      "updateCadence": "weekly"
+    },
+    {
+      "id": "recon",
+      "code": "A1",
+      "name": "Reconciliation exception triage copilot",
+      "track": "ai",
+      "stage": "Pilot",
+      "rag": "green",
+      "ragLastWeek": "green",
+      "progress": 55,
+      "owner": "Head of Finance Ops · PMO",
+      "objective": "An LLM-assisted triage step that classifies unmatched payments, drafts the likely match and reason, and routes to the right queue — human approves every posting.",
+      "why": "Highest-volume manual workflow touching the stablecoin rails; directly reduces the exception backlog that blocks R1's scale decision.",
+      "nextGate": {
+        "name": "Scale gate",
+        "date": "2027-01-08",
+        "criteria": [
+          "Assisted handling time ≥ 30% lower on 400+ cases",
+          "Wrong-suggestion rate < 3% with zero auto-postings",
+          "Rollback switch tested",
+          "Data use cleared by Privacy"
+        ],
+        "baseline": "2027-01-08"
+      },
+      "blocker": null,
+      "milestones": [
+        {
+          "name": "Baseline measurement (2 weeks)",
+          "start": "2026-10-26",
+          "end": "2026-11-06",
+          "status": "done"
+        },
+        {
+          "name": "Evaluation set & prompt design",
+          "start": "2026-11-09",
+          "end": "2026-11-20",
+          "status": "done"
+        },
+        {
+          "name": "Shadow pilot with 4 analysts",
+          "start": "2026-11-23",
+          "end": "2026-12-23",
+          "status": "active"
+        },
+        {
+          "name": "Scale gate",
+          "start": "2027-01-08",
+          "end": "2027-01-08",
+          "status": "gate",
+          "baseline": "2027-01-08"
+        }
+      ],
+      "regs": [
+        "id-pdp"
+      ],
+      "keywords": [
+        "reconciliation",
+        "unmatched payment",
+        "finance operations",
+        "back office"
+      ],
+      "sources": [],
+      "updates": [
+        {
+          "week": "2026-10-26",
+          "health": "green",
+          "summary": "Two-week baseline measurement started with Finance Ops (handling time, rework, ageing).",
+          "next": "Complete baseline."
+        },
+        {
+          "week": "2026-11-02",
+          "health": "green",
+          "summary": "Baseline: 11.5 min per exception case, ~1,200 cases a week (illustrative).",
+          "next": "Build 420-case evaluation set."
+        },
+        {
+          "week": "2026-11-09",
+          "health": "green",
+          "summary": "Evaluation set complete and labelled by two analysts.",
+          "next": "Design prompts and quality bar with Product."
+        },
+        {
+          "week": "2026-11-16",
+          "health": "green",
+          "summary": "Quality bar agreed: wrong-suggestion rate < 3%, zero automatic postings.",
+          "next": "Start shadow pilot with 4 analysts."
+        },
+        {
+          "week": "2026-11-23",
+          "health": "green",
+          "summary": "Shadow pilot live; human approves every suggestion.",
+          "next": "Measure for 4 weeks."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "green",
+          "summary": "Week-1 results: 7.4 min per case, 2.1% wrong suggestions, 0 auto-postings.",
+          "next": "Continue measurement; Privacy review of data fields."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "code": "A2",
+      "name": "Compliance evidence-pack assembly",
+      "track": "ai",
+      "stage": "Discovery",
+      "rag": "green",
+      "ragLastWeek": "green",
+      "progress": 15,
+      "owner": "Head of Compliance",
+      "objective": "Assemble KYB, attestation and audit evidence packs from existing systems with source citations, cutting preparation time for partner bank and regulator requests.",
+      "why": "Every bank partnership (R1, R2) triggers repeated due-diligence questionnaires; evidence assembly is repetitive and citation-heavy.",
+      "nextGate": {
+        "name": "Pilot approval",
+        "date": "2027-01-22",
+        "criteria": [
+          "Baseline hours per pack measured",
+          "Approved source systems list",
+          "Human sign-off retained on every pack"
+        ],
+        "baseline": "2027-01-22"
+      },
+      "blocker": null,
+      "milestones": [
+        {
+          "name": "Baseline & data inventory",
+          "start": "2026-11-30",
+          "end": "2027-01-15",
+          "status": "active"
+        },
+        {
+          "name": "Pilot approval",
+          "start": "2027-01-22",
+          "end": "2027-01-22",
+          "status": "gate",
+          "baseline": "2027-01-22"
+        }
+      ],
+      "regs": [
+        "sg-psn02",
+        "id-pdp"
+      ],
+      "keywords": [
+        "kyb",
+        "kyc",
+        "aml",
+        "attestation",
+        "travel rule",
+        "compliance"
+      ],
+      "sources": [
+        {
+          "label": "XUSD/XSGD monthly attestations",
+          "url": "https://www.straitsx.com/blog-category/announcements"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-11-30",
+          "health": "green",
+          "summary": "Initiative opened. Baseline of hours per evidence pack being measured with Compliance.",
+          "next": "Inventory approved source systems."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "code": "A3",
+      "name": "Merchant & agent support classification",
+      "track": "ai",
+      "stage": "Pilot",
+      "rag": "amber",
+      "ragLastWeek": "green",
+      "progress": 40,
+      "owner": "Head of Customer Ops (Payfazz)",
+      "objective": "Classify inbound agent/merchant tickets (transaction status, missing history, top-up failures) and attach the transaction trace so first response is faster and correct.",
+      "why": "Public Play Store reviews show transaction-history and status complaints; classification is a low-risk, read-only first AI step.",
+      "nextGate": {
+        "name": "Scale gate",
+        "date": "2027-01-15",
+        "criteria": [
+          "Classification accuracy ≥ 90% on labelled set",
+          "Bahasa Indonesia quality reviewed",
+          "No PII leaves approved boundary"
+        ],
+        "baseline": "2027-01-08",
+        "slipCause": "internal",
+        "slipReason": "Evaluation-set labelling behind plan"
+      },
+      "blocker": "Labelled evaluation set only 180 tickets; need 500 for a reliable accuracy estimate.",
+      "milestones": [
+        {
+          "name": "Labelled set",
+          "start": "2026-11-02",
+          "end": "2026-12-11",
+          "status": "at-risk"
+        },
+        {
+          "name": "Shadow classification",
+          "start": "2026-11-23",
+          "end": "2027-01-08",
+          "status": "active"
+        },
+        {
+          "name": "Scale gate",
+          "start": "2027-01-15",
+          "end": "2027-01-15",
+          "status": "gate",
+          "baseline": "2027-01-08"
+        }
+      ],
+      "regs": [
+        "id-pdp"
+      ],
+      "keywords": [
+        "customer service",
+        "customer support",
+        "support ticket",
+        "payfazz",
+        "intercom",
+        "contact centre",
+        "contact center"
+      ],
+      "sources": [],
+      "updates": [
+        {
+          "week": "2026-11-02",
+          "health": "green",
+          "summary": "Ticket taxonomy drafted from support logs and public app-review themes.",
+          "next": "Label evaluation set (target 500)."
+        },
+        {
+          "week": "2026-11-09",
+          "health": "green",
+          "summary": "Labelling started; Bahasa Indonesia reviewers assigned.",
+          "next": "Continue labelling."
+        },
+        {
+          "week": "2026-11-16",
+          "health": "green",
+          "summary": "Shadow classification design approved.",
+          "next": "Start shadow classification."
+        },
+        {
+          "week": "2026-11-23",
+          "health": "green",
+          "summary": "Shadow classification live on a 10% sample.",
+          "next": "Reach 500 labelled tickets."
+        },
+        {
+          "week": "2026-11-30",
+          "health": "amber",
+          "summary": "Only 180 of 500 tickets labelled; accuracy estimate not yet reliable. Gate moved 08 Jan → 15 Jan.",
+          "next": "Two analysts label 40 tickets/day until 11 Dec."
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "code": "A4",
+      "name": "Agentic payouts guardrails",
+      "track": "ai",
+      "stage": "Discovery",
+      "rag": "amber",
+      "ragLastWeek": "new",
+      "progress": 10,
+      "owner": "CTO office · Risk · PMO",
+      "objective": "Define the permission matrix for AI agents that initiate stablecoin payouts: ring-fenced wallets, spend limits, allow-listed counterparties, human approval thresholds and an auditable receipt for every action.",
+      "why": "StraitsX launched the AgentiX Playground (Aug 2026) and argues agentic wallets must be ring-fenced from core treasury. Visa's Agentic Ready programme and Xendit's 2027 agentic checkout plans raise the timeline pressure.",
+      "nextGate": {
+        "name": "G1 · Permission matrix approved",
+        "date": "2027-01-27",
+        "criteria": [
+          "Read / propose / execute tiers defined",
+          "Limits per tier signed by Risk",
+          "Kill switch and audit trail design",
+          "One read-only use case selected"
+        ],
+        "baseline": "2027-01-27"
+      },
+      "blocker": "No agreed owner between Product and Risk for agent limits — escalated to steering.",
+      "milestones": [
+        {
+          "name": "Use-case and threat inventory",
+          "start": "2026-11-23",
+          "end": "2026-12-18",
+          "status": "active"
+        },
+        {
+          "name": "Permission matrix draft",
+          "start": "2026-12-14",
+          "end": "2027-01-20",
+          "status": "planned"
+        },
+        {
+          "name": "G1 · Matrix approved",
+          "start": "2027-01-27",
+          "end": "2027-01-27",
+          "status": "gate",
+          "baseline": "2027-01-27"
+        }
+      ],
+      "regs": [
+        "sg-psa",
+        "sg-psn02",
+        "id-pdp"
+      ],
+      "keywords": [
+        "agentic",
+        "ai agent",
+        "agents",
+        "agentix",
+        "mcp",
+        "autonomous",
+        "agent payments"
+      ],
+      "sources": [
+        {
+          "label": "StraitsX AgentiX Playground (Aug 2026)",
+          "url": "https://www.straitsx.com/blog-post/straitsx-launches-agentix-playground-to-accelerate-the-future-of-agentic-payments"
+        },
+        {
+          "label": "StraitsX: How agentic payments will scale",
+          "url": "https://www.straitsx.com/blog-post/how-agentic-payments-will-scale"
+        }
+      ],
+      "updates": [
+        {
+          "week": "2026-11-30",
+          "health": "amber",
+          "summary": "Opened after StraitsX AgentiX and Visa Agentic Ready signals. Use-case and threat inventory started. No agreed owner for agent spend limits between Product and Risk.",
+          "next": "Draft read / propose / execute tiers.",
+          "ask": "Steering to name an accountable owner for agent limits by 04 Dec."
+        }
+      ]
+    },
+    {
+      "id": "p-trade",
+      "code": "P1",
+      "name": "Partner-funded trade finance on StraitsX",
+      "track": "rails",
+      "stage": "Proposed",
+      "rag": "grey",
+      "ragLastWeek": "grey",
+      "progress": 0,
+      "owner": "Awaiting investment committee",
+      "objective": "Strategy-deck pilot: funder advances 80% of a confirmed invoice; buyer repays through StraitsX.",
+      "why": "From the Open Capital Network strategy deck.",
+      "nextGate": {
+        "name": "Investment committee",
+        "date": "2027-02-26",
+        "criteria": [
+          "Baseline check",
+          "Funder term sheet"
+        ]
+      },
+      "blocker": null,
+      "milestones": [],
+      "regs": [],
+      "keywords": [],
+      "sources": [],
+      "fromDeck": true
+    },
+    {
+      "id": "p-treasury",
+      "code": "P2",
+      "name": "Business treasury: idle balances into a licensed fund",
+      "track": "rails",
+      "stage": "Proposed",
+      "rag": "grey",
+      "ragLastWeek": "grey",
+      "progress": 0,
+      "owner": "Awaiting investment committee",
+      "objective": "Strategy-deck pilot: idle XSGD/XUSD balances sweep into a MAS-licensed money-market fund.",
+      "why": "From the Open Capital Network strategy deck.",
+      "nextGate": {
+        "name": "Investment committee",
+        "date": "2027-02-26",
+        "criteria": [
+          "Counsel opinion on distribution role"
+        ]
+      },
+      "blocker": null,
+      "milestones": [],
+      "regs": [],
+      "keywords": [],
+      "sources": [],
+      "fromDeck": true
+    },
+    {
+      "id": "p-mca",
+      "code": "P3",
+      "name": "Merchant cash advance repaid from settlement",
+      "track": "rails",
+      "stage": "Proposed",
+      "rag": "grey",
+      "ragLastWeek": "grey",
+      "progress": 0,
+      "owner": "Awaiting investment committee",
+      "objective": "Strategy-deck pilot: a licensed partner lender advances working capital, repaid from a share of daily QRIS/EDC takings.",
+      "why": "From the Open Capital Network strategy deck.",
+      "nextGate": {
+        "name": "Investment committee",
+        "date": "2027-02-26",
+        "criteria": [
+          "Partner lender",
+          "Settlement-split permission"
+        ]
+      },
+      "blocker": null,
+      "milestones": [],
+      "regs": [],
+      "keywords": [],
+      "sources": [],
+      "fromDeck": true
+    },
+    {
+      "id": "p-swap",
+      "code": "P4",
+      "name": "Fazza swap & invest",
+      "track": "rails",
+      "stage": "Proposed",
+      "rag": "grey",
+      "ragLastWeek": "grey",
+      "progress": 0,
+      "owner": "Awaiting investment committee",
+      "objective": "Strategy-deck pilot: one-tap rupiah swaps into licensed assets inside the consumer wallet, with a control group.",
+      "why": "From the Open Capital Network strategy deck.",
+      "nextGate": {
+        "name": "Investment committee",
+        "date": "2027-02-26",
+        "criteria": [
+          "Licensed trader partner",
+          "Reward-conversion legal check"
+        ]
+      },
+      "blocker": null,
+      "milestones": [],
+      "regs": [],
+      "keywords": [],
+      "sources": [],
+      "fromDeck": true
+    }
+  ],
+  "decisionsNeeded": [
+    {
+      "id": "dn1",
+      "title": "Assign a single owner for AI-agent spend limits",
+      "initiative": "agentic",
+      "ask": "Steering to name Risk as accountable for limits, Product responsible for UX of approvals.",
+      "due": "2026-12-04",
+      "impact": "A4 cannot reach its January gate without an accountable owner.",
+      "level": "Steering"
+    },
+    {
+      "id": "dn2",
+      "title": "Escalate bank onboarding SLA to partnership level",
+      "initiative": "collect",
+      "ask": "BU sponsor to raise the recipient-account onboarding SLA with the bank partner's relationship lead this week.",
+      "due": "2026-12-05",
+      "impact": "R1 G2 (20 Jan) slips 2–3 weeks per week of delay.",
+      "level": "BU sponsor"
+    },
+    {
+      "id": "dn3",
+      "title": "Approve 'prepare, don't build' stance on rupiah stablecoin",
+      "initiative": "idramp",
+      "ask": "ExCo to confirm R4 stays at option analysis (no engineering spend) until OJK text is published.",
+      "due": "2026-12-10",
+      "impact": "Avoids sunk cost against an unpublished regulation; keeps a 30-day response option.",
+      "level": "CEO / ExCo"
+    }
+  ],
+  "raid": [
+    {
+      "id": "RK-01",
+      "type": "Risk",
+      "title": "Bank onboarding SLA not committed",
+      "initiative": "collect",
+      "likelihood": 4,
+      "impact": 4,
+      "owner": "BU sponsor",
+      "trigger": "No written SLA by 12 Dec",
+      "mitigation": "Escalate at relationship level; fallback cohort of clients with existing accounts",
+      "status": "Open",
+      "regulator": null
+    },
+    {
+      "id": "RK-02",
+      "type": "Risk",
+      "title": "Reconciliation exceptions exceed tolerance at scale",
+      "initiative": "collect",
+      "likelihood": 3,
+      "impact": 4,
+      "owner": "Engineering lead",
+      "trigger": "> 0.5% exceptions in shadow runs",
+      "mitigation": "Dedicated addresses per client; A1 copilot on exception queue; ageing alerts",
+      "status": "Open",
+      "regulator": null
+    },
+    {
+      "id": "RK-03",
+      "type": "Risk",
+      "title": "OJK stablecoin regulation later or stricter than expected",
+      "initiative": "idramp",
+      "likelihood": 3,
+      "impact": 5,
+      "owner": "Head of Legal & Compliance (ID)",
+      "trigger": "No draft text by 31 Jan 2027",
+      "mitigation": "Option analysis only; no build spend before text is published",
+      "status": "Open",
+      "regulator": "OJK"
+    },
+    {
+      "id": "RK-04",
+      "type": "Risk",
+      "title": "MAS PSA amendments change issuer or intermediary obligations",
+      "initiative": "collect",
+      "likelihood": 3,
+      "impact": 4,
+      "owner": "Head of Compliance (SG)",
+      "trigger": "Enacted text or subsidiary-legislation consultation published",
+      "mitigation": "Track proposals separately from commenced duties; gap analysis within 10 working days of publication",
+      "status": "Monitoring",
+      "regulator": "MAS"
+    },
+    {
+      "id": "RK-05",
+      "type": "Risk",
+      "title": "Chain or bridge incident on a supported network",
+      "initiative": "multichain",
+      "likelihood": 2,
+      "impact": 5,
+      "owner": "Head of Engineering",
+      "trigger": "Chain halt, exploit or provider ends support for a route",
+      "mitigation": "Per-network runbook, allow-list, halt drill, client comms template",
+      "status": "Open",
+      "regulator": null
+    },
+    {
+      "id": "RK-06",
+      "type": "Risk",
+      "title": "AI agent executes outside intended authority",
+      "initiative": "agentic",
+      "likelihood": 2,
+      "impact": 5,
+      "owner": "Risk",
+      "trigger": "Any agent action without matching approval receipt",
+      "mitigation": "Read / propose / execute tiers; ring-fenced wallets; kill switch",
+      "status": "Open",
+      "regulator": "MAS"
+    },
+    {
+      "id": "RK-07",
+      "type": "Risk",
+      "title": "Personal data used by AI workflows outside approved purpose",
+      "initiative": "support",
+      "likelihood": 2,
+      "impact": 4,
+      "owner": "Data Protection Officer",
+      "trigger": "Model input contains fields outside the approved inventory",
+      "mitigation": "Field-level allow-list; PDP review before each scale gate",
+      "status": "Open",
+      "regulator": "Kominfo / PDP"
+    },
+    {
+      "id": "RK-08",
+      "type": "Risk",
+      "title": "AML typologies shift to scam-compound flows",
+      "initiative": "evidence",
+      "likelihood": 3,
+      "impact": 3,
+      "owner": "MLRO",
+      "trigger": "FATF / MAS typology update",
+      "mitigation": "Refresh transaction-monitoring rules; add to evidence-pack checklist",
+      "status": "Monitoring",
+      "regulator": "FATF"
+    },
+    {
+      "id": "AS-01",
+      "type": "Assumption",
+      "title": "First R1 cohort is already KYB-verified",
+      "initiative": "collect",
+      "likelihood": null,
+      "impact": null,
+      "owner": "BU sponsor",
+      "trigger": "Client list validated by 10 Dec",
+      "mitigation": "Swap clients that fail re-verification",
+      "status": "Validating",
+      "regulator": null
+    },
+    {
+      "id": "AS-02",
+      "type": "Assumption",
+      "title": "Assisted triage saves ≥ 30% handling time",
+      "initiative": "recon",
+      "likelihood": null,
+      "impact": null,
+      "owner": "Finance Ops",
+      "trigger": "Shadow-pilot measurement",
+      "mitigation": "Do not scale on projected savings; measure on 400+ cases",
+      "status": "Validating",
+      "regulator": null
+    },
+    {
+      "id": "IS-01",
+      "type": "Issue",
+      "title": "No accountable owner for agent spend limits",
+      "initiative": "agentic",
+      "likelihood": null,
+      "impact": 4,
+      "owner": "PMO → Steering",
+      "trigger": "Escalated 27 Nov",
+      "mitigation": "Decision requested (see Decisions needed)",
+      "status": "Escalated",
+      "regulator": null
+    },
+    {
+      "id": "IS-02",
+      "type": "Issue",
+      "title": "Support evaluation set too small",
+      "initiative": "support",
+      "likelihood": null,
+      "impact": 3,
+      "owner": "Customer Ops",
+      "trigger": "180 of 500 tickets labelled",
+      "mitigation": "Two analysts label 40 tickets/day until 11 Dec",
+      "status": "Open",
+      "regulator": null
+    },
+    {
+      "id": "DP-01",
+      "type": "Dependency",
+      "title": "R3 network allow-list required for R1 shadow runs",
+      "initiative": "collect",
+      "likelihood": null,
+      "impact": 3,
+      "owner": "Head of Engineering",
+      "trigger": "R3 G3 on 15 Dec",
+      "mitigation": "Shadow runs restricted to two networks if late",
+      "status": "On track",
+      "regulator": null
+    },
+    {
+      "id": "DP-02",
+      "type": "Dependency",
+      "title": "A1 copilot needed before R1 scales beyond 10 clients",
+      "initiative": "collect",
+      "likelihood": null,
+      "impact": 3,
+      "owner": "Finance Ops",
+      "trigger": "A1 scale gate 8 Jan",
+      "mitigation": "Temporary analyst capacity if A1 slips",
+      "status": "On track",
+      "regulator": null
+    }
+  ],
+  "regulators": [
+    {
+      "id": "MAS",
+      "name": "Monetary Authority of Singapore",
+      "country": "Singapore",
+      "match": [
+        "MAS discovery",
+        "Monetary Authority of Singapore"
+      ],
+      "ruleAuthorities": [
+        "MAS",
+        "Singapore Statutes Online / MAS"
+      ],
+      "focus": "Stablecoin issuance licence, DPT services, AML/CFT, safeguarding"
+    },
+    {
+      "id": "OJK",
+      "name": "Otoritas Jasa Keuangan",
+      "country": "Indonesia",
+      "match": [
+        "OJK discovery",
+        "Otoritas Jasa Keuangan"
+      ],
+      "ruleAuthorities": [
+        "OJK",
+        "OJK / BPK register",
+        "State Secretariat"
+      ],
+      "focus": "Digital financial assets & crypto trading; stablecoin POJK in preparation"
+    },
+    {
+      "id": "BI",
+      "name": "Bank Indonesia",
+      "country": "Indonesia",
+      "match": [
+        "Bank Indonesia discovery",
+        "Bank Indonesia"
+      ],
+      "ruleAuthorities": [
+        "Bank Indonesia"
+      ],
+      "focus": "Payment system perimeter, rupiah as legal tender, QRIS, FX"
+    },
+    {
+      "id": "FATF",
+      "name": "Financial Action Task Force",
+      "country": "Global",
+      "match": [
+        "FATF discovery",
+        "FATF"
+      ],
+      "ruleAuthorities": [
+        "FATF"
+      ],
+      "focus": "Virtual-asset AML standards, travel rule, typologies"
+    }
+  ],
+  "ruleLinks": {
+    "sg-psa": [
+      "collect",
+      "trade",
+      "card",
+      "agentic"
+    ],
+    "sg-scs-2026": [
+      "collect",
+      "card"
+    ],
+    "sg-scs-2023": [
+      "collect"
+    ],
+    "sg-psn02": [
+      "collect",
+      "card",
+      "evidence",
+      "agentic"
+    ],
+    "sg-psg03": [
+      "multichain",
+      "collect"
+    ],
+    "sg-dtsp": [
+      "trade"
+    ],
+    "id-pbi10": [
+      "idramp"
+    ],
+    "id-pojk27": [
+      "idramp"
+    ],
+    "id-pojk23": [
+      "idramp"
+    ],
+    "id-seojk20": [
+      "idramp"
+    ],
+    "id-law4": [
+      "idramp"
+    ],
+    "id-pdp": [
+      "recon",
+      "support",
+      "evidence",
+      "agentic"
+    ],
+    "global-fatf": [
+      "trade",
+      "evidence"
+    ]
+  },
+  "regPipeline": [
+    {
+      "date": "2026-09-01",
+      "regulator": "MAS",
+      "title": "PSA amendments for stablecoin framework published for consultation",
+      "status": "done",
+      "certainty": "Confirmed",
+      "impact": [
+        "collect",
+        "card"
+      ],
+      "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework"
+    },
+    {
+      "date": "2026-10-16",
+      "regulator": "MAS",
+      "title": "Stablecoin PSA consultation closed",
+      "status": "done",
+      "certainty": "Confirmed",
+      "impact": [
+        "collect",
+        "card"
+      ],
+      "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation"
+    },
+    {
+      "date": "2026-11-06",
+      "regulator": "FATF",
+      "title": "Global strategy against scam compounds",
+      "status": "done",
+      "certainty": "Reported",
+      "impact": [
+        "evidence"
+      ],
+      "url": null
+    },
+    {
+      "date": "2027-01-15",
+      "regulator": "OJK",
+      "title": "Stablecoin regulation (POJK) — publicly targeted for ~January 2027",
+      "status": "expected",
+      "certainty": "Target (secondary reporting)",
+      "impact": [
+        "idramp"
+      ],
+      "url": "https://en.tempo.co/read/2121273/indonesia-targets-stablecoin-regulations-by-early-2027-ojk-says"
+    },
+    {
+      "date": "2027-03-31",
+      "regulator": "MAS",
+      "title": "Subsidiary legislation consultation for stablecoin regime — date not announced",
+      "status": "expected",
+      "certainty": "Unscheduled (placeholder)",
+      "impact": [
+        "collect",
+        "card"
+      ],
+      "url": "https://www.bakermckenzie.com/en/insight/publications/2026/09/singapore-mas-introduces-stablecoins-framework-under-payments-legislation"
+    }
+  ],
+  "aiPipeline": [
+    {
+      "id": "recon",
+      "name": "Reconciliation exception triage",
+      "volume": 5,
+      "minutes": 4,
+      "risk": 2,
+      "dataSensitivity": "Internal financial",
+      "stage": "Pilot",
+      "pattern": "Classify → draft match → human approves",
+      "short": "Reconciliation triage",
+      "side": "left"
+    },
+    {
+      "id": "support",
+      "name": "Merchant & agent ticket classification",
+      "volume": 5,
+      "minutes": 2,
+      "risk": 2,
+      "dataSensitivity": "Personal data",
+      "stage": "Pilot",
+      "pattern": "Classify → attach trace → human responds",
+      "short": "Ticket classification",
+      "side": "right"
+    },
+    {
+      "id": "evidence",
+      "name": "Compliance evidence-pack assembly",
+      "volume": 2,
+      "minutes": 5,
+      "risk": 3,
+      "dataSensitivity": "KYB / confidential",
+      "stage": "Discovery",
+      "pattern": "Retrieve → cite → human signs",
+      "short": "Evidence packs",
+      "side": "right"
+    },
+    {
+      "id": "status",
+      "name": "Weekly delivery status consolidation",
+      "volume": 3,
+      "minutes": 3,
+      "risk": 1,
+      "dataSensitivity": "Internal",
+      "stage": "Live (PMO)",
+      "pattern": "Summarise owner updates → PMO edits → publish",
+      "short": "Status consolidation",
+      "side": "right",
+      "code": "PM1"
+    },
+    {
+      "id": "reg",
+      "name": "Regulatory change triage",
+      "volume": 2,
+      "minutes": 3,
+      "risk": 2,
+      "dataSensitivity": "Public",
+      "stage": "Live (PMO)",
+      "pattern": "Detect change → summarise → counsel reviews",
+      "short": "Reg. change triage",
+      "side": "left",
+      "code": "PM2"
+    },
+    {
+      "id": "agentic",
+      "name": "Agent-initiated payouts",
+      "volume": 4,
+      "minutes": 3,
+      "risk": 5,
+      "dataSensitivity": "Funds movement",
+      "stage": "Discovery",
+      "pattern": "Read → propose → execute only within signed limits",
+      "short": "Agentic payouts",
+      "side": "right"
+    }
+  ],
+  "aiCase": {
+    "initiative": "recon",
+    "label": "Illustrative pilot numbers — the method, not a claim about Fazz data",
+    "baselineMinutes": 11.5,
+    "assistedMinutes": 7.4,
+    "casesPerWeek": 1200,
+    "evalSample": 420,
+    "wrongSuggestions": 9,
+    "autoPostings": 0,
+    "rollback": "Feature flag returns the queue to manual triage within 5 minutes; triggered if wrong-suggestion rate > 3% over any rolling 100 cases.",
+    "gate": [
+      "Ops validates process",
+      "Product sets quality bar",
+      "Engineering validates fallback",
+      "Privacy clears data fields",
+      "Finance Ops head records the decision"
+    ]
+  },
+  "plan90": [
+    {
+      "phase": "Days 1–30",
+      "title": "Listen, map, baseline",
+      "items": [
+        "Meet every BU lead, Product, Engineering, Legal & Compliance and Ops owner; agree what 'done' means per initiative",
+        "Build the single portfolio register: owner, stage, gate, dependency, risk",
+        "Baseline the top 3 manual workflows before proposing any AI",
+        "Map every live and planned initiative to its BI / OJK / MAS permission"
+      ]
+    },
+    {
+      "phase": "Days 31–60",
+      "title": "Install the operating rhythm",
+      "items": [
+        "Weekly portfolio review (30 min) and fortnightly steering with BU leaders",
+        "Stage gates with written entry criteria; no gate without an accountable owner",
+        "RAID log and dependency board live; escalation path agreed",
+        "First AI workflow in shadow mode with measured baseline"
+      ]
+    },
+    {
+      "phase": "Days 61–90",
+      "title": "Deliver and prove",
+      "items": [
+        "First stablecoin-rail milestone through a gate (cohort go-live or equivalent)",
+        "First AI scale decision taken on measured evidence",
+        "Regulatory change watch running with named reviewers",
+        "Quarterly portfolio review: stop, fix or scale each initiative"
+      ]
+    }
+  ],
+  "regImpacts": [
+    {
+      "id": "RC-01",
+      "regulator": "MAS",
+      "source": "sg-scs-2026",
+      "detected": "2026-11-30",
+      "change": "Proposed PSA amendments create a standalone stablecoin issuance licence and require reserves held on trust in segregated accounts with licensed custodians (per law-firm summaries of the consultation).",
+      "assessment": "Proposal, not commenced law. Relevant to issuer entity and reserve custody for XSGD/XUSD, and to any product marketed as a MAS-regulated stablecoin.",
+      "obligation": "Confirm issuing entity, licence path and whether current reserve custody already meets the proposed trust and custodian requirements.",
+      "initiatives": [
+        "collect",
+        "card"
+      ],
+      "control": "New entry criterion at R1 G2: counsel note separating proposed from commenced obligations for the cohort launch.",
+      "owner": "Head of Compliance (SG)",
+      "due": "2026-12-12",
+      "stage": 3,
+      "status": "Control being added",
+      "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation"
+    },
+    {
+      "id": "RC-02",
+      "regulator": "OJK",
+      "source": "id-pojk27",
+      "detected": "2026-11-23",
+      "change": "OJK publicly targets a stablecoin regulation (POJK) around January 2027, covering reserves, governance, consumer protection and redemption (secondary reporting).",
+      "assessment": "Text unpublished; scope unknown. Bank Indonesia keeps the rupiah as sole legal tender for domestic payments, constraining payment use cases.",
+      "obligation": "Pre-assess three entity and licence options so a decision can be taken within 30 days of publication.",
+      "initiatives": [
+        "idramp"
+      ],
+      "control": "R4 G1 option paper to ExCo; zero engineering spend until text is published.",
+      "owner": "Head of Legal & Compliance (ID)",
+      "due": "2027-01-29",
+      "stage": 2,
+      "status": "Waiting on regulator",
+      "url": "https://en.tempo.co/read/2121273/indonesia-targets-stablecoin-regulations-by-early-2027-ojk-says"
+    },
+    {
+      "id": "RC-03",
+      "regulator": "FATF",
+      "source": "global-fatf",
+      "detected": "2026-11-06",
+      "change": "FATF launched a global strategy to disrupt scam-compound networks and warned that traditional AML reporting may be too slow (media reports).",
+      "assessment": "Typology update, not a direct obligation. Local AML rules (MAS PSN02, Indonesian AML law) determine duties.",
+      "obligation": "Review transaction-monitoring rules for scam-compound typologies on stablecoin flows.",
+      "initiatives": [
+        "evidence",
+        "trade"
+      ],
+      "control": "Added to A2 evidence-pack checklist; MLRO rule review before R2 first live flow.",
+      "owner": "MLRO",
+      "due": "2026-12-19",
+      "stage": 3,
+      "status": "Assigned",
+      "url": null
+    },
+    {
+      "id": "RC-04",
+      "regulator": "MAS",
+      "source": "sg-psn02",
+      "detected": "2026-11-30",
+      "change": "Automated check flagged a fingerprint change on the MAS Notice PSN02 page.",
+      "assessment": "Reviewed: page layout and navigation changed; no amendment to the notice text identified.",
+      "obligation": "None.",
+      "initiatives": [],
+      "control": "No action. Logged as a false positive to tune the monitor.",
+      "owner": "Compliance analyst",
+      "due": "2026-12-01",
+      "stage": 5,
+      "status": "Closed: no action",
+      "url": "https://www.mas.gov.sg/regulation/notices/psn02-aml-cft-notice---digital-payment-token-service"
+    }
+  ],
+  "regStages": [
+    "Detected",
+    "Assessed",
+    "Obligation mapped",
+    "Control in place",
+    "Closed"
+  ],
+  "crossDeps": {
+    "external": [
+      {
+        "id": "x-bank",
+        "name": "Bank partner onboarding SLA",
+        "kind": "Partner"
+      },
+      {
+        "id": "x-ojk",
+        "name": "OJK stablecoin POJK",
+        "kind": "Regulator"
+      },
+      {
+        "id": "x-proc",
+        "name": "Card processor dispute docs",
+        "kind": "Partner"
+      },
+      {
+        "id": "x-steer",
+        "name": "Steering: agent-limit owner",
+        "kind": "Decision"
+      },
+      {
+        "id": "x-pdp",
+        "name": "Privacy / PDP review",
+        "kind": "Internal control"
+      }
+    ],
+    "enablers": [
+      "multichain",
+      "recon",
+      "evidence"
+    ],
+    "delivery": [
+      "collect",
+      "trade",
+      "idramp",
+      "card",
+      "agentic",
+      "support"
+    ],
+    "edges": [
+      {
+        "from": "x-bank",
+        "to": "collect",
+        "label": "Recipient onboarding SLA",
+        "status": "blocked"
+      },
+      {
+        "from": "x-ojk",
+        "to": "idramp",
+        "label": "Regulation text",
+        "status": "blocked"
+      },
+      {
+        "from": "x-proc",
+        "to": "card",
+        "label": "Dispute & refund flow",
+        "status": "at-risk"
+      },
+      {
+        "from": "x-steer",
+        "to": "agentic",
+        "label": "Accountable owner",
+        "status": "blocked"
+      },
+      {
+        "from": "x-pdp",
+        "to": "support",
+        "label": "Data-field approval",
+        "status": "at-risk"
+      },
+      {
+        "from": "multichain",
+        "to": "collect",
+        "label": "Network allow-list",
+        "status": "on-track"
+      },
+      {
+        "from": "multichain",
+        "to": "trade",
+        "label": "Corridor network support",
+        "status": "on-track"
+      },
+      {
+        "from": "recon",
+        "to": "collect",
+        "label": "Exception triage before >10 clients",
+        "status": "on-track"
+      },
+      {
+        "from": "evidence",
+        "to": "collect",
+        "label": "KYB evidence for bank partner",
+        "status": "on-track"
+      },
+      {
+        "from": "evidence",
+        "to": "trade",
+        "label": "Bank due-diligence packs",
+        "status": "on-track"
+      }
+    ]
+  },
+  "pmoOffer": [
+    {
+      "audience": "CEO",
+      "promise": "No surprises. Decisions arrive early, framed and with a recommendation.",
+      "gets": [
+        "One-page monthly brief: 3 numbers, decisions needed, top risk",
+        "Exception alert within 24 hours when a red trigger fires",
+        "Quarterly portfolio review: stop, fix or scale each initiative",
+        "Every AI and stablecoin bet tied to a measurable gate, not a slide"
+      ],
+      "ask": "15 minutes a month, plus decisions when escalated",
+      "cadence": "Monthly + exceptions"
+    },
+    {
+      "audience": "BU leaders & ExCo",
+      "promise": "One view of what is moving, what is stuck and what they need to unblock.",
+      "gets": [
+        "Fortnightly steering: 30 minutes, decisions first",
+        "Weekly status from every initiative with health trend and slip",
+        "Cross-BU dependency map, so blockers surface before deadlines",
+        "Regulatory changes translated into impact on their initiatives"
+      ],
+      "ask": "30 minutes every two weeks; an accountable owner per initiative",
+      "cadence": "Fortnightly"
+    },
+    {
+      "audience": "Delivery teams",
+      "promise": "Less status admin, clearer priorities, faster unblocking.",
+      "gets": [
+        "Written gate criteria agreed before work starts",
+        "A 5-minute weekly update format (health, done, next, ask)",
+        "Escalation within 48 hours when a dependency blocks them",
+        "AI used to draft status and evidence packs, never to replace judgment"
+      ],
+      "ask": "One update a week per initiative owner",
+      "cadence": "Weekly"
+    }
+  ],
+  "rhythm": [
+    {
+      "when": "Monday",
+      "what": "Owners post weekly update (5 min)",
+      "who": "Initiative owners"
+    },
+    {
+      "when": "Tuesday",
+      "what": "PMO consolidates; flags missed updates, slips and blocked dependencies",
+      "who": "PMO"
+    },
+    {
+      "when": "Wednesday",
+      "what": "Portfolio review: unblock, escalate (30 min)",
+      "who": "PMO + owners"
+    },
+    {
+      "when": "Every 2nd Thursday",
+      "what": "Steering: decisions first (30 min)",
+      "who": "BU leaders, ExCo"
+    },
+    {
+      "when": "Month end",
+      "what": "CEO one-page brief",
+      "who": "CEO"
+    },
+    {
+      "when": "Quarter end",
+      "what": "Portfolio review: stop, fix or scale",
+      "who": "CEO, ExCo"
+    }
+  ],
+  "pmoKpis": [
+    "Gate predictability: share of gates passed within 7 days of baseline",
+    "Decision lead time: escalation raised → decision taken",
+    "Update compliance: weekly updates posted on time",
+    "Slip attribution: internal vs external causes",
+    "Regulatory impact lead time: change detected → control in place"
+  ]
+}

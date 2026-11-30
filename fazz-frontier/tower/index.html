@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2a2e">
+<meta name="description" content="Frontier Control Tower — an illustrative PMO cockpit for digital-asset and AI initiatives, with live signal and regulator monitoring. Independent candidate work sample.">
+<title>Frontier Control Tower</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23127971'/%3E%3Cpath d='M16 6v20M9 12h14M11 26h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tower.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side"><div class="side-inner">
+    <a class="brand" href="#/">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M16 6v20M9 12h14M11 26h10"/></svg></span>
+      <span><b>Frontier</b><small>Control Tower</small></span>
+    </a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="side-foot" id="side-foot"></div>
+  </div></aside>
+  <div class="main-wrap">
+    <div class="scenario" id="scenario"></div>
+    <header class="top">
+      <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="top-r" id="top-r"></div>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading">Loading the portfolio…</div></main>
+  </div>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="tower.js"></script>
+</body>
+</html>
