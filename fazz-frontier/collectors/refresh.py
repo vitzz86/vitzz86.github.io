@@ -18,6 +18,19 @@ if review_age>=21600:
   if not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
   runpy.run_path(str(ROOT/'collectors/reviews.py'))['main']()
  except Exception as err:print('Public review refresh unavailable; prior dated sample retained:',type(err).__name__)
+# Frontier Control Tower collectors. Each is isolated: one failure never blocks the others.
+def age_seconds(name,key):
+ try:return (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(load(name,{}).get(key,'').replace('Z','+00:00'))).total_seconds()
+ except Exception:return 999999
+def run_collector(name,needs_play=False):
+ try:
+  if needs_play and not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
+  runpy.run_path(str(ROOT/'collectors'/(name+'.py')))['main']()
+ except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
+run_collector('status')                                   # every run (15 min)
+if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs')          # hourly
+if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
+if age_seconds('research','updatedAt')>=86400:run_collector('research_check')         # daily link check
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
 if not baseline:

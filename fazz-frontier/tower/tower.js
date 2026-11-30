@@ -2,6 +2,9 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
+import { registerIntel } from './intel.js';
+import { registerTeam } from './team.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 864e5;
@@ -33,22 +36,37 @@ const I = {
   ai: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 14.5l1.5-5 1.5 5M10 13h2M14.5 9.5v5"/>',
   report: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   deps: '<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6c6 0 5 6 9 6M7.5 18c6 0 5-6 9-6"/>',
+  briefing: '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  library: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 4.5l3.8 1 -3.6 15 -3.8-1z"/>',
+  apps: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/>',
+  status: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  research: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><circle cx="11.5" cy="14" r="2.5"/><path d="M13.5 16l2 2"/>',
+  connect: '<path d="M9 7V3M15 7V3"/><rect x="6" y="7" width="12" height="6" rx="2"/><path d="M12 13v3a4 4 0 0 1-4 4"/>',
+  admin: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M17 8h4M19 6v4"/>',
   plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 };
 const NAV = [
-  { grp: 'Run the portfolio' },
-  { id: 'overview', label: 'Overview', href: '#/' },
-  { id: 'portfolio', label: 'Portfolio', href: '#/portfolio' },
+  { grp: 'Intelligence · live data' },
+  { id: 'briefing', label: 'Executive briefing', href: '#/' },
+  { id: 'signals', label: 'Signals', href: '#/signals', badge: 'newSignals' },
+  { id: 'library', label: 'Regulation library', href: '#/library' },
+  { id: 'regulators', label: 'Regulator watch', href: '#/regulators', badge: 'regChanges' },
+  { id: 'apps', label: 'Apps & competitors', href: '#/apps' },
+  { id: 'status', label: 'Service status', href: '#/status' },
+  { id: 'research', label: 'Research library', href: '#/research' },
+  { grp: 'Workspace', ws: true },
+  { id: 'overview', label: 'Portfolio overview', href: '#/overview' },
+  { id: 'portfolio', label: 'Initiatives', href: '#/portfolio' },
   { id: 'deps', label: 'Dependencies', href: '#/deps' },
   { id: 'raid', label: 'RAID & gates', href: '#/raid' },
   { id: 'ai', label: 'AI pipeline', href: '#/ai' },
-  { grp: 'Monitor' },
-  { id: 'signals', label: 'Signals', href: '#/signals', badge: 'newSignals' },
-  { id: 'regulators', label: 'Regulators', href: '#/regulators', badge: 'regChanges' },
-  { grp: 'Report' },
   { id: 'report', label: 'Reports by audience', href: '#/report' },
   { id: 'plan', label: 'PMO offer & 90 days', href: '#/plan' },
+  { grp: 'Platform' },
+  { id: 'connect', label: 'Connect AI (MCP)', href: '#/connect' },
+  { id: 'admin', label: 'Members & audit', href: '#/admin' },
 ];
+const INTEL_VIEWS = new Set(['briefing', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
 
 // ---------- data ----------
 const S = { P: null, news: { items: [], feeds: [] }, monitor: null, regs: { items: [] }, market: null, signals: [], loadErr: [] };
@@ -66,13 +84,19 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
     getJSON('../data/regulations.json', true),
     getJSON('../data/market.json', true),
+    getJSON('../data/regulations-index.json', true),
+    getJSON('../data/apps.json', true),
+    getJSON('../data/status.json', true),
+    getJSON('../data/research.json', true),
   ]);
+  S.regIndex = regIndex; S.apps = apps; S.status = status; S.research = research;
+  S.exampleProgram = JSON.parse(JSON.stringify(P));
   S.P = P;
   S.news = news || { items: [], feeds: [] };
   S.monitor = monitor;
@@ -117,7 +141,7 @@ function buildSignals() {
   return out.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.score - a.score);
 }
 const scoreCls = (s) => (s >= 6 ? 'hi' : s >= 4 ? 'md' : '');
-const triage = () => store.get('triage', {});
+const triage = () => (S.team?.mode === 'team' && C.teamApi ? C.teamApi.triageMap() : store.get('triage', {}));
 function setTriage(id, v) { const t = triage(); if (t[id] === v) delete t[id]; else t[id] = v; store.set('triage', t); }
 
 function regStatus(id) {
@@ -167,7 +191,7 @@ const trend = (i) => {
 };
 const trackPill = (t) => `<span class="pill ${t === 'ai' ? 'blue' : 'accent'}">${esc(S.P.tracks[t]?.short || t)}</span>`;
 const initChip = (id) => { const i = S.init[id]; return i ? `<a class="pill out" href="#/initiative/${esc(id)}" title="${esc(i.name)}">${esc(i.code)} · ${esc(i.name.length > 26 ? i.name.slice(0, 25) + '…' : i.name)}</a>` : ''; };
-const regChip = (r) => `<a class="pill blue" href="#/regulators" title="Regulator">${esc(r)}</a>`;
+const regChip = (r) => `<a class="pill blue" href="#/library?reg=${esc(r === 'BI' ? 'BI' : r)}" title="Regulations by this regulator">${esc(r)}</a>`;
 const statusPill = (s) => {
   const m = { pass: 'green', 'in-test': 'amber', 'not-started': '', blocked: 'red', 'at-risk': 'amber', 'on-track': 'green', changed: 'amber', unchanged: 'green', unavailable: 'red', baseline: '', Open: 'amber', Escalated: 'red', Monitoring: 'blue', Validating: 'blue', 'On track': 'green' };
   return `<span class="pill ${m[s] ?? ''}">${esc(String(s).replace('-', ' '))}</span>`;
@@ -188,10 +212,12 @@ function sigRow(s, opts = {}) {
 }
 
 function lastCollection() {
+  // Use whichever is newer: the news file itself or the monitor run that produced it.
   const run = S.monitor?.news?.runs?.[0];
-  const feeds = run?.detail?.feeds || S.news.feeds || [];
+  const newsNewer = !run || (S.news.retrievedAt || '') > (run.checked_at || '');
+  const feeds = (newsNewer ? S.news.feeds : run?.detail?.feeds) || S.news.feeds || [];
   const ok = feeds.filter((f) => f.status === 'retrieved').length;
-  return { at: run?.checked_at || S.news.retrievedAt, ok, total: feeds.length, feeds };
+  return { at: newsNewer ? S.news.retrievedAt : run.checked_at, ok, total: feeds.length, feeds };
 }
 
 // ---------- views ----------
@@ -234,7 +260,7 @@ V.overview = () => {
       </section>
     </div>
     <div class="stack">
-      ${card('What changed this week', `<ul class="plain small">${changes.map((i) => `<li><span>${ragDot(i.rag)} <a href="#/initiative/${i.id}">${esc(i.code)} ${esc(i.name)}</a> <span class="muted">${trend(i)}</span></span></li>`).join('')}${(S.P.regImpacts || []).filter((r) => r.detected >= reportWeeks(1)[0] && r.stage < 5).map((r) => `<li><span><span class="pill blue">${esc(r.regulator)}</span> <a href="#/regulators">${esc(r.id)} regulatory change</a> → ${r.initiatives.map((x) => esc(S.init[x].code)).join(', ')}</span></li>`).join('')}</ul>`)}
+      ${card('What changed this week', `<ul class="plain small">${changes.map((i) => `<li><span>${ragDot(i.rag)} <a href="#/initiative/${i.id}">${esc(i.code)} ${esc(i.name)}</a> <span class="muted">${trend(i)}</span></span></li>`).join('')}${(S.P.regImpacts || []).filter((r) => r.detected >= reportWeeks(1)[0] && r.stage < 5).map((r) => `<li><span><span class="pill blue">${esc(r.regulator)}</span> <a href="#/regulators">${esc(r.id)} regulatory change</a> → ${r.initiatives.map((x) => esc((S.init[x]?.code || x))).join(', ')}</span></li>`).join('')}</ul>`)}
       <section class="card flush"><div class="card-h" style="padding:16px 18px 4px"><h2>Signals that touch the portfolio</h2><a class="small" href="#/signals">All signals →</a></div>
         ${top.length ? top.map((s) => sigRow(s, { compact: true })).join('') : '<div class="empty">No linked signals in the last 14 days.</div>'}
         <div class="tiny muted" style="padding:10px 16px">Last collection ${esc(ago(lc.at))} · ${lc.ok}/${lc.total} feeds retrieved</div>
@@ -248,7 +274,8 @@ V.portfolio = (q) => {
   const P = S.P;
   const tr = q.get('track') || 'all';
   const list = P.initiatives.filter((i) => tr === 'all' || i.track === tr);
-  return `<div class="page-head"><div><p class="eyebrow">Portfolio</p><h1>Initiatives by stage</h1><p class="lede">Every card has an owner, a dated next gate with written entry criteria, and its current blocker. Proposed items come from the strategy deck and wait for the investment committee.</p></div>
+  const teamBar = S.team?.mode === 'team' ? `<div class="decision" style="border-left-color:var(--accent);margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>${S.workspaceSource === 'team' ? 'Shared workspace' : 'Your shared workspace is empty'}</h3><p class="ask">${S.workspaceSource === 'team' ? 'Initiatives, updates, RAID and decisions below are your team\'s records.' : 'You are seeing the example portfolio. Import it as a starting point or create your first initiative.'}</p></div><div class="row">${S.workspaceSource !== 'team' && C.teamApi?.can('editor') ? '<button class="btn" data-team="seed">Import example as starting point</button>' : ''}${C.teamApi?.can('editor') ? '<button class="btn primary" data-team="form" data-kind="initiative">New initiative</button>' : ''}</div></div></div>` : '';
+  return teamBar + `<div class="page-head"><div><p class="eyebrow">Portfolio</p><h1>Initiatives by stage</h1><p class="lede">Every card has an owner, a dated next gate with written entry criteria, and its current blocker. Proposed items come from the strategy deck and wait for the investment committee.</p></div>
   <div class="seg" role="group" aria-label="Track">${[['all', 'All'], ['rails', 'Stablecoin rails'], ['ai', 'Practical AI']].map(([k, l]) => `<button data-q="track=${k}" aria-pressed="${tr === k}">${l}</button>`).join('')}</div></div>
   <div class="board">${P.stages.map((st) => { const items = list.filter((i) => i.stage === st); return `<div class="col"><div class="col-h"><span>${esc(st)}</span><span>${items.length}</span></div>${items.map((i) => `<a class="icard ${esc(i.rag)}" href="#/initiative/${i.id}">
     <div class="row" style="justify-content:space-between"><span class="code">${esc(i.code)}</span>${i.fromDeck ? '<span class="pill out">strategy deck</span>' : ragDot(i.rag)}</div>
@@ -283,7 +310,7 @@ V.initiative = (q, id) => {
   const rules = (i.regs || []).map((rid) => S.regs.items.find((r) => r.id === rid)).filter(Boolean);
   return `<div class="page-head"><div><p class="eyebrow"><span class="code">${esc(i.code)}</span> · ${esc(P.tracks[i.track].name)} · ${esc(i.stage)}${i.flagship ? ' · <span class="pill accent">flagship worked example</span>' : ''}</p>
     <h1>${esc(i.name)}</h1><p class="lede">${esc(i.objective)}</p></div>
-    <div class="row no-print"><button class="btn primary" data-act="update" data-id="${esc(id)}">Generate exec update</button></div></div>
+    <div class="row no-print">${S.team?.mode === 'team' ? `<button class="btn" data-team="form" data-kind="update" data-ref="initiative:${esc(id)}">Post weekly update</button><button class="btn" data-team="form" data-kind="raid" data-ref="initiative:${esc(id)}">Add RAID item</button><button class="btn" data-team="form" data-kind="decision" data-ref="initiative:${esc(id)}">Request decision</button>` : ''}<button class="btn primary" data-act="update" data-id="${esc(id)}">Generate exec update</button></div></div>
   <div class="kpis k4">
     <div class="kpi"><div class="l">Status</div><div style="margin-top:6px">${ragDot(i.rag)} ${trend(i)}</div><div style="margin-top:6px">${healthStrip(i)}</div></div>
     <div class="kpi"><div class="l">Next gate</div><div style="margin-top:4px;font-weight:600">${esc(i.nextGate?.name || '—')}</div><div class="tiny muted">${esc(fmtD(i.nextGate?.date))} · ${daysUntil(i.nextGate.date)} days</div><div style="margin-top:4px">${slipPill(i)}${i.nextGate.baseline && slipDays(i) > 0 ? `<span class="tiny muted"> baseline ${esc(fmtShort(i.nextGate.baseline))}</span>` : ''}</div></div>
@@ -408,7 +435,8 @@ V.regulators = (q) => {
 };
 
 V.deps = () => {
-  const D = S.P.crossDeps;
+  const D0 = S.P.crossDeps;
+  const D = { ...D0, enablers: D0.enablers.filter((id) => S.init[id]), delivery: D0.delivery.filter((id) => S.init[id]), edges: D0.edges.filter((e) => (S.init[e.from] || D0.external.some((x) => x.id === e.from)) && S.init[e.to]) };
   const W = 1010, bw = 370, bh = 54, gap = 14, hgap = 34, xL = 10, xR = W - bw;
   const pos = {};
   const node = (id, ext) => (ext ? { id: ext.id, label: ext.name, sub: ext.kind, ext: true } : { id, label: S.init[id].code + ' · ' + S.init[id].name, sub: S.init[id].stage + (D.enablers.includes(id) ? ' · enabler' : ''), rag: S.init[id].rag });
@@ -509,7 +537,7 @@ function execText(aud = 'steering') {
   const L = [];
   if (aud === 'ceo') {
     L.push(`CEO BRIEF — FRONTIER PORTFOLIO (${fmtD(P.meta.asOf)})`, `${P.meta.scenario}. Illustrative portfolio; not Fazz internal data.`, '');
-    L.push(`In one line: ${active.length} initiatives; ${active.filter((i) => i.rag === 'red').length} red, ${active.filter((i) => i.rag === 'amber').length} amber. ${M.total} days of gate slip, ${M.extPct}% from partners and regulators. AI pilot A1 is on track to a scale decision on ${fmtShort(S.init.recon.nextGate.date)}.`, '');
+    L.push(`In one line: ${active.length} initiatives; ${active.filter((i) => i.rag === 'red').length} red, ${active.filter((i) => i.rag === 'amber').length} amber. ${M.total} days of gate slip, ${M.extPct}% from partners and regulators. AI pilot A1 is on track to a scale decision on ${fmtShort(S.init.recon?.nextGate?.date)}.`, '');
     L.push('DECISION NEEDED FROM YOU'); P.decisionsNeeded.filter((d) => /CEO/.test(d.level || '')).forEach((d) => L.push(`- ${d.title} (by ${fmtShort(d.due)}). Recommendation: ${d.ask}`)); L.push('');
     L.push('FOR AWARENESS (handled at steering)'); P.decisionsNeeded.filter((d) => !/CEO/.test(d.level || '')).forEach((d) => L.push(`- ${d.title} — ${d.level}`)); L.push('');
     L.push(`TOP RISK: ${risks[0].title} (${risks[0].owner}). Mitigation: ${risks[0].mitigation}`);
@@ -519,7 +547,7 @@ function execText(aud = 'steering') {
     L.push(`DELIVERY TEAM — THIS WEEK (${fmtD(P.meta.asOf)})`, '');
     L.push('UPDATES OWED'); active.filter(updateOverdue).forEach((i) => L.push(`- ${i.code} ${i.name} — ${i.owner} (last update ${fmtShort(latestUpdate(i).week)})`)); if (!active.some(updateOverdue)) L.push('- None'); L.push('');
     L.push('GATES IN THE NEXT 21 DAYS'); active.filter((i) => daysUntil(i.nextGate.date) <= 21).forEach((i) => { L.push(`- ${i.code} ${i.nextGate.name} on ${fmtShort(i.nextGate.date)}`); i.nextGate.criteria.forEach((c) => L.push('    ☐ ' + c)); }); L.push('');
-    L.push('BLOCKED DEPENDENCIES'); P.crossDeps.edges.filter((e) => e.status === 'blocked').forEach((e) => L.push(`- ${S.init[e.to].code}: ${e.label}`));
+    L.push('BLOCKED DEPENDENCIES'); P.crossDeps.edges.filter((e) => e.status === 'blocked').forEach((e) => L.push(`- ${(S.init[e.to]?.code || e.to)}: ${e.label}`));
     return L.join('\n');
   }
   L.push(`FRONTIER PORTFOLIO — STEERING UPDATE (${fmtD(P.meta.asOf)})`, `${P.meta.scenario}. Illustrative portfolio; not Fazz internal data.`, '');
@@ -528,7 +556,7 @@ function execText(aud = 'steering') {
   L.push('STATUS'); active.forEach((i) => L.push(`[${i.rag.toUpperCase()}${i.ragLastWeek && i.ragLastWeek !== i.rag ? ' from ' + i.ragLastWeek : ''}] ${i.code} ${i.name} — ${i.nextGate.name} ${fmtShort(i.nextGate.date)}${slipDays(i) > 0 ? ` (+${slipDays(i)}d, ${i.nextGate.slipCause})` : ''}. ${latestUpdate(i)?.summary || ''}`)); L.push('');
   L.push('TOP RISKS'); risks.slice(0, 4).forEach((r) => L.push(`- ${r.id} ${r.title} (${r.likelihood}×${r.impact}) — ${r.owner}; trigger: ${r.trigger}`)); L.push('');
   L.push('REGULATORY CHANGES IN PROGRESS'); P.regImpacts.filter((r) => r.stage < 5).forEach((r) => L.push(`- ${r.id} ${r.regulator}: ${r.obligation} — ${r.owner}, due ${fmtShort(r.due)}`)); L.push('');
-  L.push('EXTERNAL SIGNALS THIS WEEK'); sigs.forEach((s) => L.push(`- ${fmtShort(s.date)} ${s.title} [${[...s.regs, ...s.links.map((x) => S.init[x].code)].join(', ')}]`)); if (!sigs.length) L.push('- None linked to the portfolio.');
+  L.push('EXTERNAL SIGNALS THIS WEEK'); sigs.forEach((s) => L.push(`- ${fmtShort(s.date)} ${s.title} [${[...s.regs, ...s.links.map((x) => (S.init[x]?.code || x))].join(', ')}]`)); if (!sigs.length) L.push('- None linked to the portfolio.');
   return L.join('\n');
 }
 function initText(id) {
@@ -550,7 +578,7 @@ V.report = (q) => {
     body = `${head('Frontier portfolio · CEO brief', 'Month to ' + esc(fmtD(P.meta.asOf)), 'From the PMO · 2-minute read')}
     <div class="kpis k4" style="margin-top:16px"><div class="kpi"><div class="v">${active.length}</div><div class="l">active initiatives</div></div><div class="kpi ${active.some((i) => i.rag === 'red') ? 'alert' : ''}"><div class="v">${active.filter((i) => i.rag === 'red').length}</div><div class="l">red (external dependency)</div></div><div class="kpi warn"><div class="v">+${M.total}d</div><div class="l">gate slip, ${M.extPct}% external</div></div><div class="kpi"><div class="v">${ceoDec.length}</div><div class="l">decision for you</div></div></div>
     <h2>The one decision we need from you</h2>${ceoDec.map((d) => `<div class="decision" style="border-left-color:var(--red)"><h3>${esc(d.title)} — by ${esc(fmtShort(d.due))}</h3><p class="ask"><b>Recommendation:</b> ${esc(d.ask)}</p><div class="meta">Why it matters: ${esc(d.impact)}</div></div>`).join('')}
-    <h2>Where we are</h2><ul><li class="small"><b>Stablecoin rails:</b> ${byTrack('rails')}. The collections cohort (R1) has moved to amber because a bank partner SLA is late; the PMO has a fallback cohort ready.</li><li class="small"><b>Practical AI:</b> ${byTrack('ai')}. Reconciliation triage (A1) shows a 36% handling-time reduction in its shadow pilot, with zero automatic postings. Scale decision ${esc(fmtShort(S.init.recon.nextGate.date))}.</li><li class="small"><b>Regulation:</b> MAS stablecoin amendments and the expected OJK regulation are mapped to specific gates, so neither can surprise a launch.</li></ul>
+    <h2>Where we are</h2><ul><li class="small"><b>Stablecoin rails:</b> ${byTrack('rails')}. The collections cohort (R1) has moved to amber because a bank partner SLA is late; the PMO has a fallback cohort ready.</li><li class="small"><b>Practical AI:</b> ${byTrack('ai')}. Reconciliation triage (A1) shows a 36% handling-time reduction in its shadow pilot, with zero automatic postings. Scale decision ${esc(fmtShort(S.init.recon?.nextGate?.date))}.</li><li class="small"><b>Regulation:</b> MAS stablecoin amendments and the expected OJK regulation are mapped to specific gates, so neither can surprise a launch.</li></ul>
     <h2>Top risk</h2><p class="small"><b>${esc(risks[0].title)}</b> — owner ${esc(risks[0].owner)}. ${esc(risks[0].mitigation)}.</p>
     <h2>Handled at steering (for awareness)</h2><ul>${other.map((d) => `<li class="small">${esc(d.title)} <span class="muted">— ${esc(d.level)}, due ${esc(fmtShort(d.due))}</span></li>`).join('')}</ul>`;
   } else if (aud === 'team') {
@@ -558,7 +586,7 @@ V.report = (q) => {
     body = `${head('Frontier portfolio · delivery team', 'This week: ' + esc(fmtD(P.meta.asOf)), 'For initiative owners and leads')}
     <h2>1 · Updates owed (due Monday, 5 minutes)</h2>${owed.length ? `<ul>${owed.map((i) => `<li class="small"><b>${esc(i.code)} ${esc(i.name)}</b> — ${esc(i.owner)}. Last update ${esc(fmtShort(latestUpdate(i).week))}.</li>`).join('')}</ul>` : '<p class="small">All updates are in.</p>'}<p class="tiny muted">Format: health · what changed · next step · ask. The PMO turns these into the steering report and CEO brief, so nobody writes status twice.</p>
     <h2>2 · Gates in the next 21 days</h2>${soon.map((i) => `<div style="margin:10px 0"><b class="small">${esc(i.code)} · ${esc(i.nextGate.name)} — ${esc(fmtShort(i.nextGate.date))}</b> ${slipPill(i)}<ul class="checklist" style="margin-top:4px">${i.nextGate.criteria.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`).join('') || '<p class="small">No gates in the next three weeks.</p>'}
-    <h2>3 · Blocked — PMO is escalating</h2><ul>${P.crossDeps.edges.filter((e) => e.status === 'blocked').map((e) => `<li class="small"><b>${esc(S.init[e.to].code)}</b> waiting on ${esc(P.crossDeps.external.find((x) => x.id === e.from)?.name || e.from)} — ${esc(e.label)}</li>`).join('')}</ul>
+    <h2>3 · Blocked — PMO is escalating</h2><ul>${P.crossDeps.edges.filter((e) => e.status === 'blocked').map((e) => `<li class="small"><b>${esc((S.init[e.to]?.code || e.to))}</b> waiting on ${esc(P.crossDeps.external.find((x) => x.id === e.from)?.name || e.from)} — ${esc(e.label)}</li>`).join('')}</ul>
     <h2>4 · Regulatory actions assigned</h2><ul>${P.regImpacts.filter((r) => r.stage < 5).map((r) => `<li class="small"><b>${esc(r.id)}</b> ${esc(r.obligation)} <span class="muted">— ${esc(r.owner)}, due ${esc(fmtShort(r.due))}</span></li>`).join('')}</ul>`;
   } else {
     const sigs = S.signals.filter((s) => !s.noise && s.age <= 7 && (s.links.length || s.regs.length)).sort((a, b) => b.score - a.score).slice(0, 5);
@@ -568,7 +596,7 @@ V.report = (q) => {
     <h2>2 · Portfolio status</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Initiative</th><th>Status</th><th>Trend</th><th>Next gate</th><th>This week</th></tr></thead><tbody>${active.map((i) => `<tr><td class="small"><span class="code">${esc(i.code)}</span> ${esc(i.name)}</td><td>${ragDot(i.rag)}<div>${trend(i)}</div></td><td>${healthStrip(i)}</td><td class="small" style="white-space:nowrap">${esc(fmtShort(i.nextGate.date))}<div>${slipPill(i)}</div></td><td class="small">${updateOverdue(i) ? '<span class="pill red">update overdue</span> ' : ''}${esc(latestUpdate(i)?.summary || '—')}</td></tr>`).join('')}</tbody></table></div>
     <h2>3 · Top risks</h2><ul>${risks.slice(0, 4).map((r) => `<li class="small"><b>${esc(r.title)}</b> (${r.likelihood}×${r.impact}) — ${esc(r.owner)}. <span class="muted">${esc(r.mitigation)}</span></li>`).join('')}</ul>
     <h2>4 · Regulatory changes → impact</h2>${regImpactLog(true)}
-    <h2>5 · External signals this week</h2><ul>${sigs.map((s) => `<li class="small">${esc(fmtShort(s.date))} · <a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">→ ${[...s.regs, ...s.links.map((x) => S.init[x].code)].map(esc).join(', ')}</span></li>`).join('') || '<li class="small muted">No signals linked to the portfolio this week.</li>'}</ul>`;
+    <h2>5 · External signals this week</h2><ul>${sigs.map((s) => `<li class="small">${esc(fmtShort(s.date))} · <a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">→ ${[...s.regs, ...s.links.map((x) => (S.init[x]?.code || x))].map(esc).join(', ')}</span></li>`).join('') || '<li class="small muted">No signals linked to the portfolio this week.</li>'}</ul>`;
   }
   return `<div class="row no-print" style="justify-content:space-between;margin-bottom:14px;align-items:flex-end"><div><p class="eyebrow">Executive visibility</p><h1>Reports by audience</h1><p class="lede">One set of weekly updates from owners, three outputs. The CEO gets decisions and one risk; steering gets the full picture; teams get what is owed and what is blocked.</p></div><div class="row">${seg}<button class="btn" data-act="copyreport" data-aud="${aud}">Copy as email</button><button class="btn primary" data-act="print">Print / PDF</button></div></div>
   <article class="report">${body}</article>`;
@@ -596,13 +624,13 @@ function route() {
   const h = location.hash.replace(/^#/, '') || '/';
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean);
-  const view = parts[0] || 'overview';
+  const view = parts[0] || 'briefing';
   return { view: V[view] ? view : 'overview', arg: parts[1], q: new URLSearchParams(qs || '') };
 }
 function setQuery(patch) {
   const r = route();
   for (const [k, v] of Object.entries(patch)) { if (v === '' || v == null) r.q.delete(k); else r.q.set(k, v); }
-  const base = '#/' + (r.view === 'overview' ? '' : r.view) + (r.arg ? '/' + r.arg : '');
+  const base = '#/' + (r.view === 'briefing' ? '' : r.view) + (r.arg ? '/' + r.arg : '');
   const s = r.q.toString();
   history.replaceState(null, '', base + (s ? '?' + s : ''));
   render(true);
@@ -611,14 +639,23 @@ function setQuery(patch) {
 function renderChrome(r) {
   const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length };
   const active = r.view === 'initiative' ? 'portfolio' : r.view;
-  $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id]}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
+  const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · example data';
+  $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id]}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
   const m = S.P.meta;
-  $('#scenario').innerHTML = `<b>${esc(m.scenario)}</b><span class="long">${esc(m.disclaimer)}</span><span class="short">Illustrative scenario · public data + candidate assumptions · not Fazz data</span>`;
+  const intel = INTEL_VIEWS.has(r.view) || r.view === 'connect' || r.view === 'admin';
+  const team = S.team?.mode === 'team';
+  const sc = $('#scenario');
+  sc.className = 'scenario ' + (intel ? 'live-bar' : team && S.workspaceSource === 'team' ? 'team-bar' : '');
+  sc.innerHTML = intel
+    ? `<b>Live public data</b><span class="long">Collected automatically from official regulators, company newsrooms, news feeds, app stores and status pages. Every item links to its source and shows when it was retrieved.${team ? ' Signed in as ' + esc(S.team.me.email) + '.' : ''}</span><span class="short">Live public data · every item sourced</span>`
+    : team && S.workspaceSource === 'team'
+      ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
+      : `<b>Example workspace</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Example data · illustrative, not Fazz data</span>`;
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { overview: 'Overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulators', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
-  $('#crumbs').innerHTML = r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
+  const names = { briefing: 'Executive briefing', library: 'Regulation library', apps: 'Apps & competitors', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulators', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  $('#crumbs').innerHTML = r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Apps & competitors</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
-  $('#top-r').innerHTML = `<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
+  $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
 
 function render(keepScroll) {
@@ -643,7 +680,7 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   if (t.matches('tr[data-href]')) { if (!e.target.closest('a')) location.hash = t.dataset.href; return; }
   if (t.dataset.q) { const [k, v] = t.dataset.q.split('='); setQuery({ [k]: decodeURIComponent(v) === 'all' ? '' : decodeURIComponent(v) }); return; }
-  if (t.dataset.tri) { setTriage(t.dataset.tri, t.dataset.v); if (t.dataset.v === 'raid') toast('Marked for the RAID log — add owner and trigger at the weekly review'); render(true); return; }
+  if (t.dataset.tri) { if (S.team?.mode === 'team') { C.teamApi.setTriageShared(t.dataset.tri, t.dataset.v).then(() => render(true)); return; } setTriage(t.dataset.tri, t.dataset.v); if (t.dataset.v === 'raid') toast('Marked for the RAID log — add owner and trigger at the weekly review'); render(true); return; }
   if (t.dataset.rev) { const rev = store.get('regReviewed', {}); rev[t.dataset.rev] = new Date().toISOString(); store.set('regReviewed', rev); toast('Change marked as reviewed'); render(true); return; }
   const a = t.dataset.act;
   if (a === 'print') window.print();
@@ -672,10 +709,17 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', () => render(false));
 
+// Shared context for the intelligence and team modules.
+const C = { V, S, esc, fmtD, fmtShort, ago, card, store, toast, setQuery, sigRow, openModal, copy, render, statusPill, initChip, lastCollection, isoDay, teamApi: null };
+const intelApi = registerIntel(C);
+
 (async () => {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
   try {
     await load();
+    C.teamApi = registerTeam(C);
+    await C.teamApi.detect();
+    if (S.team.mode === 'team') { C.teamApi.applyWorkspace(); }
     render(false);
     // Re-pull live evidence every 5 minutes while the tab is open.
     setInterval(async () => {

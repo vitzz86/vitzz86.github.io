@@ -1,0 +1,3545 @@
+{
+ "collectedAt": "2026-11-30T17:27:23.230029+00:00",
+ "method": "Public Statuspage APIs published by each provider (summary + incidents). Incident counts and durations are as published; providers differ in how granularly they report, so compare trends, not absolute counts.",
+ "services": [
+  {
+   "id": "xendit",
+   "name": "Xendit",
+   "role": "Payments competitor (ID/SEA)",
+   "url": "https://status.xendit.co",
+   "indicator": "major",
+   "description": "Partial System Outage",
+   "componentCount": 210,
+   "degraded": [
+    {
+     "name": "Disbursement - Coins.ph",
+     "status": "under_maintenance"
+    },
+    {
+     "name": "Payouts",
+     "status": "degraded_performance"
+    },
+    {
+     "name": "Direct Debit - RCBC",
+     "status": "major_outage"
+    },
+    {
+     "name": "PayLater - Indodana",
+     "status": "under_maintenance"
+    },
+    {
+     "name": "Direct Debit - RCBC Online Banking",
+     "status": "major_outage"
+    },
+    {
+     "name": "Virtual Account - BRI",
+     "status": "degraded_performance"
+    },
+    {
+     "name": "Over-The-Counter Payments - ECPay Loans",
+     "status": "degraded_performance"
+    },
+    {
+     "name": "Over-The-Counter Payments - Palawan",
+     "status": "degraded_performance"
+    },
+    {
+     "name": "Virtual Account - BANK_TRANSFER",
+     "status": "degraded_performance"
+    }
+   ],
+   "degradedCount": 9,
+   "active": [
+    {
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "impact": "minor",
+     "status": "identified",
+     "createdAt": "2026-11-30T12:43:05.757+07:00",
+     "url": "https://stspg.io/7p813scsvd5m"
+    },
+    {
+     "name": "BRI Virtual Account Delayed Payment Notifications",
+     "impact": "minor",
+     "status": "identified",
+     "createdAt": "2026-11-25T15:33:21.840+07:00",
+     "url": "https://stspg.io/g3n1bdy7qkmz"
+    },
+    {
+     "name": "Over-The-Counter PALAWAN Philippines Disruption",
+     "impact": "minor",
+     "status": "identified",
+     "createdAt": "2026-11-07T11:42:37.726+07:00",
+     "url": "https://stspg.io/k1f7ml21hhjs"
+    },
+    {
+     "name": "RCBC Direct Debit unavailable in the Philippines",
+     "impact": "critical",
+     "status": "investigating",
+     "createdAt": "2026-10-28T10:04:56.893+07:00",
+     "url": "https://stspg.io/52dd48t4w9yt"
+    },
+    {
+     "name": "American Express Payment Disruption in Indonesia",
+     "impact": "minor",
+     "status": "investigating",
+     "createdAt": "2026-10-26T18:37:43.134+07:00",
+     "url": "https://stspg.io/0x1wqdct4jsc"
+    },
+    {
+     "name": "Disbursements to Coins.ph disabled",
+     "impact": "minor",
+     "status": "monitoring",
+     "createdAt": "2026-10-06T12:32:31.733+07:00",
+     "url": "https://stspg.io/pq17bvcf3h6t"
+    },
+    {
+     "name": "VIRTUAL_ACCOUNT BANK_TRANSFER Philippines Disruption",
+     "impact": "minor",
+     "status": "identified",
+     "createdAt": "2026-10-06T15:55:24.941+07:00",
+     "url": "https://stspg.io/jtym4hctzdmz"
+    }
+   ],
+   "incidents": [
+    {
+     "id": "fg608lpdl5gy",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T23:00:23.135+07:00",
+     "resolvedAt": "2026-11-30T23:30:19.016+07:00",
+     "durationHours": 0.5,
+     "components": [
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/pnzbd4xvh9pt"
+    },
+    {
+     "id": "qryz06tqdh30",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T20:00:18.123+07:00",
+     "resolvedAt": "2026-11-30T22:00:19.956+07:00",
+     "durationHours": 2.0,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/l9gbv8tflvwc"
+    },
+    {
+     "id": "ml3vl84qxsnr",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T17:00:15.539+07:00",
+     "resolvedAt": "2026-11-30T19:50:14.347+07:00",
+     "durationHours": 2.83,
+     "components": [
+      "Disbursement - BNI",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/8dgkbgy0sfw5"
+    },
+    {
+     "id": "qcqq6xzw96jc",
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-11-30T12:43:05.757+07:00",
+     "resolvedAt": null,
+     "durationHours": 11.74,
+     "components": [
+      "Over-The-Counter Payments - ECPay Loans"
+     ],
+     "url": "https://stspg.io/7p813scsvd5m"
+    },
+    {
+     "id": "0r6t31qxlh3m",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T11:56:28.434+07:00",
+     "resolvedAt": "2026-11-30T12:09:27.800+07:00",
+     "durationHours": 0.22,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/z59jzn0knw0k"
+    },
+    {
+     "id": "l3vygl5tdkzy",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T11:08:28.548+07:00",
+     "resolvedAt": "2026-11-30T11:25:28.823+07:00",
+     "durationHours": 0.28,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/fwrcl4tvzzl8"
+    },
+    {
+     "id": "17dz6yhbg2kg",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T09:48:27.685+07:00",
+     "resolvedAt": "2026-11-30T09:55:29.019+07:00",
+     "durationHours": 0.12,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/9nnrv9v7l346"
+    },
+    {
+     "id": "nj896j5ln79h",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T08:40:26.853+07:00",
+     "resolvedAt": "2026-11-30T09:20:13.648+07:00",
+     "durationHours": 0.66,
+     "components": [
+      "Disbursement - BNI",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/znlw364vv2wg"
+    },
+    {
+     "id": "0j0tyh8n2566",
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T16:43:06.611+07:00",
+     "resolvedAt": "2026-11-30T08:36:05.176+07:00",
+     "durationHours": 15.88,
+     "components": [
+      "Over-The-Counter Payments - ECPay Loans"
+     ],
+     "url": "https://stspg.io/gp1qz79zltjs"
+    },
+    {
+     "id": "wjdy11pyqg2z",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T05:31:09.327+07:00",
+     "resolvedAt": "2026-11-30T05:32:09.615+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/z5fjbxf4yhjw"
+    },
+    {
+     "id": "3nf933xw2sfc",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T05:29:09.953+07:00",
+     "resolvedAt": "2026-11-30T05:30:09.704+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/s19y2zmbbymk"
+    },
+    {
+     "id": "ppmztcxf9qmq",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T04:56:10.376+07:00",
+     "resolvedAt": "2026-11-30T04:59:10.260+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/35m0f2cjjc0s"
+    },
+    {
+     "id": "4xsv300p8m2c",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T04:28:09.197+07:00",
+     "resolvedAt": "2026-11-30T04:29:10.111+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/j7m2v7mwpnrr"
+    },
+    {
+     "id": "my7w2xpmcpn2",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:41:09.626+07:00",
+     "resolvedAt": "2026-11-30T03:44:10.320+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/pjp258wrwcgp"
+    },
+    {
+     "id": "4b8r7ylt4klg",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:30:19.649+07:00",
+     "resolvedAt": "2026-11-30T03:40:15.907+07:00",
+     "durationHours": 0.17,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/wzryx9pxq262"
+    },
+    {
+     "id": "9zcyy81mqsjz",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:33:09.800+07:00",
+     "resolvedAt": "2026-11-30T03:34:09.968+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/llmlc7zx6gf8"
+    },
+    {
+     "id": "v8xklky96k7y",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:31:10.145+07:00",
+     "resolvedAt": "2026-11-30T03:32:09.593+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/cfmcd3r70jwn"
+    },
+    {
+     "id": "dgd1rjvt216j",
+     "name": "EWALLET TRUEMONEY Thailand Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:09:51.700+07:00",
+     "resolvedAt": "2026-11-30T03:11:51.560+07:00",
+     "durationHours": 0.03,
+     "components": [
+      "E-Wallets - TrueMoney"
+     ],
+     "url": "https://stspg.io/df17qljbwmy5"
+    },
+    {
+     "id": "hxqhrscnv9gy",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T03:02:10.712+07:00",
+     "resolvedAt": "2026-11-30T03:04:10.515+07:00",
+     "durationHours": 0.03,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/r25x1jl724ls"
+    },
+    {
+     "id": "m96p3f3vvvn1",
+     "name": "EWALLET TRUEMONEY Thailand Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T02:38:54.768+07:00",
+     "resolvedAt": "2026-11-30T02:48:51.073+07:00",
+     "durationHours": 0.17,
+     "components": [
+      "E-Wallets - TrueMoney"
+     ],
+     "url": "https://stspg.io/sm98fr6c1rs9"
+    },
+    {
+     "id": "6bc2136dcskj",
+     "name": "VIRTUAL_ACCOUNT MANDIRI Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T21:44:45.450+07:00",
+     "resolvedAt": "2026-11-29T21:48:45.044+07:00",
+     "durationHours": 0.07,
+     "components": [
+      "Virtual Account - Mandiri"
+     ],
+     "url": "https://stspg.io/whdzc7fmnf5t"
+    },
+    {
+     "id": "n8y6kn530v89",
+     "name": "VIRTUAL_ACCOUNT MANDIRI Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T19:18:44.785+07:00",
+     "resolvedAt": "2026-11-29T19:19:44.727+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "Virtual Account - Mandiri"
+     ],
+     "url": "https://stspg.io/jn3rxwl8l4tb"
+    },
+    {
+     "id": "1q6x2b0xb1d8",
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T09:02:05.070+07:00",
+     "resolvedAt": "2026-11-29T15:08:06.354+07:00",
+     "durationHours": 6.1,
+     "components": [
+      "Over-The-Counter Payments - ECPay Loans"
+     ],
+     "url": "https://stspg.io/2jns5j963f3q"
+    },
+    {
+     "id": "r2qpqqx9twpv",
+     "name": "QR_CODE XENDIT Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T06:27:58.099+07:00",
+     "resolvedAt": "2026-11-29T06:28:58.245+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - Xendit"
+     ],
+     "url": "https://stspg.io/86zl55x6rkld"
+    },
+    {
+     "id": "g50cs475vr7d",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T04:46:09.951+07:00",
+     "resolvedAt": "2026-11-29T04:47:10.088+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/z51rg3rsd8qv"
+    },
+    {
+     "id": "kl8tphjww0br",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T04:44:10.312+07:00",
+     "resolvedAt": "2026-11-29T04:45:10.341+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/13bbdct6nr9r"
+    },
+    {
+     "id": "sh663grzzjjt",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T04:09:10.904+07:00",
+     "resolvedAt": "2026-11-29T04:26:10.375+07:00",
+     "durationHours": 0.28,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/ljl9lnx7r4sc"
+    },
+    {
+     "id": "rwf46bqysgb4",
+     "name": "EWALLET TRUEMONEY Thailand Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T04:10:52.175+07:00",
+     "resolvedAt": "2026-11-29T04:11:51.538+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "E-Wallets - TrueMoney"
+     ],
+     "url": "https://stspg.io/vgp35lghqv6t"
+    },
+    {
+     "id": "p9c50620vkrn",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T04:07:09.406+07:00",
+     "resolvedAt": "2026-11-29T04:08:11.319+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/j6zmwgtqrvnx"
+    },
+    {
+     "id": "jh8phpgy7qd5",
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T09:02:05.274+07:00",
+     "resolvedAt": "2026-11-28T23:07:06.164+07:00",
+     "durationHours": 14.08,
+     "components": [
+      "Over-The-Counter Payments - ECPay Loans"
+     ],
+     "url": "https://stspg.io/ft2t71svz677"
+    },
+    {
+     "id": "pck9s0msvs47",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T21:41:28.131+07:00",
+     "resolvedAt": "2026-11-28T21:54:28.381+07:00",
+     "durationHours": 0.22,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/411038hf5cy5"
+    },
+    {
+     "id": "101k6q9c7fbf",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T19:42:30.105+07:00",
+     "resolvedAt": "2026-11-28T19:59:28.132+07:00",
+     "durationHours": 0.28,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/t8k2djqf34k5"
+    },
+    {
+     "id": "37pmk517dsjy",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T10:30:28.259+07:00",
+     "resolvedAt": "2026-11-28T11:40:17.102+07:00",
+     "durationHours": 1.16,
+     "components": [
+      "Disbursement - GCASH",
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/crrl2t4ckylf"
+    },
+    {
+     "id": "8b0z0g400t79",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T07:53:30.970+07:00",
+     "resolvedAt": "2026-11-28T08:02:29.882+07:00",
+     "durationHours": 0.15,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "url": "https://stspg.io/kkdv252k07yc"
+    },
+    {
+     "id": "tfdtcy4f76dt",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T04:48:09.920+07:00",
+     "resolvedAt": "2026-11-28T04:49:10.378+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/tjmbvkq35g1z"
+    },
+    {
+     "id": "xxd5mdnbpdqh",
+     "name": "EWALLET TRUEMONEY Thailand Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T04:41:53.164+07:00",
+     "resolvedAt": "2026-11-28T04:44:52.765+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "E-Wallets - TrueMoney"
+     ],
+     "url": "https://stspg.io/4y9x89sb4vsj"
+    },
+    {
+     "id": "nw0pmg1jfm39",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T03:53:11.442+07:00",
+     "resolvedAt": "2026-11-28T03:56:11.539+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/bfnln81xz2l9"
+    },
+    {
+     "id": "yyqwflfqhrbq",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T03:40:12.233+07:00",
+     "resolvedAt": "2026-11-28T03:50:10.066+07:00",
+     "durationHours": 0.17,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - BNI",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/bh4stj1mr393"
+    },
+    {
+     "id": "dm1n28lbs9f6",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T03:41:09.645+07:00",
+     "resolvedAt": "2026-11-28T03:43:10.583+07:00",
+     "durationHours": 0.03,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/k56tlg96bwc4"
+    },
+    {
+     "id": "nxfgvckpfr28",
+     "name": "EWALLET TRUEMONEY Thailand Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T03:37:51.617+07:00",
+     "resolvedAt": "2026-11-28T03:40:51.113+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "E-Wallets - TrueMoney"
+     ],
+     "url": "https://stspg.io/64ctk38rnskc"
+    },
+    {
+     "id": "mb749ncfwgjk",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T02:44:10.680+07:00",
+     "resolvedAt": "2026-11-28T02:46:09.618+07:00",
+     "durationHours": 0.03,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "url": "https://stspg.io/xv2q54qjq4xs"
+    },
+    {
+     "id": "tylhn6j3vsn7",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T01:52:28.868+07:00",
+     "resolvedAt": "2026-11-28T02:03:28.032+07:00",
+     "durationHours": 0.18,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/rbj4s54kf96g"
+    },
+    {
+     "id": "yk7pnsfc9j7s",
+     "name": "VIRTUAL_ACCOUNT VIETCAPITAL Vietnam Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-28T01:26:55.071+07:00",
+     "resolvedAt": "2026-11-28T01:58:55.554+07:00",
+     "durationHours": 0.53,
+     "components": [
+      "Virtual Account - Vietcapital"
+     ],
+     "url": "https://stspg.io/csr9n1jjnj0z"
+    },
+    {
+     "id": "c7774srwqnyj",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T23:30:33.264+07:00",
+     "resolvedAt": "2026-11-27T23:40:27.108+07:00",
+     "durationHours": 0.16,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - GCASH",
+      "Disbursement - Paymaya",
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/7jg1v9hc4g5r"
+    },
+    {
+     "id": "1j1j8r8f1b28",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T23:00:32.327+07:00",
+     "resolvedAt": "2026-11-27T23:10:15.031+07:00",
+     "durationHours": 0.16,
+     "components": [
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/15tv05dv4kw6"
+    },
+    {
+     "id": "nh8c66q07jcx",
+     "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T14:29:05.961+07:00",
+     "resolvedAt": "2026-11-27T22:06:06.286+07:00",
+     "durationHours": 7.62,
+     "components": [
+      "Over-The-Counter Payments - ECPay Loans"
+     ],
+     "url": "https://stspg.io/t33870lt04k6"
+    },
+    {
+     "id": "47njj9m7fw0l",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T21:30:28.013+07:00",
+     "resolvedAt": "2026-11-27T21:51:28.966+07:00",
+     "durationHours": 0.35,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "url": "https://stspg.io/fhlq88xqzjg2"
+    },
+    {
+     "id": "bfbh90x5jgj8",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T21:00:32.717+07:00",
+     "resolvedAt": "2026-11-27T21:10:28.152+07:00",
+     "durationHours": 0.17,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/bvsrtr3vv626"
+    },
+    {
+     "id": "xwywhyyrc1g8",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T17:40:37.548+07:00",
+     "resolvedAt": "2026-11-27T18:10:20.754+07:00",
+     "durationHours": 0.5,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/fvzmvj1vhdzs"
+    },
+    {
+     "id": "psgbj6q06wmy",
+     "name": "Payouts Disruption in Philippines",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T17:20:15.531+07:00",
+     "resolvedAt": "2026-11-27T17:30:47.033+07:00",
+     "durationHours": 0.18,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - Other Philippines banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "url": "https://stspg.io/tfx476008rvs"
+    }
+   ],
+   "stats": {
+    "incidents30d": 50,
+    "incidents90d": 50,
+    "majorOrCritical90d": 0,
+    "capped": true,
+    "incidentHours90d": 67.5
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "airwallex",
+   "name": "Airwallex",
+   "role": "Cross-border competitor",
+   "url": "https://status.airwallex.com",
+   "indicator": "none",
+   "description": "All Systems Operational",
+   "componentCount": 22,
+   "degraded": [],
+   "degradedCount": 0,
+   "active": [],
+   "incidents": [
+    {
+     "id": "4b6djxkm754z",
+     "name": "Elevated PIX payment errors",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-29T05:44:20.216Z",
+     "resolvedAt": "2026-11-29T14:41:32.142Z",
+     "durationHours": 8.95,
+     "components": [
+      "Payments"
+     ],
+     "url": "https://stspg.io/gs1kpt9kzcll"
+    },
+    {
+     "id": "73k2l5xtdd3t",
+     "name": "Elevated Apple Pay errors",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-17T18:06:53.994Z",
+     "resolvedAt": "2026-11-17T18:50:04.806Z",
+     "durationHours": 0.72,
+     "components": [
+      "Payments"
+     ],
+     "url": "https://stspg.io/75qjjccgl4xx"
+    },
+    {
+     "id": "cqwswwqbv9x7",
+     "name": "Degraded performance in Sandbox simulation features",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-26T02:27:50.000Z",
+     "resolvedAt": "2026-10-29T19:16:50.916Z",
+     "durationHours": 88.82,
+     "components": [
+      "Sandbox"
+     ],
+     "url": "https://stspg.io/vq8f5vdth8dj"
+    },
+    {
+     "id": "lpgqjdtp7s5g",
+     "name": "Partial outage on FX conversion-quote service",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-27T08:22:37.000Z",
+     "resolvedAt": "2026-10-27T08:35:02.000Z",
+     "durationHours": 0.21,
+     "components": [
+      "Transactional FX",
+      "Payouts"
+     ],
+     "url": "https://stspg.io/ttjh692fp124"
+    },
+    {
+     "id": "0k1b28z736dk",
+     "name": "Third-party outage causing PIX payment failures",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-16T03:07:11.687Z",
+     "resolvedAt": "2026-10-16T11:51:05.609Z",
+     "durationHours": 8.73,
+     "components": [
+      "Payments",
+      "Payouts"
+     ],
+     "url": "https://stspg.io/48fj2sfrzpy0"
+    },
+    {
+     "id": "b0llgy3rs3zw",
+     "name": "Third-party outage causing Alipay, Wechat Pay, PayMe and PIX payment failures",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-09T00:32:38.641Z",
+     "resolvedAt": "2026-10-09T02:05:04.000Z",
+     "durationHours": 1.54,
+     "components": [
+      "Payments"
+     ],
+     "url": "https://stspg.io/xf0czd3kg39f"
+    },
+    {
+     "id": "5rynbclx3ckb",
+     "name": "Third-party outage causing delays in processing some USD deposits",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-03T11:14:48.071Z",
+     "resolvedAt": "2026-10-06T02:22:18.606Z",
+     "durationHours": 63.13,
+     "components": [
+      "Global Accounts"
+     ],
+     "url": "https://stspg.io/kqrl5796v1df"
+    },
+    {
+     "id": "4kbnm3g65j0m",
+     "name": "Google Pay outage",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-16T16:14:38.950Z",
+     "resolvedAt": "2026-09-16T16:44:37.000Z",
+     "durationHours": 0.5,
+     "components": [
+      "Payments"
+     ],
+     "url": "https://stspg.io/x0n8lc9n4j5k"
+    },
+    {
+     "id": "7ng16vwpfbjg",
+     "name": "Increased latency in Web App",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-14T09:47:55.000Z",
+     "resolvedAt": "2026-09-14T09:47:55.000Z",
+     "durationHours": 0.0,
+     "components": [
+      "Web App",
+      "Singapore"
+     ],
+     "url": "https://stspg.io/ml67mnk01pkm"
+    }
+   ],
+   "stats": {
+    "incidents30d": 2,
+    "incidents90d": 9,
+    "majorOrCritical90d": 2,
+    "capped": false,
+    "incidentHours90d": 172.6
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "stripe",
+   "name": "Stripe",
+   "role": "Global payments benchmark",
+   "url": "https://www.stripestatus.com",
+   "indicator": "none",
+   "description": "All Systems Operational",
+   "componentCount": 6,
+   "degraded": [],
+   "degradedCount": 0,
+   "active": [],
+   "incidents": [
+    {
+     "id": "v59bpmjvwstb",
+     "name": "Elevated MobilePay errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-27T11:09:14.556Z",
+     "resolvedAt": "2026-11-27T11:50:52.690Z",
+     "durationHours": 0.69,
+     "components": [
+      "Global payments",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/n5d9mz131902"
+    },
+    {
+     "id": "pg7ynt93z5sq",
+     "name": "Elevated Apple Pay API errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-17T17:14:38.747Z",
+     "resolvedAt": "2026-11-17T20:05:20.160Z",
+     "durationHours": 2.84,
+     "components": [
+      "Stripe API",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/twy5139vhmjq"
+    },
+    {
+     "id": "45253p0bm8dk",
+     "name": "Elevated PayNow errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-14T17:46:37.151Z",
+     "resolvedAt": "2026-11-14T22:24:10.090Z",
+     "durationHours": 4.63,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/fgz0c6z26b43"
+    },
+    {
+     "id": "xls9d911cdv3",
+     "name": "Elevated API Processing Errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-14T02:50:24.200Z",
+     "resolvedAt": "2026-11-14T07:35:31.811Z",
+     "durationHours": 4.75,
+     "components": [
+      "Stripe API"
+     ],
+     "url": "https://stspg.io/t1vjtvqqncxf"
+    },
+    {
+     "id": "kl8wz1n0z7m7",
+     "name": "Elevated Instant Payouts failures",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-01T12:31:24.187Z",
+     "resolvedAt": "2026-11-01T14:36:29.257Z",
+     "durationHours": 2.08,
+     "components": [
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/3gk09h1d44ts"
+    },
+    {
+     "id": "k0m9vtfvkcjz",
+     "name": "Elevated Issuing errors from 17:13 - 20:41 UTC",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-28T17:39:01.872Z",
+     "resolvedAt": "2026-10-28T22:15:06.958Z",
+     "durationHours": 4.6,
+     "components": [
+      "Stripe API",
+      "Banking-as-a-service"
+     ],
+     "url": "https://stspg.io/kj9ch2nd498j"
+    },
+    {
+     "id": "vjz0mvsck768",
+     "name": "Elevated Blik errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-24T18:02:34.855Z",
+     "resolvedAt": "2026-10-24T19:02:36.286Z",
+     "durationHours": 1.0,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/w2qqtf6tbrsy"
+    },
+    {
+     "id": "34c66nvjvk2g",
+     "name": "Elevated Bancontact errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-22T22:20:36.594Z",
+     "resolvedAt": "2026-10-23T01:56:21.208Z",
+     "durationHours": 3.6,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/k2jfv0fg9ff6"
+    },
+    {
+     "id": "9jlv78n17jhj",
+     "name": "Elevated Bancontact errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-22T14:18:57.580Z",
+     "resolvedAt": "2026-10-22T16:44:21.306Z",
+     "durationHours": 2.42,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/ncmhd5df6f3k"
+    },
+    {
+     "id": "kjn6f9xs515n",
+     "name": "Elevated Revolut Pay errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-20T07:09:36.821Z",
+     "resolvedAt": "2026-10-20T16:42:09.115Z",
+     "durationHours": 9.54,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/80s4dn3gj9ql"
+    },
+    {
+     "id": "wklqnr97wbqs",
+     "name": "Spike in cancellations and expired errors with PayByBank payments",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-20T10:46:57.626Z",
+     "resolvedAt": "2026-10-20T13:04:45.564Z",
+     "durationHours": 2.3,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/gmpxzbw40g3d"
+    },
+    {
+     "id": "rwg302l45yc3",
+     "name": "Elevated declines on Mastercard",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-15T18:35:08.547Z",
+     "resolvedAt": "2026-10-15T20:53:25.517Z",
+     "durationHours": 2.3,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/csnmnfc5cgjv"
+    },
+    {
+     "id": "lmd6ls9nt7l0",
+     "name": "Elevated declines on Visa",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-15T17:07:18.874Z",
+     "resolvedAt": "2026-10-15T18:01:17.165Z",
+     "durationHours": 0.9,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/f68wb7j65qf6"
+    },
+    {
+     "id": "scbk6p6p2btt",
+     "name": "Elevated Amazon Pay errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-15T02:06:22.199Z",
+     "resolvedAt": "2026-10-15T02:18:40.960Z",
+     "durationHours": 0.21,
+     "components": [
+      "Global payments",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/wv3mtgwc5r38"
+    },
+    {
+     "id": "0zs9ncsr6t0l",
+     "name": "Elevated Swish errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-06T00:30:50.397Z",
+     "resolvedAt": "2026-10-06T07:04:06.560Z",
+     "durationHours": 6.55,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/m7j171ppknbs"
+    },
+    {
+     "id": "f45340rc0qm0",
+     "name": "Elevated API errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-01T02:38:24.795Z",
+     "resolvedAt": "2026-10-01T03:02:57.079Z",
+     "durationHours": 0.41,
+     "components": [
+      "Stripe API"
+     ],
+     "url": "https://stspg.io/0cknvjm6mzq6"
+    },
+    {
+     "id": "drn27663z90v",
+     "name": "Visa authorization errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-30T02:00:58.253Z",
+     "resolvedAt": "2026-09-30T03:40:04.311Z",
+     "durationHours": 1.65,
+     "components": [],
+     "url": "https://stspg.io/t5mhk2s9lbb1"
+    },
+    {
+     "id": "7lr9lwxqj3c0",
+     "name": "Elevated API Errors",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-27T01:03:01.000Z",
+     "resolvedAt": "2026-09-27T01:21:40.000Z",
+     "durationHours": 0.31,
+     "components": [
+      "Stripe API",
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/4ntbqnhzg7bb"
+    },
+    {
+     "id": "3g746nm5qf15",
+     "name": "Elevated Klarna errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-25T06:23:45.831Z",
+     "resolvedAt": "2026-09-25T07:42:50.829Z",
+     "durationHours": 1.32,
+     "components": [
+      "Global payments",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/4kvs6zwpn12h"
+    },
+    {
+     "id": "45t05tqxy5w7",
+     "name": "Elevated API errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-23T15:53:25.899Z",
+     "resolvedAt": "2026-09-23T16:26:42.423Z",
+     "durationHours": 0.55,
+     "components": [
+      "Stripe API",
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/zxkgb0lnrxc8"
+    },
+    {
+     "id": "tk5f1plzpwnm",
+     "name": "API call success rate drop",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-22T20:32:28.612Z",
+     "resolvedAt": "2026-09-22T22:47:11.775Z",
+     "durationHours": 2.25,
+     "components": [
+      "Stripe API",
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/vfb8m896t1fk"
+    },
+    {
+     "id": "qhc2pwg3n7t2",
+     "name": "Stripe Support Systems issue",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-20T07:31:37.076Z",
+     "resolvedAt": "2026-09-20T08:10:18.355Z",
+     "durationHours": 0.64,
+     "components": [
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/h6zj34k6gg57"
+    },
+    {
+     "id": "7h016hnd562f",
+     "name": "Elevated declines on Visa",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-16T23:33:59.866Z",
+     "resolvedAt": "2026-09-17T01:17:29.468Z",
+     "durationHours": 1.72,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/rshfm81kk6pl"
+    },
+    {
+     "id": "zmpdfkzbkjcl",
+     "name": "Elevated errors on Google Pay payments",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-16T10:05:49.000Z",
+     "resolvedAt": "2026-09-16T17:52:35.333Z",
+     "durationHours": 7.78,
+     "components": [
+      "Stripe core components",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/j7b7wsrfq7hm"
+    },
+    {
+     "id": "43xfzqymv1dt",
+     "name": "Stripe Support Systems issue",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-16T10:05:31.151Z",
+     "resolvedAt": "2026-09-16T17:09:38.437Z",
+     "durationHours": 7.07,
+     "components": [
+      "Stripe core components"
+     ],
+     "url": "https://stspg.io/1pqrkshz4vdd"
+    },
+    {
+     "id": "hvy6s6zmp1mn",
+     "name": "Elevated Interac errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-13T04:45:27.892Z",
+     "resolvedAt": "2026-09-13T15:49:36.459Z",
+     "durationHours": 11.07,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/j5s6qs75yrjz"
+    },
+    {
+     "id": "51n7sdp7zl92",
+     "name": "Elevated Interac errors",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-10T20:53:41.182Z",
+     "resolvedAt": "2026-09-10T21:28:26.580Z",
+     "durationHours": 0.58,
+     "components": [
+      "Global payments",
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/7wcb364xld9l"
+    }
+   ],
+   "stats": {
+    "incidents30d": 5,
+    "incidents90d": 27,
+    "majorOrCritical90d": 1,
+    "capped": false,
+    "incidentHours90d": 83.8
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "role": "Cross-border benchmark",
+   "url": "https://status.wise.com",
+   "indicator": "minor",
+   "description": "Partially Degraded Service",
+   "componentCount": 7,
+   "degraded": [
+    {
+     "name": "💸 Payments",
+     "status": "degraded_performance"
+    }
+   ],
+   "degradedCount": 1,
+   "active": [
+    {
+     "name": "Delayed transfers to COP",
+     "impact": "major",
+     "status": "identified",
+     "createdAt": "2026-11-19T18:07:27.014+00:00",
+     "url": "https://stspg.io/2k7qjwf7gp7t"
+    }
+   ],
+   "incidents": [
+    {
+     "id": "h0gkscxtk9sj",
+     "name": "Delays to some EUR payments",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-23T12:16:22.628+00:00",
+     "resolvedAt": "2026-11-23T12:36:10.463+00:00",
+     "durationHours": 0.33,
+     "components": [
+      "💸 Payments",
+      "🔗 API"
+     ],
+     "url": "https://stspg.io/rcnc7y4lpkt3"
+    },
+    {
+     "id": "66557h3p9g8z",
+     "name": "Delayed transfers to COP",
+     "status": "identified",
+     "impact": "major",
+     "createdAt": "2026-11-19T18:07:27.014+00:00",
+     "resolvedAt": null,
+     "durationHours": 263.33,
+     "components": [
+      "💸 Payments"
+     ],
+     "url": "https://stspg.io/2k7qjwf7gp7t"
+    },
+    {
+     "id": "h26lwjqjzjwq",
+     "name": "Service disruption",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-05T15:56:39.521+00:00",
+     "resolvedAt": "2026-11-05T18:25:15.562+00:00",
+     "durationHours": 2.48,
+     "components": [
+      "💸 Payments",
+      "💳 Debit Card",
+      "🔗 API"
+     ],
+     "url": "https://stspg.io/jt0hv0yq6xx1"
+    },
+    {
+     "id": "07135zrjqpj0",
+     "name": "Issue impacting transaction processing",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-28T14:59:11.051+01:00",
+     "resolvedAt": "2026-09-28T16:58:36.453+01:00",
+     "durationHours": 1.99,
+     "components": [
+      "💸 Payments"
+     ],
+     "url": "https://stspg.io/tybpyld605v5"
+    },
+    {
+     "id": "yt822bm200nl",
+     "name": "Widespread unavailability",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-16T18:04:59.281+01:00",
+     "resolvedAt": "2026-09-16T18:58:48.561+01:00",
+     "durationHours": 0.9,
+     "components": [
+      "📱 Mobile App",
+      "📰 Website",
+      "💱 Account",
+      "💸 Payments",
+      "💳 Debit Card",
+      "🔗 API"
+     ],
+     "url": "https://stspg.io/hx7q6365s3t9"
+    }
+   ],
+   "stats": {
+    "incidents30d": 3,
+    "incidents90d": 5,
+    "majorOrCritical90d": 2,
+    "capped": false,
+    "incidentHours90d": 269.0
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "circle",
+   "name": "Circle",
+   "role": "Stablecoin issuer (USDC)",
+   "url": "https://status.circle.com",
+   "indicator": "major",
+   "description": "Partial System Outage",
+   "componentCount": 346,
+   "degraded": [
+    {
+     "name": "Circle CCTP - Sandbox",
+     "status": "major_outage"
+    },
+    {
+     "name": "Circle Mint - Sandbox",
+     "status": "major_outage"
+    },
+    {
+     "name": "CRONOS - Cross-Chain Minting and Burning",
+     "status": "partial_outage"
+    },
+    {
+     "name": "Public Faucet – NOBLE Testnet",
+     "status": "major_outage"
+    },
+    {
+     "name": "3rd Party Infrastructure & Systems",
+     "status": "partial_outage"
+    }
+   ],
+   "degradedCount": 5,
+   "active": [
+    {
+     "name": "USDC on XRP Testnet — Mints, transfers, and faucet unavailable",
+     "impact": "major",
+     "status": "identified",
+     "createdAt": "2026-11-26T21:56:59.861Z",
+     "url": "https://stspg.io/gss01lxxqxpf"
+    },
+    {
+     "name": "Circle is discontinuing support for USDC and CCTP V1 on Noble in a phased transition",
+     "impact": "major",
+     "status": "monitoring",
+     "createdAt": "2026-09-10T16:02:55.423Z",
+     "url": "https://stspg.io/xrjgxv9slr2c"
+    },
+    {
+     "name": "Noble Testnet network outage",
+     "impact": "major",
+     "status": "investigating",
+     "createdAt": "2026-09-17T13:07:04.270Z",
+     "url": "https://stspg.io/jmp07zptgxqc"
+    },
+    {
+     "name": "Circle is discontinuing support for USDC on TRON in a phased transition",
+     "impact": "none",
+     "status": "monitoring",
+     "createdAt": "2024-02-20T12:00:19.000Z",
+     "url": "https://stspg.io/svsr3hxrcjwr"
+    }
+   ],
+   "incidents": [
+    {
+     "id": "39vlgzxgpw38",
+     "name": "USDC on XRP Testnet — Mints, transfers, and faucet unavailable",
+     "status": "identified",
+     "impact": "major",
+     "createdAt": "2026-11-26T21:56:59.861Z",
+     "resolvedAt": null,
+     "durationHours": 91.51,
+     "components": [
+      "Circle Mint - Sandbox"
+     ],
+     "url": "https://stspg.io/gss01lxxqxpf"
+    },
+    {
+     "id": "zs6ctgh1msmq",
+     "name": "Delayed USDC transactions on Pharos testnet",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-18T22:46:34.651Z",
+     "resolvedAt": "2026-11-19T20:14:08.779Z",
+     "durationHours": 21.46,
+     "components": [
+      "Circle CCTP - Sandbox",
+      "Circle Mint - Sandbox"
+     ],
+     "url": "https://stspg.io/y3q40hk76h3n"
+    },
+    {
+     "id": "1b9xt9mcqbjh",
+     "name": "USDC on Aptos — Deposits and withdrawals temporarily paused",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-17T23:33:52.000Z",
+     "resolvedAt": "2026-11-18T22:24:01.204Z",
+     "durationHours": 22.84,
+     "components": [
+      "USDC - APTOS - Minting",
+      "USDC - APTOS - Redeeming"
+     ],
+     "url": "https://stspg.io/2sbwmqql0bmy"
+    },
+    {
+     "id": "0gllb9l6q7bb",
+     "name": "USDC on Injective — Delayed cross-chain attestations",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-11T23:55:45.002Z",
+     "resolvedAt": "2026-11-12T02:28:33.603Z",
+     "durationHours": 2.55,
+     "components": [
+      "Attestation Service",
+      "INJ - Cross-Chain Minting and Burning"
+     ],
+     "url": "https://stspg.io/f559jn9wkdkr"
+    },
+    {
+     "id": "pqkg3v9wthj0",
+     "name": "USDC on X Layer — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-10T22:54:11.979Z",
+     "resolvedAt": "2026-11-11T00:15:31.986Z",
+     "durationHours": 1.36,
+     "components": [
+      "XLAYER - Cross-Chain Minting and Burning",
+      "USDC - XLAYER - Redeeming",
+      "USDC - XLAYER - Minting"
+     ],
+     "url": "https://stspg.io/rp1h0s544hh9"
+    },
+    {
+     "id": "2mxd47zx9lw1",
+     "name": "USDC on Injective — Delayed withdrawals",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-09T13:59:38.264Z",
+     "resolvedAt": "2026-11-09T20:37:52.827Z",
+     "durationHours": 6.64,
+     "components": [
+      "Circle Mint - Payments & Transfers"
+     ],
+     "url": "https://stspg.io/dn79bqhk7m9q"
+    },
+    {
+     "id": "hz64twf3xd66",
+     "name": "Web Properties (usdc.com and circle.com) down",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-09T16:42:35.038Z",
+     "resolvedAt": "2026-11-09T16:48:47.645Z",
+     "durationHours": 0.1,
+     "components": [
+      "circle.com",
+      "usdc.com"
+     ],
+     "url": "https://stspg.io/mdgv35crnqzn"
+    },
+    {
+     "id": "1l8nqgycwscv",
+     "name": "USDC on edgeX — Mainnet outage",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-05T22:32:48.442Z",
+     "resolvedAt": "2026-11-05T23:35:39.716Z",
+     "durationHours": 1.05,
+     "components": [
+      "EDGE - Cross-Chain Minting and Burning",
+      "USDC - EDGE - Minting",
+      "USDC - EDGE - Redeeming"
+     ],
+     "url": "https://stspg.io/vh1jq846z5n8"
+    },
+    {
+     "id": "v156h1rwdgfh",
+     "name": "Circle xReserve on Cardano Mainnet — Delays and degraded performance",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-05T05:26:28.250Z",
+     "resolvedAt": "2026-11-05T06:21:35.825Z",
+     "durationHours": 0.92,
+     "components": [
+      "Circle xReserve - Cardano - Mainnet"
+     ],
+     "url": "https://stspg.io/b3wjc21frh31"
+    },
+    {
+     "id": "80j7h6k8vdk1",
+     "name": "USDC on Noble — Delayed cross-chain mints and burns",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-03T18:12:52.861Z",
+     "resolvedAt": "2026-11-04T00:30:20.080Z",
+     "durationHours": 6.29,
+     "components": [
+      "NOBLE - Cross-Chain Minting and Burning"
+     ],
+     "url": "https://stspg.io/729dj37k01vy"
+    },
+    {
+     "id": "z101z3n0z6qz",
+     "name": "USDC on edgeX — Mainnet outage",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-02T09:58:51.734Z",
+     "resolvedAt": "2026-11-02T17:28:54.826Z",
+     "durationHours": 7.5,
+     "components": [
+      "EDGE - Cross-Chain Minting and Burning",
+      "USDC - EDGE - Minting",
+      "USDC - EDGE - Redeeming"
+     ],
+     "url": "https://stspg.io/n4q21drfpx9w"
+    },
+    {
+     "id": "d7bdnhk7zg3y",
+     "name": "USDC on ZKsync — Mainnet outage",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-31T15:01:04.045Z",
+     "resolvedAt": "2026-10-31T15:06:30.725Z",
+     "durationHours": 0.09,
+     "components": [
+      "Circle Mint - Payments & Transfers",
+      "3rd Party Infrastructure & Systems"
+     ],
+     "url": "https://stspg.io/pt2fm0pcttff"
+    },
+    {
+     "id": "hhbd2bzpgksj",
+     "name": "USDC on Morph — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-29T23:01:10.494Z",
+     "resolvedAt": "2026-10-30T20:11:45.768Z",
+     "durationHours": 21.18,
+     "components": [
+      "MORPH - Cross-Chain Minting and Burning",
+      "USDC - MORPH - Redeeming",
+      "USDC - MORPH - Minting"
+     ],
+     "url": "https://stspg.io/nlpmhm3hwfv4"
+    },
+    {
+     "id": "t7sgb8qjnc32",
+     "name": "USDC on X Layer — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-29T21:15:45.094Z",
+     "resolvedAt": "2026-10-29T21:45:02.156Z",
+     "durationHours": 0.49,
+     "components": [
+      "XLAYER - Cross-Chain Minting and Burning",
+      "USDC - XLAYER - Redeeming",
+      "USDC - XLAYER - Minting"
+     ],
+     "url": "https://stspg.io/g0z0hrkxf63t"
+    },
+    {
+     "id": "xmlty9p0zfgf",
+     "name": "xReserve: Delayed Withdrawals on Stacks Mainnet",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-26T19:01:06.941Z",
+     "resolvedAt": "2026-10-27T14:45:35.567Z",
+     "durationHours": 19.74,
+     "components": [
+      "Circle xReserve - Stacks - Mainnet"
+     ],
+     "url": "https://stspg.io/pg6sm8dry21s"
+    },
+    {
+     "id": "r6klx6c4rfd0",
+     "name": "xReserve operations delayed on Miden blockchain",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-26T08:58:37.347Z",
+     "resolvedAt": "2026-10-26T13:36:12.304Z",
+     "durationHours": 4.63,
+     "components": [
+      "Circle xReserve – Mainnet"
+     ],
+     "url": "https://stspg.io/c5rw44td0j5p"
+    },
+    {
+     "id": "d1kq8wyrl6lf",
+     "name": "CCTP Re-attestations - Delays/Degraded Performance",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-21T23:26:00.919Z",
+     "resolvedAt": "2026-10-22T19:24:06.731Z",
+     "durationHours": 19.97,
+     "components": [
+      "Attestation Service"
+     ],
+     "url": "https://stspg.io/072sy1qpfyh4"
+    },
+    {
+     "id": "bpspkxb5pw5x",
+     "name": "USDC on Cronos — Delayed transactions",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-22T08:30:05.035Z",
+     "resolvedAt": "2026-10-22T10:07:35.246Z",
+     "durationHours": 1.63,
+     "components": [
+      "USDC - CRONOS - Redeeming",
+      "USDC - CRONOS - Minting"
+     ],
+     "url": "https://stspg.io/kxzpmmq1ph8t"
+    },
+    {
+     "id": "ghhn8bsghj8n",
+     "name": "xReserve operations delayed on Movement blockchain",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-21T21:45:44.520Z",
+     "resolvedAt": "2026-10-21T23:30:00.073Z",
+     "durationHours": 1.74,
+     "components": [],
+     "url": "https://stspg.io/r46nyc2rtgzn"
+    },
+    {
+     "id": "7d8y3j3s5j6h",
+     "name": "CCTP Attestations - Delays/Degraded Performance",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-21T19:46:43.366Z",
+     "resolvedAt": "2026-10-21T21:35:02.009Z",
+     "durationHours": 1.81,
+     "components": [
+      "Attestation Service"
+     ],
+     "url": "https://stspg.io/0cwvzkdg8vnq"
+    },
+    {
+     "id": "wygfxj7vcm0j",
+     "name": "USDC on Injective — Delayed mints and burns",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-17T22:59:24.637Z",
+     "resolvedAt": "2026-10-18T00:42:35.434Z",
+     "durationHours": 1.72,
+     "components": [
+      "INJ - Cross-Chain Minting and Burning",
+      "USDC - INJ - Redeeming",
+      "USDC - INJ - Minting"
+     ],
+     "url": "https://stspg.io/1b3l8w8m6zk9"
+    },
+    {
+     "id": "46n5vwdlfm8y",
+     "name": "USDC on HyperEVM — Delayed sends",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-14T16:00:48.977Z",
+     "resolvedAt": "2026-10-14T19:43:36.616Z",
+     "durationHours": 3.71,
+     "components": [
+      "USDC - HYPEREVM - Minting"
+     ],
+     "url": "https://stspg.io/lypd24gjsqkp"
+    },
+    {
+     "id": "8r152n34dfm7",
+     "name": "USDC on XRP — Delayed mints, burns, and transfers",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-10-09T15:32:56.466Z",
+     "resolvedAt": "2026-10-10T12:45:08.892Z",
+     "durationHours": 21.2,
+     "components": [
+      "Circle Mint - Payouts API"
+     ],
+     "url": "https://stspg.io/kd0cfrq7q2mw"
+    },
+    {
+     "id": "q2q22hphfrb1",
+     "name": "MW wallet paymaster temporarily unavailable",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-10-08T16:47:30.210Z",
+     "resolvedAt": "2026-10-10T03:39:34.520Z",
+     "durationHours": 34.87,
+     "components": [],
+     "url": "https://stspg.io/b2m2yxvgkkkd"
+    },
+    {
+     "id": "57qgvs281r6z",
+     "name": "XDC Testnet network outage",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-01T14:24:12.881Z",
+     "resolvedAt": "2026-10-08T22:23:47.005Z",
+     "durationHours": 175.99,
+     "components": [
+      "Circle CCTP - Sandbox",
+      "Circle Mint - Sandbox",
+      "3rd Party Infrastructure & Systems"
+     ],
+     "url": "https://stspg.io/y90mb2rh2474"
+    },
+    {
+     "id": "hxt6plhykt74",
+     "name": "USDC on Linea — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-05T15:29:11.861Z",
+     "resolvedAt": "2026-10-08T18:56:24.199Z",
+     "durationHours": 75.45,
+     "components": [
+      "LINEA - Cross-Chain Minting and Burning",
+      "USDC - LINEA - Minting",
+      "USDC - LINEA - Redeeming"
+     ],
+     "url": "https://stspg.io/7kl9jtbq0ygn"
+    },
+    {
+     "id": "9fy16rl9bwg7",
+     "name": "USDC on Injective — Delayed mints, burns, and transfers",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-07T09:04:02.586Z",
+     "resolvedAt": "2026-10-07T11:55:42.239Z",
+     "durationHours": 2.86,
+     "components": [
+      "Circle Mint - Payments & Transfers",
+      "INJ - Cross-Chain Minting and Burning",
+      "USDC - INJ - Redeeming",
+      "USDC - INJ - Minting"
+     ],
+     "url": "https://stspg.io/tw72yb24nj86"
+    },
+    {
+     "id": "wmjzvxgc4fb3",
+     "name": "USDC on X Layer — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-06T13:24:14.533Z",
+     "resolvedAt": "2026-10-06T14:44:28.409Z",
+     "durationHours": 1.34,
+     "components": [
+      "XLAYER - Cross-Chain Minting and Burning",
+      "USDC - XLAYER - Redeeming",
+      "USDC - XLAYER - Minting"
+     ],
+     "url": "https://stspg.io/kymy9h6gh8z6"
+    },
+    {
+     "id": "5zmdvb83s84x",
+     "name": "NEAR Testnet — Sandbox inbound and outbound transfers unavailable",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-28T18:56:27.903Z",
+     "resolvedAt": "2026-09-30T14:17:57.831Z",
+     "durationHours": 43.36,
+     "components": [
+      "Circle Mint - Sandbox",
+      "Public Faucet – NEAR Testnet"
+     ],
+     "url": "https://stspg.io/j8w8zv4gszhj"
+    },
+    {
+     "id": "sdfwgtq8g1s1",
+     "name": "USDC on NEAR — Delayed mints and burns (technical difficulties)",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-30T07:04:38.386Z",
+     "resolvedAt": "2026-09-30T07:51:10.874Z",
+     "durationHours": 0.78,
+     "components": [
+      "USDC - NEAR - Minting",
+      "USDC - NEAR - Redeeming"
+     ],
+     "url": "https://stspg.io/jyny27fwhfrg"
+    },
+    {
+     "id": "yzhq9q2b5l51",
+     "name": "NEAR Testnet — Sandbox outbound transfers unavailable",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-23T20:27:41.763Z",
+     "resolvedAt": "2026-09-28T16:51:31.149Z",
+     "durationHours": 116.4,
+     "components": [
+      "Circle Mint - Sandbox",
+      "Public Faucet – NEAR Testnet"
+     ],
+     "url": "https://stspg.io/mbxs6n453wxb"
+    },
+    {
+     "id": "96yxyt72329m",
+     "name": "Noble CCTP Mainnet Maintenance",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-28T02:42:47.726Z",
+     "resolvedAt": "2026-09-28T15:57:59.943Z",
+     "durationHours": 13.25,
+     "components": [
+      "NOBLE - Cross-Chain Minting and Burning"
+     ],
+     "url": "https://stspg.io/f9bs3d3bk9r8"
+    },
+    {
+     "id": "fn032b2130pc",
+     "name": "Web3 Services Notifications — Webhook delivery issues",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-22T17:52:37.848Z",
+     "resolvedAt": "2026-09-24T21:00:42.203Z",
+     "durationHours": 51.13,
+     "components": [
+      "W3S Console - API Keys and Webhooks",
+      "Circle Mint - Notifications",
+      "W3S Console - Programmable Wallets",
+      "W3S Console - Smart Contract Platform"
+     ],
+     "url": "https://stspg.io/h19nxvg8q29s"
+    },
+    {
+     "id": "yt1ll8v4dk4j",
+     "name": "Injective Mainnet Maintenance",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-24T15:33:43.458Z",
+     "resolvedAt": "2026-09-24T16:31:04.246Z",
+     "durationHours": 0.96,
+     "components": [
+      "3rd Party Infrastructure & Systems",
+      "INJ - Cross-Chain Minting and Burning",
+      "USDC - INJ - Redeeming",
+      "USDC - INJ - Minting"
+     ],
+     "url": "https://stspg.io/6tngjh9slwlg"
+    },
+    {
+     "id": "2pvhgd3wzgfr",
+     "name": "Circle Mint - Core Functionality API partial unavailability",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-22T15:24:04.621Z",
+     "resolvedAt": "2026-09-22T16:37:16.517Z",
+     "durationHours": 1.22,
+     "components": [
+      "Circle Mint - Core Functionality API"
+     ],
+     "url": "https://stspg.io/9szq24f48q7g"
+    },
+    {
+     "id": "v4r1jk5s9vyl",
+     "name": "Circle CCTP Testnet - Delays/Degraded Performance",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-21T15:08:13.045Z",
+     "resolvedAt": "2026-09-22T00:29:49.243Z",
+     "durationHours": 9.36,
+     "components": [
+      "Circle CCTP - Sandbox"
+     ],
+     "url": "https://stspg.io/mdvlsbv1389s"
+    },
+    {
+     "id": "yjmn6p34hd5k",
+     "name": "Programmable Wallets and CCTP on Arc - Delays/Degraded Performance",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-09-18T17:08:33.762Z",
+     "resolvedAt": "2026-09-18T17:23:33.278Z",
+     "durationHours": 0.25,
+     "components": [
+      "ARC - Cross-Chain Minting and Burning",
+      "W3S Console - Programmable Wallets"
+     ],
+     "url": "https://stspg.io/yhjk8wjthq7r"
+    },
+    {
+     "id": "yjk5p8y8ypvs",
+     "name": "USDC on CODEX — Delayed mints and burns",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-17T23:03:00.729Z",
+     "resolvedAt": "2026-09-18T02:14:30.840Z",
+     "durationHours": 3.19,
+     "components": [
+      "USDC - CODEX - Minting",
+      "USDC - CODEX - Redeeming"
+     ],
+     "url": "https://stspg.io/5w8qb11nvymj"
+    },
+    {
+     "id": "6fv2lv26v606",
+     "name": "Noble Testnet network outage",
+     "status": "investigating",
+     "impact": "major",
+     "createdAt": "2026-09-17T13:07:04.270Z",
+     "resolvedAt": null,
+     "durationHours": 1780.34,
+     "components": [
+      "Circle CCTP - Sandbox",
+      "Circle Mint - Sandbox",
+      "Public Faucet – NOBLE Testnet",
+      "3rd Party Infrastructure & Systems"
+     ],
+     "url": "https://stspg.io/jmp07zptgxqc"
+    },
+    {
+     "id": "75fy8pn6ndmj",
+     "name": "Delayed mint/burn on STMT due to chain outage",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-11T02:09:09.691Z",
+     "resolvedAt": "2026-09-11T19:39:50.782Z",
+     "durationHours": 17.51,
+     "components": [],
+     "url": "https://stspg.io/px83rbxsn70m"
+    },
+    {
+     "id": "f7nwnx750zt9",
+     "name": "Circle is discontinuing support for USDC and CCTP V1 on Noble in a phased transition",
+     "status": "monitoring",
+     "impact": "major",
+     "createdAt": "2026-09-10T16:02:55.423Z",
+     "resolvedAt": null,
+     "durationHours": 1945.41,
+     "components": [
+      "NOBLE - Cross-Chain Minting and Burning",
+      "USDC - NOBLE - Minting",
+      "USDC - NOBLE - Redeeming"
+     ],
+     "url": "https://stspg.io/xrjgxv9slr2c"
+    },
+    {
+     "id": "25pbvd6yny8g",
+     "name": "Circle Mint deposits and outbound CCTP attestations on Linea delayed",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-02T18:21:18.896Z",
+     "resolvedAt": "2026-09-05T18:14:06.807Z",
+     "durationHours": 71.88,
+     "components": [
+      "Circle Mint - Payments & Transfers",
+      "LINEA - Cross-Chain Minting and Burning"
+     ],
+     "url": "https://stspg.io/5crvmzq95fcj"
+    },
+    {
+     "id": "gph1qchn7wjb",
+     "name": "CCTP Attestations on HyperEVM Delayed",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-02T14:59:17.511Z",
+     "resolvedAt": "2026-09-02T15:02:47.785Z",
+     "durationHours": 0.06,
+     "components": [
+      "HYPEREVM - Cross-Chain Minting and Burning"
+     ],
+     "url": "https://stspg.io/v2p63ttp6lz4"
+    }
+   ],
+   "stats": {
+    "incidents30d": 11,
+    "incidents90d": 43,
+    "majorOrCritical90d": 41,
+    "capped": false,
+    "incidentHours90d": 4605.7
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "paxos",
+   "name": "Paxos",
+   "role": "Stablecoin issuer",
+   "url": "https://status.paxos.com",
+   "indicator": "maintenance",
+   "description": "Service Under Maintenance",
+   "componentCount": 34,
+   "degraded": [
+    {
+     "name": "Paxos Sandbox",
+     "status": "under_maintenance"
+    }
+   ],
+   "degradedCount": 1,
+   "active": [],
+   "incidents": [
+    {
+     "id": "wml36rtncr94",
+     "name": "Paxos - Fiat Transfers Incident Detected",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-25T15:00:41.040Z",
+     "resolvedAt": "2026-11-25T16:57:05.365Z",
+     "durationHours": 1.94,
+     "components": [
+      "Fiat Transfers",
+      "Fiat Transfers"
+     ],
+     "url": "https://stspg.io/13pgb6gt8vt4"
+    },
+    {
+     "id": "4c04gr7xbry6",
+     "name": "Paxos - API Latecy Incident",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-09T08:43:14.000Z",
+     "resolvedAt": "2026-11-09T09:13:29.000Z",
+     "durationHours": 0.5,
+     "components": [
+      "Authentication"
+     ],
+     "url": "https://stspg.io/0kfm48h6ztsh"
+    },
+    {
+     "id": "0z03d6f4jfq0",
+     "name": "Paxos - Crypto Transfers Delayed on Ethereum",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-09T00:01:44.709Z",
+     "resolvedAt": "2026-11-09T00:54:14.832Z",
+     "durationHours": 0.88,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/49hkpzqqh1qk"
+    },
+    {
+     "id": "087gsnfgfvy8",
+     "name": "Sandbox ETHUSD Trading Interruption",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-08T03:00:00.000Z",
+     "resolvedAt": "2026-11-08T03:00:00.000Z",
+     "durationHours": 0.0,
+     "components": [],
+     "url": "https://stspg.io/yk88s1zj9jfz"
+    },
+    {
+     "id": "9t0dtbq9ryb0",
+     "name": "Paxos - Crypto Deposits Incident Resolved",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-04T15:04:35.000Z",
+     "resolvedAt": "2026-11-04T22:01:10.690Z",
+     "durationHours": 6.94,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/r6nsrrsvmp61"
+    },
+    {
+     "id": "2dt58lqkvjnx",
+     "name": "Paxos - Crypto Transfers Incident Resolved",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-04T15:04:38.000Z",
+     "resolvedAt": "2026-11-04T18:15:14.036Z",
+     "durationHours": 3.18,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/ltp34w2rtqmc"
+    },
+    {
+     "id": "h1dk0fnp498k",
+     "name": "Paxos - Intermittent Passkey Login Failures",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-29T21:08:37.451Z",
+     "resolvedAt": "2026-10-30T01:12:50.000Z",
+     "durationHours": 4.07,
+     "components": [
+      "General Announcement"
+     ],
+     "url": "https://stspg.io/h04rhch4xwcl"
+    },
+    {
+     "id": "x1q60qz3zfwk",
+     "name": "Paxos - Crypto Transfers Delayed",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-28T18:19:09.437Z",
+     "resolvedAt": "2026-10-28T20:11:32.109Z",
+     "durationHours": 1.87,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers",
+      "Crypto Transfer Fees"
+     ],
+     "url": "https://stspg.io/6vhr30y9hbhs"
+    },
+    {
+     "id": "m52z2jct9771",
+     "name": "Paxos - Crypto Transfers Incident Resolved",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-17T21:57:09.000Z",
+     "resolvedAt": "2026-10-17T22:12:39.000Z",
+     "durationHours": 0.26,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers",
+      "Crypto Transfer Fees"
+     ],
+     "url": "https://stspg.io/7q8g30rgvhmt"
+    },
+    {
+     "id": "pmd2hndjswmk",
+     "name": "Paxos - Delayed X Layer Crypto Transfers in Sandbox",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-06T16:19:54.400Z",
+     "resolvedAt": "2026-10-06T18:03:09.146Z",
+     "durationHours": 1.72,
+     "components": [
+      "Paxos Sandbox"
+     ],
+     "url": "https://stspg.io/9z1wyzj9fd3k"
+    },
+    {
+     "id": "f309fgpsqm10",
+     "name": "Paxos - Crypto Transfers Incident Resolved",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-01T09:54:19.830Z",
+     "resolvedAt": "2026-10-01T12:54:06.631Z",
+     "durationHours": 3.0,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/trq2vcy05tsk"
+    },
+    {
+     "id": "j8w3jtty9d3x",
+     "name": "Crypto withdrawal fee quote errors",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-24T18:39:11.000Z",
+     "resolvedAt": "2026-09-24T18:54:25.000Z",
+     "durationHours": 0.25,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers",
+      "Crypto Transfer Fees"
+     ],
+     "url": "https://stspg.io/n8js17mhf7x3"
+    },
+    {
+     "id": "0tn8yd1w0bw4",
+     "name": "Paxos - Crypto Transfers Delayed (ETH)",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-16T16:58:18.390Z",
+     "resolvedAt": "2026-09-16T17:23:05.835Z",
+     "durationHours": 0.41,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/ccl4flk5p3h9"
+    },
+    {
+     "id": "2ld7jynxb5cx",
+     "name": "Paxos - LayerZero DVN Incident Resolved",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-15T13:05:33.880Z",
+     "resolvedAt": "2026-09-15T13:17:19.048Z",
+     "durationHours": 0.2,
+     "components": [
+      "LayerZero DVN"
+     ],
+     "url": "https://stspg.io/r4qbcp1vqnx3"
+    },
+    {
+     "id": "tz5stz345ydk",
+     "name": "Paxos - Crypto Deposits Delayed on Multiple Networks",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-10T17:55:31.029Z",
+     "resolvedAt": "2026-09-10T18:44:04.000Z",
+     "durationHours": 0.81,
+     "components": [
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/qzsjbzw08f6f"
+    },
+    {
+     "id": "5zjz091n1z2j",
+     "name": "Paxos - Crypto Transfers Incident Resolved",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-04T13:26:12.184Z",
+     "resolvedAt": "2026-09-04T13:41:35.083Z",
+     "durationHours": 0.26,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/z142gmq5rc82"
+    },
+    {
+     "id": "r0n6pz2psqf1",
+     "name": "Paxos - Transfers Delayed on SOL",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-03T19:17:51.719Z",
+     "resolvedAt": "2026-09-03T19:28:52.297Z",
+     "durationHours": 0.18,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/d3n0x8gtyplf"
+    },
+    {
+     "id": "vn9gyn0m844f",
+     "name": "Paxos - Crypto Withdrawals and Deposits Delayed",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-03T15:27:04.000Z",
+     "resolvedAt": "2026-09-03T18:04:52.787Z",
+     "durationHours": 2.63,
+     "components": [
+      "Crypto Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/dc25hmfrlg7l"
+    },
+    {
+     "id": "9h91xnf4d528",
+     "name": "Degraded Paxos API Availability",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-09-01T17:33:06.000Z",
+     "resolvedAt": "2026-09-01T17:46:02.000Z",
+     "durationHours": 0.22,
+     "components": [
+      "Trading - Orders",
+      "Market Data",
+      "Profiles and Balances",
+      "Identities and Accounts",
+      "Fiat Transfers",
+      "Crypto Transfers"
+     ],
+     "url": "https://stspg.io/vljf208f7bdc"
+    }
+   ],
+   "stats": {
+    "incidents30d": 6,
+    "incidents90d": 19,
+    "majorOrCritical90d": 4,
+    "capped": false,
+    "incidentHours90d": 29.3
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "role": "Exchange & on/off-ramp",
+   "url": "https://status.coinbase.com",
+   "indicator": "none",
+   "description": "All Systems Operational",
+   "componentCount": 170,
+   "degraded": [],
+   "degradedCount": 0,
+   "active": [
+    {
+     "name": "Bank Payments Unavailable - INR (India)",
+     "impact": "none",
+     "status": "identified",
+     "createdAt": "2026-11-09T03:07:44.356-08:00",
+     "url": "https://stspg.io/4bfdft1bd8kn"
+    }
+   ],
+   "incidents": [
+    {
+     "id": "917tnq2xdglr",
+     "name": "Delayed Sends/ Receives - Axelar (AXL)",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-30T06:37:02.906-08:00",
+     "resolvedAt": "2026-11-30T07:49:51.846-08:00",
+     "durationHours": 1.21,
+     "components": [],
+     "url": "https://stspg.io/49dww3fgvndz"
+    },
+    {
+     "id": "k6sj9n0fqnj1",
+     "name": "Delayed Sends/ Receives - Akash (AKT)",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-30T06:27:31.222-08:00",
+     "resolvedAt": "2026-11-30T07:27:51.444-08:00",
+     "durationHours": 1.01,
+     "components": [],
+     "url": "https://stspg.io/hkk0sy495xjg"
+    },
+    {
+     "id": "q7sjgtdt3b0t",
+     "name": "CDP Degraded Performance",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-30T00:09:33.901-08:00",
+     "resolvedAt": "2026-11-30T05:16:49.847-08:00",
+     "durationHours": 5.12,
+     "components": [
+      "Onchain Tools",
+      "Webhooks"
+     ],
+     "url": "https://stspg.io/69m9jvf76ztm"
+    },
+    {
+     "id": "llmzmlbtsrmn",
+     "name": "Delayed Sends & Receives - INJ",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-25T18:41:07.963-08:00",
+     "resolvedAt": "2026-11-25T20:16:55.184-08:00",
+     "durationHours": 1.6,
+     "components": [],
+     "url": "https://stspg.io/f32n3n3j0wfz"
+    },
+    {
+     "id": "kb17f50vp0tb",
+     "name": "Delayed Sends/Receives - VARA",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-24T05:26:26.764-08:00",
+     "resolvedAt": "2026-11-24T10:02:57.417-08:00",
+     "durationHours": 4.61,
+     "components": [],
+     "url": "https://stspg.io/6zg70w5tjqfn"
+    },
+    {
+     "id": "sgsgw21dz2jb",
+     "name": "Delayed Sends and Receives - Sonic Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-03T06:21:54.615-08:00",
+     "resolvedAt": "2026-11-20T14:48:35.953-08:00",
+     "durationHours": 416.44,
+     "components": [],
+     "url": "https://stspg.io/zbj4gm72tmc3"
+    },
+    {
+     "id": "gt9nygt10ks5",
+     "name": "Degraded Performance - Global Derivatives Trading",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-20T08:30:04.490-08:00",
+     "resolvedAt": "2026-11-20T14:32:54.765-08:00",
+     "durationHours": 6.05,
+     "components": [
+      "International Derivatives",
+      "Deribit - Website"
+     ],
+     "url": "https://stspg.io/qbzn0syvk818"
+    },
+    {
+     "id": "5m9wv3m28yjw",
+     "name": "Delayed Sends and Receives - Injective Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-18T05:09:36.000-08:00",
+     "resolvedAt": "2026-11-18T05:33:47.960-08:00",
+     "durationHours": 0.4,
+     "components": [],
+     "url": "https://stspg.io/hsdmwx91w66v"
+    },
+    {
+     "id": "w8n506ptp4v4",
+     "name": "Delayed Transactions - ALEO",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-17T18:43:27.874-08:00",
+     "resolvedAt": "2026-11-17T20:23:22.565-08:00",
+     "durationHours": 1.67,
+     "components": [],
+     "url": "https://stspg.io/f7l0lfd3rw75"
+    },
+    {
+     "id": "3nlxfkfbhjgx",
+     "name": "Delayed Sends - Hedera",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-16T16:16:19.525-08:00",
+     "resolvedAt": "2026-11-16T17:04:47.275-08:00",
+     "durationHours": 0.81,
+     "components": [],
+     "url": "https://stspg.io/mb4d1dpk4k0v"
+    },
+    {
+     "id": "jx3xg1gddhbm",
+     "name": "Osmosis (OSMO) - Delayed Sends and Receives",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-12T16:20:22.287-08:00",
+     "resolvedAt": "2026-11-16T15:19:52.480-08:00",
+     "durationHours": 94.99,
+     "components": [],
+     "url": "https://stspg.io/tr3t989b0vvv"
+    },
+    {
+     "id": "5pgqt8s63hkf",
+     "name": "Disabled Sends / Receives - EVMSEI",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-04T19:05:30.244-08:00",
+     "resolvedAt": "2026-11-12T16:01:48.360-08:00",
+     "durationHours": 188.94,
+     "components": [],
+     "url": "https://stspg.io/tc3hfwztt02h"
+    },
+    {
+     "id": "f11qs65jgf7q",
+     "name": "Delayed Transactions - Stacks Network",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-11T22:11:54.782-08:00",
+     "resolvedAt": "2026-11-12T10:12:39.242-08:00",
+     "durationHours": 12.01,
+     "components": [
+      "Stacks (STX)"
+     ],
+     "url": "https://stspg.io/yjm1z9f5ymdt"
+    },
+    {
+     "id": "tyvr2ggx7bvh",
+     "name": "Delayed Transactions - ETH/ERC20",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-11T16:37:27.079-08:00",
+     "resolvedAt": "2026-11-11T17:38:54.681-08:00",
+     "durationHours": 1.02,
+     "components": [
+      "Ethereum"
+     ],
+     "url": "https://stspg.io/vwhqspp5z8mp"
+    },
+    {
+     "id": "fh746rkklsz7",
+     "name": "Degraded Performance - Coinbase Payments",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-10T15:11:42.145-08:00",
+     "resolvedAt": "2026-11-11T09:11:33.191-08:00",
+     "durationHours": 18.0,
+     "components": [
+      "Payments"
+     ],
+     "url": "https://stspg.io/vc236k5ywf92"
+    },
+    {
+     "id": "wt72fdzhq79h",
+     "name": "Delayed Sends - DASH",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-09T16:18:34.000-08:00",
+     "resolvedAt": "2026-11-10T07:36:42.410-08:00",
+     "durationHours": 15.3,
+     "components": [
+      "Dash"
+     ],
+     "url": "https://stspg.io/t802ysnnnb6c"
+    },
+    {
+     "id": "fz4d10rvry23",
+     "name": "Delayed Transactions - DOT Network",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-09T21:46:27.745-08:00",
+     "resolvedAt": "2026-11-09T22:01:21.316-08:00",
+     "durationHours": 0.25,
+     "components": [
+      "Polkadot"
+     ],
+     "url": "https://stspg.io/0zsqzsvgf2vq"
+    },
+    {
+     "id": "0tlgts8cn5y8",
+     "name": "Bank Payments Unavailable - INR (India)",
+     "status": "identified",
+     "impact": "none",
+     "createdAt": "2026-11-09T03:07:44.356-08:00",
+     "resolvedAt": null,
+     "durationHours": 510.33,
+     "components": [],
+     "url": "https://stspg.io/4bfdft1bd8kn"
+    },
+    {
+     "id": "3fy9f7rzjwf6",
+     "name": "Hedera - Delayed Sends",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-04T16:11:33.876-08:00",
+     "resolvedAt": "2026-11-04T17:39:07.301-08:00",
+     "durationHours": 1.46,
+     "components": [],
+     "url": "https://stspg.io/43dh8ps8fy36"
+    },
+    {
+     "id": "t4x0q0rjmq25",
+     "name": "Dfinity (ICP) - Delayed Sends",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-04T16:15:14.000-08:00",
+     "resolvedAt": "2026-11-04T17:38:53.075-08:00",
+     "durationHours": 1.39,
+     "components": [],
+     "url": "https://stspg.io/f27l3tpc5f6s"
+    },
+    {
+     "id": "dcx1v2c47h3g",
+     "name": "Scheduled Maintenance — Aerodrome Finance (AERO) and Velodrome Finance (VELO) Migration",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-04T06:57:53.606-08:00",
+     "resolvedAt": "2026-11-04T16:01:10.617-08:00",
+     "durationHours": 9.05,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile"
+     ],
+     "url": "https://stspg.io/q6kdl9ww045m"
+    },
+    {
+     "id": "4ztg89fsdw4s",
+     "name": "Delayed Transactions - BTC",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-02T17:20:21.549-08:00",
+     "resolvedAt": "2026-11-02T18:27:15.474-08:00",
+     "durationHours": 1.11,
+     "components": [
+      "Bitcoin"
+     ],
+     "url": "https://stspg.io/2ml7jpwyg7sq"
+    },
+    {
+     "id": "gtbbshmr3k4r",
+     "name": "Degraded Performance - DEX, Borrow and Lend",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-11-02T00:14:06.887-08:00",
+     "resolvedAt": "2026-11-02T09:52:28.674-08:00",
+     "durationHours": 9.64,
+     "components": [
+      "Wallets",
+      "Onchain Tools"
+     ],
+     "url": "https://stspg.io/rvxhkk8p5ql2"
+    },
+    {
+     "id": "dv0206bqq8qt",
+     "name": "Delayed Sends & Receives - DATA",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-31T18:21:35.006-07:00",
+     "resolvedAt": "2026-10-31T18:52:04.661-07:00",
+     "durationHours": 0.51,
+     "components": [],
+     "url": "https://stspg.io/5srbmj14ks56"
+    },
+    {
+     "id": "0zfln0bkpc8f",
+     "name": "Delayed Sends and Receives - Solana",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-31T07:38:37.417-07:00",
+     "resolvedAt": "2026-10-31T08:19:46.248-07:00",
+     "durationHours": 0.69,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile",
+      "Solana"
+     ],
+     "url": "https://stspg.io/7t0qpk0kqgwz"
+    },
+    {
+     "id": "8zxv6r3bq07y",
+     "name": "Delayed Sends & Receives - Zcash Network",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-30T20:12:35.000-07:00",
+     "resolvedAt": "2026-10-30T23:44:42.980-07:00",
+     "durationHours": 3.54,
+     "components": [
+      "Zcash"
+     ],
+     "url": "https://stspg.io/h34x6332srdj"
+    },
+    {
+     "id": "j1136zv051kg",
+     "name": "GYEN conversion to USDC",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-20T08:14:15.633-07:00",
+     "resolvedAt": "2026-10-29T10:52:59.298-07:00",
+     "durationHours": 218.65,
+     "components": [],
+     "url": "https://stspg.io/47c53r4vfr9s"
+    },
+    {
+     "id": "41ywx5zyyzpt",
+     "name": "Delayed Sends - TON Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-15T22:29:37.694-07:00",
+     "resolvedAt": "2026-10-29T07:56:52.346-07:00",
+     "durationHours": 321.45,
+     "components": [],
+     "url": "https://stspg.io/dg4ggh0fw8f1"
+    },
+    {
+     "id": "j4tjnbxsw12l",
+     "name": "Delayed Withdrawals - Interac e-Transfer",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-25T00:23:25.335-07:00",
+     "resolvedAt": "2026-10-27T19:28:42.062-07:00",
+     "durationHours": 67.09,
+     "components": [
+      "Interac (Canada)"
+     ],
+     "url": "https://stspg.io/0y1n64h41030"
+    },
+    {
+     "id": "sx636qyd11b9",
+     "name": "Delayed Sends/Receives - TON Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-22T18:35:54.967-07:00",
+     "resolvedAt": "2026-10-26T16:24:30.541-07:00",
+     "durationHours": 93.81,
+     "components": [],
+     "url": "https://stspg.io/67bbrch8c8jx"
+    },
+    {
+     "id": "vvcvx7fq295v",
+     "name": "Site Performance - Converts",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-26T07:46:26.570-07:00",
+     "resolvedAt": "2026-10-26T08:50:47.218-07:00",
+     "durationHours": 1.07,
+     "components": [],
+     "url": "https://stspg.io/v7lrmj7nsnc5"
+    },
+    {
+     "id": "cy0pxx4l461q",
+     "name": "Mina - Delayed Sends & Receives",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-22T09:18:43.908-07:00",
+     "resolvedAt": "2026-10-22T15:05:56.704-07:00",
+     "durationHours": 5.79,
+     "components": [],
+     "url": "https://stspg.io/th6m84k1n8kg"
+    },
+    {
+     "id": "gw8cscnx8q9m",
+     "name": "Card Payment Unavailable (US) - Try Another",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-22T08:02:44.340-07:00",
+     "resolvedAt": "2026-10-22T11:11:21.843-07:00",
+     "durationHours": 3.14,
+     "components": [
+      "Coinbase - Website",
+      "Credit & Debit Cards",
+      "Coinbase - Mobile"
+     ],
+     "url": "https://stspg.io/f5lwywvm1ktb"
+    },
+    {
+     "id": "m31h0hry5slb",
+     "name": "Degraded Performance - Derivatives Portfolio Transfers",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-21T21:52:48.654-07:00",
+     "resolvedAt": "2026-10-21T22:45:04.051-07:00",
+     "durationHours": 0.87,
+     "components": [
+      "International Derivatives"
+     ],
+     "url": "https://stspg.io/nfst55qfvqng"
+    },
+    {
+     "id": "sw5f0snq6p83",
+     "name": "Delayed Sends/Receives - TON Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-21T17:18:28.988-07:00",
+     "resolvedAt": "2026-10-21T18:19:01.036-07:00",
+     "durationHours": 1.01,
+     "components": [],
+     "url": "https://stspg.io/fb3hwx7y5spm"
+    },
+    {
+     "id": "sps4gk7wpgt3",
+     "name": "Delayed Sends and Receives - Solana",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-21T07:09:26.853-07:00",
+     "resolvedAt": "2026-10-21T07:19:04.017-07:00",
+     "durationHours": 0.16,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile",
+      "Solana"
+     ],
+     "url": "https://stspg.io/kgtx13tkq7v2"
+    },
+    {
+     "id": "0zkp7jyg3dqf",
+     "name": "Celestia - Delayed Sends and Receives",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-12T15:24:34.523-07:00",
+     "resolvedAt": "2026-10-16T23:48:22.479-07:00",
+     "durationHours": 104.4,
+     "components": [],
+     "url": "https://stspg.io/kbvp5q5prggq"
+    },
+    {
+     "id": "kjp5db2vnt2p",
+     "name": "Osmosis (OSMO) - Delayed Sends and Receives",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-12T11:18:12.501-07:00",
+     "resolvedAt": "2026-10-16T23:47:01.959-07:00",
+     "durationHours": 108.48,
+     "components": [],
+     "url": "https://stspg.io/p2c988fdvdp6"
+    },
+    {
+     "id": "mh155vzgn2wc",
+     "name": "Delayed Sends and Receives - Kusama (KSM) Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-16T11:25:16.378-07:00",
+     "resolvedAt": "2026-10-16T13:26:33.072-07:00",
+     "durationHours": 2.02,
+     "components": [],
+     "url": "https://stspg.io/8jhctcvjjwfp"
+    },
+    {
+     "id": "pzclk21qln2c",
+     "name": "Delayed Sends and Receives - Flare Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-16T11:04:36.419-07:00",
+     "resolvedAt": "2026-10-16T12:02:59.317-07:00",
+     "durationHours": 0.97,
+     "components": [],
+     "url": "https://stspg.io/rxlh265131jq"
+    },
+    {
+     "id": "h3hy5pvqp26c",
+     "name": "NEAR - Delayed Sends/Receives",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-14T23:45:54.455-07:00",
+     "resolvedAt": "2026-10-15T09:33:37.771-07:00",
+     "durationHours": 9.8,
+     "components": [],
+     "url": "https://stspg.io/l50srpzg6mfb"
+    },
+    {
+     "id": "ty983bvb4xh4",
+     "name": "Delayed Sends/Receives - Kusama Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-14T18:57:48.890-07:00",
+     "resolvedAt": "2026-10-14T20:02:16.644-07:00",
+     "durationHours": 1.07,
+     "components": [],
+     "url": "https://stspg.io/m0gycfjv2jk1"
+    },
+    {
+     "id": "mh5hq2r1ccls",
+     "name": "Delayed Fiat Deposits — India",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-14T16:16:43.491-07:00",
+     "resolvedAt": "2026-10-14T17:38:31.858-07:00",
+     "durationHours": 1.36,
+     "components": [],
+     "url": "https://stspg.io/m2s1jrd6z8kg"
+    },
+    {
+     "id": "27ptqxypnlf4",
+     "name": "Site Performance - Coinbase Website",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-10-14T15:20:02.332-07:00",
+     "resolvedAt": "2026-10-14T15:22:45.789-07:00",
+     "durationHours": 0.05,
+     "components": [
+      "Coinbase - Website"
+     ],
+     "url": "https://stspg.io/jtgknnx97tqy"
+    },
+    {
+     "id": "0sldycvpmwz6",
+     "name": "Delayed Transactions - ALEO",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-11T23:03:03.225-07:00",
+     "resolvedAt": "2026-10-12T09:04:49.530-07:00",
+     "durationHours": 10.03,
+     "components": [],
+     "url": "https://stspg.io/d6qpnhvyhkfn"
+    },
+    {
+     "id": "k5x6wlf8ws8b",
+     "name": "Delayed Sends and Receives - EGLD (MultiversX)",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-19T01:49:33.799-07:00",
+     "resolvedAt": "2026-10-10T17:19:58.914-07:00",
+     "durationHours": 519.51,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile"
+     ],
+     "url": "https://stspg.io/q5x4nwrz83rz"
+    },
+    {
+     "id": "37j7kxfz2y99",
+     "name": "Delayed Sends - APT",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-10T16:24:52.687-07:00",
+     "resolvedAt": "2026-10-10T17:10:41.353-07:00",
+     "durationHours": 0.76,
+     "components": [],
+     "url": "https://stspg.io/d8pph8pvx98c"
+    },
+    {
+     "id": "m1jgvww0zjr6",
+     "name": "Interac - Deposits and Withdrawals Degraded",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-09T09:58:08.437-07:00",
+     "resolvedAt": "2026-10-09T10:58:14.035-07:00",
+     "durationHours": 1.0,
+     "components": [
+      "Interac (Canada)"
+     ],
+     "url": "https://stspg.io/yn154tpy9kdh"
+    },
+    {
+     "id": "cdv950j6v7vg",
+     "name": "Delayed Sends - XRP",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-09T07:49:40.950-07:00",
+     "resolvedAt": "2026-10-09T08:34:56.428-07:00",
+     "durationHours": 0.75,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile",
+      "XRP"
+     ],
+     "url": "https://stspg.io/hqhq8g73h644"
+    },
+    {
+     "id": "fhqztv3wv438",
+     "name": "Degraded Performance - DEX Solana Transactions",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-08T00:00:33.695-07:00",
+     "resolvedAt": "2026-10-08T00:09:50.265-07:00",
+     "durationHours": 0.15,
+     "components": [],
+     "url": "https://stspg.io/pygsysshsqxw"
+    }
+   ],
+   "stats": {
+    "incidents30d": 24,
+    "incidents90d": 50,
+    "majorOrCritical90d": 1,
+    "capped": true,
+    "incidentHours90d": 2780.5
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "fireblocks",
+   "name": "Fireblocks",
+   "role": "Custody infrastructure",
+   "url": "https://status.fireblocks.com",
+   "indicator": "none",
+   "description": "All Systems Operational",
+   "componentCount": 123,
+   "degraded": [],
+   "degradedCount": 0,
+   "active": [],
+   "incidents": [
+    {
+     "id": "40v70wndvf7w",
+     "name": "FB567U: Intermittent delays with Polkadot (DOT) outgoing transactions",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-27T12:00:54.071Z",
+     "resolvedAt": "2026-11-27T12:17:32.557Z",
+     "durationHours": 0.28,
+     "components": [
+      "Polkadot"
+     ],
+     "url": "https://stspg.io/s55bwjn917h8"
+    },
+    {
+     "id": "tw5khwqwcvhf",
+     "name": "FB564U: Authentication Issues with Fireblocks Console and API",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-30T06:21:45.000Z",
+     "resolvedAt": "2026-10-30T06:35:32.000Z",
+     "durationHours": 0.23,
+     "components": [
+      "User authentication",
+      "API"
+     ],
+     "url": "https://stspg.io/b2nywwmcrcld"
+    },
+    {
+     "id": "yr7211t8tl17",
+     "name": "FB563U: Authentication Issues with Fireblocks Console and API calls failures",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-28T19:33:42.000Z",
+     "resolvedAt": "2026-10-28T19:45:56.000Z",
+     "durationHours": 0.2,
+     "components": [
+      "Web console",
+      "API"
+     ],
+     "url": "https://stspg.io/vkwc6swfx2gs"
+    },
+    {
+     "id": "cdnp91r2qw6q",
+     "name": "FB562U: Degraded Performance in Transaction Processing",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-28T16:18:54.000Z",
+     "resolvedAt": "2026-10-28T17:09:32.000Z",
+     "durationHours": 0.84,
+     "components": [
+      "Transactions engine"
+     ],
+     "url": "https://stspg.io/5vr7m2c5h3vn"
+    },
+    {
+     "id": "vff11bcb88tb",
+     "name": "FB561U: Delayed Webhook notifications and new webhook creation",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-14T07:51:12.000Z",
+     "resolvedAt": "2026-10-14T10:50:52.000Z",
+     "durationHours": 2.99,
+     "components": [
+      "Webhooks"
+     ],
+     "url": "https://stspg.io/d08679pbgyhz"
+    },
+    {
+     "id": "p7mm069h39y2",
+     "name": "FB560U: Transactions and balance updates issues on Ripple blockchain",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-09T15:15:48.000Z",
+     "resolvedAt": "2026-10-09T15:55:06.000Z",
+     "durationHours": 0.66,
+     "components": [
+      "Ripple"
+     ],
+     "url": "https://stspg.io/qqrmjtkmvhjm"
+    },
+    {
+     "id": "672w3t0t38h8",
+     "name": "FB559U: Transaction Processing Issue",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-06T09:21:16.294Z",
+     "resolvedAt": "2026-10-06T09:45:10.000Z",
+     "durationHours": 0.4,
+     "components": [
+      "Transactions engine"
+     ],
+     "url": "https://stspg.io/xntlmk184znw"
+    },
+    {
+     "id": "h07dfx3qs4kv",
+     "name": "FB558U: Plasma Node Issues",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-16T11:00:54.000Z",
+     "resolvedAt": "2026-09-16T13:22:15.000Z",
+     "durationHours": 2.36,
+     "components": [
+      "Plasma"
+     ],
+     "url": "https://stspg.io/8lxpqny308kh"
+    },
+    {
+     "id": "6gmkwtxmt3g9",
+     "name": "FB557U: Delay in processing wallet balance updates",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-15T16:28:37.182Z",
+     "resolvedAt": "2026-09-15T17:01:25.000Z",
+     "durationHours": 0.55,
+     "components": [
+      "Web console",
+      "API"
+     ],
+     "url": "https://stspg.io/3twngb66rt6g"
+    },
+    {
+     "id": "813kjh633p12",
+     "name": "FB556U: Transaction issues on Cardano blockchain",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-12T23:43:24.085Z",
+     "resolvedAt": "2026-09-13T02:24:53.000Z",
+     "durationHours": 2.69,
+     "components": [
+      "Transactions engine"
+     ],
+     "url": "https://stspg.io/kgsk9y04vqqf"
+    },
+    {
+     "id": "h9d3k978yf09",
+     "name": "FB555U: ETH Missing or Confirming Transactions,  and Balance Gap",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-09T08:16:09.000Z",
+     "resolvedAt": "2026-09-09T09:09:36.711Z",
+     "durationHours": 0.89,
+     "components": [
+      "Transactions engine"
+     ],
+     "url": "https://stspg.io/2p08np1hw06t"
+    },
+    {
+     "id": "y3p9s3km75qw",
+     "name": "FB554U: Transactions issues on Ethereum blockchain",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-08T14:20:31.733Z",
+     "resolvedAt": "2026-09-08T15:16:12.802Z",
+     "durationHours": 0.93,
+     "components": [
+      "Transactions engine"
+     ],
+     "url": "https://stspg.io/qwf04bxyy8qc"
+    }
+   ],
+   "stats": {
+    "incidents30d": 1,
+    "incidents90d": 12,
+    "majorOrCritical90d": 0,
+    "capped": false,
+    "incidentHours90d": 13.0
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  },
+  {
+   "id": "chainalysis",
+   "name": "Chainalysis",
+   "role": "Compliance infrastructure",
+   "url": "https://status.chainalysis.com",
+   "indicator": "major",
+   "description": "Partial System Outage",
+   "componentCount": 11,
+   "degraded": [
+    {
+     "name": "Academy",
+     "status": "major_outage"
+    }
+   ],
+   "degradedCount": 1,
+   "active": [
+    {
+     "name": "Security-related maintenance work",
+     "impact": "major",
+     "status": "investigating",
+     "createdAt": "2026-11-02T15:50:35.427Z",
+     "url": "https://stspg.io/pvjrrlx7v6f5"
+    }
+   ],
+   "incidents": [
+    {
+     "id": "qmkrg4sh6m1c",
+     "name": "Reactor and KYT Access Issues",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-14T00:54:43.510Z",
+     "resolvedAt": "2026-11-14T01:14:31.419Z",
+     "durationHours": 0.33,
+     "components": [
+      "Reactor",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/hb0vjcd92jqz"
+    },
+    {
+     "id": "xt07yv8bn5j3",
+     "name": "Reactor, KYT, Address Screening and Sentinel service disruption",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-11-12T16:56:03.490Z",
+     "resolvedAt": "2026-11-12T17:49:13.319Z",
+     "durationHours": 0.89,
+     "components": [
+      "KYT API",
+      "Reactor",
+      "KYT UI",
+      "Address Screening",
+      "Sentinel"
+     ],
+     "url": "https://stspg.io/05glr9bcl1mk"
+    },
+    {
+     "id": "rm08pl8yb64m",
+     "name": "KYT and KYT API service disruption",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-11-11T12:01:54.259Z",
+     "resolvedAt": "2026-11-11T15:56:17.760Z",
+     "durationHours": 3.91,
+     "components": [
+      "KYT API",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/rs2qss3vsl27"
+    },
+    {
+     "id": "y93xm8khjszc",
+     "name": "Issue Resetting Passwords",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-08T17:26:58.008Z",
+     "resolvedAt": "2026-11-08T18:34:08.674Z",
+     "durationHours": 1.12,
+     "components": [
+      "Reactor",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/686mzgls3p48"
+    },
+    {
+     "id": "24n0ht30c0bf",
+     "name": "Reported errors on KYT API",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-11-08T11:43:36.546Z",
+     "resolvedAt": "2026-11-08T13:12:37.806Z",
+     "durationHours": 1.48,
+     "components": [
+      "KYT API"
+     ],
+     "url": "https://stspg.io/dpf2txg956gq"
+    },
+    {
+     "id": "shh6x9t79dnx",
+     "name": "Hexagate - Base Gate Monitor Degraded Functionality",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-11-05T19:51:26.156Z",
+     "resolvedAt": "2026-11-06T07:55:52.116Z",
+     "durationHours": 12.07,
+     "components": [
+      "Hexagate"
+     ],
+     "url": "https://stspg.io/8f55mlkn5csd"
+    },
+    {
+     "id": "c16hfj8jz2w8",
+     "name": "Reported errors on KYT API",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-03T14:01:58.384Z",
+     "resolvedAt": "2026-11-03T15:12:38.166Z",
+     "durationHours": 1.18,
+     "components": [
+      "KYT API"
+     ],
+     "url": "https://stspg.io/qjq69nqgfjcs"
+    },
+    {
+     "id": "wpnnvwyvcnkz",
+     "name": "Security-related maintenance work",
+     "status": "investigating",
+     "impact": "major",
+     "createdAt": "2026-11-02T15:50:35.427Z",
+     "resolvedAt": null,
+     "durationHours": 673.61,
+     "components": [
+      "KYT API",
+      "Reactor",
+      "Hexagate",
+      "KYT UI",
+      "Address Screening",
+      "Rapid Lookup"
+     ],
+     "url": "https://stspg.io/pvjrrlx7v6f5"
+    },
+    {
+     "id": "xycff2qx53kq",
+     "name": "Login Issues for Reactor",
+     "status": "resolved",
+     "impact": "major",
+     "createdAt": "2026-11-02T08:03:41.000Z",
+     "resolvedAt": "2026-11-02T08:33:27.000Z",
+     "durationHours": 0.5,
+     "components": [
+      "Reactor"
+     ],
+     "url": "https://stspg.io/g78kkl5t9nr7"
+    },
+    {
+     "id": "5zdz9bj9t0cz",
+     "name": "Error Generating API keys - KYT & Reactor",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-30T23:44:56.000Z",
+     "resolvedAt": "2026-10-31T08:14:58.441Z",
+     "durationHours": 8.5,
+     "components": [
+      "KYT API",
+      "Reactor"
+     ],
+     "url": "https://stspg.io/rh5dzq0dy342"
+    },
+    {
+     "id": "xkqf8t5tdc2r",
+     "name": "Next-Gen Reactor Intermittent Service Disruption",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-28T18:15:49.214Z",
+     "resolvedAt": "2026-10-28T18:15:49.292Z",
+     "durationHours": 0.0,
+     "components": [
+      "Reactor"
+     ],
+     "url": "https://stspg.io/7qbkxn7vfns1"
+    },
+    {
+     "id": "rmlt5z5d4jgw",
+     "name": "EM service downtime",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-10-26T08:33:56.024Z",
+     "resolvedAt": "2026-10-26T08:33:56.083Z",
+     "durationHours": 0.0,
+     "components": [
+      "Address Screening"
+     ],
+     "url": "https://stspg.io/pcsk0f5s9z55"
+    },
+    {
+     "id": "n806hsdh0367",
+     "name": "KYT API issue",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-25T12:00:29.362Z",
+     "resolvedAt": "2026-10-25T12:34:54.747Z",
+     "durationHours": 0.57,
+     "components": [
+      "KYT API"
+     ],
+     "url": "https://stspg.io/vvngv456v0l0"
+    },
+    {
+     "id": "0qz7hvt0gf3n",
+     "name": "Sentinel alerting data delays",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-09T20:40:56.887Z",
+     "resolvedAt": "2026-10-09T21:57:42.666Z",
+     "durationHours": 1.28,
+     "components": [
+      "Sentinel"
+     ],
+     "url": "https://stspg.io/zt91ks24pqsw"
+    },
+    {
+     "id": "r447xs0p784z",
+     "name": "Sui Data Delay in Reactor & KYT",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-10-04T16:27:33.761Z",
+     "resolvedAt": "2026-10-05T13:39:15.676Z",
+     "durationHours": 21.19,
+     "components": [
+      "KYT API",
+      "Reactor",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/7wtxj6ncjg6r"
+    },
+    {
+     "id": "52zvltfh97q7",
+     "name": "Hexagate: Solana alerts delayed",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-29T21:08:42.996Z",
+     "resolvedAt": "2026-09-30T06:46:56.740Z",
+     "durationHours": 9.64,
+     "components": [
+      "Hexagate"
+     ],
+     "url": "https://stspg.io/7j696vd98x90"
+    },
+    {
+     "id": "8jqxbnvnk8hp",
+     "name": "Incorrect USD Amounts in KYT Alerts",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-18T19:29:55.000Z",
+     "resolvedAt": "2026-09-28T16:32:53.061Z",
+     "durationHours": 237.05,
+     "components": [
+      "KYT API",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/qjhsx2qrpxfq"
+    },
+    {
+     "id": "22rbvl8t0bq0",
+     "name": "Login Page Outage",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-24T15:38:05.902Z",
+     "resolvedAt": "2026-09-24T16:00:07.488Z",
+     "durationHours": 0.37,
+     "components": [
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/f1cfhscg71mp"
+    },
+    {
+     "id": "1gb131yshq31",
+     "name": "KYT Processing Delay on Solana Network",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-16T01:53:29.153Z",
+     "resolvedAt": "2026-09-16T06:15:44.672Z",
+     "durationHours": 4.37,
+     "components": [
+      "KYT API"
+     ],
+     "url": "https://stspg.io/525k3lswrjq6"
+    },
+    {
+     "id": "7bm0lwbk767f",
+     "name": "Reactor.chainalysis.com domain outage",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-09-10T12:06:02.768Z",
+     "resolvedAt": "2026-09-10T12:06:02.816Z",
+     "durationHours": 0.0,
+     "components": [
+      "Reactor"
+     ],
+     "url": "https://stspg.io/vd3plkt4g6qt"
+    },
+    {
+     "id": "9578k6rhwzz2",
+     "name": "Reactor and KYT Service Disruption",
+     "status": "resolved",
+     "impact": "critical",
+     "createdAt": "2026-09-08T13:22:20.000Z",
+     "resolvedAt": "2026-09-08T15:32:22.826Z",
+     "durationHours": 2.17,
+     "components": [
+      "KYT API",
+      "Reactor",
+      "Address Screening"
+     ],
+     "url": "https://stspg.io/kdx3whlw24jt"
+    },
+    {
+     "id": "2d0wpckfcjsp",
+     "name": "Cronos Data Delay",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-09-01T20:09:34.352Z",
+     "resolvedAt": "2026-09-03T05:15:54.414Z",
+     "durationHours": 33.11,
+     "components": [
+      "Reactor",
+      "KYT UI"
+     ],
+     "url": "https://stspg.io/0qqz8wwcly2h"
+    }
+   ],
+   "stats": {
+    "incidents30d": 9,
+    "incidents90d": 22,
+    "majorOrCritical90d": 9,
+    "capped": false,
+    "incidentHours90d": 1013.3
+   },
+   "status": "retrieved",
+   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+  }
+ ]
+}
