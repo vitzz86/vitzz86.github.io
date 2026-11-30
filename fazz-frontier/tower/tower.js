@@ -36,6 +36,7 @@ const I = {
   ai: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 14.5l1.5-5 1.5 5M10 13h2M14.5 9.5v5"/>',
   report: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
   deps: '<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6c6 0 5 6 9 6M7.5 18c6 0 5-6 9-6"/>',
+  ecosystem: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>',
   briefing: '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
   library: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 4.5l3.8 1 -3.6 15 -3.8-1z"/>',
   apps: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/>',
@@ -48,10 +49,11 @@ const I = {
 const NAV = [
   { grp: 'Intelligence · live data' },
   { id: 'briefing', label: 'Executive briefing', href: '#/' },
-  { id: 'signals', label: 'Signals', href: '#/signals', badge: 'newSignals' },
+  { id: 'ecosystem', label: 'Ecosystem news', href: '#/ecosystem' },
+  { id: 'signals', label: 'All headlines', href: '#/signals', badge: 'newSignals' },
   { id: 'library', label: 'Regulation library', href: '#/library' },
   { id: 'regulators', label: 'Regulator watch', href: '#/regulators', badge: 'regChanges' },
-  { id: 'apps', label: 'Apps & competitors', href: '#/apps' },
+  { id: 'apps', label: 'Customer voice', href: '#/apps' },
   { id: 'status', label: 'Service status', href: '#/status' },
   { id: 'research', label: 'Research library', href: '#/research' },
   { grp: 'Workspace', ws: true },
@@ -66,7 +68,7 @@ const NAV = [
   { id: 'connect', label: 'Connect AI (MCP)', href: '#/connect' },
   { id: 'admin', label: 'Members & audit', href: '#/admin' },
 ];
-const INTEL_VIEWS = new Set(['briefing', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
+const INTEL_VIEWS = new Set(['briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
 
 // ---------- data ----------
 const S = { P: null, news: { items: [], feeds: [] }, monitor: null, regs: { items: [] }, market: null, signals: [], loadErr: [] };
@@ -84,7 +86,7 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market, regIndex, apps, status, research] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
@@ -94,8 +96,9 @@ async function load() {
     getJSON('../data/apps.json', true),
     getJSON('../data/status.json', true),
     getJSON('../data/research.json', true),
+    getJSON('../data/voice.json', true),
   ]);
-  S.regIndex = regIndex; S.apps = apps; S.status = status; S.research = research;
+  S.regIndex = regIndex; S.apps = apps; S.status = status; S.research = research; S.voice = voice;
   S.exampleProgram = JSON.parse(JSON.stringify(P));
   S.P = P;
   S.news = news || { items: [], feeds: [] };
@@ -343,7 +346,8 @@ V.signals = (q) => {
   const win = +(q.get('win') || 30), tier = q.get('tier') || 'all', link = q.get('link') || 'all', showNoise = q.get('noise') === '1', qs = (q.get('q') || '').toLowerCase(), tri = q.get('tri') || 'open';
   const t = triage();
   const lim = +(q.get('n') || 40);
-  const base = S.signals.filter((s) => s.age <= win);
+  const ent = q.get('ent') || '';
+  const base = S.signals.filter((s) => s.age <= win && (!ent || s.entityClean.replace(/ \(ID\)$/, '') === ent));
   let list = base.filter((s) => (showNoise || !s.noise) && (tier === 'all' || s.tierKey === tier) && (!qs || (s.title + ' ' + s.entityClean).toLowerCase().includes(qs)));
   if (link === 'linked') list = list.filter((s) => s.links.length || s.regs.length);
   else if (link === 'reg') list = list.filter((s) => s.regs.length);
@@ -361,7 +365,7 @@ V.signals = (q) => {
   const W = 560, H = 120, bw = W / weeks - 10;
   const chart = `<svg class="spark" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Headlines per week by topic">${buckets.map((b, i) => { let y = H; return b.by.map((v, ci) => { const h = (v / max) * (H - 10); y -= h; return v ? `<rect x="${i * (W / weeks) + 5}" y="${y}" width="${bw}" height="${h}" fill="${colors[ci]}"><title>${cats[ci]}: ${v}</title></rect>` : ''; }).join('') + `<text x="${i * (W / weeks) + 5 + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${new Date(b.start).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</text>`; }).join('')}</svg><div class="legend">${cats.map((c, i) => `<span><i style="background:${colors[i]}"></i>${c}</span>`).join('')}</div>`;
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<div class="page-head"><div><p class="eyebrow">Monitor · signals</p><h1>Signal monitor</h1><p class="lede">Public headlines from ${lc.total} company, regulator and discovery feeds, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
+  return `<div class="page-head"><div><p class="eyebrow">${ent ? '<a href="#/ecosystem">Ecosystem news</a> · ' + esc(ent) : 'Monitor · signals'}</p><h1>${ent ? 'News about ' + esc(ent) : 'All headlines'}</h1><p class="lede">Public headlines from ${lc.total} company, regulator and discovery feeds, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
   <div class="kpis">
     <div class="kpi"><div class="v">${base.filter((s) => !s.noise).length}</div><div class="l">Headlines, last ${win} days</div></div>
     <div class="kpi ${S.signals.some((s) => s.isNew) ? 'warn' : ''}"><div class="v">${S.signals.filter((s) => s.isNew && !s.noise).length}</div><div class="l">New in latest collection</div></div>
@@ -652,8 +656,8 @@ function renderChrome(r) {
       ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
       : `<b>Example workspace</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Example data · illustrative, not Fazz data</span>`;
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { briefing: 'Executive briefing', library: 'Regulation library', apps: 'Apps & competitors', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulators', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
-  $('#crumbs').innerHTML = r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Apps & competitors</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
+  const names = { ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulation library', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulators', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  $('#crumbs').innerHTML = r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
   $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }

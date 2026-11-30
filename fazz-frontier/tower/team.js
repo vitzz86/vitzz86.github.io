@@ -5,6 +5,7 @@
 // and AI agents connect through the MCP endpoint with personal access tokens.
 
 export const MCP_TOOLS = [
+  ['get_customer_voice', 'read', 'Customer voice from 2026 Google Play reviews: complaints, praise, trend'],
   ['search_research', 'read', 'Search research reports with summaries and live PDF links'],
   ['get_briefing', 'read', 'Compact briefing: new news, new regulations, app movers, incidents, open RAID and decisions'],
   ['search_news', 'read', 'Search collected headlines by text, entity, regulator and age'],

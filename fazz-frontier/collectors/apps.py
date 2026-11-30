@@ -2,7 +2,6 @@
 
 Sources (public, no credentials):
 - Google Play public storefront via the open-source google-play-scraper (Indonesia, Indonesian).
-- Apple iTunes Lookup API (documented, public) for iOS rating, rating count, version and release date.
 Every run appends one dated point per app to the history, so trends are real and start
 from the first collection. Review statistics are computed from the newest public reviews
 (a convenience sample, labelled as such). No reviewer identity is stored.
@@ -19,25 +18,25 @@ STAMP = NOW.isoformat()
 TODAY = NOW.date().isoformat()
 SAMPLE = 100
 
-# (play id, display name, group, segment, ios track id or None)
+# (play id, display name, group, segment)
 APPS = [
-    ('com.payfazz.android', 'Payfazz', 'Fazz', 'Agent & PPOB', None),
-    ('com.fazz.fazza_android', 'Fazza', 'Fazz', 'Consumer wallet & savings', 6737800864),
-    ('org.owline.kasirpintar', 'Kasir Pintar', 'Fazz', 'Merchant POS', None),
-    ('com.bukalapak.mitra', 'Mitra Bukalapak', 'Competitor', 'Agent & PPOB', None),
-    ('com.shopee.mitra.id', 'Mitra Shopee', 'Competitor', 'Agent & PPOB', None),
-    ('com.bukuwarung', 'BukuWarung', 'Competitor', 'Agent & PPOB', None),
-    ('id.dana', 'DANA', 'Competitor', 'Consumer wallet & savings', 1437123008),
-    ('ovo.id', 'OVO', 'Competitor', 'Consumer wallet & savings', 1142114207),
-    ('com.gojek.gopay', 'GoPay', 'Competitor', 'Consumer wallet & savings', 6446321594),
-    ('com.shopeepay.id', 'ShopeePay', 'Competitor', 'Consumer wallet & savings', 6455990519),
-    ('id.flip', 'Flip', 'Competitor', 'Consumer wallet & savings', None),
-    ('com.innovecto.etalastic', 'Qasir', 'Competitor', 'Merchant POS', None),
-    ('com.valar.pintu', 'Pintu', 'Competitor', 'Crypto & investing', 1494119678),
-    ('id.co.bitcoin', 'Indodax', 'Competitor', 'Crypto & investing', 1349104693),
-    ('com.binance.cloud.tokocrypto', 'Tokocrypto', 'Competitor', 'Crypto & investing', 1538556690),
-    ('com.rekeningku', 'Reku', 'Competitor', 'Crypto & investing', 1458706382),
-    ('com.EmasDigi', 'Pluang', 'Competitor', 'Crypto & investing', 1341588054),
+    ('com.payfazz.android', 'Payfazz', 'Fazz', 'Agent & PPOB'),
+    ('com.fazz.fazza_android', 'Fazza', 'Fazz', 'Consumer wallet & savings'),
+    ('org.owline.kasirpintar', 'Kasir Pintar', 'Fazz', 'Merchant POS'),
+    ('com.bukalapak.mitra', 'Mitra Bukalapak', 'Competitor', 'Agent & PPOB'),
+    ('com.shopee.mitra.id', 'Mitra Shopee', 'Competitor', 'Agent & PPOB'),
+    ('com.bukuwarung', 'BukuWarung', 'Competitor', 'Agent & PPOB'),
+    ('id.dana', 'DANA', 'Competitor', 'Consumer wallet & savings'),
+    ('ovo.id', 'OVO', 'Competitor', 'Consumer wallet & savings'),
+    ('com.gojek.gopay', 'GoPay', 'Competitor', 'Consumer wallet & savings'),
+    ('com.shopeepay.id', 'ShopeePay', 'Competitor', 'Consumer wallet & savings'),
+    ('id.flip', 'Flip', 'Competitor', 'Consumer wallet & savings'),
+    ('com.innovecto.etalastic', 'Qasir', 'Competitor', 'Merchant POS'),
+    ('com.valar.pintu', 'Pintu', 'Competitor', 'Crypto & investing'),
+    ('id.co.bitcoin', 'Indodax', 'Competitor', 'Crypto & investing'),
+    ('com.binance.cloud.tokocrypto', 'Tokocrypto', 'Competitor', 'Crypto & investing'),
+    ('com.rekeningku', 'Reku', 'Competitor', 'Crypto & investing'),
+    ('com.EmasDigi', 'Pluang', 'Competitor', 'Crypto & investing'),
 ]
 THEMES = [
     ('Transactions & balance', r'transaksi|saldo|transfer|top.?up|pembayaran|bayar|pulsa|token|tarik|withdraw|deposit'),
@@ -82,24 +81,13 @@ def play(aid):
         'sample': {'n': n, 'order': 'newest', 'spanDays': span, 'avgScore': round(sum(i['score'] for i in items) / n, 2) if n else None,
                    'negativeShare': round(len(neg) / n, 3) if n else None, 'distribution': {str(k): sum(i['score'] == k for i in items) for k in range(1, 6)},
                    'devReplyRate': round(replied / n, 3) if n else None, 'themes': themes_all, 'negativeThemes': themes_neg,
-                   'latestVersionSeen': next((i['version'] for i in items if i['version']), None),
+                   'latestVersionSeen': next((i['version'] for i in items if i['version'])),
                    'negativeExamples': [{'score': i['score'], 'date': i['date'], 'excerpt': redact(i['text'])} for i in neg[:2] if i['text']]},
     }
 
 
-def ios(track):
-    u = 'https://itunes.apple.com/lookup?' + urllib.parse.urlencode({'id': track, 'country': 'id'})
-    res = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))['results']
-    if not res:
-        raise ValueError('Not found in ID storefront')
-    r = res[0]
-    return {'trackId': track, 'title': r.get('trackName'), 'seller': r.get('sellerName'), 'rating': r.get('averageUserRating'), 'ratingCount': r.get('userRatingCount'),
-            'version': r.get('version'), 'updatedAt': (r.get('currentVersionReleaseDate') or '')[:10] or None, 'releaseNotes': (r.get('releaseNotes') or '')[:400] or None,
-            'url': r.get('trackViewUrl', '').split('?')[0]}
-
-
 def collect(spec, prior):
-    aid, name, group, segment, track = spec
+    aid, name, group, segment = spec
     old = prior.get(aid, {})
     out = {'id': aid, 'name': name, 'group': group, 'segment': segment, 'platform': 'android', 'retrievedAt': STAMP}
     try:
@@ -108,12 +96,6 @@ def collect(spec, prior):
     except Exception as err:
         out.update({k: v for k, v in old.items() if k not in ('status', 'error', 'ios')})
         out.update({'status': 'retained' if old else 'unavailable', 'error': type(err).__name__, 'lastAttemptAt': STAMP})
-    if track:
-        try:
-            out['ios'] = ios(track)
-            out['ios']['status'] = 'retrieved'
-        except Exception as err:
-            out['ios'] = {**(old.get('ios') or {'trackId': track}), 'status': 'unavailable', 'error': type(err).__name__}
     return out
 
 
@@ -128,10 +110,9 @@ def main():
             continue
         pts = [p for p in history.get(a['id'], []) if p['date'] != TODAY]
         pts.append({'date': TODAY, 'rating': a.get('rating'), 'ratingCount': a.get('ratingCount'), 'version': a.get('version'),
-                    'sampleAvg': a['sample']['avgScore'], 'negativeShare': a['sample']['negativeShare'],
-                    'iosRating': (a.get('ios') or {}).get('rating'), 'iosRatingCount': (a.get('ios') or {}).get('ratingCount')})
+                    'sampleAvg': a['sample']['avgScore'], 'negativeShare': a['sample']['negativeShare']})
         history[a['id']] = pts[-400:]
-    out = {'collectedAt': STAMP, 'storefront': 'Indonesia', 'sources': ['Google Play public storefront (google-play-scraper)', 'Apple iTunes Lookup API'],
+    out = {'collectedAt': STAMP, 'storefront': 'Indonesia', 'sources': ['Google Play public storefront (google-play-scraper)'],
            'method': 'Store rating and rating count are the stores\' own all-time figures. Sample statistics use the newest ' + str(SAMPLE) + ' public Google Play reviews per app (Indonesian storefront): a recent-experience signal, not a representative survey. Themes are explicit keyword matches (multiple can apply). History adds one point per app per day from the first collection.',
            'themes': [t for t, _ in THEMES], 'apps': apps, 'history': history}
     DEST.write_text(json.dumps(out, ensure_ascii=False, indent=1, allow_nan=False))

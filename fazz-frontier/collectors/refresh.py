@@ -1,5 +1,5 @@
 """Public evidence only. Runs on a standard free GitHub-hosted runner; no keys or AI."""
-import concurrent.futures,datetime as dt,hashlib,json,re,runpy,urllib.request,importlib.util,subprocess,sys
+import concurrent.futures,datetime as dt,hashlib,json,os,re,runpy,urllib.request,importlib.util,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'data';NOW=dt.datetime.now(dt.timezone.utc).isoformat()
 def load(name,default):
@@ -22,14 +22,18 @@ if review_age>=21600:
 def age_seconds(name,key):
  try:return (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(load(name,{}).get(key,'').replace('Z','+00:00'))).total_seconds()
  except Exception:return 999999
-def run_collector(name,needs_play=False):
+def ensure(module,spec):
+ if not importlib.util.find_spec(module):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet',spec],check=True)
+def run_collector(name,needs_play=False,needs=()):
  try:
-  if needs_play and not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
+  if needs_play:ensure('google_play_scraper','google-play-scraper==1.2.7')
+  for module,spec in needs:ensure(module,spec)
   runpy.run_path(str(ROOT/'collectors'/(name+'.py')))['main']()
  except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
 run_collector('status')                                   # every run (15 min)
-if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs')          # hourly
+if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs=[('pypdf','pypdf==6.17.0')]+([('anthropic','anthropic')] if os.environ.get('ANTHROPIC_API_KEY') else []))  # hourly; AI summaries only with a key
 if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
+if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=True)  # 2026 customer voice, every 6 hours
 if age_seconds('research','updatedAt')>=86400:run_collector('research_check')         # daily link check
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
