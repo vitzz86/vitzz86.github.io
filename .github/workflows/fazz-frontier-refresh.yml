@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '7,22,37,52 * * * *'
+  # GitHub's timer does not fire in this repository; ride the existing 30-minute Cockpit Sync cadence instead.
+  workflow_run:
+    workflows: ['Cockpit Sync']
+    types: [completed]
 permissions:
   contents: write
 concurrency:

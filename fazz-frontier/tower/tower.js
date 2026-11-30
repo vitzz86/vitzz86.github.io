@@ -701,6 +701,7 @@ function render(keepScroll) {
   document.title = ($('#crumbs').textContent || 'Overview') + ' · Frontier Control Tower';
   if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); }
   $('#side').classList.remove('open');
+  if (!keepScroll && drawer.open) drawer.close('nav'); // navigation: drop the old panel, then reopen if the new URL has a drill-down
   if (drawer.open) syncDrawer();
   else {
     // A shared link that already contains a drill-down (e.g. ?topic=Payments) opens its panel too.
@@ -773,7 +774,6 @@ const intelApi = registerIntel(C);
   try {
     await load();
     C.teamApi = registerTeam(C);
-    window.addEventListener('hashchange', () => { if (drawer.open) drawer.close('nav'); });
     await C.teamApi.detect();
     if (S.team.mode === 'team') { C.teamApi.applyWorkspace(); }
     render(false);
