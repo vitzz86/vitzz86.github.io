@@ -51,8 +51,7 @@ const NAV = [
   { id: 'briefing', label: 'Executive briefing', href: '#/' },
   { id: 'ecosystem', label: 'Ecosystem news', href: '#/ecosystem' },
   { id: 'signals', label: 'All headlines', href: '#/signals', badge: 'newSignals' },
-  { id: 'library', label: 'Regulation library', href: '#/library' },
-  { id: 'regulators', label: 'Regulator watch', href: '#/regulators', badge: 'regChanges' },
+  { id: 'library', label: 'Regulations', href: '#/library', badge: 'newRegs' },
   { id: 'apps', label: 'Customer voice', href: '#/apps' },
   { id: 'status', label: 'Service status', href: '#/status' },
   { id: 'research', label: 'Research library', href: '#/research' },
@@ -419,10 +418,13 @@ V.regulators = (q) => {
   }
   const regHeads = S.signals.filter((s) => s.regs.length && !s.noise).slice(0, 12);
   const checkedAt = S.monitor?.regulations?.checks?.[0]?.checked_at;
-  return `<div class="page-head"><div><p class="eyebrow">Monitor · regulators</p><h1>Regulator monitor</h1><p class="lede">Bank Indonesia, OJK, MAS and FATF in one place: the rules each initiative depends on, automated checks of the primary-source pages, the expected rule-making calendar, and regulator headlines.</p></div>
+  const tl0 = [...P.regPipeline].filter((e) => e.status === 'expected').sort((a, c) => a.date.localeCompare(c.date));
+  return `<div class="tabs" role="tablist"><a role="tab" href="#/library" aria-selected="false">Rules: what they say</a><a role="tab" href="#/regulators" aria-selected="true">What's changing</a></div>
+  <div class="page-head"><div><p class="eyebrow">Regulations</p><h1>What's changing at the regulators</h1><p class="lede">Upcoming rule-making, what each regulator is saying in the news, and how a change becomes an action for the team. For what a rule says, use the <a href="#/library">Rules</a> tab.</p></div>
     <div class="seg" role="group" aria-label="Jurisdiction">${['all', 'Indonesia', 'Singapore', 'Global reference'].map((j) => `<button data-q="j=${encodeURIComponent(j)}" aria-pressed="${juris === j}">${j === 'all' ? 'All' : j === 'Global reference' ? 'Global' : j}</button>`).join('')}</div></div>
+  <section class="takeaways"><p class="eyebrow">What this means</p><ol>${tl0.map((e) => `<li><b>${esc(e.regulator)} · ${esc(fmtD(e.date))}:</b> ${esc(e.title)} <span class="muted small">(${esc(e.certainty)})</span></li>`).join('')}<li><b>Every regulator page we depend on is re-checked every 15 minutes.</b> A page change is only a prompt for review, not a new law; new instruments appear in the <a href="#/library">Rules</a> tab automatically.</li></ol></section>
   <div class="grid g4" style="margin-bottom:16px">${regCards}</div>
-  <section class="card" style="margin-bottom:16px"><div class="card-h"><h2>Regulatory change → impact log</h2><span class="sub">detect → assess → obligation → control → close · owners and due dates</span></div>${regImpactLog(false)}<p class="tiny muted" style="margin:10px 0 0">The same chain the regulatory-change platforms sell: a change only matters once it is mapped to an obligation, a control and an owner. RC-04 shows a false positive closed with no action.</p></section>
+  <section class="card" style="margin-bottom:16px"><div class="card-h"><h2>How the team turns a change into action</h2><span class="sub"><span class="pill amber">example workspace</span> detect → assess → obligation → control → close · owners and due dates</span></div>${regImpactLog(false)}<p class="tiny muted" style="margin:10px 0 0">The same chain the regulatory-change platforms sell: a change only matters once it is mapped to an obligation, a control and an owner. RC-04 shows a false positive closed with no action.</p></section>
   <div class="split">
     <div class="stack">
       <section class="card flush"><div class="card-h" style="padding:16px 18px 6px"><h2>Rule register & source checks</h2><span class="sub">Pages last checked ${esc(ago(checkedAt))} · ${pending.length} change(s) awaiting review</span></div>
@@ -618,7 +620,18 @@ V.plan = () => {
   <h2 style="margin:26px 0 12px">First 90 days</h2>
   <div class="grid g3">${P.plan90.map((p) => `<section class="card phase"><p class="eyebrow">${esc(p.phase)}</p><h2>${esc(p.title)}</h2><ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
-    ${card('How the job description maps to this dashboard', `<table class="tbl"><tbody>${[['Lead frontier execution', 'Portfolio, stage gates, baseline vs forecast', '#/portfolio'], ['Cross-functional orchestration', 'Dependency map, RACI (R1)', '#/deps'], ['Process & workflow transformation', 'AI pipeline, worked case', '#/ai'], ['Infrastructure delivery', 'Acceptance matrix: mint, settle, off-ramp, custody', '#/initiative/collect'], ['Governance & risk management', 'RAID, regulatory change → impact', '#/regulators'], ['Executive visibility', 'Reports for CEO, steering and teams', '#/report?for=ceo']].map(([a, b, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b}</a></td></tr>`).join('')}</tbody></table>`)}
+    ${card('How this maps to the job description', `<table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
+      ['Lead frontier execution: AI integration and stablecoin payment rails', 'Initiatives with stage gates, baseline vs forecast and a fully worked stablecoin-collections flagship', '#/initiative/collect'],
+      ['Cross-functional orchestration across BU, Product, Engineering, Legal & Compliance, Ops', 'Dependency map, RACI, and one set of weekly updates turned into CEO, steering and team reports', '#/deps'],
+      ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ai'],
+      ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
+      ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
+      ['Executive visibility: reporting, dependency tracking, milestone updates', 'Executive briefing in 60 seconds, CEO one-pager, steering report', '#/'],
+      ['AI application potential (LLM workflows, automation, productivity)', 'Ask-AI from official sources, AI regulation summaries in the data pipeline, agents connected through MCP with audited writes', '#/connect'],
+      ['Web3 infrastructure: stablecoin rails, settlement, on/off-ramps', 'Research library on stablecoins and tokenised cash; ecosystem news on issuers, rails and competitors', '#/research'],
+      ['Familiarity with Bank Indonesia, OJK and MAS', 'Regulation library and rule-making calendar for BI, OJK, MAS and FATF', '#/regulators'],
+      ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; team edition with work-email sign-in, roles and audit log', '#/apps'],
+    ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table>`)}
     ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no runtime AI API, no credentials</li><li>Live public evidence refreshed every 15 minutes by a GitHub Actions collector (company newsrooms, regulator pages, discovery feeds)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Portfolio, updates, RAID and plans are curated scenario data, clearly labelled</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
   </div>`;
 };
@@ -641,8 +654,8 @@ function setQuery(patch) {
 }
 
 function renderChrome(r) {
-  const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length };
-  const active = r.view === 'initiative' ? 'portfolio' : r.view;
+  const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length, newRegs: (S.regIndex?.items || []).filter((x) => x.origin === 'collected' && x.relevance !== 'other' && (Date.now() - new Date(x.firstSeenAt)) / 864e5 <= 7).length };
+  const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : r.view;
   const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · example data';
   $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id]}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
   const m = S.P.meta;
@@ -656,11 +669,29 @@ function renderChrome(r) {
       ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
       : `<b>Example workspace</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Example data · illustrative, not Fazz data</span>`;
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulation library', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulators', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  const names = { ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
   $('#crumbs').innerHTML = r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
   $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
+
+// Drill-down drawer: chart and word-cloud clicks open their detail in a slide-over panel.
+const DRAWER_TARGETS = new Set(['topic-results', 'day-results', 'eco-results', 'term-results']);
+const drawer = document.getElementById('drawer');
+function syncDrawer() {
+  const id = drawer.dataset.target;
+  const src = id && document.getElementById(id);
+  if (!src || !src.innerHTML.trim()) { if (drawer.open) drawer.close('empty'); return; }
+  drawer.innerHTML = `<div class="dr-h"><span class="eyebrow">Details</span><button class="btn sm" data-act="drawer-close" aria-label="Close details">✕ Close</button></div><div class="dr-b">${src.innerHTML}</div>`;
+  if (!drawer.open) drawer.showModal();
+}
+drawer.addEventListener('close', () => {
+  const keys = (drawer.dataset.keys || '').split(',').filter(Boolean);
+  drawer.dataset.target = '';
+  if (drawer.returnValue !== 'nav' && keys.length) setQuery(Object.fromEntries(keys.map((k) => [k, ''])));
+  drawer.returnValue = '';
+});
+drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
 
 function render(keepScroll) {
   const r = route();
@@ -670,6 +701,13 @@ function render(keepScroll) {
   document.title = ($('#crumbs').textContent || 'Overview') + ' · Frontier Control Tower';
   if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); }
   $('#side').classList.remove('open');
+  if (drawer.open) syncDrawer();
+  else {
+    // A shared link that already contains a drill-down (e.g. ?topic=Payments) opens its panel too.
+    const KEYS = { 'topic-results': 'topic', 'day-results': 'day', 'eco-results': 'co,day', 'term-results': 'term,side' };
+    const hit = [...DRAWER_TARGETS].find((id) => document.getElementById(id)?.innerHTML.trim());
+    if (hit) { drawer.dataset.target = hit; drawer.dataset.keys = KEYS[hit]; syncDrawer(); }
+  }
 }
 
 function openModal(title, text) {
@@ -683,7 +721,19 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-q],[data-tri],[data-act],[data-rev],tr[data-href]');
   if (!t) return;
   if (t.matches('tr[data-href]')) { if (!e.target.closest('a')) location.hash = t.dataset.href; return; }
-  if (t.dataset.q) { const [k, v] = t.dataset.q.split('='); setQuery({ [k]: decodeURIComponent(v) === 'all' ? '' : decodeURIComponent(v) }); return; }
+  if (t.dataset.q) {
+    // In-place filter: keep the page position, then bring the results into view.
+    const patch = {};
+    for (const pair of t.dataset.q.split('&')) { const [k, v] = pair.split('='); patch[k] = decodeURIComponent(v) === 'all' ? '' : decodeURIComponent(v); }
+    const inDrawer = !!t.closest('#drawer');
+    const id = t.dataset.scroll;
+    if (inDrawer && !DRAWER_TARGETS.has(id)) drawer.close('nav');
+    setQuery(patch);
+    if (DRAWER_TARGETS.has(id)) { drawer.dataset.keys = Object.keys(patch).join(','); drawer.dataset.target = id; syncDrawer(); return; }
+    const target = id && document.getElementById(id);
+    if (target) requestAnimationFrame(() => { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 900); });
+    return;
+  }
   if (t.dataset.tri) { if (S.team?.mode === 'team') { C.teamApi.setTriageShared(t.dataset.tri, t.dataset.v).then(() => render(true)); return; } setTriage(t.dataset.tri, t.dataset.v); if (t.dataset.v === 'raid') toast('Marked for the RAID log — add owner and trigger at the weekly review'); render(true); return; }
   if (t.dataset.rev) { const rev = store.get('regReviewed', {}); rev[t.dataset.rev] = new Date().toISOString(); store.set('regReviewed', rev); toast('Change marked as reviewed'); render(true); return; }
   const a = t.dataset.act;
@@ -691,6 +741,7 @@ document.addEventListener('click', (e) => {
   if (a === 'copyreport') copy(execText(t.dataset.aud));
   if (a === 'update') openModal('Exec update · ' + S.init[t.dataset.id].code, initText(t.dataset.id));
   if (a === 'close') $('#modal').close();
+  if (a === 'drawer-close') drawer.close();
   if (a === 'copymodal') copy($('#modal textarea').value);
 });
 document.addEventListener('change', (e) => {
@@ -722,6 +773,7 @@ const intelApi = registerIntel(C);
   try {
     await load();
     C.teamApi = registerTeam(C);
+    window.addEventListener('hashchange', () => { if (drawer.open) drawer.close('nav'); });
     await C.teamApi.detect();
     if (S.team.mode === 'team') { C.teamApi.applyWorkspace(); }
     render(false);

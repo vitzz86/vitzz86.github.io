@@ -119,6 +119,14 @@ def analyse(rows):
     for r in neg:
         neg_df.update(terms(r.get('content') or ''))
     pterms, nterms = distinctive(pos_df, neg_df, max(1, len(pos)), max(1, len(neg)))
+    # Up to 3 short, redacted example quotes per top term (no reviewer identity), newest first.
+    def examples_for(term_rows, side_rows):
+        out = {}
+        for term, *_ in term_rows[:25]:
+            hits = [r for r in side_rows if term in terms(r.get('content') or '') and len((r.get('content') or '').split()) >= 5]
+            out[term] = [{'score': r['score'], 'date': r['at'].date().isoformat(), 'text': redact(r['content'])} for r in hits[:3]]
+        return out
+    term_examples = {'pos': examples_for(pterms, pos), 'neg': examples_for(nterms, neg)}
     months = collections.defaultdict(lambda: [0, 0, 0])
     for r in items:
         m = months[r['at'].strftime('%Y-%m')]
@@ -134,7 +142,7 @@ def analyse(rows):
             'devReplyRate': round(sum(bool(r.get('replyContent')) for r in items) / n, 3),
             'monthly': [{'month': m, 'n': v[0], 'avg': round(v[1] / v[0], 2), 'negativeShare': round(v[2] / v[0], 3)} for m, v in sorted(months.items())],
             'positiveTerms': pterms, 'negativeTerms': nterms, 'themes': themes,
-            'examples': {'positive': ex(pos, 2), 'negative': ex(neg, 3)}}, items
+            'examples': {'positive': ex(pos, 2), 'negative': ex(neg, 3)}, 'termExamples': term_examples}, items
 
 
 def main():
