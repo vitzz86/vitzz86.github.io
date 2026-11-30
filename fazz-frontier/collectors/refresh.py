@@ -1,5 +1,5 @@
 """Public evidence only. Runs on a standard free GitHub-hosted runner; no keys or AI."""
-import concurrent.futures,datetime as dt,hashlib,json,re,runpy,urllib.request
+import concurrent.futures,datetime as dt,hashlib,json,re,runpy,urllib.request,importlib.util,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'data';NOW=dt.datetime.now(dt.timezone.utc).isoformat()
 def load(name,default):
@@ -9,6 +9,15 @@ prior=load('public-monitor',{'news':{'items':[],'updates':[],'runs':[]},'regulat
 known={r['sourceUrl'] for r in load('news',{'items':[]})['items']}
 for collector in ['market','news']:
  mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
+# Public store samples have a separate six-hour cadence; they are not tick feeds.
+review_data=load('reviews',{'apps':[]});stamps=[r.get('retrievedAt','') for r in review_data['apps']]
+try:review_age=max((dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds() for t in stamps)
+except Exception:review_age=999999
+if review_age>=21600:
+ try:
+  if not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
+  runpy.run_path(str(ROOT/'collectors/reviews.py'))['main']()
+ except Exception as err:print('Public review refresh unavailable; prior dated sample retained:',type(err).__name__)
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
 if not baseline:

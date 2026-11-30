@@ -3,14 +3,14 @@ export const PAGES = typeof document!=='undefined' && document.documentElement.d
 export const CLOUD_WORKSPACE='https://fazz-frontier.samudravito4.chatgpt.site';
 const KEY='fazz-frontier:pages-workspace:v1';
 export function createPagesClient({fetchImpl=globalThis.fetch,storage=globalThis.localStorage,base='./',gateway='https://fazz-frontier-public-data.samudravito4.chatgpt.site',publicBase='https://raw.githubusercontent.com/vitzz86/vitzz86.github.io/main/fazz-frontier/'}={}){
- const cache=new Map();
+ const cache=new Map(),cachedAt=new Map();
  const stamp=()=>new Date().toISOString();
  const readState=()=>{let r;try{r=JSON.parse(storage.getItem(KEY)||'{}');}catch{throw Error('Browser workspace cannot be read. No existing records have been replaced.');}return {records:[],research:[],newsReviews:{},regReviews:{},receipts:[],...r};};
  const saveState=s=>{try{storage.setItem(KEY,JSON.stringify(s));}catch{throw Error('Browser storage is unavailable. Export your records before closing this tab.');}};
  const locked=fn=>typeof window!=='undefined'&&globalThis.navigator?.locks?navigator.locks.request(KEY,fn):fn();
  const receipt=(s,action,id)=>{const r={id:crypto.randomUUID(),action,entity_id:id,created_at:stamp(),scope:'This browser only'};s.receipts=[r,...s.receipts].slice(0,100);return r;};
  async function json(url,options={}){const r=await fetchImpl(url,{...options,signal:options.signal||AbortSignal.timeout(25000)});if(!r.ok)throw Error('Source unavailable (HTTP '+r.status+')');return r.json();}
- async function data(name,fresh=false){const key='data/'+name+'.json';if(!fresh&&cache.has(key))return cache.get(key);let r;try{r=await json(publicBase+key+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'});}catch{r=await json(base+key,{cache:'no-store'});}cache.set(key,r);return r;}
+ async function data(name,fresh=false){const key='data/'+name+'.json';if(!fresh&&cache.has(key)&&Date.now()-(cachedAt.get(key)||0)<60000)return cache.get(key);let r;try{r=await json(publicBase+key+'?v='+Math.floor(Date.now()/60000),{cache:'no-store'});}catch{r=await json(base+key,{cache:'no-store'});}cache.set(key,r);cachedAt.set(key,Date.now());return r;}
  async function evidence(){const names=['intelligence','regulations','companies','news','learning','reviews','briefings'];const files=await Promise.all(names.map(n=>data(n)));const [i,r,c,n,l,v,b]=files;return [...i.signals,...i.products,...r.items,...c.items,...n.items,...l.modules,...b.items,...v.apps.flatMap(a=>[{...a,id:'app-'+a.id,title:a.name+' Google Play sample'},...a.items.map(x=>({...x,title:a.name+' · '+x.excerpt}))])];}
  async function publishedMonitor(fresh=false){try{return await data('public-monitor',fresh);}catch{return {news:{items:(await data('news',fresh)).items,updates:[],runs:[]},regulations:{checks:[],updates:[]}};}}
  async function newsMonitor(fresh=false){const p=await publishedMonitor(fresh),s=readState();return {...p.news,updates:(p.news.updates||[]).map(u=>({...u,reviewed_at:s.newsReviews[u.id]?.at||null,review_note:s.newsReviews[u.id]?.note||null}))};}
