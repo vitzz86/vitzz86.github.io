@@ -382,3 +382,18 @@ a.hb-row:hover .hb-l{color:var(--accent-ink);text-decoration:underline}
 .hb-t i.solid.c-fazz,.hb-t i.solid.c-comp,.hb-t i.solid.c-pay,.hb-t i.solid.c-stab,.hb-t i.solid.c-reg,.hb-t i.solid.c-ai,.hb-t i.solid.c-media{opacity:.9}
 .legend i.c-fazz,.legend i.c-comp,.legend i.c-pay,.legend i.c-stab,.legend i.c-reg,.legend i.c-ai,.legend i.c-media{display:inline-block;width:12px;height:8px;border-radius:2px}
 .gloss{color:var(--muted);font-size:.92em}.cloud span small{display:block;font-size:10px;font-weight:500;opacity:.75;line-height:1;margin-top:-2px}
+
+/* Topic landscape hub */
+.split.hub{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.land{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:center;padding:14px 4px}
+.lw{border:2px solid transparent;background:none;font-weight:700;letter-spacing:-.5px;cursor:pointer;padding:2px 10px;border-radius:12px;line-height:1.15;font-family:inherit}
+.lw sup{font-size:11px;font-weight:500;margin-left:3px;color:var(--muted);letter-spacing:0}
+.lw:hover{background:var(--surface-2)}.lw.on{border-color:var(--accent);background:var(--accent-soft)}
+.lw.t1{color:var(--accent-ink)}.lw.t2{color:#3f5f7a}.lw.t3{color:#7ba3a7}.lw.t4{color:#a8875a}
+:root[data-theme=dark] .lw.t2{color:#9fb8d0}:root[data-theme=dark] .lw.t4{color:#d6b27e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lw.t2{color:#9fb8d0}:root:not([data-theme=light]) .lw.t4{color:#d6b27e}}
+.mix{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.mix ul{flex:1;min-width:160px}.mix li{padding:5px 0}
+.mix-n{font-size:28px;font-weight:700;fill:var(--ink);font-family:var(--mono)}.mix-l{font-size:8px;letter-spacing:1.5px;fill:var(--muted)}
+.wk{display:flex;gap:14px;align-items:flex-end;height:110px}.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.wk i{display:block;width:100%;max-width:56px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));border-radius:4px 4px 0 0}
+@media (max-width:1180px){.split.hub{grid-template-columns:1fr}}

@@ -107,9 +107,42 @@ export function registerIntel(C) {
   const GORDER = Object.keys(GCLS);
   function newsColumns(days = 30) { const today = new Date(); today.setHours(12, 0, 0, 0); const cols = []; for (let k = days - 1; k >= 0; k--) { const d = new Date(today - k * DAY).toISOString().slice(0, 10); const items = S.signals.filter((s) => !s.noise && s.date === d); cols.push({ label: d.slice(8) + '/' + d.slice(5, 7), parts: GORDER.map((g) => ({ v: items.filter((s) => (s.group || 'Industry media') === g).length, cls: GCLS[g], name: g })) }); } return columns(cols, { legend: GORDER.map((g) => [GCLS[g], g]) }); }
 
+  // ---------- topic landscape (explicit, auditable dictionary over headline text) ----------
+  const TOPIC_DICT = [
+    ['Stablecoins', /stablecoin|usdc|usdt|tether|xsgd|xusd|xidr|rlusd|pyusd/i], ['Payments', /payment|pembayaran|checkout|merchant|acquir/i],
+    ['AI agents', /\bai\b|agentic|\bagents?\b|llm|artificial intelligence/i], ['Regulation', /regulat|regulasi|aturan|\bojk\b|\bmas\b|bank indonesia|\bfatf\b|licen[cs]e|izin|compliance|kepatuhan/i],
+    ['Cross-border', /cross-border|lintas negara|remittance|remitan|corridor|\bfx\b/i], ['QRIS', /\bqris\b/i], ['Tokenization', /tokeni[sz]|\brwa\b|real-world asset|tokenisasi/i],
+    ['Security & fraud', /hack|exploit|scam|fraud|penipuan|breach|drain|stolen|security|keamanan/i], ['Lending', /lend|loan|pinjam|credit|kredit|paylater|bnpl/i],
+    ['Wallets', /wallet|dompet|e-wallet/i], ['Custody', /custod|kustodian/i], ['Settlement', /settlement|settle|penyelesaian/i],
+    ['Partnerships', /partner|kerja sama|kolaborasi|collaborat|teams up|joins/i], ['Funding & deals', /raise|funding|series [a-e]|acqui|akuisisi|invest(s|ment) in|valuation/i],
+    ['Crypto markets', /bitcoin|\bbtc\b|ethereum|crypto|kripto|exchange|bursa kripto/i], ['Deposits & banking', /deposit|bank account|rekening|tokenised deposit|tokenized deposit/i],
+  ];
+  const topicsOf = (s) => TOPIC_DICT.filter(([, re]) => re.test(s.title)).map(([n]) => n);
+  function landscape(items, sel, base) {
+    const counts = TOPIC_DICT.map(([n]) => [n, items.filter((s) => topicsOf(s).includes(n)).length]).filter((x) => x[1]).sort((a, c) => c[1] - a[1]);
+    const max = Math.max(1, ...counts.map((x) => x[1]));
+    const tones = ['t1', 't2', 't3', 't4'];
+    return `<div class="land">${counts.map(([n, c], i) => `<button class="lw ${tones[i % 4]} ${sel === n ? 'on' : ''}" data-q="${base}=${sel === n ? 'all' : encodeURIComponent(n)}" style="font-size:${(15 + (c / max) * 31).toFixed(0)}px" title="${c} headlines — click to ${sel === n ? 'clear' : 'filter'}">${esc(n)}<sup>${c}</sup></button>`).join('')}</div><p class="tiny muted" style="margin:10px 0 0">Size = headlines in the last 30 days matching each topic (explicit keyword dictionary; topics overlap). Click a topic to see its headlines.</p>`;
+  }
+  function evidenceMix(items) {
+    const tiers = [['official', 'Primary source', 'var(--accent)'], ['media', 'Media', 'var(--blue)'], ['discovery', 'Discovery lead', '#c9a96e'], ['governance', 'Governance', 'var(--grey)']];
+    const counts = tiers.map(([k, l, c]) => [l, items.filter((s) => s.tierKey === k).length, c]);
+    const total = counts.reduce((s, x) => s + x[1], 0) || 1;
+    let acc = 0; const R = 54, C = 2 * Math.PI * R;
+    const arcs = counts.map(([l, n, c]) => { const len = (n / total) * C; const el = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc}" transform="rotate(-90 70 70)"><title>${l}: ${n}</title></circle>`; acc += len; return el; }).join('');
+    const weeks = Array.from({ length: 5 }, (_, k) => { const end = Date.now() - k * 7 * DAY, start = end - 7 * DAY; return { label: new Date(start + DAY).toISOString().slice(5, 10).split('-').reverse().join('/'), n: items.filter((s) => { const t = new Date(s.date + 'T12:00:00').getTime(); return t >= start && t < end; }).length }; }).reverse();
+    const wmax = Math.max(1, ...weeks.map((w) => w.n));
+    return `<div class="mix"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Evidence mix">${arcs}<text x="70" y="70" text-anchor="middle" class="mix-n">${total}</text><text x="70" y="88" text-anchor="middle" class="mix-l">HEADLINES</text></svg><ul class="plain small">${counts.map(([l, n, c]) => `<li class="row" style="justify-content:space-between"><span><i class="dot" style="background:${c}"></i> ${l}</span><b class="num">${n}</b></li>`).join('')}</ul></div>
+      <p class="small" style="margin:14px 0 6px"><b>Publication activity</b> <span class="muted tiny">7-day buckets</span></p><div class="wk">${weeks.map((w) => `<div><span class="num tiny">${w.n}</span><i style="height:${(w.n / wmax) * 70 + 2}px"></i><span class="tiny muted">${w.label}</span></div>`).join('')}</div>
+      <p class="tiny muted" style="margin:8px 0 0">Discovery leads are Google News results: open the original before quoting.</p>`;
+  }
+
   // =====================================================================
-  V.briefing = () => {
+  V.briefing = (q) => {
     const news7 = S.signals.filter((s) => !s.noise && s.age <= 7);
+    const news30 = S.signals.filter((s) => !s.noise && s.age <= 30);
+    const selTopic = q?.get('topic') || '';
+    const topicItems = selTopic ? news30.filter((s) => topicsOf(s).includes(selTopic)) : [];
     const byEntity = {}; news7.forEach((s) => { byEntity[s.entityClean] = (byEntity[s.entityClean] || 0) + 1; });
     const topCos = Object.entries(byEntity).sort((a, c) => c[1] - a[1]).slice(0, 3);
     const newRegs = REGS().filter((r) => r.origin === 'collected' && daysAgo(r.firstSeenAt) <= 30);
@@ -128,7 +161,9 @@ export function registerIntel(C) {
     const linked = news7.filter((s) => s.links.length || s.regs.length).sort((a, c) => c.score - a.score).slice(0, 5);
     return `<div class="page-head"><div><p class="eyebrow">Live intelligence · ${esc(fmtD(new Date().toISOString().slice(0, 10)))}</p><h1>This week in 60 seconds</h1><p class="lede">What changed outside the company, from live public sources. Read the five lines below; open a section only if you need the detail.</p></div><div class="row no-print"><a class="btn" href="#/report?for=ceo">CEO one-pager</a></div></div>
     ${takeaways(tk)}
-    <div class="grid g3">
+    <div class="split hub">${card('Topic landscape', landscape(news30, selTopic, 'topic'), 'last 30 days · click to filter')}${card('Evidence mix', evidenceMix(news30), 'where the headlines come from')}</div>
+    ${selTopic ? section(`Headlines about ${esc(selTopic)}`, `${topicItems.length} in the last 30 days · <a href="#/">clear filter</a>`, `<div class="card flush">${topicItems.slice(0, 25).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines.</div>'}${topicItems.length > 25 ? `<div class="empty"><a href="#/signals?q=&win=30">See all headlines →</a></div>` : ''}</div>`) : ''}
+    <div class="grid g3" style="margin-top:16px">
       ${card('Customers: share of 1–2★ reviews in 2026', hbars(APPS().filter((a) => a.group === 'Fazz').map((a) => { const v = voiceOf(a.id); const peer = segAvg(a.segment, 'negativeShare'); return { label: esc(a.name), value: (v?.negativeShare || 0) * 100, display: pct(v?.negativeShare), mark: peer != null ? peer * 100 : null, cls: v && peer != null && v.negativeShare > peer ? 'bad' : 'good', href: '#/apps/' + a.id, note: 'peers ' + pct(peer) }; }), { max: 60 }) + '<p class="tiny muted" style="margin:6px 0 0">Bar = Fazz app · tick = average of competitors in the same segment. Lower is better.</p>', '<a href="#/apps">Customer voice →</a>')}
       ${card('Partners: production incidents, 90 days', hbars([...SVC()].sort((a, c) => (c.stats?.production90d || 0) - (a.stats?.production90d || 0)).map((s) => ({ label: esc(s.name), value: s.stats?.production90d || 0, display: (s.stats?.production90d ?? '—') + (s.stats?.capped ? '+' : ''), cls: prodActive(s).length ? 'bad' : '', href: '#/status/' + s.id, note: prodActive(s).length ? 'issue now' : '' }))) + '<p class="tiny muted" style="margin:6px 0 0">Red = a production problem is open right now.</p>', '<a href="#/status">Status →</a>')}
       ${card('Regulators: new instruments, 30 days', hbars(['OJK', 'BI'].map((g) => ({ label: g, value: newRegs.filter((r) => r.regulator === g).length, note: newRegs.filter((r) => r.regulator === g && r.relevance !== 'other').length + ' relevant' }))) + `<ul class="plain small" style="margin-top:10px">${(newRel.length ? newRel : newRegs).slice(0, 3).map((r) => `<li><a href="#/library/${esc(r.id)}"><b>${esc(r.regulator)} ${esc(r.code || '')}</b></a> ${esc(firstSentence(r.titleEn || regPlain(r) || r.title, 90))}</li>`).join('')}</ul>`, '<a href="#/library">Library →</a>')}
