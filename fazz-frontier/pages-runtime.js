@@ -1,4 +1,4 @@
-import {normalizeFeed,validateInitiative,validateResearch,isRelevantNews} from './domain.js?v=535a8fbb585a';
+import {normalizeFeed,validateInitiative,validateResearch,isRelevantNews} from './domain.js?v=ccfd50fe5370';
 export const PAGES = typeof document!=='undefined' && document.documentElement.dataset.hosting==='github-pages';
 export const CLOUD_WORKSPACE='https://fazz-frontier.samudravito4.chatgpt.site';
 const KEY='fazz-frontier:pages-workspace:v1';
