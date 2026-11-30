@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-11-30T17:27:23.230029+00:00",
+ "collectedAt": "2026-11-30T17:39:55.688587+00:00",
  "method": "Public Statuspage APIs published by each provider (summary + incidents). Incident counts and durations are as published; providers differ in how granularly they report, so compare trends, not absolute counts.",
  "services": [
   {
@@ -152,7 +152,7 @@
      "impact": "minor",
      "createdAt": "2026-11-30T12:43:05.757+07:00",
      "resolvedAt": null,
-     "durationHours": 11.74,
+     "durationHours": 11.95,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -782,10 +782,10 @@
     "incidents90d": 50,
     "majorOrCritical90d": 0,
     "capped": true,
-    "incidentHours90d": 67.5
+    "incidentHours90d": 67.8
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "airwallex",
@@ -928,7 +928,7 @@
     "incidentHours90d": 172.6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "stripe",
@@ -1310,7 +1310,7 @@
     "incidentHours90d": 83.8
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "wise",
@@ -1358,7 +1358,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.014+00:00",
      "resolvedAt": null,
-     "durationHours": 263.33,
+     "durationHours": 263.54,
      "components": [
       "💸 Payments"
      ],
@@ -1416,10 +1416,10 @@
     "incidents90d": 5,
     "majorOrCritical90d": 2,
     "capped": false,
-    "incidentHours90d": 269.0
+    "incidentHours90d": 269.2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "circle",
@@ -1490,7 +1490,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.861Z",
      "resolvedAt": null,
-     "durationHours": 91.51,
+     "durationHours": 91.72,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -2018,7 +2018,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.270Z",
      "resolvedAt": null,
-     "durationHours": 1780.34,
+     "durationHours": 1780.55,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -2045,7 +2045,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.423Z",
      "resolvedAt": null,
-     "durationHours": 1945.41,
+     "durationHours": 1945.62,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -2086,10 +2086,10 @@
     "incidents90d": 43,
     "majorOrCritical90d": 41,
     "capped": false,
-    "incidentHours90d": 4605.7
+    "incidentHours90d": 4606.4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "paxos",
@@ -2354,35 +2354,17 @@
       "Crypto Transfers"
      ],
      "url": "https://stspg.io/dc25hmfrlg7l"
-    },
-    {
-     "id": "9h91xnf4d528",
-     "name": "Degraded Paxos API Availability",
-     "status": "resolved",
-     "impact": "major",
-     "createdAt": "2026-09-01T17:33:06.000Z",
-     "resolvedAt": "2026-09-01T17:46:02.000Z",
-     "durationHours": 0.22,
-     "components": [
-      "Trading - Orders",
-      "Market Data",
-      "Profiles and Balances",
-      "Identities and Accounts",
-      "Fiat Transfers",
-      "Crypto Transfers"
-     ],
-     "url": "https://stspg.io/vljf208f7bdc"
     }
    ],
    "stats": {
     "incidents30d": 6,
-    "incidents90d": 19,
-    "majorOrCritical90d": 4,
+    "incidents90d": 18,
+    "majorOrCritical90d": 3,
     "capped": false,
-    "incidentHours90d": 29.3
+    "incidentHours90d": 29.1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "coinbase",
@@ -2614,7 +2596,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.356-08:00",
      "resolvedAt": null,
-     "durationHours": 510.33,
+     "durationHours": 510.54,
      "components": [],
      "url": "https://stspg.io/4bfdft1bd8kn"
     },
@@ -3013,10 +2995,10 @@
     "incidents90d": 50,
     "majorOrCritical90d": 1,
     "capped": true,
-    "incidentHours90d": 2780.5
+    "incidentHours90d": 2780.8
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "fireblocks",
@@ -3198,7 +3180,7 @@
     "incidentHours90d": 13.0
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   },
   {
    "id": "chainalysis",
@@ -3330,7 +3312,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.427Z",
      "resolvedAt": null,
-     "durationHours": 673.61,
+     "durationHours": 673.82,
      "components": [
       "KYT API",
       "Reactor",
@@ -3536,10 +3518,10 @@
     "incidents90d": 22,
     "majorOrCritical90d": 9,
     "capped": false,
-    "incidentHours90d": 1013.3
+    "incidentHours90d": 1013.6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-11-30T17:27:23.230029+00:00"
+   "retrievedAt": "2026-11-30T17:39:55.688587+00:00"
   }
  ]
 }
