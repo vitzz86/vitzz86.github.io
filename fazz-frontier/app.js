@@ -1,8 +1,8 @@
-import {PAGES,createPagesClient,CLOUD_WORKSPACE} from './pages-runtime.js';
-import {createIntradayChart} from './intraday.js';
-import {createPriceStream, quoteState} from './live-prices.js';
-import {createExecutiveViews} from './executive.js';
-import { validNumber, change, ageLabel, isStale, supplyChange, historicalShock, historicalDrawdown, replayImpact, riskSignals, validateInitiative, isRelevantNews, headlineTopics, headlinePulse } from './domain.js';
+import {PAGES,createPagesClient,CLOUD_WORKSPACE} from './pages-runtime.js?v=7b542b082d83';
+import {createIntradayChart} from './intraday.js?v=7b542b082d83';
+import {createPriceStream, quoteState} from './live-prices.js?v=7b542b082d83';
+import {createExecutiveViews} from './executive.js?v=7b542b082d83';
+import { validNumber, change, ageLabel, isStale, supplyChange, historicalShock, historicalDrawdown, replayImpact, riskSignals, validateInitiative, isRelevantNews, headlineTopics, headlinePulse } from './domain.js?v=7b542b082d83';
 const $=s=>document.querySelector(s), e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(n,d=1)=>!validNumber(n)?'Unavailable':new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:d,style:'currency',currency:'USD'}).format(n);
 const num=(n,d=2)=>!validNumber(n)?'Unavailable':new Intl.NumberFormat('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
