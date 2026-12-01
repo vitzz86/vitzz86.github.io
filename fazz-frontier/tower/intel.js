@@ -29,14 +29,40 @@ export function registerIntel(C) {
     const W = 760, H = 360, L = 52, B = 40, T = 14, R = 16;
     const X = (v) => L + ((v - xMin) / (xMax - xMin)) * (W - L - R), Y = (v) => H - B - ((v - yMin) / (yMax - yMin)) * (H - B - T);
     const ticksX = Array.from({ length: 5 }, (_, i) => xMin + ((xMax - xMin) * i) / 4), ticksY = Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4);
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}">
+    return `<svg class="chart pick" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(yLabel)} versus ${esc(xLabel)}">
       ${quads ? quads.map((q) => `<text x="${q.x === 'r' ? W - R - 6 : L + 6}" y="${q.y === 't' ? T + 14 : H - B - 8}" text-anchor="${q.x === 'r' ? 'end' : 'start'}" class="q">${esc(q.t)}</text>`).join('') : ''}
       ${ticksY.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="ax">${yFmt(v)}</text>`).join('')}
       ${ticksX.map((v) => `<text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" class="ax">${xFmt(v)}</text>`).join('')}
       <text x="${(W + L) / 2}" y="${H - 4}" text-anchor="middle" class="axl">${esc(xLabel)}</text><text x="14" y="${(H - B) / 2}" text-anchor="middle" class="axl" transform="rotate(-90 14 ${(H - B) / 2})">${esc(yLabel)}</text>
-      ${[...points].sort((a, c) => c.r - a.r).map((p) => `<g class="ptg ${p.on ? 'on' : ''}" ${p.q ? `data-q="${esc(p.q)}" data-scroll="${esc(p.scroll || '')}" role="button" tabindex="0"` : ''}><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r}" class="pt ${esc(p.cls || '')}"><title>${esc(p.title || p.label)}</title></circle><text x="${X(p.x) + p.r + 4}" y="${Y(p.y) + 4}" class="pl ${esc(p.cls || '')}">${esc(p.on ? p.name || p.label : p.label)}</text></g>`).join('')}
+      ${[...points].sort((a, c) => c.r - a.r).map((p) => `<g class="ptg ${p.on ? 'on' : ''}" ${p.q ? `data-q="${esc(p.q)}" data-scroll="${esc(p.scroll || '')}" role="button" tabindex="0" aria-label="${esc(p.title || p.name || p.label)}"` : ''}><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${Math.max(p.r, 11)}" class="hit"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r}" class="pt ${esc(p.cls || '')}"/><title>${esc(p.title || p.label)}</title></g>`).join('')}
+      <g class="labels" aria-hidden="true">${points.filter((p) => p.label || p.on).map((p) => `<text x="${X(p.x) + p.r + 4}" y="${Y(p.y) + 4}" class="pl ${p.on ? 'on' : ''} ${esc(p.cls || '')}">${esc(p.on ? p.name || p.label : p.label)}</text>`).join('')}</g>
     </svg>`;
   }
+  // Bubble charts: overlapping bubbles are hard to hit, so a click (or hover) inside the plot picks the bubble whose
+  // centre is nearest the pointer, and the hovered choice is highlighted before you click.
+  function nearestPt(svg, ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const m = svg.getScreenCTM(); if (!m) return null;
+    const p = pt.matrixTransform(m.inverse());
+    let best = null, bd = Infinity;
+    for (const g of svg.querySelectorAll('.ptg[data-q]')) { const c = g.querySelector('.pt'); const dx = +c.getAttribute('cx') - p.x, dy = +c.getAttribute('cy') - p.y; const d = Math.hypot(dx, dy); if (d <= Math.max(+c.getAttribute('r'), 11) + 10 && d < bd) { bd = d; best = g; } }
+    return best;
+  }
+  let picking = false;
+  document.addEventListener('click', (ev) => {
+    if (picking) return;
+    const svg = ev.target.closest && ev.target.closest('svg.chart.pick'); if (!svg) return;
+    const g = nearestPt(svg, ev); if (!g) return;
+    const hit = ev.target.closest('.ptg'); if (hit === g) return; // already the right bubble
+    ev.stopPropagation(); ev.preventDefault();
+    picking = true; g.dispatchEvent(new MouseEvent('click', { bubbles: true })); picking = false;
+  }, true);
+  document.addEventListener('mousemove', (ev) => {
+    const svg = ev.target.closest && ev.target.closest('svg.chart.pick');
+    document.querySelectorAll('svg.chart.pick .ptg.hov').forEach((x) => x.classList.remove('hov'));
+    if (!svg) return; const g = nearestPt(svg, ev); if (g) { g.classList.add('hov'); svg.style.cursor = 'pointer'; } else svg.style.cursor = '';
+  });
+  document.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches?.('.ptg[data-q]')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
   // Column chart with optional stacking: cols [{label, parts:[{v, cls, name}]}]
   function columns(cols, { legend, qKey, scroll, sel } = {}) {
     const W = 760, H = 150, n = cols.length || 1, bw = Math.max(4, (W - 20) / n - 3), max = Math.max(1, ...cols.map((c) => c.parts.reduce((s, p) => s + p.v, 0)));
@@ -274,7 +300,7 @@ export function registerIntel(C) {
       <div class="seg" role="group" aria-label="Group"><button data-q="g=all" aria-pressed="${g === 'all'}">All</button>${groups.map((x) => `<button data-q="g=${encodeURIComponent(x)}" aria-pressed="${g === x}">${esc(GSHORT[x])}</button>`).join('')}</div></div>
     ${takeaways(tk)}
     <div class="grid g2">${card(g === 'all' ? 'Most covered this week' : 'Most covered this week · ' + esc(GSHORT[g]), hbars(top.map((c) => ({ label: esc(c.name), value: c.n7, cls: GCLS[c.group] + ' solid', q: 'co=' + (selCo === c.name ? 'all' : encodeURIComponent(c.name)), scroll: 'eco-results', on: selCo === c.name, tip: 'Show ' + c.name + ' headlines', note: c.n30 + ' in 30d' }))), selCo ? chip(esc(selCo), 'co=all') : 'click a company')}${card('Coverage by group, last 30 days', newsColumns(30, { qKey: 'day', scroll: 'eco-results', sel: selDay }), selDay ? chip(esc(fmtShort(selDay)), 'day=all') : 'click a day')}</div>
-    <div class="grid g2 eco-mid">${card('Strategic moves board, last 30 days', C.market.movesBoard({ g, selCo, selEv }), selEv ? chip(esc(selEv) + (selCo ? ' · ' + esc(selCo) : ''), 'ev=all&co=all', 'eco-results') : 'click a cell')}${C.market.spikesCard()}</div>
+    <div class="eco-mid">${card('Strategic moves board, last 30 days', C.market.movesBoard({ g, selCo, selEv }), selEv ? chip(esc(selEv) + (selCo ? ' · ' + esc(selCo) : ''), 'ev=all&co=all', 'eco-results') : 'click a cell')}${C.market.spikesCard()}</div>
     <div id="eco-results" class="anchor">${selCo || selDay || selEv ? section(`${selCo ? esc(selCo) : 'All companies'}${selEv ? ' · ' + esc(selEv) : ''}${selDay ? ' · ' + esc(fmtD(selDay)) : ''}`, `${filtered.length} headlines · ${chip([selCo, selEv, selDay && fmtShort(selDay)].filter(Boolean).map(esc).join(' · '), 'co=all&day=all&ev=all')}${selCo && S.coSet?.has(selCo) ? ` · <a href="#/company/${encodeURIComponent(selCo)}">Open ${esc(selCo)} profile →</a>` : ''}`, `<div class="card flush">${filtered.slice(0, 25).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines.</div>'}${filtered.length > 25 && selCo ? `<div class="empty"><a href="#/signals?ent=${encodeURIComponent(selCo)}&win=120&tri=all">All ${filtered.length} headlines →</a></div>` : ''}</div>`) : ''}</div>
     ${shown.map((grp) => { const cs = inGrp(grp); if (!cs.length) return ''; return section(esc(grp), `${cs.length} ${grp === 'Industry media' ? 'publications' : 'companies'} · ${cs.reduce((s, c) => s + c.n7, 0)} headlines this week`, `<div class="co-grid">${cs.map((c) => `<a class="co ${c.n30 ? '' : 'quiet'}" href="${c.tracked ? '#/company/' + encodeURIComponent(c.name) : '#/signals?ent=' + encodeURIComponent(c.name) + '&win=120&tri=all'}"><div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><span class="tiny muted">${c.n7} this week · ${c.n30} in 30d</span></div><p class="small">${c.latest ? esc(firstSentence(c.latest.title.replace(/ - [^-]+$/, ''), 120)) : '<span class="muted">No headlines in the last 120 days — still monitored.</span>'}</p><span class="tiny muted">${c.latest ? esc(fmtShort(c.latest.date)) + ' · ' + esc(c.latest.publisher || c.latest.sourceName || '') : ''}</span></a>`).join('')}</div>`); }).join('')}
     ${coverage}`;

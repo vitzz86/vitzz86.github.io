@@ -273,10 +273,10 @@
    "id": "I-04",
    "title": "Bahasa AI support agent for agents and merchants, grounded in live transaction status",
    "theme": "AI & automation",
-   "origin": "Analysis (customer voice)",
+   "origin": "Benchmark",
    "status": "Assessing",
    "owner": "Customer operations",
-   "problem": "Fazz customers who leave 1–2★ reviews mostly talk about transactions, balance and slow help. Most of those questions can be answered from transaction status.",
+   "problem": "Support for payment apps is dominated by “where is my transaction / balance” questions that can be answered from transaction status. Competitors and adjacent platforms are moving support to AI agents (Salesforce bought Fin; Bybit merged product help and account support into one AI chat).",
    "proposal": "An AI agent in the app and WhatsApp that looks up the transaction, explains the status in plain Bahasa, and hands off to a human with the case summarised. Builds on the support-classification pilot.",
    "beneficiaries": "Payfazz agents, Kasir Pintar merchants, support team",
    "related": [
@@ -284,9 +284,9 @@
    ],
    "signals": "(ai|chatbot|asisten).{0,40}(customer service|support|layanan|cs\\b)|customer service.{0,30}\\bai\\b|ai assistant",
    "kpis": [
-    "Share of tickets resolved without a human",
+    "Share of support chats resolved without a human",
     "Time to first answer",
-    "1–2★ review share mentioning support"
+    "Customer satisfaction after AI-handled chats"
    ],
    "risks": [
     "Wrong answers about money — needs grounded tools and guardrails",
@@ -302,16 +302,6 @@
     "regRisk": 2
    },
    "evidence": [
-    {
-     "kind": "voice",
-     "app": "com.payfazz.android",
-     "note": "Live: what unhappy Payfazz customers mention"
-    },
-    {
-     "kind": "voice",
-     "app": "org.owline.kasirpintar",
-     "note": "Live: what unhappy Kasir Pintar customers mention"
-    },
     {
      "kind": "news",
      "id": "news-65f0766db976bca5473500",
@@ -329,6 +319,15 @@
      "date": "2026-09-09",
      "publisher": "BigGo Finance",
      "note": "Bybit unifies trading and support in one AI chat"
+    },
+    {
+     "kind": "news",
+     "id": "news-a66eea84e17e429c5918f0",
+     "title": "Salesforce Completes Fin Acquisition, Adding 30,000 Customers to AI Service Platform",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTVVLY2F6b0ZmSlExRDNuc094UTM5NHJNT2NpbEFIVkFmMXV4NXQ0aHl6bkhyWkQ4UFIydDMtdGtwc1hvblFGNzZybHFQWFlQV0xEVnlMUldJM1VBZGE4ZE5RWHQwZ0Q2eXpSQTZSYzJDd3dabWhZMlZfLWJQZUV3NTRwZ0llY3daOHFwQkIza1FNNVpvUXBuWC1IdzFyRzhZMVJLQjdEX1dIalR6VTJkZVQ5dUpxbENOdmlaOXl3?oc=5",
+     "date": "2026-09-10",
+     "publisher": "citybiz",
+     "note": "Fin adds 30,000 customers to Salesforce’s AI service platform"
     }
    ],
    "cases": [
@@ -933,69 +932,7 @@
    "created": "2026-12-01",
    "updated": "2026-12-01",
    "seed": true
-  },
-  {
-   "id": "I-12",
-   "title": "Weekly review-intelligence loop: complaint themes to product and ops owners",
-   "theme": "Risk & resilience",
-   "origin": "Analysis (customer voice)",
-   "status": "Approved",
-   "owner": "Product operations",
-   "problem": "Complaints in 1–2★ reviews repeat for weeks before anyone owns them, and Fazz replies to only part of them.",
-   "proposal": "Use the Review tickets queue in this platform: auto-group 1–2★ reviews into problem tickets by app and theme, assign an owner, reply, and report trend weekly.",
-   "beneficiaries": "Fazz app users; product, engineering and support teams",
-   "related": [
-    "support"
-   ],
-   "signals": "gangguan|eror|error|gagal|saldo tertahan",
-   "kpis": [
-    "Median days from first complaint to owned ticket",
-    "Review reply rate",
-    "1–2★ share per app (monthly)"
-   ],
-   "risks": [
-    "Low effort, mostly a process change"
-   ],
-   "next": "Assign one owner per Fazz app and review the open tickets every Monday.",
-   "metrics": {
-    "reach": 3,
-    "impact": 3,
-    "confidence": 0.9,
-    "effort": 1,
-    "fit": 3,
-    "regRisk": 1
-   },
-   "evidence": [
-    {
-     "kind": "voice",
-     "app": "com.payfazz.android",
-     "note": "Live: Payfazz complaint themes"
-    },
-    {
-     "kind": "voice",
-     "app": "com.fazz.fazza_android",
-     "note": "Live: Fazza complaint themes"
-    },
-    {
-     "kind": "link",
-     "title": "Review tickets queue",
-     "url": "#/tickets",
-     "note": "Built in this platform"
-    }
-   ],
-   "cases": [
-    {
-     "who": "AppFollow (category benchmark)",
-     "title": "App-review management tools combine semantic tagging, alerts and reply workflows",
-     "url": "https://appfollow.io/blog/what-is-appfollow",
-     "date": "",
-     "source": "AppFollow",
-     "lesson": "Review management is a recognised workflow: tag, route to an owner, reply, measure."
-    }
-   ],
-   "created": "2026-12-01",
-   "updated": "2026-12-01",
-   "seed": true
   }
- ]
+ ],
+ "scope": "Ideas come from market signals, research and competitor benchmarking. Customer app comments are handled separately as Review tickets."
 }

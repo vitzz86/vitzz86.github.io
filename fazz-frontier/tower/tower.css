@@ -407,7 +407,8 @@ a.hb-row:hover .hb-l{color:var(--accent-ink);text-decoration:underline}
 .chart.cols .colg{cursor:pointer}.chart.cols .colg .hit{fill:transparent}.chart.cols .colg:hover .hit{fill:var(--surface-2)}
 .chart.cols.has-on .colg:not(.on) rect:not(.hit){opacity:.3}.chart.cols .colg.on .hit{fill:var(--accent-soft)}
 .chart .ptg[data-q]{cursor:pointer}.chart .ptg:hover .pt{opacity:1;stroke:var(--ink);stroke-width:2}
-.chart .ptg.on .pt{opacity:1;stroke:var(--ink);stroke-width:3}.chart .ptg.on .pl{font-weight:700;fill:var(--ink)}
+.chart .ptg.on .pt{opacity:1;stroke:var(--ink);stroke-width:3}.chart .pl.on{font-weight:700;fill:var(--ink)}
+.chart .hit{fill:transparent;stroke:none}.chart .labels,.chart text.q,.chart line.g,.chart text.ax,.chart text.axl{pointer-events:none}
 .land.has-on .lw:not(.on){opacity:.45}
 .fchip{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:2px 4px 2px 10px;font-size:12px}
 .fchip button{border:0;background:var(--surface);color:var(--ink-2);border-radius:99px;padding:1px 8px;font-size:11.5px;cursor:pointer}.fchip button:hover{color:var(--red)}
@@ -440,7 +441,7 @@ dialog.drawer::backdrop{background:rgba(8,20,22,.35)}
 /* market intelligence: board, spikes, digest, company profile */
 .pill.ev{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
 .co-link{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:2px}.co-link:hover{color:var(--accent)}
-.tbl.board td,.tbl.board th{padding:6px 6px;white-space:nowrap}.tbl.board th{font-size:11px}
+.tbl.moves td,.tbl.moves th{padding:6px 6px;white-space:nowrap}.tbl.moves th{font-size:11px}
 .th-btn{background:none;border:0;padding:2px 4px;border-radius:6px;font:inherit;color:inherit;cursor:pointer}.th-btn:hover,.th-btn.on{background:var(--accent-soft);color:var(--accent-ink)}
 .heat{min-width:30px;border:0;border-radius:6px;padding:4px 6px;font:600 12px/1 var(--mono,ui-monospace,monospace);cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--accent) calc(var(--h)*100%),transparent)}
 .heat:hover{outline:2px solid var(--accent)}.heat.on{outline:2px solid var(--ink)}
@@ -450,7 +451,7 @@ dialog.drawer::backdrop{background:rgba(8,20,22,.35)}
 #follow-add{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
 .watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.watch .w{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
 .digest-pre{white-space:pre-wrap;font-size:12px;line-height:1.5;max-height:420px;overflow:auto;background:var(--bg);padding:12px;border-radius:8px}
-.eco-mid>*{min-width:0}
+.eco-mid{display:grid;gap:16px;margin:16px 0}.eco-mid>*{min-width:0}
 /* ideas bank & review tickets */
 #modal .idea-form{max-height:72vh;overflow:auto}
 .idea-form .fld.wide{display:grid}.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
@@ -471,3 +472,9 @@ dialog.drawer::backdrop{background:rgba(8,20,22,.35)}
 .tk-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px;margin-bottom:14px}
 @media (max-width:640px){.sug{grid-template-columns:1fr;padding:0 0 10px 0}.sug .btn{margin:0 16px}}
 .jump{scroll-margin-top:16px}.jump.flash>.sect{animation:flash .9s ease}
+
+.tbl.tickets td.cmt{min-width:260px;max-width:520px}.nowrap{white-space:nowrap}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin-bottom:10px;position:sticky;top:8px;z-index:3}.bulk[hidden]{display:none}
+.bulk select,.bulk input{font:inherit;font-size:13px;border:1px solid var(--line-2);border-radius:8px;padding:5px 9px;background:var(--surface);color:var(--ink)}
+blockquote.comment{margin:0 0 14px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px}blockquote.comment p{font-size:15px;margin:6px 0}
+.chart .ptg.hov .pt{opacity:1;stroke:var(--ink);stroke-width:2.5}

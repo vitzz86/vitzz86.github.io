@@ -640,9 +640,9 @@ V.plan = () => {
     ${card('How this maps to the job description', `<table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
       ['Lead frontier execution: AI integration and stablecoin payment rails', 'Initiatives with stage gates, baseline vs forecast and a fully worked stablecoin-collections flagship', '#/initiative/collect'],
       ['Cross-functional orchestration across BU, Product, Engineering, Legal & Compliance, Ops', 'Dependency map, RACI, and one set of weekly updates turned into CEO, steering and team reports', '#/deps'],
-      ['Commercial acumen and frontier opportunity spotting', 'Ideas bank: ideas from signals, customer analysis and benchmarking, RICE-scored with strategic fit and regulatory complexity, backed by evidence and case studies, promotable to an initiative', '#/ideas'],
+      ['Commercial acumen and frontier opportunity spotting', 'Ideas bank: market opportunities from signals, research and benchmarking, RICE-scored with strategic fit and regulatory complexity, backed by evidence and case studies, promotable to an initiative', '#/ideas'],
       ['Executive visibility on the competitive landscape', 'Company profiles and battlecards, strategic-moves board, unusual-activity alerts and a weekly digest ready for email', '#/digest'],
-      ['Operations and customer outcomes', 'Review tickets: Fazz 1–2★ reviews grouped into owned problem tickets with severity, Jira-ready text and a “did the fix work?” check', '#/tickets'],
+      ['Operations and customer outcomes', 'Review tickets: every Fazz 1–2★ app comment is its own ticket — type, priority, owner, linked bug, suggested reply, Jira-ready text and bulk triage', '#/tickets'],
       ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ai'],
       ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
       ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
@@ -741,7 +741,7 @@ async function copy(text) { try { await navigator.clipboard.writeText(text); toa
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-q],[data-tri],[data-act],[data-rev],tr[data-href]');
   if (!t) return;
-  if (t.matches('tr[data-href]')) { if (!e.target.closest('a')) location.hash = t.dataset.href; return; }
+  if (t.matches('tr[data-href]')) { if (!e.target.closest('a,input,select,button,label,textarea')) location.hash = t.dataset.href; return; }
   if (t.dataset.q) {
     // In-place filter: keep the page position, then bring the results into view.
     const patch = {};

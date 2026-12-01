@@ -200,7 +200,7 @@ export function registerWork(C, H) {
       sug.length ? `${b('New this fortnight:')} ${sug.length} competitor moves aren’t covered by any idea yet — see “Suggested from signals”.` : '',
     ];
     const seg = (key, vals, cur, short = (x) => x) => `<div class="seg" role="group"><button data-q="${key}=all" aria-pressed="${cur === 'all'}">All</button>${vals.map((v) => `<button data-q="${key}=${encodeURIComponent(v)}" aria-pressed="${cur === v}">${esc(short(v))}</button>`).join('')}</div>`;
-    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · ideas</p><h1>Ideas bank</h1><p class="lede">Ideas drawn from market signals, customer analysis and competitor benchmarking — scored, backed by evidence and case studies, and promotable to an initiative. Anyone on the team can add or adjust an idea.</p></div>
+    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · ideas</p><h1>Ideas bank</h1><p class="lede">Market opportunities drawn from signals, research and competitor benchmarking — scored, backed by evidence and case studies, and promotable to an initiative. Anyone on the team can add or adjust an idea. (Customer app comments are handled in <a href="#/tickets">Review tickets</a>.)</p></div>
       <div class="row"><button class="btn primary" data-idea="new">+ New idea</button><button class="btn sm" data-idea="export-csv">Export CSV</button><button class="btn sm" data-idea="export-json">Export JSON</button><button class="btn sm" data-idea="import">Import</button><input type="file" id="idea-import" accept="application/json" hidden></div></div>
     ${takeaways(tk)}
     <div class="split hub">${card('Value vs effort · click a bubble', matrix(all, sel) + `<div class="legend">${STATUSES.map((s) => `<span><i class="dot st-${s}"></i>${s}</span>`).join('')}<span>Bubble size = matching headlines (90 days)</span></div>`)}${card('Priority ranking', hbars(ranked.slice(0, 10).map((i) => ({ label: esc(i.id + ' ' + firstSentence(i.title, 48)), value: i.score, display: scoreFmt(i.score), cls: i.quad === 'Quick win' ? 'good' : '', q: 'sel=' + (sel === i.id ? 'all' : i.id), scroll: 'idea-results', on: sel === i.id, tip: i.title, note: i.quad }))), '<span class="tiny muted">RICE × fit ÷ regulatory</span>')}</div>
@@ -248,129 +248,140 @@ export function registerWork(C, H) {
   const addForm = (i, kind) => `<form class="addev" onsubmit="return false"><input type="hidden" name="type" value="${kind}">${kind === 'case' ? '<input name="who" placeholder="Company">' : ''}<input name="title" placeholder="${kind === 'case' ? 'What they did' : 'Title'}"><input name="url" type="url" placeholder="https://source link" required><input name="note" placeholder="${kind === 'case' ? 'Lesson for Fazz' : 'Why it matters'}"><button class="btn sm" data-idea="add-ev" data-id="${esc(i.id)}">+ Add ${kind === 'case' ? 'case study' : 'evidence'}</button></form>`;
 
   // =====================================================================
-  // REVIEW TICKETS
+  // REVIEW TICKETS — one ticket per customer comment (Fazz apps, 1–2★ Google Play reviews)
   // =====================================================================
   const REVIEWS = () => S.issues?.items || [];
-  const TSTAT = ['New', 'Triaged', 'In progress', 'Fixed — monitoring', 'Closed', "Won't fix"];
-  const T_CLS = { New: 'blue', Triaged: 'amber', 'In progress': 'amber', 'Fixed — monitoring': 'green', Closed: '', "Won't fix": '' };
-  const OPEN = (s) => !['Closed', "Won't fix"].includes(s);
-  const THEME_W = { 'Fraud & security': 3, 'Transactions & balance': 3, 'Login & verification': 2, 'Reliability & speed': 2, 'Customer support': 1, 'Fees & pricing': 1, 'Other / unclear': 0.5 };
+  const TSTAT = ['New', 'Investigating', 'Waiting on customer', 'Bug filed', 'Resolved', 'Not actionable'];
+  const T_CLS = { New: 'blue', Investigating: 'amber', 'Waiting on customer': 'amber', 'Bug filed': 'red', Resolved: 'green', 'Not actionable': '' };
+  const OPEN = (s) => !['Resolved', 'Not actionable'].includes(s);
+  const TYPES = ['Transaction issue', 'Account & verification', 'Bug / app error', 'Fraud report', 'Support experience', 'Fees & pricing', 'Needs review'];
+  const THEME_TYPE = { 'Transactions & balance': 'Transaction issue', 'Login & verification': 'Account & verification', 'Reliability & speed': 'Bug / app error', 'Fraud & security': 'Fraud report', 'Customer support': 'Support experience', 'Fees & pricing': 'Fees & pricing', 'Other / unclear': 'Needs review' };
+  const TYPE_ORDER = ['Fraud report', 'Transaction issue', 'Bug / app error', 'Account & verification', 'Support experience', 'Fees & pricing', 'Needs review'];
+  const MONEY = /saldo|uang|dana\b|hilang|terpotong|belum masuk|tidak masuk|gak masuk|ga masuk|refund|tarik|transfer|pending/i;
   const REPLY = {
-    'Transactions & balance': 'Halo Kak, mohon maaf atas kendala transaksi/saldo yang Kakak alami. Agar bisa kami cek, silakan hubungi tim kami lewat menu Bantuan di aplikasi dan sertakan ID transaksi. Terima kasih atas kesabarannya.',
-    'Login & verification': 'Halo Kak, mohon maaf atas kendala saat masuk atau verifikasi akun. Pastikan aplikasi sudah versi terbaru, lalu hubungi tim kami lewat menu Bantuan agar akun Kakak bisa kami bantu cek. Terima kasih.',
-    'Reliability & speed': 'Halo Kak, mohon maaf aplikasinya terasa lambat/error. Tim teknis kami sedang melakukan pengecekan. Mohon perbarui aplikasi ke versi terbaru; jika kendala berlanjut, hubungi kami lewat menu Bantuan. Terima kasih.',
-    'Customer support': 'Halo Kak, mohon maaf atas respon kami yang kurang cepat. Masukan ini kami teruskan ke tim layanan. Silakan hubungi kami kembali lewat menu Bantuan, kami bantu prioritaskan. Terima kasih.',
+    'Transaction issue': 'Halo Kak, mohon maaf atas kendala transaksi/saldo yang Kakak alami. Agar bisa kami cek, silakan hubungi tim kami lewat menu Bantuan di aplikasi dan sertakan ID transaksi. Terima kasih atas kesabarannya.',
+    'Account & verification': 'Halo Kak, mohon maaf atas kendala saat masuk atau verifikasi akun. Pastikan aplikasi sudah versi terbaru, lalu hubungi tim kami lewat menu Bantuan agar akun Kakak bisa kami bantu cek. Terima kasih.',
+    'Bug / app error': 'Halo Kak, mohon maaf aplikasinya mengalami error/lambat. Tim teknis kami sedang melakukan pengecekan. Mohon perbarui aplikasi ke versi terbaru; jika kendala berlanjut, hubungi kami lewat menu Bantuan. Terima kasih.',
+    'Support experience': 'Halo Kak, mohon maaf atas respon kami yang kurang cepat. Masukan ini kami teruskan ke tim layanan. Silakan hubungi kami kembali lewat menu Bantuan, kami bantu prioritaskan. Terima kasih.',
     'Fees & pricing': 'Halo Kak, terima kasih atas masukannya terkait biaya. Rincian biaya dapat dilihat di halaman transaksi sebelum konfirmasi. Masukan Kakak kami sampaikan ke tim terkait. Terima kasih.',
-    'Fraud & security': 'Halo Kak, keamanan akun Kakak adalah prioritas kami. Jangan pernah membagikan kode OTP, PIN atau kata sandi kepada siapa pun, termasuk yang mengaku dari tim kami. Silakan laporkan kejadian ini lewat menu Bantuan agar segera kami tindak lanjuti.',
-    'Other / unclear': 'Halo Kak, terima kasih atas ulasannya dan mohon maaf atas pengalaman yang kurang menyenangkan. Boleh ceritakan kendalanya lewat menu Bantuan di aplikasi agar bisa kami bantu? Terima kasih.',
+    'Fraud report': 'Halo Kak, keamanan akun Kakak adalah prioritas kami. Jangan pernah membagikan kode OTP, PIN atau kata sandi kepada siapa pun, termasuk yang mengaku dari tim kami. Silakan laporkan kejadian ini lewat menu Bantuan agar segera kami tindak lanjuti.',
+    'Needs review': 'Halo Kak, terima kasih atas ulasannya dan mohon maaf atas pengalaman yang kurang menyenangkan. Boleh ceritakan kendalanya lewat menu Bantuan di aplikasi agar bisa kami bantu? Terima kasih.',
   };
-  function clusters() {
+  const tid = (r) => 'RV-' + r.id.slice(0, 6).toUpperCase();
+  function autoPri(r, type) {
+    if (type === 'Fraud report' || (type === 'Transaction issue' && MONEY.test(r.text))) return 'P1';
+    if (type === 'Account & verification' || type === 'Bug / app error' || (r.thumbs || 0) >= 5) return 'P2';
+    if (type === 'Needs review' && r.text.split(/\s+/).length < 8) return 'P4';
+    return 'P3';
+  }
+  function tickets() {
     const saved = ticketStore.all();
-    const by = {};
-    for (const r of REVIEWS()) {
-      const th = r.themes[0];
-      const id = 'T-' + r.appName.toLowerCase().replace(/[^a-z]/g, '') + '-' + th.toLowerCase().split(/[^a-z]+/)[0];
-      (by[id] ||= { id, app: r.app, appName: r.appName, theme: th, reviews: [] }).reviews.push(r);
-    }
-    for (const t of Object.values(saved)) if (!by[t.id]) by[t.id] = { ...t, reviews: REVIEWS().filter((r) => (t.reviewIds || []).includes(r.id)) };
-    return Object.values(by).map((t) => {
-      const s = saved[t.id] || {};
-      const rs = [...t.reviews, ...REVIEWS().filter((r) => (s.reviewIds || []).includes(r.id) && !t.reviews.includes(r))].sort((a, c) => c.date.localeCompare(a.date));
-      const n7 = rs.filter((r) => age(r.date) <= 7).length, n30 = rs.filter((r) => age(r.date) <= 30).length, prev = rs.filter((r) => age(r.date) > 30 && age(r.date) <= 90).length / 2;
-      const thumbs = rs.reduce((x, r) => x + (r.thumbs || 0), 0);
-      const sevScore = (THEME_W[t.theme] || 1) * (n30 + 2 * n7) + thumbs / 5;
-      const autoSev = sevScore >= 60 ? 'S1' : sevScore >= 25 ? 'S2' : sevScore >= 8 ? 'S3' : 'S4';
-      const vers = {}; rs.forEach((r) => { if (r.version) vers[r.version] = (vers[r.version] || 0) + 1; });
-      const fixedAt = s.fixedAt; const after = fixedAt ? rs.filter((r) => r.date > fixedAt).length : null; const before = fixedAt ? rs.filter((r) => r.date <= fixedAt && age(r.date) <= age(fixedAt) + 30).length : null;
-      return { ...t, ...s, title: s.title || `${t.appName}: ${t.theme.toLowerCase()} complaints`, reviews: rs, n: rs.length, n7, n30, trend: (n30 + 1) / (prev + 1), thumbs, severity: s.severity || autoSev, autoSev, status: s.status || 'New', owner: s.owner || '', versions: Object.entries(vers).sort((a, c) => c[1] - a[1]).slice(0, 4), latest: rs[0]?.date, fixCheck: fixedAt ? { after, before, days: Math.round(age(fixedAt)) } : null };
-    }).filter((t) => t.n || t.custom).sort((a, c) => a.severity.localeCompare(c.severity) || c.n30 - a.n30);
+    return REVIEWS().map((r) => {
+      const id = tid(r), s = saved[id] || {};
+      const type = s.type || THEME_TYPE[r.themes[0]] || 'Needs review';
+      const autoP = autoPri(r, type);
+      return { ...r, tid: id, type, autoType: THEME_TYPE[r.themes[0]] || 'Needs review', priority: s.priority || autoP, autoP, status: s.status || 'New', owner: s.owner || '', bug: s.bug || '', notes: s.notes || [], log: s.log || [], resolvedAt: s.resolvedAt, saved: !!saved[id] };
+    });
   }
+  const priCls = (p) => (p === 'P1' ? 'red' : p === 'P2' ? 'amber' : '');
   async function patchTicket(t, patch, what) {
-    const s = ticketStore.all()[t.id] || { id: t.id, app: t.app, appName: t.appName, theme: t.theme, created: today() };
+    const s = ticketStore.all()[t.tid] || { id: t.tid, review: t.id, app: t.app, created: today() };
     await ticketStore.save({ ...s, ...patch, log: [...(s.log || []), logEntry(what)] });
-    render(true);
   }
-  const jiraText = (t) => [`[${t.severity}] ${t.title}`, '', `App: ${t.appName} (Google Play) · Theme: ${t.theme}`, `Reports: ${t.n} one- and two-star reviews (${t.n30} in the last 30 days, ${t.n7} in the last 7)${t.thumbs ? ` · ${t.thumbs} "helpful" votes` : ''}`, `App versions mentioned: ${t.versions.map(([v, n]) => `${v} (${n})`).join(', ') || 'not reported'}`, `Status: ${t.status}${t.owner ? ' · Owner: ' + t.owner : ''}`, '', 'What customers say (redacted):', ...t.reviews.slice(0, 6).map((r) => `- ${r.score}★ ${r.date} v${r.version || '?'}: "${r.text}"`), '', 'Acceptance: complaint volume for this theme drops for two consecutive weeks after release.', `Source: ${location.href.split('#')[0]}#/tickets/${t.id}`].join('\n');
+  const jiraText = (t) => [`[${t.priority}] ${t.appName}: ${t.type.toLowerCase()} — ${t.tid}`, '', `Customer comment (${t.score}★, ${t.date}, Google Play, app version ${t.version || 'not reported'}):`, `"${t.text}"`, '', `Type: ${t.type} · Status: ${t.status}${t.owner ? ' · Owner: ' + t.owner : ''}${t.thumbs ? ` · ${t.thumbs} people found this review helpful` : ''}`, `Similar comments on ${t.appName} in the last 30 days: ${similar(t, 30).length}`, '', 'Steps: reproduce on the reported version, check the customer’s transaction/account logs via support, confirm fix, reply on Google Play.', `Source: ${location.href.split('#')[0]}#/tickets/${t.tid}`].join('\n');
+  const similar = (t, days = 90) => tickets().filter((x) => x.tid !== t.tid && x.app === t.app && x.type === t.type && age(x.date) <= days);
+  const sel = new Set();
 
   document.addEventListener('change', async (e) => {
     const t = e.target.closest('[data-tk]'); if (!t || t.tagName === 'BUTTON') return;
-    const f = t.dataset.tk, v = t.value;
-    if (f === 'move') {
-      const r = REVIEWS().find((x) => x.id === t.dataset.rid), dest = clusters().find((x) => x.id === v);
-      if (r && dest) { try { await patchTicket(dest, { reviewIds: [...new Set([...(ticketStore.all()[dest.id]?.reviewIds || []), r.id])] }, 'linked a review'); toast('Review linked to ' + dest.title); } catch (err) { toast('Could not save: ' + err.message); } }
-      return;
-    }
-    const tk = clusters().find((x) => x.id === t.dataset.id); if (!tk) return;
+    const f = t.dataset.tk;
+    if (f === 'pick') { t.checked ? sel.add(t.dataset.id) : sel.delete(t.dataset.id); const bar = document.querySelector('.bulk'); if (bar) { bar.hidden = !sel.size; bar.querySelector('.n').textContent = sel.size; } return; }
+    if (f === 'pickall') { document.querySelectorAll('input[data-tk="pick"]').forEach((c) => { c.checked = t.checked; t.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id); }); const bar = document.querySelector('.bulk'); if (bar) { bar.hidden = !sel.size; bar.querySelector('.n').textContent = sel.size; } return; }
+    if (f.startsWith('bulk-')) return;
+    const tk = tickets().find((x) => x.tid === t.dataset.id); if (!tk) return;
+    const v = t.value;
     try {
-      if (f === 'status') await patchTicket(tk, { status: v, ...(v === 'Fixed — monitoring' ? { fixedAt: today() } : {}) }, 'set status to ' + v);
-      if (f === 'severity') await patchTicket(tk, { severity: v }, 'set severity to ' + v);
+      if (f === 'status') await patchTicket(tk, { status: v, ...(v === 'Resolved' ? { resolvedAt: today() } : {}) }, 'set status to ' + v);
+      if (f === 'priority') await patchTicket(tk, { priority: v }, 'set priority to ' + v);
+      if (f === 'type') await patchTicket(tk, { type: v }, 'set type to ' + v);
       if (f === 'owner') await patchTicket(tk, { owner: v }, 'assigned to ' + (v || 'nobody'));
-      toast('Saved');
+      if (f === 'bug') await patchTicket(tk, { bug: v }, 'linked bug ' + (v || '(removed)'));
+      toast('Saved'); render(true);
     } catch (err) { toast('Could not save: ' + err.message); }
   });
   document.addEventListener('click', async (e) => {
     const t = e.target.closest('button[data-tk]'); if (!t) return;
-    const tk = clusters().find((x) => x.id === t.dataset.id);
+    e.stopPropagation();
+    const tk = t.dataset.id && tickets().find((x) => x.tid === t.dataset.id);
     try {
-      if (t.dataset.tk === 'jira' && tk) openModal('Issue text · ' + tk.id, jiraText(tk));
-      if (t.dataset.tk === 'reply') copy(REPLY[t.dataset.theme] || REPLY['Other / unclear']);
-      if (t.dataset.tk === 'note' && tk) { const ta = document.querySelector('#tk-note'); if (ta?.value.trim()) { await patchTicket(tk, { notes: [...(ticketStore.all()[tk.id]?.notes || []), { at: new Date().toISOString(), by: who(), text: ta.value.trim() }] }, 'added a note'); } }
-      if (t.dataset.tk === 'csv') { const rows = [['id', 'title', 'app', 'theme', 'severity', 'status', 'owner', 'reviews_total', 'reviews_30d', 'reviews_7d', 'latest', 'versions']].concat(clusters().map((x) => [x.id, x.title, x.appName, x.theme, x.severity, x.status, x.owner, x.n, x.n30, x.n7, x.latest, x.versions.map((v) => v[0]).join(' ')])); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' })); a.download = 'review-tickets.csv'; a.click(); }
+      if (t.dataset.tk === 'jira' && tk) openModal('Issue text · ' + tk.tid, jiraText(tk));
+      if (t.dataset.tk === 'reply') copy(REPLY[t.dataset.type] || REPLY['Needs review']);
+      if (t.dataset.tk === 'note' && tk) { const ta = document.querySelector('#tk-note'); if (ta?.value.trim()) { await patchTicket(tk, { notes: [...tk.notes, { at: new Date().toISOString(), by: who(), text: ta.value.trim() }] }, 'added a note'); toast('Note added'); render(true); } }
+      if (t.dataset.tk === 'bulk-apply') {
+        const st = document.querySelector('[data-tk="bulk-status"]').value, ow = document.querySelector('[data-tk="bulk-owner"]').value.trim();
+        if (!st && !ow) return toast('Choose a status or an owner');
+        const all = tickets();
+        for (const id of sel) { const x = all.find((y) => y.tid === id); if (x) await patchTicket(x, { ...(st ? { status: st } : {}), ...(ow ? { owner: ow } : {}), ...(st === 'Resolved' ? { resolvedAt: today() } : {}) }, 'bulk update: ' + [st && 'status ' + st, ow && 'owner ' + ow].filter(Boolean).join(', ')); }
+        toast(`Updated ${sel.size} tickets`); sel.clear(); render(true);
+      }
+      if (t.dataset.tk === 'csv') { const rows = [['ticket', 'app', 'date', 'stars', 'version', 'type', 'priority', 'status', 'owner', 'bug', 'replied_by_fazz', 'comment']].concat(tickets().map((x) => [x.tid, x.appName, x.date, x.score, x.version, x.type, x.priority, x.status, x.owner, x.bug, x.replied ? 'yes' : 'no', x.text])); download('review-tickets.csv', rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv'); }
     } catch (err) { toast('Could not save: ' + err.message); }
-  });
+  }, true);
 
   V.tickets = (q, arg) => {
     if (!S.issues) return `<div class="empty">Review data not collected yet — it refreshes with customer voice every 6 hours.</div>`;
-    if (arg) return ticketDetail(decodeURIComponent(arg));
-    const all = clusters();
-    const app = q.get('app') || 'all', st = q.get('st') || 'open', th = q.get('th') || 'all', qs = (q.get('q') || '').toLowerCase();
-    const list_ = all.filter((t) => (app === 'all' || t.app === app) && (st === 'all' || (st === 'open' ? OPEN(t.status) : t.status === st)));
+    if (arg) return ticketDetail(decodeURIComponent(arg), q);
+    const all = tickets();
+    const app = q.get('app') || 'all', st = q.get('st') || 'open', ty = q.get('ty') || 'all', pr = q.get('pr') || 'all', qs = (q.get('q') || '').toLowerCase(), sort = q.get('sort') || 'priority', lim = +(q.get('n') || 40);
     const apps = [...new Set(REVIEWS().map((r) => r.app))].map((id) => ({ id, name: REVIEWS().find((r) => r.app === id).appName }));
-    const open = all.filter((t) => OPEN(t.status));
-    const rv30 = REVIEWS().filter((r) => age(r.date) <= 30);
-    const queue = REVIEWS().filter((r) => (app === 'all' || r.app === app) && (th === 'all' || r.themes.includes(th)) && (!qs || r.text.toLowerCase().includes(qs))).slice(0, 60);
-    const themeRows = (S.issues.themes || []).map((x) => [x, rv30.filter((r) => r.themes.includes(x) && (app === 'all' || r.app === app)).length]).filter((x) => x[1]).sort((a, c) => c[1] - a[1]);
-    const verRows = {}; rv30.filter((r) => r.version && (app === 'all' || r.app === app)).forEach((r) => { const k = r.appName + ' ' + r.version; verRows[k] = (verRows[k] || 0) + 1; });
-    const s1 = open.filter((t) => t.severity === 'S1' || t.severity === 'S2');
+    const inApp = all.filter((t) => app === 'all' || t.app === app);
+    const open = inApp.filter((t) => OPEN(t.status));
+    let rows = inApp.filter((t) => (st === 'all' || (st === 'open' ? OPEN(t.status) : t.status === st)) && (ty === 'all' || t.type === ty) && (pr === 'all' || t.priority === pr) && (!qs || (t.text + ' ' + t.tid + ' ' + t.owner).toLowerCase().includes(qs)));
+    rows = sort === 'newest' ? rows.sort((a, c) => c.date.localeCompare(a.date)) : rows.sort((a, c) => a.priority.localeCompare(c.priority) || c.date.localeCompare(a.date));
+    const p1 = open.filter((t) => t.priority === 'P1'), unassigned = open.filter((t) => !t.owner), new7 = inApp.filter((t) => age(t.date) <= 7);
+    const oldest = open.length ? Math.round(Math.max(...open.map((t) => age(t.date)))) : 0;
+    const typeRows = TYPE_ORDER.map((x) => [x, open.filter((t) => t.type === x).length]).filter((x) => x[1]);
+    const verRows = {}; open.filter((t) => t.version && age(t.date) <= 30).forEach((t) => { const k = t.appName + ' ' + t.version; verRows[k] = (verRows[k] || 0) + 1; });
     const tk = [
-      `${b('Queue:')} ${rv30.length} one- and two-star reviews of Fazz apps in the last 30 days, grouped into ${open.length} open problem tickets${s1.length ? `; ${s1.length} are severity 1–2 — start with <a href="#/tickets/${esc(s1[0].id)}">${esc(s1[0].title)}</a>` : ''}.`,
-      themeRows.length ? `${b('Biggest themes:')} ${list(themeRows.slice(0, 3).map(([x, n]) => `${esc(x.toLowerCase())} (${n})`))}.` : '',
-      `${b('Ownership:')} ${open.filter((t) => !t.owner).length} open tickets have no owner yet. Fazz replied to ${pct(REVIEWS().filter((r) => r.replied).length / Math.max(1, REVIEWS().length))} of these reviews — replies are fine; the gap is fixing the cause and checking the fix worked.`,
-      all.some((t) => t.fixCheck) ? `${b('Fix check:')} ${list(all.filter((t) => t.fixCheck).map((t) => `${esc(t.title)}: ${t.fixCheck.after} complaints since the fix vs ${t.fixCheck.before} in the 30 days before`))}.` : '',
+      `${b('Queue:')} ${open.length} open comment tickets${app !== 'all' ? ' for ' + esc(apps.find((a) => a.id === app)?.name || '') : ' across Fazz apps'}; ${new7.length} new in the last 7 days. ${p1.length ? `${p1.length} are P1 (fraud reports or missing money) — <a href="#/tickets/${esc(p1[0].tid)}">start with ${esc(p1[0].tid)}</a>.` : 'No P1 tickets open.'}`,
+      typeRows.length ? `${b('What they are about:')} ${list(typeRows.slice(0, 3).map(([x, n]) => `${esc(x.toLowerCase())} (${n})`))}.` : '',
+      `${b('Ownership:')} ${unassigned.length} open tickets have no owner; the oldest open comment is ${oldest} days old. Fazz has replied publicly to ${pct(REVIEWS().filter((r) => r.replied).length / Math.max(1, REVIEWS().length))} of these reviews — the ticket tracks whether the customer's actual problem was solved.`,
     ];
-    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · customer issues</p><h1>Review tickets</h1><p class="lede">Fazz customers' 1–2★ Google Play reviews, grouped into problem tickets by app and theme. Give each ticket an owner and severity, track it to a fix, and check that complaints actually fall afterwards.</p></div><div class="row"><button class="btn sm" data-tk="csv">Export CSV</button></div></div>
+    const seg = (key, vals, cur) => `<div class="seg" role="group">${vals.map(([v, l]) => `<button data-q="${key}=${encodeURIComponent(v)}" aria-pressed="${cur === v}">${esc(l)}</button>`).join('')}</div>`;
+    const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
+    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · customer comments</p><h1>Review tickets</h1><p class="lede">Every 1–2★ Google Play comment on a Fazz app becomes its own ticket. Triage it (type, priority, owner), work it to resolution, and link the bug it reveals. Separate from the Ideas bank, which is about market opportunities.</p></div><div class="row"><button class="btn sm" data-tk="csv">Export CSV</button></div></div>
     <div class="kpis">
       <div class="kpi"><div class="v">${open.length}</div><div class="l">Open tickets</div></div>
-      <div class="kpi ${s1.length ? 'warn' : ''}"><div class="v">${s1.length}</div><div class="l">Severity 1–2</div></div>
-      <div class="kpi"><div class="v">${open.filter((t) => !t.owner).length}</div><div class="l">Unassigned</div></div>
-      <div class="kpi"><div class="v">${rv30.length}</div><div class="l">1–2★ reviews, 30 days</div></div>
-      <div class="kpi"><div class="v">${pct(REVIEWS().filter((r) => r.replied).length / Math.max(1, REVIEWS().length))}</div><div class="l">Replied by Fazz</div></div>
-      <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(S.issues.collectedAt))}</div><div class="l">Reviews collected</div></div>
+      <div class="kpi ${p1.length ? 'warn' : ''}"><div class="v">${p1.length}</div><div class="l">P1 open</div></div>
+      <div class="kpi"><div class="v">${unassigned.length}</div><div class="l">Unassigned</div></div>
+      <div class="kpi"><div class="v">${new7.length}</div><div class="l">New, last 7 days</div></div>
+      <div class="kpi"><div class="v">${oldest}d</div><div class="l">Oldest open</div></div>
+      <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(S.issues.collectedAt))}</div><div class="l">Comments collected</div></div>
     </div>
     ${takeaways(tk)}
-    <div class="row" style="gap:8px;margin:0 0 12px;flex-wrap:wrap"><div class="seg" role="group"><button data-q="app=all" aria-pressed="${app === 'all'}">All apps</button>${apps.map((a) => `<button data-q="app=${encodeURIComponent(a.id)}" aria-pressed="${app === a.id}">${esc(a.name)}</button>`).join('')}</div><div class="seg" role="group">${[['open', 'Open'], ['all', 'All'], ['Fixed — monitoring', 'Monitoring']].map(([k, l]) => `<button data-q="st=${encodeURIComponent(k)}" aria-pressed="${st === k}">${l}</button>`).join('')}</div></div>
-    <div class="grid g2">${card('What customers complain about, 30 days', hbars(themeRows.map(([x, n]) => ({ label: esc(x), value: n, cls: THEME_W[x] >= 3 ? 'bad' : '', on: th === x, q: 'th=' + (th === x ? 'all' : encodeURIComponent(x)), scroll: 'tk-queue', tip: 'Show these reviews in the queue' }))), th !== 'all' ? H.chip(esc(th), 'th=all', 'tk-queue') : 'click a theme')}${card('App versions in complaints, 30 days', Object.keys(verRows).length ? hbars(Object.entries(verRows).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([k, n]) => ({ label: esc(k), value: n }))) + '<p class="tiny muted" style="margin:6px 0 0">A version that suddenly dominates complaints after a release is a regression signal.</p>' : '<p class="small muted">Reviewers did not report versions.</p>')}</div>
-    ${section('Problem tickets', `${list_.length} shown · severity is suggested from volume, recency, theme and “helpful” votes — adjust it`, `<div class="card flush"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ticket</th><th>Severity</th><th class="num">Reviews 30d</th><th class="num">7d</th><th>Trend</th><th>Versions</th><th>Status</th><th>Owner</th></tr></thead><tbody>${list_.map((t) => `<tr class="link" data-href="#/tickets/${esc(t.id)}"><td class="small"><b>${esc(t.title)}</b><div class="tiny muted">${esc(t.id)} · latest ${esc(fmtShort(t.latest))}</div></td><td><span class="pill ${t.severity <= 'S2' ? 'red' : t.severity === 'S3' ? 'amber' : ''}">${esc(t.severity)}</span></td><td class="num">${t.n30}</td><td class="num">${t.n7}</td><td class="small">${t.trend >= 1.5 ? '<span class="up">▲ rising</span>' : t.trend <= 0.6 ? '<span class="down">▼ falling</span>' : '<span class="muted">steady</span>'}</td><td class="tiny">${t.versions.slice(0, 2).map(([v, n]) => esc(v) + ' (' + n + ')').join(', ') || '—'}</td><td><span class="pill ${T_CLS[t.status] || ''}">${esc(t.status)}</span></td><td class="small">${esc(t.owner || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">No tickets match.</td></tr>'}</tbody></table></div></div>`)}
-    <div id="tk-queue" class="jump">${section('Review queue', `Newest first · ${queue.length} shown${th !== 'all' ? ' · ' + H.chip(esc(th), 'th=all', 'tk-queue') : ''}`, `<div class="filters" style="padding:0 0 10px"><input type="search" placeholder="Search review text" value="${esc(q.get('q') || '')}" data-qk="q"></div><div class="card flush">${queue.map((r) => reviewRow(r, all)).join('') || '<div class="empty">No reviews match.</div>'}</div>`)}</div>
-    <p class="tiny muted">${esc(S.issues.method || '')}</p>`;
+    <div class="row" style="gap:8px;margin:0 0 12px;flex-wrap:wrap">${seg('app', [['all', 'All apps'], ...apps.map((a) => [a.id, a.name])], app)}${seg('st', [['open', 'Open'], ['New', 'New'], ['Bug filed', 'Bug filed'], ['Resolved', 'Resolved'], ['all', 'All']], st)}</div>
+    <div class="grid g2">${card('Open tickets by type · click to filter', hbars(typeRows.map(([x, n]) => ({ label: esc(x), value: n, cls: x === 'Fraud report' || x === 'Transaction issue' ? 'bad' : '', on: ty === x, q: 'ty=' + (ty === x ? 'all' : encodeURIComponent(x)), scroll: 'tk-list', tip: 'Show ' + x + ' tickets' }))) || '<p class="small muted">Nothing open.</p>', ty !== 'all' ? H.chip(esc(ty), 'ty=all', 'tk-list') : '')}${card('App versions in open tickets, 30 days', Object.keys(verRows).length ? hbars(Object.entries(verRows).sort((a, c) => c[1] - a[1]).slice(0, 7).map(([k, n]) => ({ label: esc(k), value: n }))) + '<p class="tiny muted" style="margin:6px 0 0">One version dominating new tickets after a release is a regression signal.</p>' : '<p class="small muted">Reviewers did not report versions.</p>')}</div>
+    <div id="tk-list" class="jump">${section('Tickets', `${rows.length} match${ty !== 'all' ? ' · ' + H.chip(esc(ty), 'ty=all', 'tk-list') : ''}`, `<div class="filters" style="padding:0 0 10px;display:flex;gap:8px;flex-wrap:wrap"><input type="search" placeholder="Search comments, ticket ID or owner" value="${esc(q.get('q') || '')}" data-qk="q"><select data-qk="pr" aria-label="Priority">${opt('all', 'All priorities', pr)}${['P1', 'P2', 'P3', 'P4'].map((p) => opt(p, p, pr)).join('')}</select><select data-qk="ty" aria-label="Type">${opt('all', 'All types', ty)}${TYPES.map((x) => opt(x, x, ty)).join('')}</select><select data-qk="sort" aria-label="Sort">${opt('priority', 'Sort: priority', sort)}${opt('newest', 'Sort: newest', sort)}</select></div>
+      <div class="bulk card" hidden><b class="n">0</b> selected · <select data-tk="bulk-status" aria-label="Set status"><option value="">Set status…</option>${TSTAT.map((x) => `<option>${esc(x)}</option>`).join('')}</select><input data-tk="bulk-owner" placeholder="Assign owner…"><button class="btn sm primary" data-tk="bulk-apply">Apply</button></div>
+      <div class="card flush"><div class="tbl-wrap"><table class="tbl tickets"><thead><tr><th><input type="checkbox" data-tk="pickall" aria-label="Select all shown"></th><th>Ticket</th><th>Comment</th><th>Type</th><th>Priority</th><th>Status</th><th>Owner</th></tr></thead><tbody>${rows.slice(0, lim).map((t) => `<tr class="link" data-href="#/tickets/${esc(t.tid)}"><td><input type="checkbox" data-tk="pick" data-id="${esc(t.tid)}" ${sel.has(t.tid) ? 'checked' : ''} aria-label="Select ${esc(t.tid)}"></td><td class="small nowrap"><b>${esc(t.tid)}</b><div class="tiny muted">${esc(t.appName)} · ${esc(fmtShort(t.date))}${t.version ? ' · v' + esc(t.version) : ''}</div><span class="stars s${t.score}">${'★'.repeat(t.score)}${'☆'.repeat(5 - t.score)}</span></td><td class="small cmt">${esc(firstSentence(t.text, 160))}</td><td class="small">${esc(t.type)}</td><td><span class="pill ${priCls(t.priority)}">${esc(t.priority)}</span></td><td><span class="pill ${T_CLS[t.status] || ''}">${esc(t.status)}</span>${t.bug ? `<div class="tiny muted">${esc(t.bug)}</div>` : ''}</td><td class="small">${esc(t.owner || '—')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No tickets match.</td></tr>'}</tbody></table></div>${rows.length > lim ? `<div class="empty">Showing ${lim} of ${rows.length}. <button class="btn sm" data-q="n=${lim + 40}">Show 40 more</button></div>` : ''}</div>`)}</div>
+    <p class="tiny muted">${esc(S.issues.method || '')} Type and priority are suggested from the comment text (P1 = fraud report or missing money; P2 = account, verification or app errors, or many “helpful” votes) — adjust them per ticket.</p>`;
   };
-  function reviewRow(r, all, opts = {}) {
-    const mine = all.filter((t) => t.app === r.app);
-    return `<div class="rv"><div class="rv-h"><span class="stars s${r.score}">${'★'.repeat(r.score)}${'☆'.repeat(5 - r.score)}</span><span class="tiny muted">${esc(fmtShort(r.date))} · ${esc(r.appName)}${r.version ? ' v' + esc(r.version) : ''}${r.thumbs ? ` · ${r.thumbs} found helpful` : ''}</span>${r.replied ? '<span class="pill green">replied</span>' : '<span class="pill amber">no reply</span>'}${r.themes.map((x) => `<span class="pill">${esc(x)}</span>`).join('')}</div><p class="small" style="margin:6px 0">${esc(r.text)}</p>${opts.noMove ? '' : `<div class="row" style="gap:6px"><select data-tk="move" data-rid="${esc(r.id)}" data-id="" aria-label="Link to ticket"><option value="">Link to ticket…</option>${mine.map((t) => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select><button type="button" class="btn sm" data-tk="reply" data-theme="${esc(r.themes[0])}">Copy suggested reply</button></div>`}</div>`;
-  }
-  function ticketDetail(id) {
-    const all = clusters(), t = all.find((x) => x.id === id);
+  function ticketDetail(id, q) {
+    const all = tickets(), t = all.find((x) => x.tid === id);
     if (!t) return `<div class="empty">Ticket not found. <a href="#/tickets">Back to review tickets</a></div>`;
-    const weeks = Array.from({ length: 12 }, (_, k) => { const end = Date.now() - k * 7 * DAY, start = end - 7 * DAY; return { key: 'w' + k, label: new Date(start + DAY).toISOString().slice(5, 10).split('-').reverse().join('/'), parts: [{ v: t.reviews.filter((r) => { const x = new Date(r.date + 'T12:00:00').getTime(); return x >= start && x < end; }).length, cls: 'c-comp', name: 'Complaints' }] }; }).reverse();
-    const v = voiceOf(t.app);
-    return `<div class="page-head"><div><p class="eyebrow"><a href="#/tickets">Review tickets</a> · ${esc(t.id)}</p><h1>${esc(t.title)}</h1><p class="lede">${t.n} one- and two-star Google Play reviews of ${esc(t.appName)} about ${esc(t.theme.toLowerCase())}; ${t.n30} in the last 30 days. Suggested severity ${esc(t.autoSev)}.</p></div><div class="row"><button class="btn sm primary" data-tk="jira" data-id="${esc(t.id)}">Copy as Jira / Linear issue</button><button class="btn sm" data-tk="reply" data-theme="${esc(t.theme)}">Copy suggested reply</button></div></div>
-    <div class="card tk-ctl"><label class="fld"><span>Status</span><select data-tk="status" data-id="${esc(t.id)}">${TSTAT.map((s) => `<option ${s === t.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label><label class="fld"><span>Severity</span><select data-tk="severity" data-id="${esc(t.id)}">${['S1', 'S2', 'S3', 'S4'].map((s) => `<option ${s === t.severity ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label class="fld"><span>Owner</span><input data-tk="owner" data-id="${esc(t.id)}" value="${esc(t.owner)}" placeholder="Name, team or email"></label><p class="tiny muted" style="margin:0;align-self:end">${S.team?.mode === 'team' ? 'Shared with your team and audited.' : 'Saved in this browser (team edition shares it).'}</p></div>
-    ${t.fixCheck ? takeaways([`${b('Did the fix work?')} Marked fixed ${t.fixCheck.days} days ago. ${t.fixCheck.after} complaints on this theme since then, vs ${t.fixCheck.before} in the 30 days before. ${t.fixCheck.after === 0 && t.fixCheck.days >= 14 ? 'No new complaints for two weeks — consider closing.' : t.fixCheck.after > t.fixCheck.before / 2 ? 'Complaints continue — reopen or investigate.' : 'Falling — keep monitoring.'}`], 'Fix check') : ''}
-    <div class="grid g2">${card('Complaints per week', columns(weeks))}${card('Context', `<ul class="plain small"><li><b>App:</b> <a href="#/apps/${esc(t.app)}">${esc(t.appName)}</a>${v ? ` — ${pct(v.negativeShare)} of all 2026 reviews are 1–2★` : ''}</li><li><b>Versions reported:</b> ${t.versions.map(([x, n]) => `${esc(x)} (${n})`).join(', ') || 'not reported'}</li><li><b>“Helpful” votes:</b> ${t.thumbs}</li><li><b>Suggested reply (${esc(t.theme)}):</b><div class="tiny muted" style="margin-top:4px">${esc(REPLY[t.theme] || REPLY['Other / unclear'])}</div><div class="tiny muted">Template — edit before posting.</div></li></ul>`)}</div>
-    ${section('Notes', 'Investigation, root cause, fix', `<div class="card"><ul class="plain small">${(t.notes || []).map((n) => `<li style="margin-bottom:6px"><span class="tiny muted">${esc(fmtShort(n.at))} · ${esc(n.by)}</span><br>${esc(n.text)}</li>`).join('') || '<li class="muted">No notes yet.</li>'}</ul><textarea id="tk-note" rows="3" style="width:100%" placeholder="Root cause, workaround, release that fixes it…"></textarea><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm primary" data-tk="note" data-id="${esc(t.id)}">Add note</button></div></div>`)}
-    ${section('Reviews in this ticket', `${t.n} reviews, newest first`, `<div class="card flush">${t.reviews.map((r) => reviewRow(r, all, { noMove: true })).join('')}</div>`)}
-    ${(t.log || []).length ? section('History', '', `<div class="card"><ul class="plain small">${[...t.log].reverse().map((l) => `<li>${esc(fmtShort(l.at))} · <b>${esc(l.by)}</b> ${esc(l.what)}</li>`).join('')}</ul></div>`) : ''}`;
+    const queue = all.filter((x) => OPEN(x.status)).sort((a, c) => a.priority.localeCompare(c.priority) || c.date.localeCompare(a.date));
+    const k = queue.findIndex((x) => x.tid === t.tid), prev = k > 0 ? queue[k - 1] : null, next = k >= 0 && k < queue.length - 1 ? queue[k + 1] : queue[0] !== t ? queue[0] : null;
+    const sim = similar(t, 90), sim30 = sim.filter((x) => age(x.date) <= 30);
+    const a = APPS().find((x) => x.id === t.app);
+    return `<div class="page-head"><div><p class="eyebrow"><a href="#/tickets">Review tickets</a> · ${esc(t.tid)}</p><h1>${esc(t.appName)}: ${esc(t.type.toLowerCase())}</h1><p class="lede">${t.score}★ Google Play comment from ${esc(fmtD(t.date))}${t.version ? ', app version ' + esc(t.version) : ''}${t.thumbs ? ` · ${t.thumbs} people found it helpful` : ''} · ${t.replied ? `Fazz replied publicly${t.repliedAt ? ' on ' + esc(fmtShort(t.repliedAt)) : ''}` : '<b>no public reply yet</b>'}</p></div>
+      <div class="row">${prev ? `<a class="btn sm" href="#/tickets/${esc(prev.tid)}">← ${esc(prev.tid)}</a>` : ''}${next ? `<a class="btn sm" href="#/tickets/${esc(next.tid)}">Next open: ${esc(next.tid)} →</a>` : ''}</div></div>
+    <blockquote class="comment ${t.score <= 2 ? 'q-neg' : ''}"><span class="stars s${t.score}">${'★'.repeat(t.score)}${'☆'.repeat(5 - t.score)}</span><p>“${esc(t.text)}”</p><div class="tiny muted">Redacted public review · themes: ${t.themes.map(esc).join(', ')}</div></blockquote>
+    <div class="card tk-ctl"><label class="fld"><span>Status</span><select data-tk="status" data-id="${esc(t.tid)}">${TSTAT.map((s) => `<option ${s === t.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label><label class="fld"><span>Priority ${t.priority !== t.autoP ? `<span class="tiny muted">(suggested ${t.autoP})</span>` : ''}</span><select data-tk="priority" data-id="${esc(t.tid)}">${['P1', 'P2', 'P3', 'P4'].map((s) => `<option ${s === t.priority ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label class="fld"><span>Type ${t.type !== t.autoType ? `<span class="tiny muted">(suggested ${esc(t.autoType)})</span>` : ''}</span><select data-tk="type" data-id="${esc(t.tid)}">${TYPES.map((s) => `<option ${s === t.type ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label><label class="fld"><span>Owner</span><input data-tk="owner" data-id="${esc(t.tid)}" value="${esc(t.owner)}" placeholder="Name, team or email"></label><label class="fld"><span>Linked bug</span><input data-tk="bug" data-id="${esc(t.tid)}" value="${esc(t.bug)}" placeholder="e.g. PAY-1234"></label></div>
+    <p class="tiny muted" style="margin:-6px 0 14px">${S.team?.mode === 'team' ? 'Shared with your team and audited.' : 'Saved in this browser — the team edition shares tickets and keeps an audit trail.'}</p>
+    <div class="grid g2">${card('Respond', `<p class="small"><b>Suggested reply (${esc(t.type)})</b></p><p class="small muted">${esc(REPLY[t.type] || REPLY['Needs review'])}</p><p class="tiny muted">Template — edit before posting.</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-tk="reply" data-type="${esc(t.type)}">Copy reply</button>${a ? `<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener">Open on Google Play ↗</a>` : ''}<button class="btn sm primary" data-tk="jira" data-id="${esc(t.tid)}">Copy as Jira / Linear issue</button></div>`)}${card('Pattern check', `<p class="small">${sim30.length ? `<b>${sim30.length}</b> other ${esc(t.appName)} comments about ${esc(t.type.toLowerCase())} in the last 30 days (${sim.length} in 90 days). If several share a version, file one bug and link these tickets to it.` : `No other ${esc(t.appName)} comments about ${esc(t.type.toLowerCase())} in the last 30 days — likely an individual case.`}</p>${sim.slice(0, 5).map((x) => `<p class="small" style="margin:6px 0 0"><a href="#/tickets/${esc(x.tid)}"><b>${esc(x.tid)}</b></a> <span class="tiny muted">${esc(fmtShort(x.date))}${x.version ? ' · v' + esc(x.version) : ''} · ${esc(x.status)}</span><br>${esc(firstSentence(x.text, 110))}</p>`).join('')}${sim.length > 5 ? `<p class="small"><a href="#/tickets?app=${encodeURIComponent(t.app)}&ty=${encodeURIComponent(t.type)}&st=all">All ${sim.length + 1} →</a></p>` : ''}`)}</div>
+    ${section('Notes', 'Investigation, root cause, what was done for the customer', `<div class="card"><ul class="plain small">${t.notes.map((n) => `<li style="margin-bottom:6px"><span class="tiny muted">${esc(fmtShort(n.at))} · ${esc(n.by)}</span><br>${esc(n.text)}</li>`).join('') || '<li class="muted">No notes yet.</li>'}</ul><textarea id="tk-note" rows="3" style="width:100%" placeholder="What you found, what you did, what the customer needs next…"></textarea><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm primary" data-tk="note" data-id="${esc(t.tid)}">Add note</button></div></div>`)}
+    ${t.log.length ? section('History', '', `<div class="card"><ul class="plain small">${[...t.log].reverse().map((l) => `<li>${esc(fmtShort(l.at))} · <b>${esc(l.by)}</b> ${esc(l.what)}</li>`).join('')}</ul></div>`) : ''}`;
   }
 
-  return { ideas, clusters };
+  return { ideas, tickets };
 }
