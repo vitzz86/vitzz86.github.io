@@ -37,6 +37,11 @@ if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=Tr
 if age_seconds('research','updatedAt')>=86400:run_collector('research_check')         # daily link check
 # Daily AI analyst note (needs the ANTHROPIC_API_KEY secret). Also runs once in Actions after a local run, to prove the secret works in production.
 if os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
+# Strategy IC Q&A (needs the ANTHROPIC_API_KEY secret): re-drafted when the strategy changes, or weekly.
+try:
+ _sh=hashlib.sha256(json.dumps(json.loads((ROOT/'tower/data/strategy.json').read_text())['ideas'],sort_keys=True).encode()).hexdigest()[:16]
+except Exception:_sh=None
+if os.environ.get('ANTHROPIC_API_KEY') and _sh and (load('strategy-qa',{}).get('contentHash')!=_sh or age_seconds('strategy-qa','generatedAt')>=604800 or (load('strategy-qa',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('strategy_qa',needs=[('anthropic','anthropic')])
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
 if not baseline:
