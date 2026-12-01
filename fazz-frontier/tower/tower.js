@@ -2,15 +2,15 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=b36a399c26fb';
-import { registerMarket } from './market.js?v=b36a399c26fb';
-import { registerWork } from './work.js?v=b36a399c26fb';
-import { registerStrategy } from './strategy.js?v=b36a399c26fb';
-import { registerTeam } from './team.js?v=b36a399c26fb';
-import { registerDocuments } from './documents.js?v=b36a399c26fb';
-import { registerGates } from './gates.js?v=b36a399c26fb';
-import { registerReports } from './reports.js?v=b36a399c26fb';
-import { programmePortfolio } from './programme.js?v=b36a399c26fb';
+import { registerIntel } from './intel.js?v=6be8c7657b77';
+import { registerMarket } from './market.js?v=6be8c7657b77';
+import { registerWork } from './work.js?v=6be8c7657b77';
+import { registerStrategy } from './strategy.js?v=6be8c7657b77';
+import { registerTeam } from './team.js?v=6be8c7657b77';
+import { registerDocuments } from './documents.js?v=6be8c7657b77';
+import { registerGates } from './gates.js?v=6be8c7657b77';
+import { registerReports } from './reports.js?v=6be8c7657b77';
+import { programmePortfolio } from './programme.js?v=6be8c7657b77';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
