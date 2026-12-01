@@ -2,15 +2,15 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=51bba389813d';
-import { registerMarket } from './market.js?v=51bba389813d';
-import { registerWork } from './work.js?v=51bba389813d';
-import { registerStrategy } from './strategy.js?v=51bba389813d';
-import { registerTeam } from './team.js?v=51bba389813d';
-import { registerDocuments } from './documents.js?v=51bba389813d';
-import { registerGates } from './gates.js?v=51bba389813d';
-import { registerReports } from './reports.js?v=51bba389813d';
-import { programmePortfolio, isUrgentReview, programmeProgress } from './programme.js?v=51bba389813d';
+import { registerIntel } from './intel.js?v=4211c7375093';
+import { registerMarket } from './market.js?v=4211c7375093';
+import { registerWork } from './work.js?v=4211c7375093';
+import { registerStrategy } from './strategy.js?v=4211c7375093';
+import { registerTeam } from './team.js?v=4211c7375093';
+import { registerDocuments } from './documents.js?v=4211c7375093';
+import { registerGates } from './gates.js?v=4211c7375093';
+import { registerReports } from './reports.js?v=4211c7375093';
+import { programmePortfolio, isUrgentReview, programmeProgress } from './programme.js?v=4211c7375093';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -547,7 +547,7 @@ V.plan = () => {
       ['Operations and customer outcomes', 'Review tickets: every Fazz 1–2★ app comment is its own ticket — type, priority, owner, linked bug, suggested reply, Jira-ready text and bulk triage', '#/tickets'],
       ['Process & workflow transformation with AI', 'Ideas bank with baseline and acceptance requirements; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ideas'],
       ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
-      ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
+      ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: tracked OJK/BI rules in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
       ['Executive visibility: reporting, dependency tracking, milestone updates', 'Executive briefing in 60 seconds, CEO one-pager, steering report', '#/'],
       ['AI application potential (LLM workflows, automation, productivity)', 'Ask-AI from official sources, AI regulation summaries in the data pipeline, agents connected through MCP with audited writes', '#/connect'],
       ['Web3 infrastructure: stablecoin rails, settlement, on/off-ramps', 'Research library on stablecoins and tokenised cash; ecosystem news on issuers, rails and competitors', '#/research'],
