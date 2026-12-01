@@ -62,6 +62,7 @@ export function registerTeam(C) {
     const shared = inits.map(r => {
       const p = r.payload, draft = base.initiatives.find(i => i.id === p.id || i.fromIdea === p.fromIdea);
       return { id: r.id, code: 'NEW', name: 'Untitled initiative', track: 'rails', stage: 'Proposed', rag: 'grey', owner: 'Unassigned', objective: '', milestones: [], progress: 0, keywords: [], ...draft, ...p, nextGate: { name: 'Gate not specified', date: '', criteria: [], ...draft?.nextGate, ...p.nextGate }, _rid: r.id, _rev: r.revision,
+        ...(draft?{milestones:draft.milestones,progress:draft.progress}:{}),
         updates: recs('update', 'initiative:' + p.id).map(u => ({ ...u.payload, by: u.createdBy })).sort((a,b) => String(a.week).localeCompare(String(b.week))) };
     });
     base.initiatives = [...base.initiatives.filter(i => !shared.some(s => s.id === i.id || s.fromIdea === i.fromIdea)), ...shared];
@@ -93,7 +94,7 @@ export function registerTeam(C) {
     update: { title: 'Post weekly update', fields: [['health', 'select', ['green', 'amber', 'red']], ['summary', 'textarea', 'What changed this week'], ['next', 'textarea', 'Next step'], ['ask', 'text', 'Ask of leadership (optional)']] },
     raid: { title: 'Add RAID item', fields: [['type', 'select', ['Risk', 'Assumption', 'Issue', 'Dependency']], ['title', 'text', 'Short title'], ['owner', 'text', 'Owner (role or email)'], ['likelihood', 'select', ['', '1', '2', '3', '4', '5']], ['impact', 'select', ['', '1', '2', '3', '4', '5']], ['trigger', 'text', 'Trigger'], ['mitigation', 'textarea', 'Mitigation'], ['status', 'select', ['Open', 'Monitoring', 'Escalated', 'Closed']]] },
     decision: { title: 'Request a decision', fields: [['title', 'text', 'Decision needed'], ['ask', 'textarea', 'Recommendation / ask'], ['impact', 'textarea', 'Impact if not decided'], ['level', 'select', ['Steering', 'BU sponsor', 'CEO / ExCo']], ['due', 'date', '']] },
-    initiative: { title: 'New initiative', fields: [['code', 'text', 'Code, e.g. R6'], ['name', 'text', 'Initiative name'], ['track', 'select', ['rails', 'ai']], ['stage', 'select', ['Proposed', 'Discovery', 'Build', 'Pilot', 'Scale']], ['rag', 'select', ['green', 'amber', 'red', 'grey']], ['owner', 'text', 'Accountable owner'], ['objective', 'textarea', 'Objective'], ['gateName', 'text', 'Next gate name'], ['gateDate', 'date', '']] },
+    initiative: { title: 'New initiative', fields: [['code', 'text', 'Code, e.g. R6'], ['name', 'text', 'Initiative name'], ['track', 'select', ['rails', 'ai']], ['stage', 'select', ['Proposed']], ['rag', 'select', ['green', 'amber', 'red', 'grey']], ['owner', 'text', 'Accountable owner'], ['objective', 'textarea', 'Objective'], ['gateName', 'text', 'Next gate name'], ['gateDate', 'date', '']] },
   };
   function openForm(kind, ref, extra = {}, record) {
     if (T.mode !== 'team') { toast('Available in the team edition'); return; }
@@ -101,7 +102,7 @@ export function registerTeam(C) {
     const f = FORMS[kind];
     const d = document.querySelector('#modal');
     d.innerHTML = `<div class="mh"><h2>${esc(f.title)}</h2><button class="btn sm" data-act="close">Close</button></div><form class="mb" data-form="${kind}" data-ref="${esc(ref || '')}" data-extra='${esc(JSON.stringify(extra))}'>${f.fields.map(([n, t, o]) => `<label class="fld"><span>${esc(n)}</span>${t === 'select' ? `<select name="${n}">${o.map((x) => `<option>${esc(x)}</option>`).join('')}</select>` : t === 'textarea' ? `<textarea name="${n}" rows="3" placeholder="${esc(o)}"></textarea>` : `<input name="${n}" type="${t}" placeholder="${esc(o)}">`}</label>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary">Save</button></div><p class="tiny muted">Saved as ${esc(T.me.email)} · visible to the workspace · audited</p></form>`;
-    if (record) { const form=d.querySelector('form');form.dataset.record=record.id;form.dataset.revision=record.revision; d.querySelector('h2').textContent=kind==='initiative'?'Update initiative':'Update RAID item';for(const [key,value] of Object.entries(extra)){const input=form.elements.namedItem(key);if(input)input.value=value ?? ''; } }
+    if (record) { const form=d.querySelector('form'); if(kind==='initiative'){const select=form.elements.namedItem('stage');select.innerHTML='<option>'+esc(extra.stage)+'</option>';select.disabled=true;}form.dataset.record=record.id;form.dataset.revision=record.revision; d.querySelector('h2').textContent=kind==='initiative'?'Update initiative':'Update RAID item';for(const [key,value] of Object.entries(extra)){const input=form.elements.namedItem(key);if(input)input.value=value ?? ''; } }
     d.showModal();
   }
   document.addEventListener('submit', async (e) => {

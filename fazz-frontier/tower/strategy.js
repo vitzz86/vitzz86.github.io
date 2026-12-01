@@ -1,3 +1,4 @@
+import { addDays } from './programme.js?v=b36a399c26fb';
 // Strategy workspace: "Fazz Open Capital Network" (candidate strategy deck, Nov 2026) as a working programme.
 //   • V.strategy — programme cockpit: the ask, decision points with dates, network map (3 jobs × 16 ideas), pilots,
 //     workstream × phase plan with an action tracker, revenue vs cost, risk register + heat map, permission map,
@@ -33,7 +34,7 @@ export function registerStrategy(C, H) {
     render(true);
   }
   const startDate = () => prog().start || '2027-01-04';
-  const dayDate = (d) => new Date(new Date(startDate() + 'T00:00:00Z').getTime() + d * DAY).toISOString().slice(0, 10);
+  const dayDate = (d) => addDays(startDate(),d);
   const daysTo = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / DAY);
   const riskStatus = (r) => (r.ref ? prog().risks?.[r.ref]?.status || r.status : r.status) || 'Open';
   const permStatus = (p) => prog().perms?.[p.ref]?.status || p.status;
@@ -60,7 +61,7 @@ export function registerStrategy(C, H) {
     const t = e.target.closest('[data-pb]'); if (!t || t.tagName === 'BUTTON' || t.tagName === 'FORM') return;
     const a = t.dataset.pb, id = t.dataset.id, k = +t.dataset.i, v = t.value;
     try {
-      if (a === 'task-status') await patchPb(id, (pb) => { pb.tasks[k].status = v; pb.tasks[k].doneAt = v === 'Done' ? new Date().toISOString().slice(0, 10) : undefined; }, `set task “${byId(id).playbook.tasks[k].task}” to ${v}`);
+      if (a === 'task-status') { t.value=byId(id).playbook.tasks[k].status; C.gates.taskForm(id,k,v); return; }
       if (a === 'task-owner') await patchPb(id, (pb) => { pb.tasks[k].owner = v; }, `assigned task “${byId(id).playbook.tasks[k].task}” to ${v}`);
       if (a === 'task-due') await patchPb(id, (pb) => { pb.tasks[k].due = v; }, `set due date ${v} on “${byId(id).playbook.tasks[k].task}”`);
       if (a === 'risk-status') { const r = byId(id).playbook.risks[k]; if (r.ref) await patchProg({ risks: { ...(prog().risks || {}), [r.ref]: { ...(prog().risks?.[r.ref] || {}), status: v } } }, `set programme risk ${r.ref} (${r.title}) to ${v}`); else await patchPb(id, (pb) => { pb.risks[k].status = v; }, `set risk “${r.title}” to ${v}`); }
@@ -119,12 +120,12 @@ export function registerStrategy(C, H) {
 
   // ---------- Gantt (SVG): rows of bars and milestones on a day axis from Day 0 ----------
   const PHASE_START = { 'Days 1–30': 0, 'Days 31–60': 30, 'Days 61–90': 60, 'Months 4–6': 90, 'Months 7–12': 182, 'Prepare (2027 H2)': 182, 'Launch year': 365 };
-  const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(startDate() + 'T00:00:00Z')) / DAY);
+  const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00Z') - new Date(startDate() + 'T00:00:00Z')) / DAY);
   function gantt(rows, { end = 365, labelW = 250, rowH = 26, title = 'Gantt chart' } = {}) {
     const W = 1100, plotW = W - labelW - 16, H = rows.length * rowH + 44;
     const X = (d) => labelW + Math.max(0, Math.min(end, d)) / end * plotW;
     const months = []; const s0 = new Date(startDate() + 'T00:00:00Z');
-    for (let m = 0; ; m++) { const d = new Date(s0.getFullYear(), s0.getMonth() + m, 1); const off = Math.round((d - s0) / DAY); if (off > end) break; if (off >= 0) months.push([off, d]); }
+    for (let m = 0; ; m++) { const d = new Date(Date.UTC(s0.getUTCFullYear(), s0.getUTCMonth()+m,1)); const off = Math.round((d - s0) / DAY); if (off > end) break; if (off >= 0) months.push([off, d]); }
     const step = end > 400 ? 3 : 1;
     const today = dayOf(new Date().toISOString().slice(0, 10));
     return `<div class="tbl-wrap"><svg class="gantt" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" style="min-width:880px">
@@ -202,7 +203,7 @@ export function registerStrategy(C, H) {
     const pb = i.playbook, wsNames = Object.keys(ST().workstreams || {});
     const phases = ST().phases.filter((p) => pb.tasks.some((t) => t.phase === p));
     if ((S._planView || 'table') === 'gantt') return section('Work plan · Gantt', `<span class="seg"><button data-planview="table" aria-pressed="false">Table</button><button data-planview="gantt" aria-pressed="true">Gantt</button></span> · bars run from the start of each phase to the task’s due date; change dates in the table view`, `<div class="card">${itemGantt(i)}</div>`);
-    return section('Work plan', `<span class="seg"><button data-planview="table" aria-pressed="true">Table</button><button data-planview="gantt" aria-pressed="false">Gantt</button></span> · ${prog_(i).done}/${prog_(i).total} done · due dates count from Day 0 = ${esc(fmtD(startDate()))} (set on the <a href="#/strategy">strategy page</a>) · ◆ = gate task`, `${phases.map((ph) => `<h3 class="seg-h">${esc(ph)} <span class="tiny muted">due ${esc(fmtShort(dayDate(PHASE_END[ph])))}</span></h3><div class="card flush"><div class="tbl-wrap"><table class="tbl tasks"><thead><tr><th>Task</th><th>Workstream</th><th>Owner</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${pb.tasks.map((t, k) => [t, k]).filter(([t]) => t.phase === ph).map(([t, k]) => `<tr class="${t.status === 'Done' ? 'done' : ''}"><td class="small">${t.gate ? '<span class="gate" title="Gate task">◆</span> ' : ''}${esc(t.task)}${t.doneAt ? `<div class="tiny muted">done ${esc(fmtShort(t.doneAt))}</div>` : ''}</td><td class="tiny">${esc(t.workstream)}</td><td><select data-pb="task-owner" data-id="${esc(i.id)}" data-i="${k}" aria-label="Owner">${[...new Set([...roles, ...Object.values(ST().workstreams || {}), t.owner])].map((r) => `<option ${r === t.owner ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></td><td><input type="date" data-pb="task-due" data-id="${esc(i.id)}" data-i="${k}" value="${esc(dueOf(t))}" aria-label="Due date"></td><td><select class="st ${TS_CLS[t.status]}" data-pb="task-status" data-id="${esc(i.id)}" data-i="${k}" aria-label="Status">${TSTAT.map((s) => `<option ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td>${t.added ? `<button class="x" data-pb="task-del" data-id="${esc(i.id)}" data-i="${k}" aria-label="Remove task">✕</button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
+    return section('Work plan', `<span class="seg"><button data-planview="table" aria-pressed="true">Table</button><button data-planview="gantt" aria-pressed="false">Gantt</button></span> · ${prog_(i).done}/${prog_(i).total} done · due dates count from Day 0 = ${esc(fmtD(startDate()))} (set on the <a href="#/strategy">strategy page</a>) · ◆ = gate task`, `${phases.map((ph) => `<h3 class="seg-h">${esc(ph)} <span class="tiny muted">due ${esc(fmtShort(dayDate(PHASE_END[ph])))}</span></h3><div class="card flush"><div class="tbl-wrap"><table class="tbl tasks"><thead><tr><th>Task</th><th>Workstream</th><th>Owner</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${pb.tasks.map((t, k) => [t, k]).filter(([t]) => t.phase === ph).map(([t, k]) => `<tr class="${t.status === 'Done' ? 'done' : ''}"><td class="small">${t.gate ? '<span class="gate" title="Gate task">◆</span> ' : ''}${esc(t.task)}${t.doneAt ? `<div class="tiny muted">done ${esc(fmtShort(t.doneAt))}</div>` : ''}</td><td class="tiny">${esc(t.workstream)}</td><td><select data-pb="task-owner" data-id="${esc(i.id)}" data-i="${k}" aria-label="Owner">${[...new Set([...roles, ...Object.values(ST().workstreams || {}), t.owner])].map((r) => `<option ${r === t.owner ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></td><td><input type="date" data-pb="task-due" data-id="${esc(i.id)}" data-i="${k}" value="${esc(dueOf(t))}" aria-label="Due date"></td><td><select class="st ${TS_CLS[t.status]}" data-pb="task-status" data-id="${esc(i.id)}" data-i="${k}" aria-label="Status">${TSTAT.map((s) => `<option ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><button class="btn sm" type="button" data-gate="task" data-id="${esc(i.id)}" data-k="${k}">Requirements</button>${t.added ? `<button class="x" data-pb="task-del" data-id="${esc(i.id)}" data-i="${k}" aria-label="Remove task">✕</button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
     <form class="addrow card" onsubmit="return false"><b class="small">Add a task</b><select name="phase">${ST().phases.map((p) => `<option>${esc(p)}</option>`).join('')}</select><select name="workstream">${wsNames.map((w) => `<option>${esc(w)}</option>`).join('')}</select><input name="task" placeholder="What needs to be done" required><select name="owner">${roles.map((r) => `<option>${esc(r)}</option>`).join('')}</select><input name="due" type="date" aria-label="Due date"><button class="btn sm primary" data-pb="task-add" data-id="${esc(i.id)}">Add task</button></form>`);
   }
   function raciTab(i, roles) {
@@ -347,7 +348,7 @@ export function registerStrategy(C, H) {
     ];
     const card_i = (i) => { const pr = prog_(i); return `<a class="nm-card ${/2027|Baseline/.test(i.horizon) ? 'is-pilot' : ''}" href="#/ideas/${esc(i.id)}"><div class="row" style="justify-content:space-between;gap:6px"><b><span class="code">${esc(i.id)}</span> ${esc(i.title)}</b>${horizonPill(i.horizon)}</div><p class="tiny muted">${esc(i.playbook.oneLine || '')}${i.playbook.onchain ? ' · <b>on-chain</b>' : ''}</p><div class="row" style="gap:6px;align-items:center"><span class="pill ${({ New: 'blue', Assessing: 'amber', Approved: 'green', Initiative: 'accent' })[i.status] || ''}">${esc(i.status)}</span>${bar(pr.pct)}<span class="tiny muted">${pr.done}/${pr.total}</span>${openHigh(i).length ? `<span class="tiny" title="open high risks">⚠ ${openHigh(i).length}</span>` : ''}</div></a>`; };
     const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · strategy 2027–2029</p><h1>${esc(P.name)}</h1><p class="lede"><b>${esc(P.tagline)}</b> ${esc(P.thesis)}</p></div><div class="row no-print"><button class="btn sm primary" data-pb="ic">IC summary</button><button class="btn sm" data-pb="csv">Export plan (CSV)</button><a class="btn sm" href="#/ideas?src=strategy">All 17 in the ideas bank</a></div></div>
+    return `<div class="page-head"><div><p class="eyebrow">PMO workspace · strategy 2027–2029</p><h1>${esc(P.name)}</h1><p class="small"><a href="#/documents">Read the source deck and one-page summary</a></p><p class="lede"><b>${esc(P.tagline)}</b> ${esc(P.thesis)}</p></div><div class="row no-print"><button class="btn sm primary" data-pb="ic">IC summary</button><button class="btn sm" data-pb="csv">Export plan (CSV)</button><a class="btn sm" href="#/ideas?src=strategy">All 17 in the ideas bank</a></div></div>
     <div class="kpis">
       <div class="kpi"><div class="v">16 + 1</div><div class="l">Ideas + baseline check<br><span class="tiny">4 pilots in 2027</span></div></div>
       <div class="kpi"><div class="v">${Math.round((done / Math.max(1, tasks.length)) * 100)}%</div><div class="l">Plan done<br><span class="tiny">${done}/${tasks.length} tasks</span></div></div>

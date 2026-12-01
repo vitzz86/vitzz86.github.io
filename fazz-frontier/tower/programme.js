@@ -14,8 +14,8 @@ export function programmePortfolio(strategy, api, meta = {}) {
     const gates = ts.filter(t => t.gate && t.status !== 'Done').sort((a,b) => api.dueOf(a).localeCompare(api.dueOf(b)));
     return {id:'programme-' + i.id.toLowerCase(), fromIdea:i.id, code:i.id, name:i.title, track:/\bAI\b|automation/i.test(i.theme)?'ai':'rails', stage:'Proposed', rag:'grey', owner:i.owner || 'Unassigned', sponsor:'Unassigned', objective:i.proposal, why:i.problem,
       progress:progress.pct, candidate:true, keywords:(i.signals || '').split('|').filter(x => /^[\w -]+$/.test(x)), updates:[],
-      nextGate:{name:gates[0]?.task || 'Validate charter and baseline', date:gates[0] ? api.dueOf(gates[0]) : api.dayDate(30), criteria:[i.playbook?.gate || i.next].filter(Boolean)},
-      milestones:ts.map(t => ({name:t.task,start, end:api.dueOf(t), status:t.status === 'Done'?'done':t.status === 'Blocked'?'at-risk':'planned'})), regs:[], dependencies:[]};
+      nextGate:{name:gates[0]?.task || 'Validate charter and baseline', date:gates[0] ? api.dueOf(gates[0]) : api.dayDate(30), criteria:[gates[0] ? (gates[0].acceptance || 'Evidence-backed completion of: '+gates[0].task) : i.next].filter(Boolean)},
+      milestones:ts.map(t => ({name:t.task,start:api.dayDate(({'Days 1–30':0,'Days 31–60':30,'Days 61–90':60,'Months 4–6':90,'Months 7–12':182,'Prepare (2027 H2)':182,'Launch year':365})[t.phase] || 0), end:api.dueOf(t), status:t.status === 'Done'?'done':t.status === 'Blocked'?'at-risk':'planned'})), regs:[], dependencies:[]};
   }).filter(Boolean);
   const riskMap = new Map();
   for (const i of items) for (const r of i.playbook?.risks || []) {
@@ -25,7 +25,7 @@ export function programmePortfolio(strategy, api, meta = {}) {
   const decisionsNeeded = (strategy?.programme?.decisions || []).filter(d => !/Approved|Closed|Passed/.test(api.prog().decisions?.[d.id]?.status || '')).map(d => ({...d,ask:d.detail,due:api.dayDate(({D30:30,D90:90,M6:182,E27:365})[d.id] || 90),owner:'Unassigned',level:'Proposed steering',impact:'Candidate gate requires an accountable decision owner.',candidate:true}));
   const baseline = initiatives.find(i=>i.fromIdea==='B0');
   const edges = baseline ? initiatives.filter(i=>i!==baseline).map(i=>({from:baseline.id,to:i.id,status:'at-risk',label:'Baseline validation required',owner:baseline.owner,neededBy:i.nextGate.date})) : [];
-  return {meta:{...meta,asOf:new Date().toISOString().slice(0,10),scenario:'Candidate programme',disclaimer:DISCLAIMER},initiatives,stages:['Proposed','Discovery','Build','Pilot','Scale'],tracks:{rails:{name:'Digital-asset rails',short:'Rails'},ai:{name:'Practical AI',short:'AI'}},raid:[...riskMap.values()],decisionsNeeded,crossDeps:{enablers:baseline?[baseline.id]:[],delivery:initiatives.filter(i=>i!==baseline).map(i=>i.id),external:[],edges},regImpacts:[],regStages:[],aiPipeline:[],aiCase:null};
+  return {meta:{...meta,asOf:new Date().toISOString().slice(0,10),scenario:'Candidate programme',deckUrl:'documents/strategy-deck.pdf',onePagerUrl:'documents/one-page-summary.pdf',disclaimer:DISCLAIMER},initiatives,stages:['Proposed','Discovery','Build','Pilot','Scale'],tracks:{rails:{name:'Digital-asset rails',short:'Rails'},ai:{name:'Practical AI',short:'AI'}},raid:[...riskMap.values()],decisionsNeeded,crossDeps:{enablers:baseline?[baseline.id]:[],delivery:initiatives.filter(i=>i!==baseline).map(i=>i.id),external:[],edges},regImpacts:[],regStages:[],aiPipeline:[],aiCase:null};
 }
 
 export function reportingCalendar(start, decisions = [], today = new Date().toISOString().slice(0,10)) {
