@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Frontier Control Tower — Product overview</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:#14182b;font-size:8.6pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.page{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;background:#fff}
+.band{background:linear-gradient(110deg,#1c1f7a 0%,#2b31c9 55%,#1aa0d8 100%);color:#fff;padding:7mm 10mm 6mm;position:relative}
+.band .logo{height:5.2mm;vertical-align:middle;margin:-1mm 3mm 0 0;border-right:.3mm solid rgba(255,255,255,.35);padding-right:3mm}.band .k{font-size:7.4pt;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#9fe6ff}.band .k b{color:#fff}
+.band h1{font-size:17pt;line-height:1.15;margin:2mm 0 1mm;font-weight:800;max-width:132mm}.band h1 span{color:#8ff0c2}
+.band p{margin:0;color:#dfe6ff;font-size:8.6pt;max-width:132mm}
+.cta{position:absolute;right:10mm;top:9mm;background:#8ff0c2;color:#0b1a3a;font-weight:800;font-size:9pt;padding:2.6mm 4mm;border-radius:2mm;box-shadow:0 1mm 3mm rgba(0,0,0,.25);text-align:center;line-height:1.2}.cta small{display:block;font-weight:600;font-size:6.6pt;color:#1c3d5a;margin-top:.6mm}
+.body{padding:3mm 10mm 0}
+.sec{display:flex;align-items:center;gap:6px;margin:3mm 0 1.6mm}.sec .tag{background:#2b31c9;color:#fff;font-weight:800;font-size:7pt;letter-spacing:.1em;padding:1.2mm 2.4mm;border-radius:2mm;text-transform:uppercase}.sec h2{margin:0;font-size:10.5pt}.sec .sub{color:#667;font-size:7.6pt;margin-left:auto}
+table{border-collapse:separate;border-spacing:0 1mm;width:100%}
+.pillars td{vertical-align:top;padding:1.5mm 2.2mm;font-size:7.9pt;background:#f4f6fb;border-radius:2mm}.pillars td:first-child{color:#fff;width:23mm;font-weight:800;font-size:10pt}
+.pillars .p1{background:#2b31c9!important}.pillars .p2{background:#0f9a6a!important}.pillars .p3{background:#7a4ff0!important}.pillars .p4{background:#121a3a!important}
+.pillars td:first-child small{display:block;font-weight:500;font-size:7pt;opacity:.85;margin-top:1mm}
+.pillars th{font-size:6.8pt;letter-spacing:.1em;color:#667;text-align:left;padding:0 2.2mm;text-transform:uppercase}.prob{color:#c02a2a;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-top:1.6mm}.nums div{background:#121a3a;color:#fff;border-radius:2mm;padding:1.6mm 2.2mm}.nums b{display:block;font-size:12.5pt;color:#8ff0c2;line-height:1.1}.nums span{font-size:6.8pt;color:#c9cfee}
+.scr{position:relative;background:#fff;overflow:hidden}.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.bar{display:flex;align-items:center;gap:1.2mm;background:#eef0f5;padding:1mm 1.6mm;border-bottom:.2mm solid #d9dce5}.bar i{width:1.4mm;height:1.4mm;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{margin-left:1.6mm;background:#fff;border-radius:1mm;padding:.2mm 2mm;font-size:5.6pt;color:#556;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monitor{display:flex;flex-direction:column;align-items:center}.monitor .bezel{background:#14161f;border-radius:2.6mm;padding:2.4mm;width:100%;box-shadow:0 2mm 5mm rgba(10,15,40,.25)}.monitor .scr{aspect-ratio:16/9.6}.monitor .neck{width:16%;height:7mm;background:linear-gradient(90deg,#b9bdc8,#e4e6ec,#b9bdc8)}.monitor .mfoot{width:34%;height:2.2mm;border-radius:1.6mm 1.6mm .6mm .6mm;background:linear-gradient(#e4e6ec,#a9aebb)}
+.laptop{display:flex;flex-direction:column;align-items:center}.laptop .lid{background:#1b1d27;border-radius:2.4mm 2.4mm 0 0;padding:2mm 2mm 2.4mm;width:88%;position:relative;box-shadow:0 1.5mm 4mm rgba(10,15,40,.22)}.laptop .lid::before{content:"";position:absolute;top:.7mm;left:50%;width:1mm;height:1mm;border-radius:50%;background:#3a3d4a;transform:translateX(-50%)}.laptop .scr{aspect-ratio:16/10.4}.laptop .base{width:100%;height:3.2mm;border-radius:0 0 3.2mm 3.2mm;background:linear-gradient(#e7e9ee,#a8adb9);position:relative}.laptop .base::before{content:"";position:absolute;left:42%;right:42%;top:0;height:1.2mm;border-radius:0 0 1.2mm 1.2mm;background:#c6cad4}
+.phone{background:#14161f;border-radius:6mm;padding:2.2mm;box-shadow:0 2mm 5mm rgba(10,15,40,.25);position:relative;display:block}.phone .scr{border-radius:4.2mm;aspect-ratio:390/844}.phone::before{content:"";position:absolute;top:3.4mm;left:50%;width:11mm;height:2.6mm;border-radius:2mm;background:#14161f;transform:translateX(-50%);z-index:2}
+.cap{margin-top:1.6mm;font-size:7.6pt;color:#333}.cap b{color:#14182b;font-size:8.6pt}.cap .go{color:#2b31c9;font-weight:700;white-space:nowrap}
+.hero{display:grid;grid-template-columns:106mm 22.5mm;justify-content:center;gap:8mm;align-items:end;margin-top:1mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 7mm}
+.ask{margin:3mm 10mm 0;background:linear-gradient(90deg,#2b31c9,#1aa0d8);color:#fff;border-radius:2mm;padding:2.4mm 4mm;font-weight:700;font-size:8.8pt;display:flex;justify-content:space-between;gap:4mm;align-items:center}.ask a{background:#fff;color:#2b31c9;border-radius:1.6mm;padding:1.2mm 2.6mm;white-space:nowrap;font-size:8pt}
+.foot{position:absolute;left:10mm;right:10mm;bottom:4mm;font-size:6.4pt;color:#778;border-top:.2mm solid #dde;padding-top:1.4mm;display:flex;justify-content:space-between}
+.tourhead{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+@media screen{body{background:#e6e9f1}.page{margin:8mm auto;box-shadow:0 2mm 8mm rgba(10,15,40,.18)}.dl{position:fixed;right:5mm;top:5mm;z-index:9;background:#2b31c9;color:#fff;font-weight:800;padding:2.4mm 4mm;border-radius:2mm;box-shadow:0 1mm 4mm rgba(0,0,0,.25)}}@media print{.dl{display:none}}
+</style></head><body>
+<a class="dl" href="Frontier_Control_Tower_Product_Overview.pdf" target="_blank" rel="noopener">Download PDF ↓</a>
+<section class="page">
+  <div class="band"><div class="k"><img class="logo" src="fazz-logo.png" alt="Fazz">Frontier Control Tower · <b>Product overview</b> · December 2026</div>
+    <h1>One control tower for Fazz’s digital-asset and AI programme: <span>live evidence in, decisions and delivery out</span></h1>
+    <p>A working PMO platform that watches the market, regulators and customers every 30 minutes, turns the Open Capital Network strategy into an owned, gated plan, and reports to every audience from the same data.</p>
+    <a class="cta" href="https://vitzz86.github.io/fazz-frontier/tower/#/" target="_blank" rel="noopener">Try the live platform ↗<small>vitzz86.github.io/fazz-frontier/tower</small></a></div>
+  <div class="body">
+    <div class="sec"><span class="tag">Summary</span><h2>Four jobs, one source of truth</h2></div>
+    <table class="pillars"><thead><tr><th></th><th>The problem</th><th>What the product does</th><th>Who uses it</th><th>Outcome</th></tr></thead><tbody>
+      <tr><td class="p1">Sense<small>Live intelligence</small></td><td><span class="prob">Signals are scattered</span> across 160+ news feeds, OJK/BI pages, app stores and provider status pages.</td><td>Collects 89 companies’ news (EN + Bahasa), exchange announcements, regulations with English summaries, Google Play reviews and status pages; tags business events and flags unusual activity.</td><td>CEO, BU leaders, Product, Legal</td><td>A 60-second weekly picture, every claim linked to its source.</td></tr>
+      <tr><td class="p2">Decide<small>Strategy &amp; ideas</small></td><td><span class="prob">Strategy lives in slides</span>; ideas compete without evidence or a common score.</td><td>Open Capital Network as 16 ideas + baseline check, each with PRD, economics, case studies and permissions; an ideas bank scored by RICE × fit ÷ regulatory complexity.</td><td>CEO, ExCo, PMO, investment committee</td><td>Approve, fix or stop with the evidence on one page.</td></tr>
+      <tr><td class="p3">Deliver<small>Programme execution</small></td><td><span class="prob">Cross-functional work slips</span> between BU, Product, Engineering, Legal and Ops.</td><td>168 tasks across five workstreams, RACI per activity, Gantt, kanban, risk register, permission map, infrastructure readiness, review tickets from 1–2★ app comments.</td><td>PMO, owners, Product &amp; Eng, Ops</td><td>Every task, risk and gate has an owner and a date.</td></tr>
+      <tr><td class="p4">Report<small>&amp; govern</small></td><td><span class="prob">Executives get late, inconsistent updates</span>; AI output is hard to trust.</td><td>CEO one-pager, steering pack, weekly status, IC pack and risk report from live data; Claude drafts cited notes and IC Q&amp;A, invalid citations dropped and cost logged.</td><td>CEO, steering, IC, auditors</td><td>One set of updates, many audiences; governed AI.</td></tr>
+    </tbody></table>
+    <div class="nums">
+      <div><b>89</b><span>companies tracked through 163 sources</span></div>
+      <div><b>5,682</b><span>dated headlines, last 120 days</span></div>
+      <div><b>17</b><span>Google Play apps; 2026 customer voice</span></div>
+      <div><b>17</b><span>strategy items: 4 pilots + baseline</span></div>
+      <div><b>168 · 57</b><span>planned tasks · registered risks</span></div>
+      <div><b>~30 min</b><span>refresh by GitHub Actions</span></div>
+    </div>
+    <div class="sec"><span class="tag">Product</span><h2>Desktop and mobile, from the same live data</h2><span class="sub">Click any screen to open it</span></div>
+    <div class="hero">
+      <a class="monitor" href="https://vitzz86.github.io/fazz-frontier/tower/#/overview" target="_blank" rel="noopener"><div class="bezel"><div class="bar"><i></i><i></i><i></i><span>vitzz86.github.io/fazz-frontier/tower/#/overview</span></div><div class="scr"><img src="shots/overview_top.png" alt="Executive dashboard"></div></div><div class="neck"></div><div class="mfoot"></div></a>
+      <a class="phone" href="https://vitzz86.github.io/fazz-frontier/tower/#/" target="_blank" rel="noopener"><div class="scr"><img src="shots/mobile.png" alt="Executive briefing on mobile"></div></a>
+    </div>
+    <div class="cap"><b>Executive dashboard</b> — portfolio health, decisions needed, strategy progress, ideas pipeline and customer issues on one screen; the weekly briefing reads the same way on a phone. <a class="go" href="https://vitzz86.github.io/fazz-frontier/tower/#/overview" target="_blank" rel="noopener">Open ↗</a></div>
+  </div>
+  <div class="ask"><span>Run the 2027 baseline check and four pilots on one platform — every gate, risk and decision visible to the CEO the same day.</span><a href="https://vitzz86.github.io/fazz-frontier/tower/#/" target="_blank" rel="noopener">Try it ↗</a></div>
+  <div class="foot"><span>Candidate work sample · Vito Christian Samudra · public data only; strategy targets and partners are candidate assumptions; no Fazz affiliation.</span><span>1 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="band"><div class="tourhead"><div><div class="k"><img class="logo" src="fazz-logo.png" alt="Fazz">Product tour · <b>Strategy and delivery</b></div><h1>From strategy deck <span>to an owned, gated plan</span></h1></div><a class="cta" style="position:static;white-space:nowrap" href="https://vitzz86.github.io/fazz-frontier/tower/#/strategy" target="_blank" rel="noopener">Open the strategy ↗</a></div></div>
+  <div class="body" style="padding-top:5mm">
+    <a class="monitor" style="width:128mm;margin:0 auto" href="https://vitzz86.github.io/fazz-frontier/tower/#/strategy" target="_blank" rel="noopener"><div class="bezel"><div class="bar"><i></i><i></i><i></i><span>vitzz86.github.io/fazz-frontier/tower/#/strategy</span></div><div class="scr"><img src="shots/strategy.png" alt="Strategy cockpit"></div></div><div class="neck"></div><div class="mfoot"></div></a>
+    <div class="cap" style="text-align:center;margin-bottom:4mm"><b>Open Capital Network cockpit</b> — the ask, next decision point with its date, plan progress, high risks and permissions still to confirm.</div>
+    <div class="grid2">
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/strategy" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/strategy · network map</span></div><div class="scr"><img src="shots/netmap.png" alt="Network map"></div></div><div class="base"></div></a><div class="cap"><b>Network map</b> — Lend, Earn and Swap: 16 ideas and the baseline check with status, progress and risks.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/strategy" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/strategy · programme Gantt</span></div><div class="scr"><img src="shots/gantt.png" alt="Programme Gantt"></div></div><div class="base"></div></a><div class="cap"><b>Programme Gantt</b> — prepare, build and pilot-live bars from Day 0 with every decision point and gate.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/ideas/L2?tab=plan" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/ideas/L2?tab=plan</span></div><div class="scr"><img src="shots/playbook.png" alt="Idea playbook"></div></div><div class="base"></div></a><div class="cap"><b>Idea playbook</b> — gate, stop rule and partners, then PRD, work plan, risks, permissions, economics and IC Q&amp;A.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/ideas/L2?tab=raci" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/ideas/L2?tab=raci</span></div><div class="scr"><img src="shots/raci.png" alt="RACI matrix"></div></div><div class="base"></div></a><div class="cap"><b>RACI matrix</b> — click to assign; warns when an activity has no single accountable owner.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Real screens captured from the live product on 1 Dec 2026 · workspace data is the candidate Open Capital Network plan.</span><span>2 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="band"><div class="tourhead"><div><div class="k"><img class="logo" src="fazz-logo.png" alt="Fazz">Product tour · <b>Intelligence, customers and reporting</b></div><h1>Live evidence <span>and every report from it</span></h1></div><a class="cta" style="position:static;white-space:nowrap" href="https://vitzz86.github.io/fazz-frontier/tower/#/" target="_blank" rel="noopener">Open the briefing ↗</a></div></div>
+  <div class="body" style="padding-top:5mm">
+    <a class="monitor" style="width:128mm;margin:0 auto" href="https://vitzz86.github.io/fazz-frontier/tower/#/" target="_blank" rel="noopener"><div class="bezel"><div class="bar"><i></i><i></i><i></i><span>vitzz86.github.io/fazz-frontier/tower/#/</span></div><div class="scr"><img src="shots/briefing.png" alt="Executive briefing"></div></div><div class="neck"></div><div class="mfoot"></div></a>
+    <div class="cap" style="text-align:center;margin-bottom:4mm"><b>Executive briefing</b> — regulators, customers, partners and the market in five plain sentences, then the cited AI analyst note.</div>
+    <div class="grid2">
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/company/DANA" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/company/DANA</span></div><div class="scr"><img src="shots/battlecard.png" alt="Battlecard"></div></div><div class="base"></div></a><div class="cap"><b>Company battlecard</b> — competitor news, strategic moves and Google Play voice against the Fazz app.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/tickets" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/tickets</span></div><div class="scr"><img src="shots/tickets.png" alt="Review tickets"></div></div><div class="base"></div></a><div class="cap"><b>Review tickets</b> — every 1–2★ Fazz comment becomes a ticket with type, priority, owner and linked bug.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/apps" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/apps</span></div><div class="scr"><img src="shots/voice.png" alt="Customer voice"></div></div><div class="base"></div></a><div class="cap"><b>Customer voice</b> — 17 apps compared on rating and 2026 complaints; click a bubble for what customers say.</div></div>
+      <div><a class="laptop" href="https://vitzz86.github.io/fazz-frontier/tower/#/reporting" target="_blank" rel="noopener"><div class="lid"><div class="bar"><i></i><i></i><i></i><span>…/tower/#/reporting</span></div><div class="scr"><img src="shots/reporting.png" alt="Reporting"></div></div><div class="base"></div></a><div class="cap"><b>Reporting</b> — CEO one-pager, steering pack, weekly status and IC pack; copy, Markdown, PDF or email.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Real screens captured from the live product on 1 Dec 2026 · intelligence pages show live public data.</span><span>3 / 3</span></div>
+</section>
+</body></html>
