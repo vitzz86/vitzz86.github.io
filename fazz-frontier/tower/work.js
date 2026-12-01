@@ -1,3 +1,4 @@
+import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=51bba389813d';
 // PMO workspace: Ideas bank and Review tickets.
 //   Ideas bank   — ideas from signals, analysis and benchmarking, scored (RICE + strategic fit + regulatory complexity),
 //                  backed by evidence and case studies, editable by the team, promotable to an initiative.
@@ -284,7 +285,8 @@ export function registerWork(C, H) {
   };
   const tid = (r) => 'RV-' + r.id.slice(0, 6).toUpperCase();
   function autoPri(r, type) {
-    if (type === 'Fraud report' || (type === 'Transaction issue' && MONEY.test(r.text))) return 'P1';
+    if (isRecentCriticalReview({...r,type},today())) return 'P1';
+    if (type === 'Fraud report' || (type === 'Transaction issue' && MONEY.test(r.text))) return 'P2';
     if (type === 'Account & verification' || type === 'Bug / app error' || (r.thumbs || 0) >= 5) return 'P2';
     if (type === 'Needs review' && r.text.split(/\s+/).length < 8) return 'P4';
     return 'P3';
@@ -295,7 +297,7 @@ export function registerWork(C, H) {
       const id = tid(r), s = saved[id] || {};
       const type = s.type || THEME_TYPE[r.themes[0]] || 'Needs review';
       const autoP = autoPri(r, type);
-      return { ...r, tid: id, type, autoType: THEME_TYPE[r.themes[0]] || 'Needs review', priority: s.priority || autoP, autoP, status: s.status || 'New', owner: s.owner || '', bug: s.bug || '', notes: s.notes || [], log: s.log || [], resolvedAt: s.resolvedAt, saved: !!saved[id] };
+      return { ...r, tid: id, type, autoType: THEME_TYPE[r.themes[0]] || 'Needs review', priority: s.priority==='P1'&&!isRecentCriticalReview({...r,type},today())?'P2':s.priority || autoP, autoP, status: s.status || 'New', owner: s.owner || '', bug: s.bug || '', notes: s.notes || [], log: s.log || [], resolvedAt: s.resolvedAt, saved: !!saved[id] };
     });
   }
   const priCls = (p) => (p === 'P1' ? 'red' : p === 'P2' ? 'amber' : '');
@@ -353,12 +355,12 @@ export function registerWork(C, H) {
     const open = inApp.filter((t) => OPEN(t.status));
     let rows = inApp.filter((t) => (st === 'all' || (st === 'open' ? OPEN(t.status) : t.status === st)) && (ty === 'all' || t.type === ty) && (pr === 'all' || t.priority === pr) && (!qs || (t.text + ' ' + t.tid + ' ' + t.owner).toLowerCase().includes(qs)));
     rows = sort === 'newest' ? rows.sort((a, c) => c.date.localeCompare(a.date)) : rows.sort((a, c) => a.priority.localeCompare(c.priority) || c.date.localeCompare(a.date));
-    const p1 = open.filter((t) => t.priority === 'P1'), unassigned = open.filter((t) => !t.owner), new7 = inApp.filter((t) => age(t.date) <= 7);
+    const p1 = open.filter((t) => isUrgentReview(t,today())), unassigned = open.filter((t) => !t.owner), new7 = inApp.filter((t) => age(t.date) <= 7);
     const oldest = open.length ? Math.round(Math.max(...open.map((t) => age(t.date)))) : 0;
     const typeRows = TYPE_ORDER.map((x) => [x, open.filter((t) => t.type === x).length]).filter((x) => x[1]);
     const verRows = {}; open.filter((t) => t.version && age(t.date) <= 30).forEach((t) => { const k = t.appName + ' ' + t.version; verRows[k] = (verRows[k] || 0) + 1; });
     const tk = [
-      `${b('Queue:')} ${open.length} open comment tickets${app !== 'all' ? ' for ' + esc(apps.find((a) => a.id === app)?.name || '') : ' across Fazz apps'}; ${new7.length} new in the last 7 days. ${p1.length ? `${p1.length} are P1 (fraud reports or missing money) — <a href="#/tickets/${esc(p1[0].tid)}">start with ${esc(p1[0].tid)}</a>.` : 'No P1 tickets open.'}`,
+      `${b('Queue:')} ${open.length} open comment tickets${app !== 'all' ? ' for ' + esc(apps.find((a) => a.id === app)?.name || '') : ' across Fazz apps'}; ${new7.length} new in the last 7 days. ${p1.length ? `${p1.length} are P1 (fraud or missing-money reports dated within 30 days) — <a href="#/tickets/${esc(p1[0].tid)}">start with ${esc(p1[0].tid)}</a>.` : 'No P1 tickets open.'}`,
       typeRows.length ? `${b('What they are about:')} ${list(typeRows.slice(0, 3).map(([x, n]) => `${esc(x.toLowerCase())} (${n})`))}.` : '',
       `${b('Ownership:')} ${unassigned.length} open tickets have no owner; the oldest open comment is ${oldest} days old. Fazz has replied publicly to ${pct(REVIEWS().filter((r) => r.replied).length / Math.max(1, REVIEWS().length))} of these reviews — the ticket tracks whether the customer's actual problem was solved.`,
     ];
@@ -367,7 +369,7 @@ export function registerWork(C, H) {
     return `<div class="page-head"><div><p class="eyebrow">PMO workspace · customer comments</p><h1>Review tickets</h1><p class="lede">Every 1–2★ Google Play comment on a Fazz app becomes its own ticket. Triage it (type, priority, owner), work it to resolution, and link the bug it reveals. Separate from the Ideas bank, which is about market opportunities.</p></div><div class="row"><button class="btn sm" data-tk="csv">Export CSV</button></div></div>
     <div class="kpis">
       <div class="kpi"><div class="v">${open.length}</div><div class="l">Open tickets</div></div>
-      <div class="kpi ${p1.length ? 'warn' : ''}"><div class="v">${p1.length}</div><div class="l">P1 open</div></div>
+      <div class="kpi ${p1.length ? 'warn' : ''}"><div class="v">${p1.length}</div><div class="l">P1 open · last 30 days</div></div>
       <div class="kpi"><div class="v">${unassigned.length}</div><div class="l">Unassigned</div></div>
       <div class="kpi"><div class="v">${new7.length}</div><div class="l">New, last 7 days</div></div>
       <div class="kpi"><div class="v">${oldest}d</div><div class="l">Oldest open</div></div>
@@ -379,7 +381,7 @@ export function registerWork(C, H) {
     <div id="tk-list" class="jump">${section('Tickets', `${rows.length} match${ty !== 'all' ? ' · ' + H.chip(esc(ty), 'ty=all', 'tk-list') : ''}`, `<div class="filters" style="padding:0 0 10px;display:flex;gap:8px;flex-wrap:wrap"><input type="search" placeholder="Search comments, ticket ID or owner" value="${esc(q.get('q') || '')}" data-qk="q"><select data-qk="pr" aria-label="Priority">${opt('all', 'All priorities', pr)}${['P1', 'P2', 'P3', 'P4'].map((p) => opt(p, p, pr)).join('')}</select><select data-qk="ty" aria-label="Type">${opt('all', 'All types', ty)}${TYPES.map((x) => opt(x, x, ty)).join('')}</select><select data-qk="sort" aria-label="Sort">${opt('priority', 'Sort: priority', sort)}${opt('newest', 'Sort: newest', sort)}</select></div>
       <div class="bulk card" hidden><b class="n">0</b> selected · <select data-tk="bulk-status" aria-label="Set status"><option value="">Set status…</option>${TSTAT.map((x) => `<option>${esc(x)}</option>`).join('')}</select><input data-tk="bulk-owner" placeholder="Assign owner…"><button class="btn sm primary" data-tk="bulk-apply">Apply</button></div>
       <div class="card flush"><div class="tbl-wrap"><table class="tbl tickets"><thead><tr><th><input type="checkbox" data-tk="pickall" aria-label="Select all shown"></th><th>Ticket</th><th>Comment</th><th>Type</th><th>Priority</th><th>Status</th><th>Owner</th></tr></thead><tbody>${rows.slice(0, lim).map((t) => `<tr class="link" data-href="#/tickets/${esc(t.tid)}"><td><input type="checkbox" data-tk="pick" data-id="${esc(t.tid)}" ${sel.has(t.tid) ? 'checked' : ''} aria-label="Select ${esc(t.tid)}"></td><td class="small nowrap"><b>${esc(t.tid)}</b><div class="tiny muted">${esc(t.appName)} · ${esc(fmtShort(t.date))}${t.version ? ' · v' + esc(t.version) : ''}</div><span class="stars s${t.score}">${'★'.repeat(t.score)}${'☆'.repeat(5 - t.score)}</span></td><td class="small cmt">${esc(firstSentence(t.text, 160))}</td><td class="small">${esc(t.type)}</td><td><span class="pill ${priCls(t.priority)}">${esc(t.priority)}</span></td><td><span class="pill ${T_CLS[t.status] || ''}">${esc(t.status)}</span>${t.bug ? `<div class="tiny muted">${esc(t.bug)}</div>` : ''}</td><td class="small">${esc(t.owner || '—')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No tickets match.</td></tr>'}</tbody></table></div>${rows.length > lim ? `<div class="empty">Showing ${lim} of ${rows.length}. <button class="btn sm" data-q="n=${lim + 40}">Show 40 more</button></div>` : ''}</div>`)}</div>
-    <p class="tiny muted">${esc(S.issues.method || '')} Type and priority are suggested from the comment text (P1 = fraud report or missing money; P2 = account, verification or app errors, or many “helpful” votes) — adjust them per ticket.</p>`;
+    <p class="tiny muted">${esc(S.issues.method || '')} Type and priority are suggested from the comment text (P1 = fraud or missing-money report dated within 30 days; older reports remain in the queue at P2; P2 = account, verification or app errors, or many “helpful” votes) — adjust them per ticket.</p>`;
   };
   function ticketDetail(id, q) {
     const all = tickets(), t = all.find((x) => x.tid === id);

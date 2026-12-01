@@ -2,15 +2,15 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=26ef9c5c7278';
-import { registerMarket } from './market.js?v=26ef9c5c7278';
-import { registerWork } from './work.js?v=26ef9c5c7278';
-import { registerStrategy } from './strategy.js?v=26ef9c5c7278';
-import { registerTeam } from './team.js?v=26ef9c5c7278';
-import { registerDocuments } from './documents.js?v=26ef9c5c7278';
-import { registerGates } from './gates.js?v=26ef9c5c7278';
-import { registerReports } from './reports.js?v=26ef9c5c7278';
-import { programmePortfolio } from './programme.js?v=26ef9c5c7278';
+import { registerIntel } from './intel.js?v=51bba389813d';
+import { registerMarket } from './market.js?v=51bba389813d';
+import { registerWork } from './work.js?v=51bba389813d';
+import { registerStrategy } from './strategy.js?v=51bba389813d';
+import { registerTeam } from './team.js?v=51bba389813d';
+import { registerDocuments } from './documents.js?v=51bba389813d';
+import { registerGates } from './gates.js?v=51bba389813d';
+import { registerReports } from './reports.js?v=51bba389813d';
+import { programmePortfolio, isUrgentReview, programmeProgress } from './programme.js?v=51bba389813d';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,7 +263,7 @@ V.overview = () => {
   return `<div class="page-head"><div><p class="eyebrow">Executive workspace · ${esc(fmtD(P.meta.asOf))}</p><h1>Portfolio overview</h1><p class="lede">${active.length ? `${active.length} initiatives have a recorded delivery stage.` : 'Five candidate charters are ready for assessment; delivery approval is not recorded.'} Review the next decisions, then open a charter to assign work or remove a blocker.</p></div><div class="row no-print"><a class="btn" href="#/reporting?for=ceo">CEO one-pager</a><a class="btn primary" href="#/reporting">Reporting</a></div></div>
   <div class="kpis k4">
     <a class="kpi" href="#/portfolio"><div class="v">${candidates.length} / ${active.length}</div><div class="l">Proposed / in delivery<br><span class="tiny">Delivery stage is recorded by the team</span></div></a>
-    <a class="kpi" href="#/strategy"><div class="v">${done.length}/${tasks.length}</div><div class="l">Pilot and baseline tasks complete<br><span class="tiny">Recorded task progress, not launch readiness</span></div></a>
+    <a class="kpi" href="#/strategy"><div class="v">${done.length?done.length+'/'+tasks.length:tasks.length}</div><div class="l">${done.length?'Pilot and baseline tasks complete':'Tasks scheduled'}<br><span class="tiny">${esc(programmeProgress(tasks,C.strategy.startDate()))}</span></div></a>
     <a class="kpi ${blocked.length?'alert':''}" href="#/notifications"><div class="v">${blocked.length}</div><div class="l">Blocked pilot tasks<br><span class="tiny">Open the action inbox to resolve</span></div></a>
     <a class="kpi ${decisions.length?'warn':''}" href="#decisions"><div class="v">${decisions.length}</div><div class="l">Open programme decisions<br><span class="tiny">Proposed dates until a baseline is approved</span></div></a>
   </div>
@@ -271,7 +271,7 @@ V.overview = () => {
     ${card('What needs a decision',`<div id="decisions">${decisions.slice(0,4).map(x=>`<div class="decision"><div class="row" style="justify-content:space-between"><h3>${esc(x.title)}</h3><span class="pill amber">${esc(fmtD(x.due))}</span></div><p class="small">${esc(x.ask || x.detail || 'Decision brief required')}</p><div class="tiny muted">${esc(x.owner || 'Decision owner unassigned')} · ${x.candidate?'candidate gate':'shared decision'}</div><a class="small" href="#/strategy">Review decision and entry criteria</a></div>`).join('') || '<p>No open decision recorded.</p>'}</div>`)}
     ${card('Baseline and pilot charters',`<p class="small muted">Proposed owners and dates require confirmation. Open a charter for its work plan, permissions and weekly updates.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Charter</th><th>Stage</th><th>Proposed owner</th><th>Next gate</th><th>Recorded progress</th></tr></thead><tbody>${P.initiatives.map(i=>`<tr><td><span class="code">${esc(i.code)}</span> <a href="#/initiative/${esc(i.id)}">${esc(i.name)}</a>${i.fromIdea?`<div class="tiny"><a href="#/ideas/${esc(i.fromIdea)}?tab=plan">Open work plan</a></div>`:''}</td><td>${esc(i.stage)}</td><td class="small">${esc(i.owner || 'Unassigned')}</td><td class="small">${esc(i.nextGate.name)}<div class="tiny muted">${esc(fmtShort(i.nextGate.date))}</div></td><td>${i.fromIdea&&C.strategy.items().find(x=>x.id===i.fromIdea)?`${C.strategy.prog_(C.strategy.items().find(x=>x.id===i.fromIdea)).done}/${C.strategy.prog_(C.strategy.items().find(x=>x.id===i.fromIdea)).total} tasks`:latestUpdate(i)?esc(latestUpdate(i).summary):'No update recorded'}</td></tr>`).join('')}</tbody></table></div>`)}
   </div><div class="stack">
-    ${card('PMO priorities',`<ul class="plain small"><li><span><b>${high.length} open high-exposure risks</b><br>Candidate assessments; review mitigations with Legal and Risk.<br><a href="#/reporting?for=risk">Risk & compliance report</a></span></li><li><span><b>${d.tickets.filter(t=>t.priority==='P1'&&!/Closed|Resolved|Duplicate/i.test(t.status)).length} P1 review tickets</b><br>Automated triage of public comments; validate against support cases.<br><a href="#/tickets?pr=P1">Triage customer issues</a></span></li><li><span><b>Internal results unavailable</b><br>Revenue, budget actuals, partner commitments and realised savings need authorised Fazz data.<br><a href="#/strategy">Day-30 data request</a></span></li></ul>`)}
+    ${card('PMO priorities',`<ul class="plain small"><li><span><b>${high.length} open high-exposure risks</b><br>Candidate assessments; review mitigations with Legal and Risk.<br><a href="#/reporting?for=risk">Risk & compliance report</a></span></li><li><span><b>${d.tickets.filter(t=>isUrgentReview(t)).length} P1 review tickets</b><br>Fraud or missing-money reports from the last 30 days; validate against support cases.<br><a href="#/tickets?pr=P1">Triage customer issues</a></span></li><li><span><b>Internal results unavailable</b><br>Revenue, budget actuals, partner commitments and realised savings need authorised Fazz data.<br><a href="#/strategy">Day-30 data request</a></span></li></ul>`)}
     ${card('Data and workspace status',`<p class="small"><b>${S.team?.mode==='team'?'Shared workspace':'Browser-local workspace'}</b><br>${S.team?.mode==='team'?'Records are shared under your account and changes are audited.':'Edits stay on this device. Use the private team edition for collaboration.'}</p><p class="small">Public news collected ${esc(ago(lc.at))}. ${lc.ok}/${lc.total} feeds retrieved in that collection.</p><p class="tiny muted">Provider retrieval does not verify a headline. Internal portfolio updates are posted by the team; public collectors cannot update them.</p><a class="small" href="#/aiops">Collection and AI run evidence</a><br><a class="small" href="#/connect">Team and MCP connection</a>`)}
   </div></div>`;
 };
@@ -539,13 +539,13 @@ V.plan = () => {
   <h2 style="margin:26px 0 12px">First 90 days</h2>
   <div class="grid g3">${P.plan90.map((p) => `<section class="card phase"><p class="eyebrow">${esc(p.phase)}</p><h2>${esc(p.title)}</h2><ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
-    ${card('How this maps to the job description', `<table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
+    ${card('How this maps to the job description', `<div class="tbl-wrap"><table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
       ['Lead frontier execution: AI integration and stablecoin payment rails', 'Five candidate charters with editable work plans, linked risks, permissions and reports', '#/portfolio'],
       ['Cross-functional orchestration across BU, Product, Engineering, Legal & Compliance, Ops', 'Dependency map, RACI, and one set of weekly updates turned into CEO, steering and team reports', '#/deps'],
       ['Commercial acumen and frontier opportunity spotting', 'Ideas bank: market opportunities from signals, research and benchmarking, RICE-scored with strategic fit and regulatory complexity, backed by evidence and case studies, promotable to an initiative', '#/ideas'],
       ['Executive visibility on the competitive landscape', 'Company profiles and battlecards, strategic-moves board, unusual-activity alerts and a weekly digest ready for email', '#/digest'],
       ['Operations and customer outcomes', 'Review tickets: every Fazz 1–2★ app comment is its own ticket — type, priority, owner, linked bug, suggested reply, Jira-ready text and bulk triage', '#/tickets'],
-      ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ideas'],
+      ['Process & workflow transformation with AI', 'Ideas bank with baseline and acceptance requirements; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ideas'],
       ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
       ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
       ['Executive visibility: reporting, dependency tracking, milestone updates', 'Executive briefing in 60 seconds, CEO one-pager, steering report', '#/'],
@@ -553,8 +553,8 @@ V.plan = () => {
       ['Web3 infrastructure: stablecoin rails, settlement, on/off-ramps', 'Research library on stablecoins and tokenised cash; ecosystem news on issuers, rails and competitors', '#/research'],
       ['Familiarity with Bank Indonesia, OJK and MAS', 'Regulation library and rule-making calendar for BI, OJK, MAS and FATF', '#/regulators'],
       ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; team edition with work-email sign-in, roles and audit log', '#/apps'],
-    ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table>`)}
-    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no browser API credentials; Claude research runs in the protected collection job</li><li>Live public evidence refreshed about every 30 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Candidate initiatives and risks derive from the editable programme; actual operating results require team records</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
+    ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table></div>`)}
+    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no browser API credentials; Claude research runs in the protected collection job</li><li>Live public evidence refreshed about every 15 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Candidate initiatives and risks derive from the editable programme; actual operating results require team records</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
   </div>`;
 };
 

@@ -1,4 +1,4 @@
-import { DISCLAIMER, reportingCalendar, programmeAlerts } from './programme.js?v=26ef9c5c7278';
+import { DISCLAIMER, reportingCalendar, programmeAlerts, formatWib, formatPlanDate, programmeProgress, isUrgentReview } from './programme.js?v=51bba389813d';
 
 export function registerReports(C) {
   const {S,V,esc,card,copy,toast,openModal}=C;
@@ -14,10 +14,10 @@ export function registerReports(C) {
   function text(kind='steering',pilot){
     if(!TYPES[kind]) kind='steering';
     const d=snapshot(),done=d.tasks.filter(t=>t.status==='Done'),blocked=d.tasks.filter(t=>t.status==='Blocked'),open=d.tickets.filter(t=>!/Closed|Resolved|Duplicate/i.test(t.status));
-    const L=[`# ${TYPES[kind]}`,`Prepared ${new Date().toISOString()} · Day 0: ${C.strategy.startDate()}`,`Workspace: ${S.team?.mode==='team'?'shared, audited records':'this browser; changes are not shared with colleagues'}`,'',DISCLAIMER,'','## Executive attention',`${done.length}/${d.tasks.length} recorded tasks complete; ${blocked.length} blocked. ${d.alerts.length} matching action conditions (automated triage; validate before escalation). ${open.filter(t=>t.priority==='P1').length} open P1 review tickets.`,'Completion is self-reported. Internal revenue, costs, realised benefits and launch approvals: unavailable.'];
+    const L=[`# ${TYPES[kind]}`,`Prepared ${formatWib(new Date())} · Day 0: ${formatPlanDate(C.strategy.startDate())}`,`Workspace: ${S.team?.mode==='team'?'shared, audited records':'this browser; changes are not shared with colleagues'}`,'',DISCLAIMER,'','## Executive attention',`${programmeProgress(d.tasks,C.strategy.startDate(),day())}; ${blocked.length} blocked. ${d.alerts.length} matching action conditions (automated triage; validate before escalation). ${open.filter(t=>isUrgentReview(t,day())).length} open P1 review tickets from the last 30 days (unverified fraud or missing-money reports).`,'Completion is self-reported. Internal revenue, costs, realised benefits and launch approvals: unavailable.'];
     const section=(title,lines)=>L.push('',`## ${title}`,...(lines.length?lines:['No records available.']));
     const task=t=>`- ${t.idea} · ${t.task} — ${t.owner || 'Unassigned'}; ${t.status}; due ${t.due}`;
-    const decisions=()=>section('Decisions required',d.decisions.map(x=>`- ${x.title} — due ${x.due || 'unavailable'}; ${x.owner || 'owner unassigned'}. ${x.ask || x.detail || ''}`));
+    const decisions=()=>section('Decisions required',d.decisions.map(x=>`- ${x.title} — due ${x.due || 'unavailable'}; ${x.owner || 'owner unassigned'}${x.ownerProposed?' (proposed role; appointment pending)':''}. ${x.ask || x.detail || ''}`));
     const risks=()=>section('Open risk register',d.risks.filter(r=>!['Closed','Mitigated'].includes(r.status)).map(r=>`- ${r.ref || r.idea} ${r.title} — ${r.likelihood}/${r.impact}, ${r.status}; owner ${r.owner || 'unassigned'}. Trigger: ${r.warning || 'unavailable'}. Mitigation: ${r.mitigation || 'unavailable'}`));
     const pilots=()=>section('Candidate pilots and baseline', (S.strategy?.pilots || []).map(p=>{const i=d.items.find(x=>x.id===p.id); const progress=i?C.strategy.prog_(i):{done:0,total:0};return `- ${p.id} ${i?.title || p.name} — ${progress.done}/${progress.total} tasks; proposed owner ${i?.owner || 'unassigned'}. Candidate target (unvalidated): ${p.target}. Actual: unavailable.`;}));
     if(['ceo','steering'].includes(kind)){decisions();pilots();section('Escalations',d.alerts.slice(0,kind==='ceo'?5:20).map(a=>`- ${a.type}: ${String(a.title).slice(0,180)}${a.title.length>180?'…':''} — ${a.owner}; ${a.date || 'no date'}`));}
