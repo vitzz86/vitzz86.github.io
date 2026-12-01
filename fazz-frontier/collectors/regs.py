@@ -282,7 +282,9 @@ def main():
     items = list(known.values())
     notes_doc = json.loads(NOTES.read_text()) if NOTES.exists() else {'items': {}}
     notes = notes_doc.setdefault('items', {})
-    if ai_summaries(items, notes):
+    generated = ai_summaries(items, notes)
+    ai_state = {'enabled': bool(__import__('os').environ.get('ANTHROPIC_API_KEY')), 'generatedLastRun': generated, 'at': STAMP}
+    if generated:
         notes_doc['updatedAt'] = STAMP
         NOTES.write_text(json.dumps(notes_doc, ensure_ascii=False, indent=1))
     for r in items:
@@ -308,7 +310,7 @@ def main():
         {'regulator': 'MAS', 'label': 'MAS regulations & guidance', 'url': 'https://www.mas.gov.sg/regulation'},
         {'regulator': 'Government', 'label': 'JDIH BPK (Indonesian laws)', 'url': 'https://peraturan.bpk.go.id/'},
         {'regulator': 'MAS', 'label': 'Singapore Statutes Online', 'url': 'https://sso.agc.gov.sg/'}],
-        'method': 'Official OJK and Bank Indonesia publication lists, read every run; new instruments are added permanently. Abstracts and summaries are quoted from the official detail page (Indonesian). The curated core set carries analyst plain-English explanations. Coverage grows from the first collection date; for older instruments use the official search links.',
+        'aiSummaries': ai_state, 'method': 'Official OJK and Bank Indonesia publication lists, read every run; new instruments are added permanently. Abstracts and summaries are quoted from the official detail page (Indonesian). The curated core set carries analyst plain-English explanations. Coverage grows from the first collection date; for older instruments use the official search links.',
         'items': items}
     DEST.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps({'items': len(items), 'sources': [(s['regulator'], s['status'], s.get('listed'), s.get('new')) for s in sources], 'enriched': sum(1 for r in items if r.get('summary'))}))

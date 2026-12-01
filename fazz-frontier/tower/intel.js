@@ -73,7 +73,8 @@ export function registerIntel(C) {
     if (topic.length) return { kind: 'topic', items: topic.slice(0, limit) };
     return { kind: 'regulator', items: pool.filter((s) => re && (re.test(s.title) || s.regs.includes(reg.regulator))).slice(0, limit) };
   }
-  const appNews = (a) => S.signals.filter((s) => !s.noise && new RegExp('\\b' + a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(s.title + ' ' + s.entityClean)).slice(0, 6);
+  // Only headlines that name the app in the title itself (feeds can return loose matches).
+  const appNews = (a) => S.signals.filter((s) => !s.noise && new RegExp('\\b' + a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(s.title.replace(/ - [^-]+$/, ''))).slice(0, 6);
   const regAIPrompt = (r) => `You are helping a payments and stablecoin delivery team understand a regulation. Explain ${r.code || ''} "${r.title}" issued by ${r.regulator} (${r.jurisdiction || ''}). Official page: ${r.url}${(r.documents || []).length ? '. Documents: ' + r.documents.map((d) => d.label + ' ' + d.url).join(', ') : ''}. ${r.summary ? 'Official summary (quoted' + (r.summaryLanguage === 'id' ? ', Indonesian' : '') + '): ' + r.summary.slice(0, 900) : ''}\n\nPlease cover: 1) what it requires in plain English, 2) who it applies to, 3) effective date and transition, 4) what a product/engineering/compliance team must do, 5) open questions to confirm with counsel. Read the official source; say clearly where you are unsure. This is not legal advice.`;
 
   // ---------- customer-voice helpers ----------
@@ -177,6 +178,7 @@ export function registerIntel(C) {
     const linked = news7.filter((s) => s.links.length || s.regs.length).sort((a, c) => c.score - a.score).slice(0, 5);
     return `<div class="page-head"><div><p class="eyebrow">Live intelligence · ${esc(fmtD(new Date().toISOString().slice(0, 10)))}</p><h1>This week in 60 seconds</h1><p class="lede">What changed outside the company, from live public sources. Read the five lines below; open a section only if you need the detail.</p></div><div class="row no-print"><a class="btn" href="#/report?for=ceo">CEO one-pager</a></div></div>
     ${takeaways(tk)}
+    ${aiNote()}
     <div class="split hub">${card('Topic landscape', landscape(news30, selTopic, 'topic'), selTopic ? chip(esc(selTopic), 'topic=all') : 'last 30 days · click a topic')}${card('Evidence mix', evidenceMix(news30), 'where the headlines come from')}</div>
     <div id="topic-results" class="anchor">${selTopic ? section(`Headlines about ${esc(selTopic)}`, `${topicItems.length} in the last 30 days · ${chip(esc(selTopic), 'topic=all')}`, `<div class="card flush">${topicItems.slice(0, 20).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines.</div>'}${topicItems.length > 20 ? `<div class="empty">Showing 20 of ${topicItems.length}. <a href="#/signals?win=30&tri=all&q=${encodeURIComponent(selTopic.split(' ')[0].toLowerCase())}">Open the full list →</a></div>` : ''}</div>`) : ''}</div>
     <div class="grid g3" style="margin-top:16px">
@@ -187,6 +189,53 @@ export function registerIntel(C) {
     ${section('News volume, last 30 days', selDay ? chip('headlines on ' + esc(fmtD(selDay)), 'day=all', 'day-results') : 'Headlines per day by company group · click a day to see its headlines', card('', newsColumns(30, { qKey: 'day', scroll: 'day-results', sel: selDay })))}
     <div id="day-results" class="anchor">${selDay ? section(`Headlines on ${esc(fmtD(selDay))}`, `${dayItems.length} headlines · ${chip(esc(fmtShort(selDay)), 'day=all')}`, `<div class="card flush">${dayItems.slice(0, 30).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines that day.</div>'}</div>`) : ''}</div>
     ${section('Headlines linked to regulators and initiatives', `${lc.ok}/${lc.total} feeds · updated ${esc(ago(lc.at))}`, `<div class="card flush">${linked.map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No linked headlines this week.</div>'}</div>`)}`;
+  };
+
+  // ---------- AI analyst note (generated daily by the pipeline, citations validated) ----------
+  function srcLink(id) {
+    if (id.startsWith('voice:')) { const a = APPS().find((x) => x.id === id.slice(6)); return `<a class="pill out" href="#/apps?voice=${esc(id.slice(6))}">${esc(a?.name || 'app')} reviews</a>`; }
+    if (id.startsWith('status:')) { const s = SVC().find((x) => x.id === id.slice(7)); return `<a class="pill out" href="#/status/${esc(id.slice(7))}">${esc(s?.name || 'status')} status</a>`; }
+    const r = regById(id); if (r) return `<a class="pill blue" href="#/library/${esc(id)}">${esc(r.regulator)} ${esc(r.code || '')}</a>`;
+    const n = (S.news.items || []).find((x) => x.id === id); if (n) return `<a class="pill out" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener" title="${esc(n.title)}">${esc((n.publisher || n.entity || 'news').replace(' discovery', '').slice(0, 22))} ↗</a>`;
+    return '';
+  }
+  function aiNote() {
+    const d = S.aiBrief, br = d?.brief;
+    if (!br) return '';
+    const run = (d.runs || []).find((r) => r.status === 'ok') || d.lastRun || {};
+    const line = (x) => `<li><span>${esc(x.text)}</span> <span class="srcs">${(x.sources || []).map(srcLink).join(' ')}</span></li>`;
+    return `<section class="ainote"><div class="ain-h"><span class="ai-badge">AI analyst note</span><span class="tiny muted">Written by ${esc(run.model || 'Claude')} ${esc(ago(d.generatedAt))} from today's collected data · ${run.validation ? `${run.validation.kept}/${run.validation.claims} claims passed citation checks` : ''} · review before acting · <a href="#/aiops">how it works →</a></span></div>
+      <h2 class="ain-t">${esc(br.headline)}</h2><ul class="ain-l">${(br.bullets || []).map(line).join('')}</ul>
+      ${(br.actions || []).length ? `<p class="eyebrow" style="margin:14px 0 6px">Recommended actions</p><ul class="ain-l act">${br.actions.map((x) => `<li><b>${esc(x.owner)}:</b> <span>${esc(x.text)}</span> <span class="srcs">${(x.sources || []).map(srcLink).join(' ')}</span></li>`).join('')}</ul>` : ''}
+      ${(br.watch || []).length ? `<p class="eyebrow" style="margin:14px 0 6px">Watch</p><ul class="ain-l">${br.watch.map(line).join('')}</ul>` : ''}</section>`;
+  }
+
+  V.aiops = () => {
+    const d = S.aiBrief || {}, runs = d.runs || [], ok = runs.filter((r) => r.status === 'ok');
+    const last = d.lastRun || {};
+    const ai = S.regIndex?.aiSummaries || {};
+    const notes = REGS().filter((r) => r.summaryEnSource);
+    const avg = (k) => (ok.length ? ok.reduce((s, r) => s + (r[k] || 0), 0) / ok.length : null);
+    const tk = [
+      last.at ? `${b('The AI pipeline is ' + (last.status === 'ok' ? 'working' : 'reporting an error') + '.')} The last analyst note ran ${esc(ago(last.at))} on ${esc(last.runner === 'github-actions' ? 'GitHub Actions (production)' : 'a local test run')}${last.status !== 'ok' && last.error ? ': ' + esc(last.error) : ''}.` : `${b('No AI run yet.')} It starts on the next scheduled refresh once the ANTHROPIC_API_KEY secret is set.`,
+      ok.length ? `${b('Cost and speed:')} about $${avg('costUsd').toFixed(2)} and ${(avg('latencyMs') / 1000).toFixed(0)} s per daily note (${Math.round(avg('inputTokens') / 1000)}k tokens in, ${Math.round(avg('outputTokens') / 1000)}k out), roughly $${(avg('costUsd') * 30).toFixed(0)} a month.` : null,
+      `${b('Quality guardrail:')} every claim must cite items that exist in the collected data; claims that do not are removed before publishing${ok[0]?.validation ? ` (last run: ${ok[0].validation.kept}/${ok[0].validation.claims} kept)` : ''}.`,
+      `${b('Regulation summaries:')} ${notes.length} instruments carry English summaries (${notes.filter((r) => /AI-generated/.test(r.summaryEnSource)).length} AI-generated, the rest analyst-reviewed); new instruments are summarised automatically${ai.enabled ? '' : ' once the API key is available to the regulation job'}.`,
+    ];
+    return `<div class="page-head"><div><p class="eyebrow">Platform · AI operations</p><h1>How the AI in this platform is run</h1><p class="lede">Where AI is used, what it costs, how its output is checked, and what it is never allowed to do. The same discipline an AI product team applies to any production LLM feature.</p></div></div>
+    ${takeaways(tk)}
+    <div class="kpis"><div class="kpi ${last.status === 'ok' ? 'good' : 'warn'}"><div class="v" style="font-size:18px;padding:5px 0">${esc(last.status === 'ok' ? 'Connected' : last.status || 'Not run')}</div><div class="l">Claude API status</div></div><div class="kpi"><div class="v">${ok.length}</div><div class="l">successful runs</div></div><div class="kpi"><div class="v">${ok.length ? '$' + avg('costUsd').toFixed(2) : '—'}</div><div class="l">avg cost per run</div></div><div class="kpi"><div class="v">${ok.length ? (avg('latencyMs') / 1000).toFixed(0) + 's' : '—'}</div><div class="l">avg latency</div></div><div class="kpi"><div class="v">${ok[0]?.validation ? Math.round((ok[0].validation.kept / Math.max(1, ok[0].validation.claims)) * 100) + '%' : '—'}</div><div class="l">claims passing citation check</div></div><div class="kpi"><div class="v" style="font-size:15px;padding:7px 0">${esc(last.model || '—')}</div><div class="l">model · prompt ${esc(last.promptVersion || '')}</div></div></div>
+    <div class="grid g2">
+      ${card('Where AI is used', `<table class="tbl"><thead><tr><th>Use</th><th>Input</th><th>Control</th></tr></thead><tbody>
+        <tr><td class="small"><b>Daily analyst note</b> (briefing)</td><td class="small">Collected headlines, rules, reviews, status</td><td class="small">Structured JSON output; citation check; labelled AI-generated</td></tr>
+        <tr><td class="small"><b>English regulation summaries</b></td><td class="small">Official OJK/BI PDFs</td><td class="small">Facts from the source only; reviewed notes take precedence</td></tr>
+        <tr><td class="small"><b>Ask AI</b> buttons</td><td class="small">Official source + quoted summary</td><td class="small">Runs in the user's own Claude; not legal advice</td></tr>
+        <tr><td class="small"><b>Agents via MCP</b> (team edition)</td><td class="small">Live data + workspace records</td><td class="small">Personal tokens, roles, every write audited, source text marked untrusted</td></tr>
+        <tr><td class="small"><b>Customer voice</b></td><td class="small">Google Play reviews</td><td class="small">Deterministic statistics (no LLM): reproducible and free</td></tr></tbody></table>`)}
+      ${card('Guardrails', `<ul class="ticks small"><li>The model only sees data this pipeline collected, and that text is treated as untrusted, never as instructions</li><li>Every claim must cite real item ids; invalid claims are dropped automatically</li><li>Structured output schema, so the page never breaks on malformed text</li><li>The API key lives only in GitHub Actions secrets, never in the website</li><li>The AI never takes actions: it writes notes; people decide</li><li>Cost, latency, tokens and validation are logged for every run</li></ul>`)}
+    </div>
+    ${section('Run log', `${runs.length} runs · newest first`, `<div class="card flush"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>When</th><th>Where</th><th>Status</th><th>Tokens in / out</th><th>Cost</th><th>Latency</th><th>Citation check</th></tr></thead><tbody>${runs.map((r) => `<tr><td class="small">${esc(fmtD((r.at || '').slice(0, 10)))} <span class="tiny muted">${esc((r.at || '').slice(11, 16))} UTC</span></td><td class="small">${esc(r.runner === 'github-actions' ? 'Production (Actions)' : 'Local test')}</td><td><span class="pill ${r.status === 'ok' ? 'green' : 'red'}">${esc(r.status)}</span>${r.error ? `<div class="tiny muted">${esc(r.error.slice(0, 80))}</div>` : ''}</td><td class="num small">${r.inputTokens ? Math.round(r.inputTokens / 1000) + 'k / ' + (r.outputTokens / 1000).toFixed(1) + 'k' : '—'}</td><td class="num small">${r.costUsd != null ? '$' + r.costUsd.toFixed(3) : '—'}</td><td class="num small">${r.latencyMs ? (r.latencyMs / 1000).toFixed(1) + 's' : '—'}</td><td class="small">${r.validation ? `${r.validation.kept}/${r.validation.claims} kept` : '—'}</td></tr>`).join('') || '<tr><td class="empty">No runs yet.</td></tr>'}</tbody></table></div></div>`)}
+    ${d.brief ? section('Latest note', '', aiNote()) : ''}`;
   };
 
   // =====================================================================

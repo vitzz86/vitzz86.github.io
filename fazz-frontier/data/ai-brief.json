@@ -1,0 +1,153 @@
+{
+ "generatedAt": "2026-11-30T18:33:34.023408+00:00",
+ "brief": {
+  "headline": "Rupiah near record lows raises dollar-stablecoin interest as BI/OJK consumer-protection and data rules tighten compliance deadlines",
+  "bullets": [
+   {
+    "text": "Regulation: OJK's complaint-publication circular takes effect 2027-01-01, BI's PADG 32 adds risk-based complaint categories with service levels, and PBI 10/2026 (effective 2026-10-29) aligns payment data processing with the PDP Law. Complaint handling and data processes need review across Indonesian apps.",
+    "sources": [
+     "ojk-5dc9e3b95269632a",
+     "bi-af2a50d76687589a",
+     "bi-cd23c246b8496183",
+     "id-pdp"
+    ]
+   },
+   {
+    "text": "Singapore: MAS's stablecoin-framework consultation on Payment Services Act amendments closed on 16 October 2026, so final rules are pending. StraitsX's October XSGD and XUSD attestations are now published, which supports reserve-transparency credibility ahead of the final rules.",
+    "sources": [
+     "sg-scs-2026",
+     "sg-psa",
+     "news-d65da6acaa8fa571744c38",
+     "news-09f17490ac47a5f0f98977"
+    ]
+   },
+   {
+    "text": "Customers: Payfazz has a 34.9% negative review share, driven by saldo, akun and login complaints. That compares with 8% for Mitra Bukalapak and 17.7% for Mitra Shopee. Fazza users cite verification and rejection friction, while Kasir Pintar leads at 3.8%.",
+    "sources": [
+     "voice:com.payfazz.android",
+     "voice:com.fazz.fazza_android",
+     "voice:org.owline.kasirpintar",
+     "voice:com.bukalapak.mitra",
+     "voice:com.shopee.mitra.id"
+    ]
+   },
+   {
+    "text": "Partners/competitors: Circle shows a major status and is phasing out USDC on TRON and on Noble/CCTP V1. Chainlink is ending CCIP support for 11 chains, and Chainalysis is in major security maintenance. Xendit shows a major status with 50 incidents in 90 days.",
+    "sources": [
+     "status:circle",
+     "news-454e5d36630f754fd2e1fb",
+     "status:chainalysis",
+     "status:xendit"
+    ]
+   },
+   {
+    "text": "Market: The rupiah weakened to IDR 18,385 per USD, prompting BI intervention, a rate hike and FX curbs. Local media report rising interest in dollar stablecoins. ASEAN+3 is also studying cross-border crypto payments, and Visa and Alipay+ are advancing wallet interoperability.",
+    "sources": [
+     "news-eaec9243e6740d8c858d17",
+     "news-7492b60a64f618d6b0474a",
+     "news-5be704bf733f2f59d6890f",
+     "news-9736b96d685b9119a4d4dd",
+     "news-aa42bbbf9b591c252561fb",
+     "news-a93fd2eb65bdd2e4ffd193"
+    ]
+   }
+  ],
+  "actions": [
+   {
+    "text": "Run a complaint-handling gap assessment against BI PADG 32 and OJK SEOJK 20/2025 before 2027-01-01. Prioritise Payfazz saldo and login complaint flows.",
+    "owner": "Head of Compliance (Indonesia)",
+    "sources": [
+     "bi-af2a50d76687589a",
+     "ojk-5dc9e3b95269632a",
+     "voice:com.payfazz.android"
+    ]
+   },
+   {
+    "text": "Inventory stablecoin flows dependent on USDC on TRON/Noble and on deprecated CCIP chains. Agree migration routes and confirm a contingency for Chainalysis compliance screening.",
+    "owner": "Head of Stablecoin Operations",
+    "sources": [
+     "status:circle",
+     "news-454e5d36630f754fd2e1fb",
+     "status:chainalysis"
+    ]
+   },
+   {
+    "text": "Launch a fix sprint on Payfazz balance, account and login issues. Target a negative review share closer to peer agent apps (Mitra Bukalapak 8%).",
+    "owner": "Payfazz Product Lead",
+    "sources": [
+     "voice:com.payfazz.android",
+     "voice:com.bukalapak.mitra"
+    ]
+   }
+  ],
+  "watch": [
+   {
+    "text": "Final MAS stablecoin rules following the closed consultation, and their licensing implications for XSGD/XUSD issuance under the Payment Services Act.",
+    "sources": [
+     "sg-scs-2026",
+     "sg-psa"
+    ]
+   },
+   {
+    "text": "Further rupiah pressure and BI FX measures, including partner-bank hedging under PADG 38, and their effect on dollar-stablecoin demand.",
+    "sources": [
+     "news-2dd513437e2671da6257ff",
+     "bi-b1de40084a7ad92f",
+     "news-9736b96d685b9119a4d4dd"
+    ]
+   }
+  ]
+ },
+ "lastRun": {
+  "at": "2026-11-30T18:33:34.023408+00:00",
+  "model": "claude-opus-5-5",
+  "promptVersion": "brief-v1",
+  "inputItems": 146,
+  "latencyMs": 23449,
+  "servedBy": "claude-opus-5-5",
+  "inputTokens": 19206,
+  "outputTokens": 2497,
+  "costUsd": 0.1268,
+  "validation": {
+   "claims": 10,
+   "kept": 10,
+   "dropped": 0,
+   "rule": "every claim cites at least one id present in the collected data"
+  },
+  "status": "ok"
+ },
+ "runs": [
+  {
+   "at": "2026-11-30T18:33:34.023408+00:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": "brief-v1",
+   "inputItems": 146,
+   "latencyMs": 23449,
+   "servedBy": "claude-opus-5-5",
+   "inputTokens": 19206,
+   "outputTokens": 2497,
+   "costUsd": 0.1268,
+   "validation": {
+    "claims": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "every claim cites at least one id present in the collected data"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-11-30T18:32:36.144393+00:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": "brief-v1",
+   "inputItems": 146,
+   "latencyMs": 36298,
+   "servedBy": "claude-opus-5-5",
+   "inputTokens": 18589,
+   "outputTokens": 4000,
+   "costUsd": 0.1544,
+   "status": "error",
+   "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 569 (char 568)"
+  }
+ ],
+ "method": "Written by claude-opus-5-5 from the data collected by this pipeline (headlines from the last 7 days, new and core regulations, 2026 customer voice, provider status). Claims without valid citations are removed automatically. AI-generated: review before acting."
+}

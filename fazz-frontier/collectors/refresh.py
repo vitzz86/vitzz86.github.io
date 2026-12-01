@@ -35,6 +35,8 @@ if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs
 if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
 if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=True)  # 2026 customer voice, every 6 hours
 if age_seconds('research','updatedAt')>=86400:run_collector('research_check')         # daily link check
+# Daily AI analyst note (needs the ANTHROPIC_API_KEY secret). Also runs once in Actions after a local run, to prove the secret works in production.
+if os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
 if not baseline:

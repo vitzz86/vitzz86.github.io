@@ -70,7 +70,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Fazz group",
-      "language": "en"
+      "language": "en",
+      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
+      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
     },
     {
       "entity": "Airwallex discovery",
@@ -78,7 +80,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "airwallex"
     },
     {
       "entity": "Aspire discovery",
@@ -86,7 +89,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "\\baspire\\b"
     },
     {
       "entity": "Xendit discovery",
@@ -94,7 +98,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "xendit"
     },
     {
       "entity": "Circle discovery",
@@ -102,7 +107,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "circle|usdc"
     },
     {
       "entity": "Paxos discovery",
@@ -110,7 +116,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "paxos|usdg|pyusd"
     },
     {
       "entity": "Ripple discovery",
@@ -118,7 +125,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "ripple|rlusd|\\bxrp\\b"
     },
     {
       "entity": "Aave discovery",
@@ -126,7 +134,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "\\baave\\b"
     },
     {
       "entity": "Uniswap discovery",
@@ -134,7 +143,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "uniswap"
     },
     {
       "entity": "Morpho discovery",
@@ -142,7 +152,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "morpho"
     },
     {
       "entity": "Chainlink discovery",
@@ -150,7 +161,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "chainlink|ccip"
     },
     {
       "entity": "Fireblocks discovery",
@@ -158,7 +170,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "fireblocks"
     },
     {
       "entity": "Modern Treasury discovery",
@@ -166,7 +179,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "modern treasury"
     },
     {
       "entity": "Fin / Intercom discovery",
@@ -174,7 +188,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "AI & operations",
-      "language": "en"
+      "language": "en",
+      "must": "intercom|\\bfin\\b"
     },
     {
       "entity": "Visa discovery",
@@ -182,7 +197,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "\\bvisa\\b"
     },
     {
       "entity": "MAS discovery",
@@ -190,7 +206,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "monetary authority of singapore|\\bmas\\b"
     },
     {
       "entity": "Bank Indonesia discovery",
@@ -198,7 +215,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "bank indonesia|\\bbi\\b|rupiah|qris",
+      "not": "volley|spikers|football|sepak bola|liga"
     },
     {
       "entity": "OJK discovery",
@@ -206,7 +225,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "\\bojk\\b|otoritas jasa keuangan|financial services authority"
     },
     {
       "entity": "FATF discovery",
@@ -214,7 +234,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "\\bfatf\\b"
     },
     {
       "entity": "StraitsX discovery",
@@ -222,7 +243,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Fazz group",
-      "language": "en"
+      "language": "en",
+      "must": "straitsx|xsgd|xusd|xidr"
     },
     {
       "entity": "Indonesia stablecoin discovery",
@@ -230,7 +252,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "stablecoin|rupiah digital|idr stable|stabil"
     },
     {
       "entity": "DANA discovery",
@@ -238,7 +261,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bdana\\b",
+      "not": "dana white|ufc"
     },
     {
       "entity": "OVO discovery",
@@ -246,7 +271,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bovo\\b"
     },
     {
       "entity": "GoPay discovery",
@@ -254,7 +280,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "gopay"
     },
     {
       "entity": "ShopeePay discovery",
@@ -262,7 +289,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "shopeepay|shopee pay"
     },
     {
       "entity": "Flip discovery",
@@ -270,7 +298,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bflip\\b",
+      "not": "backflip|flip phone|galaxy z flip"
     },
     {
       "entity": "Pintu discovery",
@@ -278,7 +308,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bpintu\\b"
     },
     {
       "entity": "Indodax discovery",
@@ -286,7 +317,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "indodax"
     },
     {
       "entity": "Tokocrypto discovery",
@@ -294,7 +326,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "tokocrypto"
     },
     {
       "entity": "Pluang discovery",
@@ -302,7 +335,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "pluang"
     },
     {
       "entity": "Mitra Bukalapak discovery",
@@ -310,7 +344,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "bukalapak|bukuwarung|mitra shopee"
     },
     {
       "entity": "QRIS discovery",
@@ -318,7 +353,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "en"
+      "language": "en",
+      "must": "\\bqris\\b"
     },
     {
       "entity": "Payfazz discovery",
@@ -326,7 +362,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Fazz group",
-      "language": "en"
+      "language": "en",
+      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
+      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
     },
     {
       "entity": "Fazz (ID) discovery",
@@ -334,7 +372,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Fazz group",
-      "language": "id"
+      "language": "id",
+      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
+      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
     },
     {
       "entity": "LinkAja discovery",
@@ -342,7 +382,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "linkaja"
     },
     {
       "entity": "DOKU discovery",
@@ -350,7 +391,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bdoku\\b"
     },
     {
       "entity": "Midtrans discovery",
@@ -358,7 +400,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "midtrans"
     },
     {
       "entity": "Reku discovery",
@@ -366,7 +409,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\breku\\b"
     },
     {
       "entity": "Bibit Ajaib discovery",
@@ -374,7 +418,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "\\bbibit\\b|ajaib"
     },
     {
       "entity": "BukuWarung discovery",
@@ -382,7 +427,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "en"
+      "language": "en",
+      "must": "bukuwarung|majoo|qasir"
     },
     {
       "entity": "E-wallet (ID) discovery",
@@ -390,7 +436,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "id"
+      "language": "id",
+      "must": "dana|ovo|gopay|shopeepay|dompet digital|e-wallet"
     },
     {
       "entity": "Crypto exchange (ID) discovery",
@@ -398,7 +445,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Indonesia competitors",
-      "language": "id"
+      "language": "id",
+      "must": "pintu|indodax|tokocrypto|reku|kripto|crypto"
     },
     {
       "entity": "OJK (ID) discovery",
@@ -406,7 +454,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "id"
+      "language": "id",
+      "must": "\\bojk\\b|otoritas jasa keuangan"
     },
     {
       "entity": "Bank Indonesia (ID) discovery",
@@ -414,7 +463,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regulators & policy",
-      "language": "id"
+      "language": "id",
+      "must": "bank indonesia|\\bbi\\b|qris|rupiah",
+      "not": "volley|spikers|football|sepak bola|liga"
     },
     {
       "entity": "Wise discovery",
@@ -422,7 +473,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "\\bwise\\b",
+      "not": "otherwise|wise men|penny.?wise"
     },
     {
       "entity": "Mastercard discovery",
@@ -430,7 +483,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "mastercard"
     },
     {
       "entity": "Grab discovery",
@@ -438,7 +492,9 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "\\bgrab",
+      "not": "grab bag"
     },
     {
       "entity": "Ant International discovery",
@@ -446,7 +502,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Regional & global payments",
-      "language": "en"
+      "language": "en",
+      "must": "ant international|alipay"
     },
     {
       "entity": "Tether discovery",
@@ -454,7 +511,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "tether|usdt"
     },
     {
       "entity": "Coinbase discovery",
@@ -462,7 +520,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "coinbase"
     },
     {
       "entity": "Binance discovery",
@@ -470,7 +529,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "binance"
     },
     {
       "entity": "Tokenisation discovery",
@@ -478,7 +538,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "Stablecoins & digital assets",
-      "language": "en"
+      "language": "en",
+      "must": "tokeni[sz]|guardian"
     },
     {
       "entity": "Agentic payments discovery",
@@ -486,7 +547,8 @@
       "sourceType": "discovery",
       "format": "rss",
       "group": "AI & operations",
-      "language": "en"
+      "language": "en",
+      "must": "agentic|ai agent|agent"
     }
   ]
 }

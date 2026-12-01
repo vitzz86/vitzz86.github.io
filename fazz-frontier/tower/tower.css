@@ -429,3 +429,9 @@ dialog.drawer[open]{animation:slidein .22s ease}
 dialog.drawer::backdrop{background:rgba(8,20,22,.35)}
 .dr-h{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
 .dr-h .eyebrow{margin:0}.dr-b{padding:4px 18px 30px}.dr-b .sect{margin-top:14px}.dr-b .grid.g2{grid-template-columns:1fr}
+.pill.undo{border:0;cursor:pointer;font:inherit;font-size:11.5px}.pill.undo:hover{background:var(--red-soft);color:var(--red)}
+/* AI analyst note */
+.ainote{background:linear-gradient(135deg,color-mix(in srgb,var(--violet) 9%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--violet) 35%,var(--line));border-radius:var(--r);padding:16px 22px;margin:0 0 22px;box-shadow:var(--shadow)}
+.ain-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ai-badge{background:var(--violet);color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.ain-t{font-size:18px;margin:10px 0 8px;line-height:1.35}.ain-l{margin:0;padding-left:18px}.ain-l li{margin:7px 0;font-size:14px;line-height:1.5}
+.ain-l .srcs{white-space:normal}.ain-l .srcs .pill{font-size:10.5px;padding:0 7px;margin:1px}
