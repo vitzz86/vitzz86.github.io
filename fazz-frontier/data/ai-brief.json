@@ -1,112 +1,113 @@
 {
- "generatedAt": "2026-12-01T03:07:40.941747+00:00",
+ "generatedAt": "2026-12-01T23:37:41.128274+00:00",
  "brief": {
-  "headline": "Indonesian consumer-protection and data rules tighten as QRIS grows; Payfazz complaints and USDC chain exits need action",
+  "headline": "BI turns QRIS data into credit signal while ShopeePay widens QRIS funding; Payfazz complaints and USDC-TRON exposure need action",
   "bullets": [
    {
-    "text": "Compliance load is rising. BI's payment-data rule (PBI 10/2026) has been in force since 29 October. OJK complaint-report publication starts 1 January 2027. BI's consumer-protection rule (PADG 32) and OJK's fintech-innovation risk rulebook (PADK 16/2026) add complaint service levels and risk-profile reporting.",
+    "text": "BI plans to use QRIS transaction history to assess UMKM creditworthiness, and 97% of QRIS merchants are UMKM. Our merchant data becomes a lending asset, but PBI 10/2026 (effective 29 Oct 2026) and the PDP Law govern how it is shared.",
     "sources": [
+     "news-1c911dc11f6a1add228e35",
+     "news-d9146783b1636f5ee54af7",
+     "news-320791d05fcd3dc191a981",
      "bi-cd23c246b8496183",
-     "ojk-5dc9e3b95269632a",
+     "id-pdp"
+    ]
+   },
+   {
+    "text": "Consumer-protection obligations tighten. BI PADG 32 adds risk-based complaint categories with service levels, and OJK requires published complaint reports from 1 Jan 2027. OJK PADK 16/2026 also sets a minimum risk-management rulebook for fintech innovation (ITSK) providers.",
+    "sources": [
      "bi-af2a50d76687589a",
+     "ojk-5dc9e3b95269632a",
      "ojk-a3d24ab07417361c"
     ]
    },
    {
-    "text": "Payfazz's 2026 reviews are 34.9% negative, citing balance, account and login problems, against 8% for Mitra Bukalapak. Fazza complaints centre on data verification and rejections. Kasir Pintar is our healthiest app at 3.8% negative.",
+    "text": "Payfazz has a 34.9% negative review share, driven by balance, account, login and verification complaints. This compares with Kasir Pintar at 3.8%, Mitra Bukalapak at 8.1% and ShopeePay at 10.8%. Fazza's 17.1% centres on data verification and rejections.",
     "sources": [
      "voice:com.payfazz.android",
+     "voice:org.owline.kasirpintar",
      "voice:com.bukalapak.mitra",
-     "voice:com.fazz.fazza_android",
-     "voice:org.owline.kasirpintar"
+     "voice:com.shopeepay.id",
+     "voice:com.fazz.fazza_android"
     ]
    },
    {
-    "text": "Partner and competitor status flags risk. Circle shows a major status as it phases out USDC on TRON and Noble. Chainalysis has major security-related maintenance under way. Xendit reports a major status, delayed BRI virtual-account notifications and 50 incidents in 90 days.",
+    "text": "ShopeePay now lets users fund QRIS payments from five sources, including SPayLater, SeaBank, and credit and debit cards. It offers cashback of up to Rp100,000 and is reported to lead GoPay in usage. Wallet-balance lock-in is eroding at the merchant counter.",
     "sources": [
-     "status:circle",
-     "status:chainalysis",
-     "status:xendit"
+     "news-c50919382000a7980aeb3e",
+     "news-289140f9a17c853b1c77d5",
+     "news-94343337bac604001aa424",
+     "news-82387d846803ad03399677",
+     "news-d5612ef5228cf021ba9ff9"
     ]
    },
    {
-    "text": "QRIS remains the growth engine. BI projects 54.36% transaction growth in 2027, and South Sulawesi transactions grew 185.10%. Cross-border QRIS and promotion to Chinese tourists widen the merchant opportunity, while rupiah pressure is prompting BI intervention.",
+    "text": "BI targets 27 billion QRIS transactions in 2027 and is expanding links to Vietnam and Kazakhstan, though QRIS growth is forecast at 54.3%. Crypto markets are weak, with BTC down 23% and ETH down 26% in November.",
     "sources": [
-     "news-902f6256781ac42a04bee3",
-     "news-18533e7d3328e980d8358d",
-     "news-aa1f1bf34d434d4136c6af",
-     "news-520f03c5f4d2dda3a5d928",
-     "news-17c51be9f3283646fe0e7e"
-    ]
-   },
-   {
-    "text": "The stablecoin and agentic-payments market is still forming. Jefferies flags stablecoin competition as an execution risk for Circle. Agentic payments are expanding, as with Mastercard and Krungthai, but are not yet mainstream. StraitsX's October XSGD and XUSD attestations support trust positioning.",
-    "sources": [
-     "news-061268ff79def5253ecdf9",
-     "news-b91dae847c6bfa6fa80415",
-     "news-40c30d396810858309d538",
-     "news-09f17490ac47a5f0f98977",
-     "news-d65da6acaa8fa571744c38"
+     "news-d6dbda0e02aa4423d0a108",
+     "news-34156005ed05c8c2d1c03c",
+     "news-69581b4320707023b9b1da"
     ]
    }
   ],
   "actions": [
    {
-    "text": "Run a gap assessment against PBI 10/2026, PADG 32 and SEOJK 20/2025 complaint publication, with remediation ready before 1 January 2027.",
-    "owner": "Chief Compliance Officer",
-    "sources": [
-     "bi-cd23c246b8496183",
-     "bi-af2a50d76687589a",
-     "ojk-5dc9e3b95269632a"
-    ]
-   },
-   {
-    "text": "Audit exposure to USDC on TRON and Noble, and confirm a fallback for Chainalysis screening during its security maintenance.",
-    "owner": "Head of Treasury & Digital Asset Operations",
+    "text": "Inventory USDC flows on TRON and Noble and plan migration before Circle's phased discontinuation. Confirm fallback screening while Chainalysis shows a major status indicator.",
+    "owner": "Head of Stablecoin Treasury & Operations",
     "sources": [
      "status:circle",
      "status:chainalysis"
     ]
    },
    {
-    "text": "Launch a fix sprint on Payfazz login, account and balance issues, and on Fazza verification rejections, targeting the Mitra Bukalapak benchmark.",
-    "owner": "Head of Product, Agent Network",
+    "text": "Launch a Payfazz login, verification and balance fix sprint. Map complaint handling to PADG 32 service levels and OJK publication rules before 1 Jan 2027.",
+    "owner": "Head of Product, Agent Apps",
     "sources": [
      "voice:com.payfazz.android",
-     "voice:com.fazz.fazza_android",
-     "voice:com.bukalapak.mitra"
+     "bi-af2a50d76687589a",
+     "ojk-5dc9e3b95269632a"
+    ]
+   },
+   {
+    "text": "Assess packaging QRIS merchant history for UMKM credit partners under PBI 10/2026 and PDP consent rules. Benchmark QRIS funding-source options against ShopeePay.",
+    "owner": "Head of Merchant Data & DPO",
+    "sources": [
+     "bi-cd23c246b8496183",
+     "id-pdp",
+     "news-eb24c72298ef16a7181eac",
+     "news-c50919382000a7980aeb3e"
     ]
    }
   ],
   "watch": [
    {
-    "text": "OJK's forthcoming tokenisation and digital-asset liquidity rules, and BI making the digital rupiah a 2027 priority.",
+    "text": "Final MAS stablecoin amendments to the Payment Services Act after the consultation closed on 16 Oct 2026. These could reshape the licensing of our Singapore entity.",
     "sources": [
-     "news-a5b16c3e5fed6ccbefded8",
-     "news-ed7a9710298dba40f7bd03"
+     "sg-scs-2026",
+     "sg-psa"
     ]
    },
    {
-    "text": "MAS's final stablecoin framework following the closed consultation, and the impact of rupiah volatility on FX hedging under PADG 38/2026.",
+    "text": "The FDIC is pushing GENIUS Act changes on who pays if a stablecoin-issuing bank fails. Indonesian stablecoin-readiness debate is also emerging.",
     "sources": [
-     "sg-scs-2026",
-     "bi-b1de40084a7ad92f",
-     "news-17c51be9f3283646fe0e7e"
+     "news-b4bd5982e31c689ce767cc",
+     "news-4ae7c6ae7465acc03db3c4",
+     "news-67b7fa1ea04f3e2ec3b08b"
     ]
    }
   ]
  },
  "lastRun": {
-  "at": "2026-12-01T03:07:40.941747+00:00",
+  "at": "2026-12-01T23:37:41.128274+00:00",
   "model": "claude-opus-5-5",
   "promptVersion": "brief-v1",
   "inputItems": 146,
   "runner": "github-actions",
-  "latencyMs": 22163,
+  "latencyMs": 26104,
   "servedBy": "claude-opus-5-5",
-  "inputTokens": 19491,
-  "outputTokens": 2296,
-  "costUsd": 0.1239,
+  "inputTokens": 19835,
+  "outputTokens": 2768,
+  "costUsd": 0.1347,
   "validation": {
    "claims": 10,
    "kept": 10,
@@ -116,6 +117,25 @@
   "status": "ok"
  },
  "runs": [
+  {
+   "at": "2026-12-01T23:37:41.128274+00:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": "brief-v1",
+   "inputItems": 146,
+   "runner": "github-actions",
+   "latencyMs": 26104,
+   "servedBy": "claude-opus-5-5",
+   "inputTokens": 19835,
+   "outputTokens": 2768,
+   "costUsd": 0.1347,
+   "validation": {
+    "claims": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "every claim cites at least one id present in the collected data"
+   },
+   "status": "ok"
+  },
   {
    "at": "2026-12-01T03:07:40.941747+00:00",
    "model": "claude-opus-5-5",
