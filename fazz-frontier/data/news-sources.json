@@ -1,554 +1,2304 @@
 {
-  "items": [
-    {
-      "entity": "StraitsX",
-      "url": "https://www.straitsx.com/blog",
-      "sourceType": "official",
-      "format": "html",
-      "group": "Fazz group",
-      "language": "en"
-    },
-    {
-      "entity": "Airwallex",
-      "url": "https://www.airwallex.com/newsroom",
-      "sourceType": "official",
-      "format": "html",
-      "group": "Regional & global payments",
-      "language": "en"
-    },
-    {
-      "entity": "Ripple",
-      "url": "https://ripple.com/insights/",
-      "sourceType": "official",
-      "format": "html",
-      "group": "Stablecoins & digital assets",
-      "language": "en"
-    },
-    {
-      "entity": "Stripe",
-      "url": "https://stripe.com/blog/feed.rss",
-      "sourceType": "official",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en"
-    },
-    {
-      "entity": "Cointelegraph",
-      "url": "https://cointelegraph.com/rss",
-      "sourceType": "media",
-      "format": "rss",
-      "group": "Industry media",
-      "language": "en"
-    },
-    {
-      "entity": "Decrypt",
-      "url": "https://decrypt.co/feed",
-      "sourceType": "media",
-      "format": "rss",
-      "group": "Industry media",
-      "language": "en"
-    },
-    {
-      "entity": "Ledger Insights",
-      "url": "https://www.ledgerinsights.com/feed/",
-      "sourceType": "media",
-      "format": "rss",
-      "group": "Industry media",
-      "language": "en"
-    },
-    {
-      "entity": "Aave governance",
-      "url": "https://governance.aave.com/latest.rss",
-      "sourceType": "governance",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en"
-    },
-    {
-      "entity": "Fazz discovery",
-      "url": "https://news.google.com/rss/search?q=Fazz+OR+Payfazz+OR+Fazza+finance+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Fazz group",
-      "language": "en",
-      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
-      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
-    },
-    {
-      "entity": "Airwallex discovery",
-      "url": "https://news.google.com/rss/search?q=Airwallex+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "airwallex"
-    },
-    {
-      "entity": "Aspire discovery",
-      "url": "https://news.google.com/rss/search?q=Aspire+business+account+payments+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "\\baspire\\b"
-    },
-    {
-      "entity": "Xendit discovery",
-      "url": "https://news.google.com/rss/search?q=Xendit+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "xendit"
-    },
-    {
-      "entity": "Circle discovery",
-      "url": "https://news.google.com/rss/search?q=Circle+USDC+stablecoin+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "circle|usdc"
-    },
-    {
-      "entity": "Paxos discovery",
-      "url": "https://news.google.com/rss/search?q=Paxos+stablecoin+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "paxos|usdg|pyusd"
-    },
-    {
-      "entity": "Ripple discovery",
-      "url": "https://news.google.com/rss/search?q=Ripple+payments+RLUSD+custody+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "ripple|rlusd|\\bxrp\\b"
-    },
-    {
-      "entity": "Aave discovery",
-      "url": "https://news.google.com/rss/search?q=Aave+lending+stablecoin+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "\\baave\\b"
-    },
-    {
-      "entity": "Uniswap discovery",
-      "url": "https://news.google.com/rss/search?q=Uniswap+protocol+integration+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "uniswap"
-    },
-    {
-      "entity": "Morpho discovery",
-      "url": "https://news.google.com/rss/search?q=Morpho+lending+API+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "morpho"
-    },
-    {
-      "entity": "Chainlink discovery",
-      "url": "https://news.google.com/rss/search?q=Chainlink+CCIP+institutional+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "chainlink|ccip"
-    },
-    {
-      "entity": "Fireblocks discovery",
-      "url": "https://news.google.com/rss/search?q=Fireblocks+custody+payments+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "fireblocks"
-    },
-    {
-      "entity": "Modern Treasury discovery",
-      "url": "https://news.google.com/rss/search?q=%22Modern+Treasury%22+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "modern treasury"
-    },
-    {
-      "entity": "Fin / Intercom discovery",
-      "url": "https://news.google.com/rss/search?q=Intercom+Fin+AI+agent+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "AI & operations",
-      "language": "en",
-      "must": "intercom|\\bfin\\b"
-    },
-    {
-      "entity": "Visa discovery",
-      "url": "https://news.google.com/rss/search?q=Visa+stablecoin+settlement+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "\\bvisa\\b"
-    },
-    {
-      "entity": "MAS discovery",
-      "url": "https://news.google.com/rss/search?q=%22Monetary+Authority+of+Singapore%22+stablecoin+OR+digital+asset+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "monetary authority of singapore|\\bmas\\b"
-    },
-    {
-      "entity": "Bank Indonesia discovery",
-      "url": "https://news.google.com/rss/search?q=%22Bank+Indonesia%22+payment+OR+rupiah+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "bank indonesia|\\bbi\\b|rupiah|qris",
-      "not": "volley|spikers|football|sepak bola|liga"
-    },
-    {
-      "entity": "OJK discovery",
-      "url": "https://news.google.com/rss/search?q=OJK+crypto+OR+digital+asset+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "\\bojk\\b|otoritas jasa keuangan|financial services authority"
-    },
-    {
-      "entity": "FATF discovery",
-      "url": "https://news.google.com/rss/search?q=FATF+virtual+assets+OR+stablecoin+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "\\bfatf\\b"
-    },
-    {
-      "entity": "StraitsX discovery",
-      "url": "https://news.google.com/rss/search?q=StraitsX+OR+XSGD+OR+XUSD+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Fazz group",
-      "language": "en",
-      "must": "straitsx|xsgd|xusd|xidr"
-    },
-    {
-      "entity": "Indonesia stablecoin discovery",
-      "url": "https://news.google.com/rss/search?q=stablecoin+Indonesia+OR+%22rupiah+stablecoin%22+OR+%22IDR+stablecoin%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "stablecoin|rupiah digital|idr stable|stabil"
-    },
-    {
-      "entity": "DANA discovery",
-      "url": "https://news.google.com/rss/search?q=%22DANA+Indonesia%22+OR+%22DANA+e-wallet%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bdana\\b",
-      "not": "dana white|ufc"
-    },
-    {
-      "entity": "OVO discovery",
-      "url": "https://news.google.com/rss/search?q=OVO+e-wallet+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bovo\\b"
-    },
-    {
-      "entity": "GoPay discovery",
-      "url": "https://news.google.com/rss/search?q=GoPay+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "gopay"
-    },
-    {
-      "entity": "ShopeePay discovery",
-      "url": "https://news.google.com/rss/search?q=ShopeePay+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "shopeepay|shopee pay"
-    },
-    {
-      "entity": "Flip discovery",
-      "url": "https://news.google.com/rss/search?q=Flip+fintech+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bflip\\b",
-      "not": "backflip|flip phone|galaxy z flip"
-    },
-    {
-      "entity": "Pintu discovery",
-      "url": "https://news.google.com/rss/search?q=%22Pintu%22+crypto+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bpintu\\b"
-    },
-    {
-      "entity": "Indodax discovery",
-      "url": "https://news.google.com/rss/search?q=Indodax+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "indodax"
-    },
-    {
-      "entity": "Tokocrypto discovery",
-      "url": "https://news.google.com/rss/search?q=Tokocrypto+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "tokocrypto"
-    },
-    {
-      "entity": "Pluang discovery",
-      "url": "https://news.google.com/rss/search?q=Pluang+investment+app+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "pluang"
-    },
-    {
-      "entity": "Mitra Bukalapak discovery",
-      "url": "https://news.google.com/rss/search?q=%22Mitra+Bukalapak%22+OR+BukuWarung+OR+%22Mitra+Shopee%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "bukalapak|bukuwarung|mitra shopee"
-    },
-    {
-      "entity": "QRIS discovery",
-      "url": "https://news.google.com/rss/search?q=QRIS+cross-border+OR+%22QRIS%22+payments+Bank+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "en",
-      "must": "\\bqris\\b"
-    },
-    {
-      "entity": "Payfazz discovery",
-      "url": "https://news.google.com/rss/search?q=Payfazz+OR+Fazza+OR+%22Kasir+Pintar%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Fazz group",
-      "language": "en",
-      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
-      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
-    },
-    {
-      "entity": "Fazz (ID) discovery",
-      "url": "https://news.google.com/rss/search?q=Payfazz+OR+Fazza+OR+%22Kasir+Pintar%22+OR+StraitsX+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Fazz group",
-      "language": "id",
-      "must": "payfazz|kasir pintar|straitsx|xsgd|xusd|xidr|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|bunga|saving|loan|keuangan|payfazz)|(aplikasi|app|tabungan|wallet|dompet|payfazz).{0,40}fazza",
-      "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
-    },
-    {
-      "entity": "LinkAja discovery",
-      "url": "https://news.google.com/rss/search?q=LinkAja+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "linkaja"
-    },
-    {
-      "entity": "DOKU discovery",
-      "url": "https://news.google.com/rss/search?q=DOKU+payment+gateway+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bdoku\\b"
-    },
-    {
-      "entity": "Midtrans discovery",
-      "url": "https://news.google.com/rss/search?q=Midtrans+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "midtrans"
-    },
-    {
-      "entity": "Reku discovery",
-      "url": "https://news.google.com/rss/search?q=Reku+crypto+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\breku\\b"
-    },
-    {
-      "entity": "Bibit Ajaib discovery",
-      "url": "https://news.google.com/rss/search?q=Bibit+OR+Ajaib+investasi+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "\\bbibit\\b|ajaib"
-    },
-    {
-      "entity": "BukuWarung discovery",
-      "url": "https://news.google.com/rss/search?q=BukuWarung+OR+majoo+OR+Qasir+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "en",
-      "must": "bukuwarung|majoo|qasir"
-    },
-    {
-      "entity": "E-wallet (ID) discovery",
-      "url": "https://news.google.com/rss/search?q=dompet+digital+DANA+OR+OVO+OR+GoPay+OR+ShopeePay+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "id",
-      "must": "dana|ovo|gopay|shopeepay|dompet digital|e-wallet"
-    },
-    {
-      "entity": "Crypto exchange (ID) discovery",
-      "url": "https://news.google.com/rss/search?q=Pintu+OR+Indodax+OR+Tokocrypto+OR+Reku+aset+kripto+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Indonesia competitors",
-      "language": "id",
-      "must": "pintu|indodax|tokocrypto|reku|kripto|crypto"
-    },
-    {
-      "entity": "OJK (ID) discovery",
-      "url": "https://news.google.com/rss/search?q=OJK+aset+kripto+OR+%22aset+keuangan+digital%22+OR+stablecoin+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "id",
-      "must": "\\bojk\\b|otoritas jasa keuangan"
-    },
-    {
-      "entity": "Bank Indonesia (ID) discovery",
-      "url": "https://news.google.com/rss/search?q=%22Bank+Indonesia%22+QRIS+OR+%22sistem+pembayaran%22+OR+%22rupiah+digital%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regulators & policy",
-      "language": "id",
-      "must": "bank indonesia|\\bbi\\b|qris|rupiah",
-      "not": "volley|spikers|football|sepak bola|liga"
-    },
-    {
-      "entity": "Wise discovery",
-      "url": "https://news.google.com/rss/search?q=Wise+payments+cross-border+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "\\bwise\\b",
-      "not": "otherwise|wise men|penny.?wise"
-    },
-    {
-      "entity": "Mastercard discovery",
-      "url": "https://news.google.com/rss/search?q=Mastercard+stablecoin+OR+crypto+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "mastercard"
-    },
-    {
-      "entity": "Grab discovery",
-      "url": "https://news.google.com/rss/search?q=GrabPay+OR+%22Grab+Financial%22+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "\\bgrab",
-      "not": "grab bag"
-    },
-    {
-      "entity": "Ant International discovery",
-      "url": "https://news.google.com/rss/search?q=%22Ant+International%22+OR+Alipay%2B+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Regional & global payments",
-      "language": "en",
-      "must": "ant international|alipay"
-    },
-    {
-      "entity": "Tether discovery",
-      "url": "https://news.google.com/rss/search?q=Tether+USDT+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "tether|usdt"
-    },
-    {
-      "entity": "Coinbase discovery",
-      "url": "https://news.google.com/rss/search?q=Coinbase+stablecoin+OR+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "coinbase"
-    },
-    {
-      "entity": "Binance discovery",
-      "url": "https://news.google.com/rss/search?q=Binance+Indonesia+OR+Southeast+Asia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "binance"
-    },
-    {
-      "entity": "Tokenisation discovery",
-      "url": "https://news.google.com/rss/search?q=tokenized+deposits+OR+%22Project+Guardian%22+OR+%22tokenised+deposits%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "Stablecoins & digital assets",
-      "language": "en",
-      "must": "tokeni[sz]|guardian"
-    },
-    {
-      "entity": "Agentic payments discovery",
-      "url": "https://news.google.com/rss/search?q=%22agentic+payments%22+OR+%22agentic+commerce%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
-      "sourceType": "discovery",
-      "format": "rss",
-      "group": "AI & operations",
-      "language": "en",
-      "must": "agentic|ai agent|agent"
-    }
-  ]
+ "updatedAt": "2026-12-01T03:32:55.710608+00:00",
+ "companies": [
+  {
+   "name": "Fazz",
+   "group": "Fazz group",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza",
+   "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza",
+   "media": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza"
+  },
+  {
+   "name": "Kasir Pintar",
+   "group": "Fazz group",
+   "must": "kasir pintar",
+   "not": null,
+   "media": "kasir pintar"
+  },
+  {
+   "name": "StraitsX",
+   "group": "Fazz group",
+   "must": "straitsx|xsgd|xusd|xidr",
+   "not": null,
+   "media": "straitsx|xsgd|xusd|xidr"
+  },
+  {
+   "name": "DANA",
+   "group": "Indonesia competitors",
+   "must": "\\bdana\\b",
+   "not": "dana white|ufc|dana pensiun|dana desa|dana hibah|dana bos|dana bansos|penyaluran dana|dana publik",
+   "media": "(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)"
+  },
+  {
+   "name": "OVO",
+   "group": "Indonesia competitors",
+   "must": "\\bovo\\b",
+   "not": "ovo cooker|ovovegetarian",
+   "media": "\\bovo\\b"
+  },
+  {
+   "name": "GoPay",
+   "group": "Indonesia competitors",
+   "must": "gopay|goto financial",
+   "not": null,
+   "media": "gopay|goto financial"
+  },
+  {
+   "name": "ShopeePay",
+   "group": "Indonesia competitors",
+   "must": "shopeepay|seamoney|\\bmonee\\b|spaylater",
+   "not": null,
+   "media": "shopeepay|seamoney|\\bmonee\\b|spaylater"
+  },
+  {
+   "name": "LinkAja",
+   "group": "Indonesia competitors",
+   "must": "linkaja",
+   "not": null,
+   "media": "linkaja"
+  },
+  {
+   "name": "Flip",
+   "group": "Indonesia competitors",
+   "must": "\\bflip\\b",
+   "not": "backflip|flip phone|galaxy z flip|flip-flop|flipkart",
+   "media": "flip\\.id|aplikasi flip|flip (fintech|transfer)"
+  },
+  {
+   "name": "Kredivo",
+   "group": "Indonesia competitors",
+   "must": "kredivo",
+   "not": null,
+   "media": "kredivo"
+  },
+  {
+   "name": "Akulaku",
+   "group": "Indonesia competitors",
+   "must": "akulaku",
+   "not": null,
+   "media": "akulaku"
+  },
+  {
+   "name": "Xendit",
+   "group": "Indonesia competitors",
+   "must": "xendit",
+   "not": null,
+   "media": "xendit"
+  },
+  {
+   "name": "DOKU",
+   "group": "Indonesia competitors",
+   "must": "\\bdoku\\b",
+   "not": null,
+   "media": "\\bdoku\\b"
+  },
+  {
+   "name": "Midtrans",
+   "group": "Indonesia competitors",
+   "must": "midtrans",
+   "not": null,
+   "media": "midtrans"
+  },
+  {
+   "name": "iPaymu",
+   "group": "Indonesia competitors",
+   "must": "ipaymu",
+   "not": null,
+   "media": "ipaymu"
+  },
+  {
+   "name": "Durianpay",
+   "group": "Indonesia competitors",
+   "must": "durianpay",
+   "not": null,
+   "media": "durianpay"
+  },
+  {
+   "name": "Mitra Bukalapak",
+   "group": "Indonesia competitors",
+   "must": "bukalapak",
+   "not": null,
+   "media": "bukalapak"
+  },
+  {
+   "name": "Mitra Shopee",
+   "group": "Indonesia competitors",
+   "must": "mitra shopee",
+   "not": null,
+   "media": "mitra shopee"
+  },
+  {
+   "name": "BukuWarung",
+   "group": "Indonesia competitors",
+   "must": "bukuwarung",
+   "not": null,
+   "media": "bukuwarung"
+  },
+  {
+   "name": "majoo",
+   "group": "Indonesia competitors",
+   "must": "\\bmajoo\\b",
+   "not": null,
+   "media": "\\bmajoo\\b"
+  },
+  {
+   "name": "Qasir",
+   "group": "Indonesia competitors",
+   "must": "\\bqasir\\b",
+   "not": null,
+   "media": "\\bqasir\\b"
+  },
+  {
+   "name": "Moka POS",
+   "group": "Indonesia competitors",
+   "must": "moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)",
+   "not": null,
+   "media": "moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)"
+  },
+  {
+   "name": "Pintu",
+   "group": "Indonesia competitors",
+   "must": "\\bpintu\\b",
+   "not": "pintu masuk|pintu tol|pintu air|pintu rumah|buka pintu|pintu gerbang|depan pintu",
+   "media": "pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co"
+  },
+  {
+   "name": "Indodax",
+   "group": "Indonesia competitors",
+   "must": "indodax",
+   "not": null,
+   "media": "indodax"
+  },
+  {
+   "name": "Tokocrypto",
+   "group": "Indonesia competitors",
+   "must": "tokocrypto",
+   "not": null,
+   "media": "tokocrypto"
+  },
+  {
+   "name": "Reku",
+   "group": "Indonesia competitors",
+   "must": "\\breku\\b",
+   "not": null,
+   "media": "\\breku\\b"
+  },
+  {
+   "name": "Pluang",
+   "group": "Indonesia competitors",
+   "must": "pluang",
+   "not": null,
+   "media": "pluang"
+  },
+  {
+   "name": "Bibit",
+   "group": "Indonesia competitors",
+   "must": "\\bbibit\\b",
+   "not": "bibit (padi|tanaman|unggul|ikan|sawit|pohon|jagung)|benih",
+   "media": "bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)"
+  },
+  {
+   "name": "Ajaib",
+   "group": "Indonesia competitors",
+   "must": "\\bajaib\\b",
+   "not": null,
+   "media": "ajaib (sekuritas|kripto|app)|aplikasi ajaib"
+  },
+  {
+   "name": "Nanovest",
+   "group": "Indonesia competitors",
+   "must": "nanovest",
+   "not": null,
+   "media": "nanovest"
+  },
+  {
+   "name": "BCA digital",
+   "group": "Indonesia competitors",
+   "must": "blu by bca|blu bca|bca digital|mybca",
+   "not": null,
+   "media": "blu by bca|blu bca|bca digital|mybca"
+  },
+  {
+   "name": "Bank Jago",
+   "group": "Indonesia competitors",
+   "must": "bank jago",
+   "not": null,
+   "media": "bank jago"
+  },
+  {
+   "name": "SeaBank",
+   "group": "Indonesia competitors",
+   "must": "seabank",
+   "not": null,
+   "media": "seabank"
+  },
+  {
+   "name": "Airwallex",
+   "group": "Regional & global payments",
+   "must": "airwallex",
+   "not": null,
+   "media": "airwallex"
+  },
+  {
+   "name": "Aspire",
+   "group": "Regional & global payments",
+   "must": "\\baspire\\b",
+   "not": null,
+   "media": "aspire (fintech|business|app)"
+  },
+  {
+   "name": "Wise",
+   "group": "Regional & global payments",
+   "must": "\\bwise\\b",
+   "not": "otherwise|wise men|penny.?wise|street.?wise|wise words",
+   "media": "\\bwise (plc|platform|payments)|wise\\.com"
+  },
+  {
+   "name": "Nium",
+   "group": "Regional & global payments",
+   "must": "\\bnium\\b",
+   "not": null,
+   "media": "\\bnium\\b"
+  },
+  {
+   "name": "Thunes",
+   "group": "Regional & global payments",
+   "must": "thunes",
+   "not": null,
+   "media": "thunes"
+  },
+  {
+   "name": "Rapyd",
+   "group": "Regional & global payments",
+   "must": "rapyd",
+   "not": null,
+   "media": "rapyd"
+  },
+  {
+   "name": "Payoneer",
+   "group": "Regional & global payments",
+   "must": "payoneer",
+   "not": null,
+   "media": "payoneer"
+  },
+  {
+   "name": "Ant International",
+   "group": "Regional & global payments",
+   "must": "ant international|alipay",
+   "not": null,
+   "media": "ant international|alipay"
+  },
+  {
+   "name": "Grab Financial",
+   "group": "Regional & global payments",
+   "must": "grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)",
+   "not": null,
+   "media": "grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)"
+  },
+  {
+   "name": "Coins.ph",
+   "group": "Regional & global payments",
+   "must": "coins\\.ph",
+   "not": null,
+   "media": "coins\\.ph"
+  },
+  {
+   "name": "2C2P",
+   "group": "Regional & global payments",
+   "must": "2c2p",
+   "not": null,
+   "media": "2c2p"
+  },
+  {
+   "name": "Stripe",
+   "group": "Regional & global payments",
+   "must": "\\bstripe\\b",
+   "not": null,
+   "media": "\\bstripe\\b"
+  },
+  {
+   "name": "Visa",
+   "group": "Regional & global payments",
+   "must": "\\bvisa\\b",
+   "not": "visa (application|free|policy|on arrival|waiver)|golden visa|student visa|work visa",
+   "media": "\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b"
+  },
+  {
+   "name": "Mastercard",
+   "group": "Regional & global payments",
+   "must": "mastercard",
+   "not": null,
+   "media": "mastercard"
+  },
+  {
+   "name": "PayPal",
+   "group": "Regional & global payments",
+   "must": "paypal|pyusd",
+   "not": null,
+   "media": "paypal|pyusd"
+  },
+  {
+   "name": "Circle",
+   "group": "Stablecoins & digital assets",
+   "must": "\\bcircle\\b|usdc",
+   "not": null,
+   "media": "usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)"
+  },
+  {
+   "name": "Tether",
+   "group": "Stablecoins & digital assets",
+   "must": "tether|usdt",
+   "not": null,
+   "media": "tether|usdt"
+  },
+  {
+   "name": "Paxos",
+   "group": "Stablecoins & digital assets",
+   "must": "paxos|usdg",
+   "not": null,
+   "media": "paxos|usdg"
+  },
+  {
+   "name": "Ripple",
+   "group": "Stablecoins & digital assets",
+   "must": "ripple|rlusd",
+   "not": null,
+   "media": "ripple|rlusd"
+  },
+  {
+   "name": "First Digital",
+   "group": "Stablecoins & digital assets",
+   "must": "fdusd|first digital",
+   "not": null,
+   "media": "fdusd|first digital"
+  },
+  {
+   "name": "Agora",
+   "group": "Stablecoins & digital assets",
+   "must": "\\bausd\\b|agora.{0,20}stablecoin",
+   "not": null,
+   "media": "\\bausd\\b|agora.{0,20}stablecoin"
+  },
+  {
+   "name": "Aave",
+   "group": "Stablecoins & digital assets",
+   "must": "\\baave\\b",
+   "not": null,
+   "media": "\\baave\\b"
+  },
+  {
+   "name": "Uniswap",
+   "group": "Stablecoins & digital assets",
+   "must": "uniswap",
+   "not": null,
+   "media": "uniswap"
+  },
+  {
+   "name": "Morpho",
+   "group": "Stablecoins & digital assets",
+   "must": "morpho",
+   "not": null,
+   "media": "morpho"
+  },
+  {
+   "name": "Chainlink",
+   "group": "Stablecoins & digital assets",
+   "must": "chainlink|ccip",
+   "not": null,
+   "media": "chainlink|ccip"
+  },
+  {
+   "name": "Solana",
+   "group": "Stablecoins & digital assets",
+   "must": "solana",
+   "not": null,
+   "media": "solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)"
+  },
+  {
+   "name": "Tokenisation",
+   "group": "Stablecoins & digital assets",
+   "must": "tokeni[sz]|guardian|real.world asset",
+   "not": null,
+   "media": "tokeni[sz]|guardian|real.world asset"
+  },
+  {
+   "name": "Binance",
+   "group": "Crypto exchanges",
+   "must": "binance",
+   "not": null,
+   "media": "binance"
+  },
+  {
+   "name": "Coinbase",
+   "group": "Crypto exchanges",
+   "must": "coinbase",
+   "not": null,
+   "media": "coinbase"
+  },
+  {
+   "name": "OKX",
+   "group": "Crypto exchanges",
+   "must": "\\bokx\\b",
+   "not": null,
+   "media": "\\bokx\\b"
+  },
+  {
+   "name": "Bybit",
+   "group": "Crypto exchanges",
+   "must": "bybit",
+   "not": null,
+   "media": "bybit"
+  },
+  {
+   "name": "Kraken",
+   "group": "Crypto exchanges",
+   "must": "kraken",
+   "not": null,
+   "media": "kraken"
+  },
+  {
+   "name": "Bitget",
+   "group": "Crypto exchanges",
+   "must": "bitget",
+   "not": null,
+   "media": "bitget"
+  },
+  {
+   "name": "KuCoin",
+   "group": "Crypto exchanges",
+   "must": "kucoin",
+   "not": null,
+   "media": "kucoin"
+  },
+  {
+   "name": "Crypto.com",
+   "group": "Crypto exchanges",
+   "must": "crypto\\.com",
+   "not": null,
+   "media": "crypto\\.com"
+  },
+  {
+   "name": "Gate",
+   "group": "Crypto exchanges",
+   "must": "gate\\.io|gate exchange|\\bgate\\b.{0,20}(crypto|exchange)",
+   "not": null,
+   "media": "gate\\.io|gate exchange"
+  },
+  {
+   "name": "Upbit",
+   "group": "Crypto exchanges",
+   "must": "upbit|dunamu",
+   "not": null,
+   "media": "upbit|dunamu"
+  },
+  {
+   "name": "HTX",
+   "group": "Crypto exchanges",
+   "must": "\\bhtx\\b|huobi",
+   "not": null,
+   "media": "\\bhtx\\b|huobi"
+  },
+  {
+   "name": "Gemini",
+   "group": "Crypto exchanges",
+   "must": "gemini.{0,40}(exchange|crypto|stablecoin|winklevoss|gusd|ipo)|winklevoss",
+   "not": null,
+   "media": "winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b"
+  },
+  {
+   "name": "Bitkub",
+   "group": "Crypto exchanges",
+   "must": "bitkub",
+   "not": null,
+   "media": "bitkub"
+  },
+  {
+   "name": "Coinhako",
+   "group": "Crypto exchanges",
+   "must": "coinhako",
+   "not": null,
+   "media": "coinhako"
+  },
+  {
+   "name": "Fireblocks",
+   "group": "Infrastructure",
+   "must": "fireblocks",
+   "not": null,
+   "media": "fireblocks"
+  },
+  {
+   "name": "Chainalysis",
+   "group": "Infrastructure",
+   "must": "chainalysis",
+   "not": null,
+   "media": "chainalysis"
+  },
+  {
+   "name": "Elliptic",
+   "group": "Infrastructure",
+   "must": "elliptic",
+   "not": null,
+   "media": "elliptic"
+  },
+  {
+   "name": "BitGo",
+   "group": "Infrastructure",
+   "must": "bitgo",
+   "not": null,
+   "media": "bitgo"
+  },
+  {
+   "name": "Anchorage",
+   "group": "Infrastructure",
+   "must": "anchorage digital",
+   "not": null,
+   "media": "anchorage digital"
+  },
+  {
+   "name": "Modern Treasury",
+   "group": "Infrastructure",
+   "must": "modern treasury",
+   "not": null,
+   "media": "modern treasury"
+  },
+  {
+   "name": "Agentic payments",
+   "group": "AI & operations",
+   "must": "agentic|ai agent",
+   "not": null,
+   "media": "agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)"
+  },
+  {
+   "name": "Intercom Fin",
+   "group": "AI & operations",
+   "must": "intercom|\\bfin\\b",
+   "not": null,
+   "media": null
+  },
+  {
+   "name": "Bank Indonesia",
+   "group": "Regulators & policy",
+   "must": "bank indonesia|\\bbi\\b|qris|rupiah|bi-fast",
+   "not": "volley|spikers|football|sepak bola|liga|kurs .{0,12} hari ini",
+   "media": "bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)"
+  },
+  {
+   "name": "OJK",
+   "group": "Regulators & policy",
+   "must": "\\bojk\\b|otoritas jasa keuangan|financial services authority",
+   "not": null,
+   "media": "(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)"
+  },
+  {
+   "name": "MAS",
+   "group": "Regulators & policy",
+   "must": "monetary authority of singapore|\\bmas\\b",
+   "not": "christmas|xmas|\\bmas\\b (selamat|ganteng)",
+   "media": "monetary authority of singapore"
+  },
+  {
+   "name": "FATF",
+   "group": "Regulators & policy",
+   "must": "\\bfatf\\b",
+   "not": null,
+   "media": "\\bfatf\\b"
+  },
+  {
+   "name": "QRIS",
+   "group": "Regulators & policy",
+   "must": "\\bqris\\b",
+   "not": null,
+   "media": "qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)"
+  },
+  {
+   "name": "Stablecoin policy",
+   "group": "Regulators & policy",
+   "must": "stablecoin|rupiah digital",
+   "not": null,
+   "media": "stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin"
+  },
+  {
+   "name": "BIS",
+   "group": "Regulators & policy",
+   "must": "\\bbis\\b|bank for international settlements",
+   "not": null,
+   "media": "bank for international settlements"
+  }
+ ],
+ "items": [
+  {
+   "entity": "StraitsX",
+   "url": "https://www.straitsx.com/blog",
+   "sourceType": "official",
+   "format": "html",
+   "group": "Fazz group",
+   "language": "en",
+   "label": "StraitsX newsroom"
+  },
+  {
+   "entity": "Airwallex",
+   "url": "https://www.airwallex.com/newsroom",
+   "sourceType": "official",
+   "format": "html",
+   "group": "Regional & global payments",
+   "language": "en",
+   "label": "Airwallex newsroom"
+  },
+  {
+   "entity": "Ripple",
+   "url": "https://ripple.com/insights/",
+   "sourceType": "official",
+   "format": "html",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "label": "Ripple newsroom"
+  },
+  {
+   "entity": "Stripe",
+   "url": "https://stripe.com/blog/feed.rss",
+   "sourceType": "official",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "label": "Stripe newsroom"
+  },
+  {
+   "entity": "Aave governance",
+   "url": "https://governance.aave.com/latest.rss",
+   "sourceType": "governance",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "label": "Aave governance"
+  },
+  {
+   "entity": "Cointelegraph",
+   "url": "https://cointelegraph.com/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Cointelegraph",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Decrypt",
+   "url": "https://decrypt.co/feed",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Decrypt",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CoinDesk",
+   "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CoinDesk",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "The Block",
+   "url": "https://www.theblock.co/rss.xml",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "The Block",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Blockworks",
+   "url": "https://blockworks.co/feed",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Blockworks",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Ledger Insights",
+   "url": "https://www.ledgerinsights.com/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Ledger Insights",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Fintech Singapore",
+   "url": "https://fintechnews.sg/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Fintech Singapore",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Tech in Asia",
+   "url": "https://www.techinasia.com/feed",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Tech in Asia",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "PYMNTS",
+   "url": "https://www.pymnts.com/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "PYMNTS",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "DailySocial",
+   "url": "https://dailysocial.id/feed",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "DailySocial",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CNBC Indonesia Tech",
+   "url": "https://www.cnbcindonesia.com/tech/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CNBC Indonesia Tech",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CNBC Indonesia Market",
+   "url": "https://www.cnbcindonesia.com/market/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CNBC Indonesia Market",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Kontan Keuangan",
+   "url": "https://keuangan.kontan.co.id/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Kontan Keuangan",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Kontan Investasi",
+   "url": "https://investasi.kontan.co.id/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Kontan Investasi",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Detik Finance",
+   "url": "https://finance.detik.com/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Detik Finance",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Liputan6 Bisnis",
+   "url": "https://feed.liputan6.com/rss/bisnis",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Liputan6 Bisnis",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CNN Indonesia Ekonomi",
+   "url": "https://www.cnnindonesia.com/ekonomi/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CNN Indonesia Ekonomi",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Tempo Bisnis",
+   "url": "https://rss.tempo.co/bisnis",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Tempo Bisnis",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "IDX Channel",
+   "url": "https://www.idxchannel.com/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "IDX Channel",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CNBC Indonesia News",
+   "url": "https://www.cnbcindonesia.com/news/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CNBC Indonesia News",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "DL News",
+   "url": "https://www.dlnews.com/arc/outboundfeeds/rss/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "DL News",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "The Defiant",
+   "url": "https://thedefiant.io/api/feed",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "The Defiant",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "CryptoSlate",
+   "url": "https://cryptoslate.com/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "CryptoSlate",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Fintech Philippines",
+   "url": "https://fintechnews.ph/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Fintech Philippines",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Vulcan Post",
+   "url": "https://vulcanpost.com/feed/",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Vulcan Post",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Business Times SG",
+   "url": "https://www.businesstimes.com.sg/rss/companies-markets",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Business Times SG",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Straits Times Business",
+   "url": "https://www.straitstimes.com/news/business/rss.xml",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Straits Times Business",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Katadata",
+   "url": "https://katadata.co.id/rss",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Katadata",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Antara Ekonomi",
+   "url": "https://www.antaranews.com/rss/ekonomi-finansial.xml",
+   "sourceType": "media",
+   "format": "rss",
+   "group": "Industry media",
+   "label": "Antara Ekonomi",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza|kasir pintar|straitsx|xsgd|xusd|xidr|(aplikasi|dompet digital|e-wallet|saldo|uang elektronik|dompet) dana\\b|\\bdana indonesia|\\bdana (e-wallet|wallet)|\\bovo\\b|gopay|goto financial|shopeepay|seamoney|\\bmonee\\b|spaylater|linkaja|flip\\.id|aplikasi flip|flip (fintech|transfer)|kredivo|akulaku|xendit|\\bdoku\\b|midtrans|ipaymu|durianpay|bukalapak|mitra shopee|bukuwarung|\\bmajoo\\b|\\bqasir\\b|moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)|pintu (kripto|crypto|exchange)|aplikasi pintu|pintu\\.co|indodax|tokocrypto|\\breku\\b|pluang|bibit\\.id|aplikasi bibit|bibit (reksa dana|investasi)|ajaib (sekuritas|kripto|app)|aplikasi ajaib|nanovest|blu by bca|blu bca|bca digital|mybca|bank jago|seabank|airwallex|aspire (fintech|business|app)|\\bwise (plc|platform|payments)|wise\\.com|\\bnium\\b|thunes|rapyd|payoneer|ant international|alipay|grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)|coins\\.ph|2c2p|\\bstripe\\b|\\bvisa\\b.{0,40}(stablecoin|crypto|kripto|payment|pembayaran|card|kartu|fintech|tokeni|agentic)|(stablecoin|crypto|payment|agentic).{0,40}\\bvisa\\b|mastercard|paypal|pyusd|usdc|\\bcrcl\\b|circle (internet|ceo|payments|arc|stock|shares)|circle.{0,25}(stablecoin|charter|licen)|tether|usdt|paxos|usdg|ripple|rlusd|fdusd|first digital|\\bausd\\b|agora.{0,20}stablecoin|\\baave\\b|uniswap|morpho|chainlink|ccip|solana.{0,40}(stablecoin|payment|tokeni|etf|institution|bank)|tokeni[sz]|guardian|real.world asset|binance|coinbase|\\bokx\\b|bybit|kraken|bitget|kucoin|crypto\\.com|gate\\.io|gate exchange|upbit|dunamu|\\bhtx\\b|huobi|winklevoss|gemini (exchange|trust|space station)|\\bgusd\\b|bitkub|coinhako|fireblocks|chainalysis|elliptic|bitgo|anchorage digital|modern treasury|agentic (payment|commerce)|ai agent.{0,30}(pay|commerce|stablecoin)|bank indonesia.{0,80}(stablecoin|rupiah digital|digital|qris|pembayaran|payment|bi-fast|kripto|crypto|fintech|pjp|e-money|uang elektronik|transfer|remit)|(stablecoin|rupiah digital|digital|qris|pembayaran|payment|kripto|crypto|fintech|uang elektronik).{0,80}bank indonesia|rupiah digital|digital rupiah|proyek garuda|bi-fast|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume)|(\\bojk\\b|otoritas jasa keuangan).{0,80}(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|inovasi|sandbox|iakd|digital|e-wallet|pembayaran|paylater|bursa kripto|tokeni)|(kripto|crypto|aset digital|aset keuangan digital|fintech|pinjol|pindar|p2p|stablecoin|paylater|bursa kripto).{0,80}(\\bojk\\b|otoritas jasa keuangan)|monetary authority of singapore|\\bfatf\\b|qris.{0,40}(transaksi|tumbuh|naik|antarnegara|cross|lintas negara|merchant|pengguna|biaya|mdr|tarif|volume|jepang|china|arab|india|korea)|stablecoin.{0,60}(indonesia|rupiah)|(indonesia|rupiah).{0,60}stablecoin|bank for international settlements|stablecoin|e-wallet|dompet digital|payment gateway|fintech|aset kripto|crypto asset|pembayaran digital|digital payment|tokeni[sz]|cross-border payment|bursa kripto|crypto exchange|exchange kripto|remittance|remitansi",
+   "attribute": true
+  },
+  {
+   "entity": "Grab",
+   "url": "https://www.grab.com/sg/press/feed/",
+   "sourceType": "official",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "pay|financ|fintech|bank|wallet|stablecoin|merchant|digital|ai\\b"
+  },
+  {
+   "entity": "Binance",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=50",
+   "sourceType": "official",
+   "format": "binance",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "stablecoin|usdc|usdt|usd1|fdusd|rlusd|pyusd|xsgd|xusd|xidr|\\bidr\\b|rupiah|indonesia|singapore|southeast asia|asia|thailand|philippines|vietnam|malaysia|licen[cs]|regulat|complian|vasp|\\bmica\\b|payment|\\bpay\\b|card|remittance|fiat|on-?ramp|off-?ramp|tokeni[sz]|\\brwa\\b|real-world|bstocks?|stocks?\\b|securities|institution|custody|treasury|\\bbank|travel rule|proof of reserve|\\bai\\b|agent|partner|acqui|launch|introduc",
+   "not": "airdrop|maintenance|suspend|resum(e|ption)|delist|removal|websocket|api update|rewards? distribution|referral|tournament|leaderboard|red packet|quiz|copy trad|contract swap|network upgrade|hard fork|launchpool|megadrop|hodler|giveaway|carnival|competition|campaign|word of the day|\\bvip\\b|trading bot|grid|perpetual|futures|margin|options|pre-market|alpha|square|year-end gift|monthly|weekly|reward|voucher|bonanza|affiliate|dividend|challenge|\\bshare (up to|a|in)\\b|cashback|\\bapr\\b|yield boost|gacha|deposit|withdraw|trading pairs?|maker fee|promotion|promo\\b|celebrate|black friday|holiday|scheduled upgrade|\\bwin\\b|prize|lucky|new users?|invite|bonus|\\bearn up|as collateral|convert:|zero.fee|trading (contest|challenge)|stake|staking|launchpad|bounty|ama\\b|community hero|blockchain week|carnival|festive|monitoring tag|seed tag|stock split|adr fees?|university|share [\\d,]+|balance adjustment|fee update",
+   "label": "Binance announcements"
+  },
+  {
+   "entity": "OKX",
+   "url": "https://www.okx.com/api/v5/support/announcements",
+   "sourceType": "official",
+   "format": "okx",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "stablecoin|usdc|usdt|usd1|fdusd|rlusd|pyusd|xsgd|xusd|xidr|\\bidr\\b|rupiah|indonesia|singapore|southeast asia|asia|thailand|philippines|vietnam|malaysia|licen[cs]|regulat|complian|vasp|\\bmica\\b|payment|\\bpay\\b|card|remittance|fiat|on-?ramp|off-?ramp|tokeni[sz]|\\brwa\\b|real-world|bstocks?|stocks?\\b|securities|institution|custody|treasury|\\bbank|travel rule|proof of reserve|\\bai\\b|agent|partner|acqui|launch|introduc",
+   "not": "airdrop|maintenance|suspend|resum(e|ption)|delist|removal|websocket|api update|rewards? distribution|referral|tournament|leaderboard|red packet|quiz|copy trad|contract swap|network upgrade|hard fork|launchpool|megadrop|hodler|giveaway|carnival|competition|campaign|word of the day|\\bvip\\b|trading bot|grid|perpetual|futures|margin|options|pre-market|alpha|square|year-end gift|monthly|weekly|reward|voucher|bonanza|affiliate|dividend|challenge|\\bshare (up to|a|in)\\b|cashback|\\bapr\\b|yield boost|gacha|deposit|withdraw|trading pairs?|maker fee|promotion|promo\\b|celebrate|black friday|holiday|scheduled upgrade|\\bwin\\b|prize|lucky|new users?|invite|bonus|\\bearn up|as collateral|convert:|zero.fee|trading (contest|challenge)|stake|staking|launchpad|bounty|ama\\b|community hero|blockchain week|carnival|festive|monitoring tag|seed tag|stock split|adr fees?|university|share [\\d,]+|balance adjustment|fee update",
+   "label": "OKX announcements"
+  },
+  {
+   "entity": "Bitget",
+   "url": "https://api.bitget.com/api/v2/public/annoucements?language=en_US",
+   "sourceType": "official",
+   "format": "bitget",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "stablecoin|usdc|usdt|usd1|fdusd|rlusd|pyusd|xsgd|xusd|xidr|\\bidr\\b|rupiah|indonesia|singapore|southeast asia|asia|thailand|philippines|vietnam|malaysia|licen[cs]|regulat|complian|vasp|\\bmica\\b|payment|\\bpay\\b|card|remittance|fiat|on-?ramp|off-?ramp|tokeni[sz]|\\brwa\\b|real-world|bstocks?|stocks?\\b|securities|institution|custody|treasury|\\bbank|travel rule|proof of reserve|\\bai\\b|agent|partner|acqui|launch|introduc",
+   "not": "airdrop|maintenance|suspend|resum(e|ption)|delist|removal|websocket|api update|rewards? distribution|referral|tournament|leaderboard|red packet|quiz|copy trad|contract swap|network upgrade|hard fork|launchpool|megadrop|hodler|giveaway|carnival|competition|campaign|word of the day|\\bvip\\b|trading bot|grid|perpetual|futures|margin|options|pre-market|alpha|square|year-end gift|monthly|weekly|reward|voucher|bonanza|affiliate|dividend|challenge|\\bshare (up to|a|in)\\b|cashback|\\bapr\\b|yield boost|gacha|deposit|withdraw|trading pairs?|maker fee|promotion|promo\\b|celebrate|black friday|holiday|scheduled upgrade|\\bwin\\b|prize|lucky|new users?|invite|bonus|\\bearn up|as collateral|convert:|zero.fee|trading (contest|challenge)|stake|staking|launchpad|bounty|ama\\b|community hero|blockchain week|carnival|festive|monitoring tag|seed tag|stock split|adr fees?|university|share [\\d,]+|balance adjustment|fee update",
+   "label": "Bitget announcements"
+  },
+  {
+   "entity": "KuCoin",
+   "url": "https://api.kucoin.com/api/v3/announcements?pageSize=100&lang=en_US",
+   "sourceType": "official",
+   "format": "kucoin",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "stablecoin|usdc|usdt|usd1|fdusd|rlusd|pyusd|xsgd|xusd|xidr|\\bidr\\b|rupiah|indonesia|singapore|southeast asia|asia|thailand|philippines|vietnam|malaysia|licen[cs]|regulat|complian|vasp|\\bmica\\b|payment|\\bpay\\b|card|remittance|fiat|on-?ramp|off-?ramp|tokeni[sz]|\\brwa\\b|real-world|bstocks?|stocks?\\b|securities|institution|custody|treasury|\\bbank|travel rule|proof of reserve|\\bai\\b|agent|partner|acqui|launch|introduc",
+   "not": "airdrop|maintenance|suspend|resum(e|ption)|delist|removal|websocket|api update|rewards? distribution|referral|tournament|leaderboard|red packet|quiz|copy trad|contract swap|network upgrade|hard fork|launchpool|megadrop|hodler|giveaway|carnival|competition|campaign|word of the day|\\bvip\\b|trading bot|grid|perpetual|futures|margin|options|pre-market|alpha|square|year-end gift|monthly|weekly|reward|voucher|bonanza|affiliate|dividend|challenge|\\bshare (up to|a|in)\\b|cashback|\\bapr\\b|yield boost|gacha|deposit|withdraw|trading pairs?|maker fee|promotion|promo\\b|celebrate|black friday|holiday|scheduled upgrade|\\bwin\\b|prize|lucky|new users?|invite|bonus|\\bearn up|as collateral|convert:|zero.fee|trading (contest|challenge)|stake|staking|launchpad|bounty|ama\\b|community hero|blockchain week|carnival|festive|monitoring tag|seed tag|stock split|adr fees?|university|share [\\d,]+|balance adjustment|fee update",
+   "label": "KuCoin announcements"
+  },
+  {
+   "entity": "Kraken",
+   "url": "https://blog.kraken.com/feed",
+   "sourceType": "official",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "stablecoin|usdc|usdt|usd1|fdusd|rlusd|pyusd|xsgd|xusd|xidr|\\bidr\\b|rupiah|indonesia|singapore|southeast asia|asia|thailand|philippines|vietnam|malaysia|licen[cs]|regulat|complian|vasp|\\bmica\\b|payment|\\bpay\\b|card|remittance|fiat|on-?ramp|off-?ramp|tokeni[sz]|\\brwa\\b|real-world|bstocks?|stocks?\\b|securities|institution|custody|treasury|\\bbank|travel rule|proof of reserve|\\bai\\b|agent|partner|acqui|launch|introduc",
+   "not": "airdrop|maintenance|suspend|resum(e|ption)|delist|removal|websocket|api update|rewards? distribution|referral|tournament|leaderboard|red packet|quiz|copy trad|contract swap|network upgrade|hard fork|launchpool|megadrop|hodler|giveaway|carnival|competition|campaign|word of the day|\\bvip\\b|trading bot|grid|perpetual|futures|margin|options|pre-market|alpha|square|year-end gift|monthly|weekly|reward|voucher|bonanza|affiliate|dividend|challenge|\\bshare (up to|a|in)\\b|cashback|\\bapr\\b|yield boost|gacha|deposit|withdraw|trading pairs?|maker fee|promotion|promo\\b|celebrate|black friday|holiday|scheduled upgrade|\\bwin\\b|prize|lucky|new users?|invite|bonus|\\bearn up|as collateral|convert:|zero.fee|trading (contest|challenge)|stake|staking|launchpad|bounty|ama\\b|community hero|blockchain week|carnival|festive|monitoring tag|seed tag|stock split|adr fees?|university|share [\\d,]+|balance adjustment|fee update",
+   "label": "Kraken blog"
+  },
+  {
+   "entity": "Chainalysis",
+   "url": "https://blog.chainalysis.com/feed/",
+   "sourceType": "official",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en"
+  },
+  {
+   "entity": "Fazz",
+   "label": "Fazz · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Fazz+OR+Payfazz+OR+Fazza+fintech+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Fazz group",
+   "language": "en",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza",
+   "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
+  },
+  {
+   "entity": "Fazz",
+   "label": "Fazz · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Payfazz+OR+Fazza+OR+%22Fazz+Business%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Fazz group",
+   "language": "id",
+   "must": "payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza",
+   "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
+  },
+  {
+   "entity": "Kasir Pintar",
+   "label": "Kasir Pintar · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Kasir+Pintar%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Fazz group",
+   "language": "id",
+   "must": "kasir pintar"
+  },
+  {
+   "entity": "StraitsX",
+   "label": "StraitsX · Google News EN",
+   "url": "https://news.google.com/rss/search?q=StraitsX+OR+XSGD+OR+XUSD+OR+XIDR+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Fazz group",
+   "language": "en",
+   "must": "straitsx|xsgd|xusd|xidr"
+  },
+  {
+   "entity": "StraitsX",
+   "label": "StraitsX · Google News ID",
+   "url": "https://news.google.com/rss/search?q=StraitsX+OR+XSGD+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Fazz group",
+   "language": "id",
+   "must": "straitsx|xsgd|xusd|xidr"
+  },
+  {
+   "entity": "DANA",
+   "label": "DANA · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22DANA+Indonesia%22+OR+%22DANA+e-wallet%22+OR+%22DANA+wallet%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bdana\\b",
+   "not": "dana white|ufc|dana pensiun|dana desa|dana hibah|dana bos|dana bansos|penyaluran dana|dana publik"
+  },
+  {
+   "entity": "DANA",
+   "label": "DANA · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22aplikasi+DANA%22+OR+%22saldo+DANA%22+OR+%22DANA+Indonesia%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bdana\\b",
+   "not": "dana white|ufc|dana pensiun|dana desa|dana hibah|dana bos|dana bansos|penyaluran dana|dana publik"
+  },
+  {
+   "entity": "OVO",
+   "label": "OVO · Google News EN",
+   "url": "https://news.google.com/rss/search?q=OVO+e-wallet+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bovo\\b",
+   "not": "ovo cooker|ovovegetarian"
+  },
+  {
+   "entity": "OVO",
+   "label": "OVO · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22OVO%22+dompet+digital+OR+%22aplikasi+OVO%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bovo\\b",
+   "not": "ovo cooker|ovovegetarian"
+  },
+  {
+   "entity": "GoPay",
+   "label": "GoPay · Google News EN",
+   "url": "https://news.google.com/rss/search?q=GoPay+Indonesia+OR+%22GoTo+Financial%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "gopay|goto financial"
+  },
+  {
+   "entity": "GoPay",
+   "label": "GoPay · Google News ID",
+   "url": "https://news.google.com/rss/search?q=GoPay+OR+%22GoTo+Financial%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "gopay|goto financial"
+  },
+  {
+   "entity": "ShopeePay",
+   "label": "ShopeePay · Google News EN",
+   "url": "https://news.google.com/rss/search?q=ShopeePay+OR+SeaMoney+OR+%22Monee%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "shopeepay|seamoney|\\bmonee\\b|spaylater"
+  },
+  {
+   "entity": "ShopeePay",
+   "label": "ShopeePay · Google News ID",
+   "url": "https://news.google.com/rss/search?q=ShopeePay+OR+SPayLater+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "shopeepay|seamoney|\\bmonee\\b|spaylater"
+  },
+  {
+   "entity": "LinkAja",
+   "label": "LinkAja · Google News EN",
+   "url": "https://news.google.com/rss/search?q=LinkAja+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "linkaja"
+  },
+  {
+   "entity": "LinkAja",
+   "label": "LinkAja · Google News ID",
+   "url": "https://news.google.com/rss/search?q=LinkAja+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "linkaja"
+  },
+  {
+   "entity": "Flip",
+   "label": "Flip · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Flip+fintech+Indonesia+transfer+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bflip\\b",
+   "not": "backflip|flip phone|galaxy z flip|flip-flop|flipkart"
+  },
+  {
+   "entity": "Flip",
+   "label": "Flip · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Flip%22+transfer+antar+bank+OR+%22aplikasi+Flip%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bflip\\b",
+   "not": "backflip|flip phone|galaxy z flip|flip-flop|flipkart"
+  },
+  {
+   "entity": "Kredivo",
+   "label": "Kredivo · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Kredivo+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "kredivo"
+  },
+  {
+   "entity": "Kredivo",
+   "label": "Kredivo · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Kredivo+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "kredivo"
+  },
+  {
+   "entity": "Akulaku",
+   "label": "Akulaku · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Akulaku+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "akulaku"
+  },
+  {
+   "entity": "Akulaku",
+   "label": "Akulaku · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Akulaku+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "akulaku"
+  },
+  {
+   "entity": "Xendit",
+   "label": "Xendit · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Xendit+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "xendit"
+  },
+  {
+   "entity": "Xendit",
+   "label": "Xendit · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Xendit+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "xendit"
+  },
+  {
+   "entity": "DOKU",
+   "label": "DOKU · Google News EN",
+   "url": "https://news.google.com/rss/search?q=DOKU+payment+gateway+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bdoku\\b"
+  },
+  {
+   "entity": "DOKU",
+   "label": "DOKU · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22DOKU%22+payment+gateway+OR+%22DOKU%22+pembayaran+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bdoku\\b"
+  },
+  {
+   "entity": "Midtrans",
+   "label": "Midtrans · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Midtrans+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "midtrans"
+  },
+  {
+   "entity": "Midtrans",
+   "label": "Midtrans · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Midtrans+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "midtrans"
+  },
+  {
+   "entity": "iPaymu",
+   "label": "iPaymu · Google News ID",
+   "url": "https://news.google.com/rss/search?q=iPaymu+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "ipaymu"
+  },
+  {
+   "entity": "Durianpay",
+   "label": "Durianpay · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Durianpay+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "durianpay"
+  },
+  {
+   "entity": "Durianpay",
+   "label": "Durianpay · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Durianpay+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "durianpay"
+  },
+  {
+   "entity": "Mitra Bukalapak",
+   "label": "Mitra Bukalapak · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Mitra+Bukalapak%22+OR+Bukalapak+fintech+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "bukalapak"
+  },
+  {
+   "entity": "Mitra Bukalapak",
+   "label": "Mitra Bukalapak · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Mitra+Bukalapak%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "bukalapak"
+  },
+  {
+   "entity": "Mitra Shopee",
+   "label": "Mitra Shopee · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Mitra+Shopee%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "mitra shopee"
+  },
+  {
+   "entity": "BukuWarung",
+   "label": "BukuWarung · Google News EN",
+   "url": "https://news.google.com/rss/search?q=BukuWarung+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "bukuwarung"
+  },
+  {
+   "entity": "BukuWarung",
+   "label": "BukuWarung · Google News ID",
+   "url": "https://news.google.com/rss/search?q=BukuWarung+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "bukuwarung"
+  },
+  {
+   "entity": "majoo",
+   "label": "majoo · Google News ID",
+   "url": "https://news.google.com/rss/search?q=majoo+aplikasi+kasir+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bmajoo\\b"
+  },
+  {
+   "entity": "Qasir",
+   "label": "Qasir · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Qasir%22+aplikasi+kasir+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bqasir\\b"
+  },
+  {
+   "entity": "Moka POS",
+   "label": "Moka POS · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Moka+POS%22+OR+%22Moka%22+GoTo+kasir+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)"
+  },
+  {
+   "entity": "Pintu",
+   "label": "Pintu · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Pintu%22+crypto+exchange+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bpintu\\b",
+   "not": "pintu masuk|pintu tol|pintu air|pintu rumah|buka pintu|pintu gerbang|depan pintu"
+  },
+  {
+   "entity": "Pintu",
+   "label": "Pintu · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Pintu%22+kripto+OR+%22aplikasi+Pintu%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bpintu\\b",
+   "not": "pintu masuk|pintu tol|pintu air|pintu rumah|buka pintu|pintu gerbang|depan pintu"
+  },
+  {
+   "entity": "Indodax",
+   "label": "Indodax · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Indodax+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "indodax"
+  },
+  {
+   "entity": "Indodax",
+   "label": "Indodax · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Indodax+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "indodax"
+  },
+  {
+   "entity": "Tokocrypto",
+   "label": "Tokocrypto · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Tokocrypto+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "tokocrypto"
+  },
+  {
+   "entity": "Tokocrypto",
+   "label": "Tokocrypto · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Tokocrypto+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "tokocrypto"
+  },
+  {
+   "entity": "Reku",
+   "label": "Reku · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Reku+crypto+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\breku\\b"
+  },
+  {
+   "entity": "Reku",
+   "label": "Reku · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Reku%22+kripto+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\breku\\b"
+  },
+  {
+   "entity": "Pluang",
+   "label": "Pluang · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Pluang+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "pluang"
+  },
+  {
+   "entity": "Pluang",
+   "label": "Pluang · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Pluang+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "pluang"
+  },
+  {
+   "entity": "Bibit",
+   "label": "Bibit · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Bibit%22+investment+app+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bbibit\\b",
+   "not": "bibit (padi|tanaman|unggul|ikan|sawit|pohon|jagung)|benih"
+  },
+  {
+   "entity": "Bibit",
+   "label": "Bibit · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22aplikasi+Bibit%22+OR+%22Bibit.id%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bbibit\\b",
+   "not": "bibit (padi|tanaman|unggul|ikan|sawit|pohon|jagung)|benih"
+  },
+  {
+   "entity": "Ajaib",
+   "label": "Ajaib · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Ajaib+Indonesia+investing+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "\\bajaib\\b"
+  },
+  {
+   "entity": "Ajaib",
+   "label": "Ajaib · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Ajaib%22+saham+OR+kripto+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "\\bajaib\\b"
+  },
+  {
+   "entity": "Nanovest",
+   "label": "Nanovest · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Nanovest+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "nanovest"
+  },
+  {
+   "entity": "Nanovest",
+   "label": "Nanovest · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Nanovest+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "nanovest"
+  },
+  {
+   "entity": "BCA digital",
+   "label": "BCA digital · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22blu+BCA%22+OR+%22BCA+Digital%22+OR+%22myBCA%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "blu by bca|blu bca|bca digital|mybca"
+  },
+  {
+   "entity": "Bank Jago",
+   "label": "Bank Jago · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Jago%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "bank jago"
+  },
+  {
+   "entity": "Bank Jago",
+   "label": "Bank Jago · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Jago%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "bank jago"
+  },
+  {
+   "entity": "SeaBank",
+   "label": "SeaBank · Google News EN",
+   "url": "https://news.google.com/rss/search?q=SeaBank+Indonesia+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "en",
+   "must": "seabank"
+  },
+  {
+   "entity": "SeaBank",
+   "label": "SeaBank · Google News ID",
+   "url": "https://news.google.com/rss/search?q=SeaBank+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Indonesia competitors",
+   "language": "id",
+   "must": "seabank"
+  },
+  {
+   "entity": "Airwallex",
+   "label": "Airwallex · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Airwallex+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "airwallex"
+  },
+  {
+   "entity": "Aspire",
+   "label": "Aspire · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Aspire+business+account+fintech+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "\\baspire\\b"
+  },
+  {
+   "entity": "Wise",
+   "label": "Wise · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Wise+payments+cross-border+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "\\bwise\\b",
+   "not": "otherwise|wise men|penny.?wise|street.?wise|wise words"
+  },
+  {
+   "entity": "Nium",
+   "label": "Nium · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Nium+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "\\bnium\\b"
+  },
+  {
+   "entity": "Thunes",
+   "label": "Thunes · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Thunes+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "thunes"
+  },
+  {
+   "entity": "Rapyd",
+   "label": "Rapyd · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Rapyd+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "rapyd"
+  },
+  {
+   "entity": "Payoneer",
+   "label": "Payoneer · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Payoneer+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "payoneer"
+  },
+  {
+   "entity": "Ant International",
+   "label": "Ant International · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Ant+International%22+OR+Alipay%2B+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "ant international|alipay"
+  },
+  {
+   "entity": "Grab Financial",
+   "label": "Grab Financial · Google News EN",
+   "url": "https://news.google.com/rss/search?q=GrabPay+OR+%22Grab+Financial%22+OR+GXS+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)"
+  },
+  {
+   "entity": "Grab Financial",
+   "label": "Grab Financial · Google News ID",
+   "url": "https://news.google.com/rss/search?q=GrabPay+OR+%22Grab+Financial%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "id",
+   "must": "grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)"
+  },
+  {
+   "entity": "Coins.ph",
+   "label": "Coins.ph · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Coins.ph+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "coins\\.ph"
+  },
+  {
+   "entity": "2C2P",
+   "label": "2C2P · Google News EN",
+   "url": "https://news.google.com/rss/search?q=2C2P+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "2c2p"
+  },
+  {
+   "entity": "Stripe",
+   "label": "Stripe · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Stripe+stablecoin+OR+Bridge+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "\\bstripe\\b"
+  },
+  {
+   "entity": "Visa",
+   "label": "Visa · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Visa+stablecoin+OR+%22Visa+Direct%22+OR+agentic+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "\\bvisa\\b",
+   "not": "visa (application|free|policy|on arrival|waiver)|golden visa|student visa|work visa"
+  },
+  {
+   "entity": "Mastercard",
+   "label": "Mastercard · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Mastercard+stablecoin+OR+crypto+OR+agentic+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "mastercard"
+  },
+  {
+   "entity": "PayPal",
+   "label": "PayPal · Google News EN",
+   "url": "https://news.google.com/rss/search?q=PayPal+PYUSD+OR+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "paypal|pyusd"
+  },
+  {
+   "entity": "Circle",
+   "label": "Circle · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Circle+USDC+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "\\bcircle\\b|usdc"
+  },
+  {
+   "entity": "Tether",
+   "label": "Tether · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Tether+USDT+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "tether|usdt"
+  },
+  {
+   "entity": "Paxos",
+   "label": "Paxos · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Paxos+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "paxos|usdg"
+  },
+  {
+   "entity": "Ripple",
+   "label": "Ripple · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Ripple+RLUSD+OR+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "ripple|rlusd"
+  },
+  {
+   "entity": "First Digital",
+   "label": "First Digital · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22First+Digital%22+FDUSD+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "fdusd|first digital"
+  },
+  {
+   "entity": "Agora",
+   "label": "Agora · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Agora+AUSD+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "\\bausd\\b|agora.{0,20}stablecoin"
+  },
+  {
+   "entity": "Aave",
+   "label": "Aave · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Aave+lending+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "\\baave\\b"
+  },
+  {
+   "entity": "Uniswap",
+   "label": "Uniswap · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Uniswap+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "uniswap"
+  },
+  {
+   "entity": "Morpho",
+   "label": "Morpho · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Morpho+lending+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "morpho"
+  },
+  {
+   "entity": "Chainlink",
+   "label": "Chainlink · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Chainlink+CCIP+institutional+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "chainlink|ccip"
+  },
+  {
+   "entity": "Solana",
+   "label": "Solana · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Solana+stablecoin+OR+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "solana"
+  },
+  {
+   "entity": "Tokenisation",
+   "label": "Tokenisation · Google News EN",
+   "url": "https://news.google.com/rss/search?q=tokenized+deposits+OR+%22Project+Guardian%22+OR+%22tokenised+deposits%22+OR+%22real-world+assets%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "tokeni[sz]|guardian|real.world asset"
+  },
+  {
+   "entity": "Binance",
+   "label": "Binance · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Binance+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "binance"
+  },
+  {
+   "entity": "Binance",
+   "label": "Binance · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Binance+Indonesia+OR+Tokocrypto+Binance+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "id",
+   "must": "binance"
+  },
+  {
+   "entity": "Coinbase",
+   "label": "Coinbase · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Coinbase+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "coinbase"
+  },
+  {
+   "entity": "OKX",
+   "label": "OKX · Google News EN",
+   "url": "https://news.google.com/rss/search?q=OKX+exchange+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "\\bokx\\b"
+  },
+  {
+   "entity": "Bybit",
+   "label": "Bybit · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Bybit+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "bybit"
+  },
+  {
+   "entity": "Kraken",
+   "label": "Kraken · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Kraken+crypto+exchange+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "kraken"
+  },
+  {
+   "entity": "Bitget",
+   "label": "Bitget · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Bitget+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "bitget"
+  },
+  {
+   "entity": "KuCoin",
+   "label": "KuCoin · Google News EN",
+   "url": "https://news.google.com/rss/search?q=KuCoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "kucoin"
+  },
+  {
+   "entity": "Crypto.com",
+   "label": "Crypto.com · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Crypto.com%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "crypto\\.com"
+  },
+  {
+   "entity": "Gate",
+   "label": "Gate · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Gate.io%22+OR+%22Gate+exchange%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "gate\\.io|gate exchange|\\bgate\\b.{0,20}(crypto|exchange)"
+  },
+  {
+   "entity": "Upbit",
+   "label": "Upbit · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Upbit+OR+Dunamu+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "upbit|dunamu"
+  },
+  {
+   "entity": "Upbit",
+   "label": "Upbit · Google News ID",
+   "url": "https://news.google.com/rss/search?q=Upbit+Indonesia+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "id",
+   "must": "upbit|dunamu"
+  },
+  {
+   "entity": "HTX",
+   "label": "HTX · Google News EN",
+   "url": "https://news.google.com/rss/search?q=HTX+exchange+OR+Huobi+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "\\bhtx\\b|huobi"
+  },
+  {
+   "entity": "Gemini",
+   "label": "Gemini · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Gemini+crypto+exchange+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "gemini.{0,40}(exchange|crypto|stablecoin|winklevoss|gusd|ipo)|winklevoss"
+  },
+  {
+   "entity": "Bitkub",
+   "label": "Bitkub · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Bitkub+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "bitkub"
+  },
+  {
+   "entity": "Coinhako",
+   "label": "Coinhako · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Coinhako+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Crypto exchanges",
+   "language": "en",
+   "must": "coinhako"
+  },
+  {
+   "entity": "Fireblocks",
+   "label": "Fireblocks · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Fireblocks+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "fireblocks"
+  },
+  {
+   "entity": "Chainalysis",
+   "label": "Chainalysis · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Chainalysis+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "chainalysis"
+  },
+  {
+   "entity": "Elliptic",
+   "label": "Elliptic · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Elliptic+crypto+compliance+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "elliptic"
+  },
+  {
+   "entity": "BitGo",
+   "label": "BitGo · Google News EN",
+   "url": "https://news.google.com/rss/search?q=BitGo+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "bitgo"
+  },
+  {
+   "entity": "Anchorage",
+   "label": "Anchorage · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Anchorage+Digital+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "anchorage digital"
+  },
+  {
+   "entity": "Modern Treasury",
+   "label": "Modern Treasury · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Modern+Treasury%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Infrastructure",
+   "language": "en",
+   "must": "modern treasury"
+  },
+  {
+   "entity": "Agentic payments",
+   "label": "Agentic payments · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22agentic+payments%22+OR+%22agentic+commerce%22+OR+%22AI+agent+payments%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "AI & operations",
+   "language": "en",
+   "must": "agentic|ai agent"
+  },
+  {
+   "entity": "Intercom Fin",
+   "label": "Intercom Fin · Google News EN",
+   "url": "https://news.google.com/rss/search?q=Intercom+Fin+AI+agent+customer+service+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "AI & operations",
+   "language": "en",
+   "must": "intercom|\\bfin\\b"
+  },
+  {
+   "entity": "Bank Indonesia",
+   "label": "Bank Indonesia · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Indonesia%22+payment+OR+rupiah+OR+QRIS+OR+%22digital+rupiah%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "bank indonesia|\\bbi\\b|qris|rupiah|bi-fast",
+   "not": "volley|spikers|football|sepak bola|liga|kurs .{0,12} hari ini"
+  },
+  {
+   "entity": "Bank Indonesia",
+   "label": "Bank Indonesia · Google News ID",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Indonesia%22+QRIS+OR+%22sistem+pembayaran%22+OR+%22rupiah+digital%22+OR+BI-FAST+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "id",
+   "must": "bank indonesia|\\bbi\\b|qris|rupiah|bi-fast",
+   "not": "volley|spikers|football|sepak bola|liga|kurs .{0,12} hari ini"
+  },
+  {
+   "entity": "OJK",
+   "label": "OJK · Google News EN",
+   "url": "https://news.google.com/rss/search?q=OJK+crypto+OR+%22digital+asset%22+OR+fintech+OR+stablecoin+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "\\bojk\\b|otoritas jasa keuangan|financial services authority"
+  },
+  {
+   "entity": "OJK",
+   "label": "OJK · Google News ID",
+   "url": "https://news.google.com/rss/search?q=OJK+%22aset+kripto%22+OR+%22aset+keuangan+digital%22+OR+stablecoin+OR+pinjol+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "id",
+   "must": "\\bojk\\b|otoritas jasa keuangan|financial services authority"
+  },
+  {
+   "entity": "MAS",
+   "label": "MAS · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Monetary+Authority+of+Singapore%22+stablecoin+OR+%22digital+asset%22+OR+payments+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "monetary authority of singapore|\\bmas\\b",
+   "not": "christmas|xmas|\\bmas\\b (selamat|ganteng)"
+  },
+  {
+   "entity": "FATF",
+   "label": "FATF · Google News EN",
+   "url": "https://news.google.com/rss/search?q=FATF+virtual+assets+OR+stablecoin+OR+%22travel+rule%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "\\bfatf\\b"
+  },
+  {
+   "entity": "QRIS",
+   "label": "QRIS · Google News EN",
+   "url": "https://news.google.com/rss/search?q=QRIS+cross-border+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "\\bqris\\b"
+  },
+  {
+   "entity": "QRIS",
+   "label": "QRIS · Google News ID",
+   "url": "https://news.google.com/rss/search?q=QRIS+antarnegara+OR+%22QRIS+cross+border%22+OR+%22transaksi+QRIS%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "id",
+   "must": "\\bqris\\b"
+  },
+  {
+   "entity": "Stablecoin policy",
+   "label": "Stablecoin policy · Google News EN",
+   "url": "https://news.google.com/rss/search?q=stablecoin+regulation+OR+%22stablecoin+law%22+OR+%22stablecoin+Indonesia%22+OR+%22rupiah+stablecoin%22+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "stablecoin|rupiah digital"
+  },
+  {
+   "entity": "Stablecoin policy",
+   "label": "Stablecoin policy · Google News ID",
+   "url": "https://news.google.com/rss/search?q=stablecoin+rupiah+OR+%22aturan+stablecoin%22+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "id",
+   "must": "stablecoin|rupiah digital"
+  },
+  {
+   "entity": "BIS",
+   "label": "BIS · Google News EN",
+   "url": "https://news.google.com/rss/search?q=%22Bank+for+International+Settlements%22+stablecoin+OR+tokenisation+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regulators & policy",
+   "language": "en",
+   "must": "\\bbis\\b|bank for international settlements"
+  }
+ ],
+ "method": "Watchlist of 89 companies and topics. Each has targeted Google News queries (English and Bahasa Indonesia where relevant); a headline is kept only if it names the company (must-match) and is not a known homonym. Industry and Indonesian media feeds are filtered to the watchlist and each headline is credited to the company it names."
 }

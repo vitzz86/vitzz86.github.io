@@ -348,8 +348,9 @@ V.signals = (q) => {
   const win = +(q.get('win') || 30), tier = q.get('tier') || 'all', link = q.get('link') || 'all', showNoise = q.get('noise') === '1', qs = (q.get('q') || '').toLowerCase(), tri = q.get('tri') || 'open';
   const t = triage();
   const lim = +(q.get('n') || 40);
-  const ent = q.get('ent') || '';
-  const base = S.signals.filter((s) => s.age <= win && (!ent || s.entityClean.replace(/ \(ID\)$/, '') === ent));
+  const ent = q.get('ent') || '', grp = q.get('grp') || 'all';
+  const groupsAvail = [...new Set(S.signals.map((s) => s.group).filter(Boolean))].sort();
+  const base = S.signals.filter((s) => s.age <= win && (!ent || s.entityClean.replace(/ \(ID\)$/, '') === ent || (s.mentions || []).includes(ent)) && (grp === 'all' || s.group === grp));
   let list = base.filter((s) => (showNoise || !s.noise) && (tier === 'all' || s.tierKey === tier) && (!qs || (s.title + ' ' + s.entityClean).toLowerCase().includes(qs)));
   if (link === 'linked') list = list.filter((s) => s.links.length || s.regs.length);
   else if (link === 'reg') list = list.filter((s) => s.regs.length);
@@ -359,7 +360,7 @@ V.signals = (q) => {
   const lc = lastCollection();
   const noiseN = base.filter((s) => s.noise).length;
   // weekly topic chart (last 8 weeks)
-  const weeks = 8, cats = ['Stablecoins', 'Payments', 'Regulation', 'AI & operations', 'Digital assets', 'DeFi & infrastructure', 'Company development'];
+  const weeks = 8, cats = ['Stablecoins', 'Payments', 'Regulation', 'AI & operations', 'Exchanges', 'DeFi & infrastructure', 'Digital assets'];
   const colors = ['var(--accent)', 'var(--blue)', 'var(--violet)', 'var(--amber)', '#7aa6a1', '#b6c6c4', '#d4dcdb'];
   const now = todayStart().getTime() + DAY;
   const buckets = Array.from({ length: weeks }, (_, w) => { const end = now - w * 7 * DAY, start = end - 7 * DAY; const items = S.signals.filter((s) => !s.noise && (d => d >= start && d < end)(new Date(s.date + 'T12:00:00').getTime())); return { start, n: items.length, by: cats.map((c) => items.filter((s) => s.category === c).length) }; }).reverse();
@@ -367,22 +368,23 @@ V.signals = (q) => {
   const W = 560, H = 120, bw = W / weeks - 10;
   const chart = `<svg class="spark" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Headlines per week by topic">${buckets.map((b, i) => { let y = H; return b.by.map((v, ci) => { const h = (v / max) * (H - 10); y -= h; return v ? `<rect x="${i * (W / weeks) + 5}" y="${y}" width="${bw}" height="${h}" fill="${colors[ci]}"><title>${cats[ci]}: ${v}</title></rect>` : ''; }).join('') + `<text x="${i * (W / weeks) + 5 + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${new Date(b.start).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</text>`; }).join('')}</svg><div class="legend">${cats.map((c, i) => `<span><i style="background:${colors[i]}"></i>${c}</span>`).join('')}</div>`;
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<div class="page-head"><div><p class="eyebrow">${ent ? '<a href="#/ecosystem">Ecosystem news</a> · ' + esc(ent) : 'Monitor · signals'}</p><h1>${ent ? 'News about ' + esc(ent) : 'All headlines'}</h1><p class="lede">Public headlines from ${lc.total} company, regulator and discovery feeds, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
+  return `<div class="page-head"><div><p class="eyebrow">${ent ? '<a href="#/ecosystem">Ecosystem news</a> · ' + esc(ent) : 'Monitor · signals'}</p><h1>${ent ? 'News about ' + esc(ent) : 'All headlines'}</h1><p class="lede">Public headlines from ${lc.total} company newsrooms, crypto-exchange announcement feeds, industry media and Google News searches, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
   <div class="kpis">
     <div class="kpi"><div class="v">${base.filter((s) => !s.noise).length}</div><div class="l">Headlines, last ${win} days</div></div>
     <div class="kpi ${S.signals.some((s) => s.isNew) ? 'warn' : ''}"><div class="v">${S.signals.filter((s) => s.isNew && !s.noise).length}</div><div class="l">New in latest collection</div></div>
     <div class="kpi"><div class="v">${base.filter((s) => !s.noise && (s.links.length || s.regs.length)).length}</div><div class="l">Linked to an initiative or regulator</div></div>
     <div class="kpi"><div class="v">${base.filter((s) => s.score >= 6).length}</div><div class="l">High relevance (score ≥ 6)</div></div>
     <div class="kpi ${lc.ok < lc.total ? 'warn' : 'good'}"><div class="v">${lc.ok}/${lc.total}</div><div class="l">Feeds retrieved</div></div>
-    <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(lc.at))}</div><div class="l">Last collection<br><span class="tiny">auto-refresh every 15 min</span></div></div>
+    <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(lc.at))}</div><div class="l">Last collection<br><span class="tiny">auto-refresh every 30 min</span></div></div>
   </div>
   <div class="split">
     <section class="card flush">
       <div class="filters">
         <input type="search" placeholder="Search headlines" value="${esc(q.get('q') || '')}" data-qk="q">
         <select data-qk="link" aria-label="Linked to">${opt('all', 'All signals', link)}${opt('linked', 'Linked to portfolio', link)}${opt('reg', 'Regulator signals', link)}${P.initiatives.filter((i) => i.keywords?.length).map((i) => opt(i.id, i.code + ' · ' + i.name, link)).join('')}</select>
+        <select data-qk="grp" aria-label="Company group">${opt('all', 'All company groups', grp)}${groupsAvail.map((x) => opt(x, x, grp)).join('')}</select>
         <select data-qk="tier" aria-label="Source tier">${opt('all', 'All sources', tier)}${Object.entries(TIER).map(([k, v]) => opt(k, v.label, tier)).join('')}</select>
-        <select data-qk="win" aria-label="Window">${[7, 14, 30, 90].map((d) => opt(String(d), 'Last ' + d + ' days', String(win))).join('')}</select>
+        <select data-qk="win" aria-label="Window">${[7, 14, 30, 90, 120].map((d) => opt(String(d), 'Last ' + d + ' days', String(win))).join('')}</select>
         <select data-qk="tri" aria-label="Triage">${opt('open', 'Untriaged', tri)}${opt('all', 'Include triaged', tri)}</select>
         <button class="btn sm" data-q="sort=${q.get('sort') === 'score' ? 'date' : 'score'}">Sort: ${q.get('sort') === 'score' ? 'relevance' : 'date'}</button>
         ${Object.keys(triage()).length ? `<button class="btn sm" data-act="triage-reset">Reset my triage (${Object.keys(triage()).length})</button>` : ''}<label class="small row" style="gap:4px"><input type="checkbox" data-qk="noise" ${showNoise ? 'checked' : ''}> show ${noiseN} filtered</label>
@@ -635,7 +637,7 @@ V.plan = () => {
       ['Familiarity with Bank Indonesia, OJK and MAS', 'Regulation library and rule-making calendar for BI, OJK, MAS and FATF', '#/regulators'],
       ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; team edition with work-email sign-in, roles and audit log', '#/apps'],
     ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table>`)}
-    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no runtime AI API, no credentials</li><li>Live public evidence refreshed every 15 minutes by a GitHub Actions collector (company newsrooms, regulator pages, discovery feeds)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Portfolio, updates, RAID and plans are curated scenario data, clearly labelled</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
+    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no runtime AI API, no credentials</li><li>Live public evidence refreshed about every 30 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Portfolio, updates, RAID and plans are curated scenario data, clearly labelled</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
   </div>`;
 };
 

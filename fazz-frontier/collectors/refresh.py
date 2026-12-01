@@ -30,7 +30,7 @@ def run_collector(name,needs_play=False,needs=()):
   for module,spec in needs:ensure(module,spec)
   runpy.run_path(str(ROOT/'collectors'/(name+'.py')))['main']()
  except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
-run_collector('status')                                   # every run (15 min)
+run_collector('status')                                   # every run (~30 min)
 if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs=[('pypdf','pypdf==6.17.0')]+([('anthropic','anthropic')] if os.environ.get('ANTHROPIC_API_KEY') else []))  # hourly; AI summaries only with a key
 if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
 if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=True)  # 2026 customer voice, every 6 hours
@@ -43,7 +43,7 @@ if not baseline:
  for row in new:
   uid='news-change-'+hashlib.sha256(row['sourceUrl'].encode()).hexdigest()[:22]
   if not any(x['id']==uid for x in updates):updates.insert(0,{'id':uid,'item_id':row['id'],'detected_at':NOW,'item':row})
-run={'id':'github-'+NOW,'checked_at':NOW,'detail':{'collector':'GitHub Actions · direct free public sources','baseline':baseline,'newHeadlines':0 if baseline else len(new),'headlines':len(news['items']),'feeds':news['feeds']}}
+run={'id':'github-'+NOW,'checked_at':NOW,'detail':{'collector':'GitHub Actions · direct free public sources','baseline':baseline,'newHeadlines':0 if baseline else len(new),'headlines':len(news['items']),'feedsRetrieved':sum(f['status']=='retrieved' for f in news['feeds']),'feedsTotal':len(news['feeds'])}}  # full feed health lives in news.json
 checks={x['source_id']:x for x in prior['regulations']['checks']};changes=prior['regulations']['updates'][:]
 def check(rule):
  sid=rule['id'];old=checks.get(sid,{})

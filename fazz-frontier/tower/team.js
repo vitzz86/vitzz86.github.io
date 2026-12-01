@@ -9,7 +9,7 @@ export const MCP_TOOLS = [
   ['get_customer_voice', 'read', 'Customer voice from 2026 Google Play reviews: complaints, praise, trend'],
   ['search_research', 'read', 'Search research reports with summaries and live PDF links'],
   ['get_briefing', 'read', 'Compact briefing: new news, new regulations, app movers, incidents, open RAID and decisions'],
-  ['search_news', 'read', 'Search collected headlines by text, entity, regulator and age'],
+  ['search_news', 'read', 'Search 120 days of headlines on ~90 tracked companies by text, company, group (e.g. Crypto exchanges), regulator and age'],
   ['search_regulations', 'read', 'Search the regulation library (OJK, BI, MAS, FATF, statutes)'],
   ['get_regulation', 'read', 'Full record for one regulation: summary, dates, documents, explanation'],
   ['get_app_metrics', 'read', 'Store metrics and review-sample statistics for Fazz and competitor apps'],
