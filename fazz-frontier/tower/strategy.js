@@ -33,7 +33,7 @@ export function registerStrategy(C, H) {
     render(true);
   }
   const startDate = () => prog().start || '2027-01-04';
-  const dayDate = (d) => new Date(new Date(startDate() + 'T00:00:00').getTime() + d * DAY).toISOString().slice(0, 10);
+  const dayDate = (d) => new Date(new Date(startDate() + 'T00:00:00Z').getTime() + d * DAY).toISOString().slice(0, 10);
   const daysTo = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / DAY);
   const riskStatus = (r) => (r.ref ? prog().risks?.[r.ref]?.status || r.status : r.status) || 'Open';
   const permStatus = (p) => prog().perms?.[p.ref]?.status || p.status;
@@ -119,11 +119,11 @@ export function registerStrategy(C, H) {
 
   // ---------- Gantt (SVG): rows of bars and milestones on a day axis from Day 0 ----------
   const PHASE_START = { 'Days 1–30': 0, 'Days 31–60': 30, 'Days 61–90': 60, 'Months 4–6': 90, 'Months 7–12': 182, 'Prepare (2027 H2)': 182, 'Launch year': 365 };
-  const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(startDate() + 'T00:00:00')) / DAY);
+  const dayOf = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(startDate() + 'T00:00:00Z')) / DAY);
   function gantt(rows, { end = 365, labelW = 250, rowH = 26, title = 'Gantt chart' } = {}) {
     const W = 1100, plotW = W - labelW - 16, H = rows.length * rowH + 44;
     const X = (d) => labelW + Math.max(0, Math.min(end, d)) / end * plotW;
-    const months = []; const s0 = new Date(startDate() + 'T00:00:00');
+    const months = []; const s0 = new Date(startDate() + 'T00:00:00Z');
     for (let m = 0; ; m++) { const d = new Date(s0.getFullYear(), s0.getMonth() + m, 1); const off = Math.round((d - s0) / DAY); if (off > end) break; if (off >= 0) months.push([off, d]); }
     const step = end > 400 ? 3 : 1;
     const today = dayOf(new Date().toISOString().slice(0, 10));

@@ -145,19 +145,19 @@ export function registerWork(C, H) {
       if (a === 'edit' && i) ideaForm(i);
       if (a === 'from-signal') { const s = S.signals.find((x) => x.id === id); if (s) ideaForm({ _new: true, title: 'Respond to: ' + s.title.replace(/\s+-\s+[^-]+$/, ''), origin: 'Signals', status: 'New', problem: `${s.entityClean} (${s.group}) — ${s.title.replace(/\s+-\s+[^-]+$/, '')} (${s.date}). What does this mean for Fazz?`, _evidence: [{ kind: 'news', id: s.id, title: s.title.replace(/\s+-\s+[^-]+$/, ''), url: s.sourceUrl, date: s.date, publisher: s.publisher, note: 'Triggering signal' }] }); }
       if (a === 'promote' && i) {
-        if (team()) {
-          const pid = 'idea-' + i.id.toLowerCase();
-          await C.teamApi.api('/api/records', { method: 'POST', body: { kind: 'initiative', ref: 'initiative:' + pid, payload: { id: pid, code: 'N' + i.id.slice(2), name: i.title, track: /AI/.test(i.theme) ? 'ai' : 'rails', stage: 'Proposed', rag: 'grey', owner: i.owner || '', objective: i.proposal, why: i.problem, nextGate: { name: 'Charter approved', date: new Date(Date.now() + 30 * DAY).toISOString().slice(0, 10), criteria: [i.next].filter(Boolean) }, milestones: [], progress: 0, keywords: [], fromIdea: i.id } } });
+        const draft=C.programmePortfolio().initiatives.find(p=>p.fromIdea===i.id);
+        const pid=draft?.id || 'idea-'+i.id.toLowerCase();
+        const payload=draft || {id:pid,code:i.code || i.id,name:i.title,track:/AI/.test(i.theme)?'ai':'rails',stage:'Proposed',rag:'grey',owner:i.owner || 'Unassigned',objective:i.proposal,why:i.problem,nextGate:{name:'Charter review',date:new Date(Date.now()+30*DAY).toISOString().slice(0,10),criteria:[i.next].filter(Boolean)},milestones:[],progress:0,keywords:[],updates:[],fromIdea:i.id};
+        if(team()){
+          if(!C.teamApi.recs('initiative','initiative:'+pid).length)await C.teamApi.api('/api/records',{method:'POST',body:{kind:'initiative',ref:'initiative:'+pid,payload}});
           await C.teamApi.refresh();
-          await patchIdea(id, { status: 'Initiative', promotedAt: today() }, 'promoted to initiative'); toast('Initiative created in the shared portfolio');
-        } else {
-          await patchIdea(id, { status: 'Initiative', promotedAt: today() }, 'promoted to initiative (charter drafted)');
-          openModal('Initiative charter · ' + i.id, charter(i));
-        }
+        } else { const saved=store.get('initiatives',{}); if(!saved[pid]){saved[pid]=payload;store.set('initiatives',saved);} }
+        await patchIdea(id,{status:'Initiative',promotedAt:today()},'created proposed initiative '+pid);
+        location.hash='#/initiative/'+pid;render(true);toast(team()?'Shared proposed initiative ready':'Proposed initiative saved in this browser');
       }
       if (a === 'charter' && i) openModal('Initiative charter · ' + i.id, charter(i));
       if (a === 'delete' && i && confirm('Remove idea ' + i.id + '?')) { await ideaStore.save({ ...strip(i), deleted: true, log: [...(i.log || []), logEntry('removed the idea')] }); location.hash = '#/ideas'; }
-      if (a === 'add-ev' && i) { const f = t.closest('form'); const fd = new FormData(f); const url = String(fd.get('url') || '').trim(); if (!url) return toast('Add a link'); const kind = fd.get('type'); const entry = { kind: kind === 'case' ? 'case' : 'web', title: fd.get('title') || url, url, note: fd.get('note') || '', date: today(), publisher: (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } })() }; if (kind === 'case') await patchIdea(id, { cases: [...(i.cases || []), { who: fd.get('who') || entry.publisher, title: entry.title, url, date: today(), source: entry.publisher, lesson: entry.note }] }, 'added a case study'); else await patchIdea(id, { evidence: [...(i.evidence || []), entry] }, 'added evidence'); toast('Added'); }
+      if (a === 'add-ev' && i) { const f = t.closest('form'); const fd = new FormData(f); const url = String(fd.get('url') || '').trim(); if (!/^https?:\/\//i.test(url)) return toast('Use an https:// or http:// source link'); const kind = fd.get('type'); const entry = { kind: kind === 'case' ? 'case' : 'web', title: fd.get('title') || url, url, note: fd.get('note') || '', date: today(), publisher: (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } })() }; if (kind === 'case') await patchIdea(id, { cases: [...(i.cases || []), { who: fd.get('who') || entry.publisher, title: entry.title, url, date: today(), source: entry.publisher, lesson: entry.note }] }, 'added a case study'); else await patchIdea(id, { evidence: [...(i.evidence || []), entry] }, 'added evidence'); toast('Added'); }
       if (a === 'export-csv') { const rows = [['id', 'title', 'theme', 'status', 'owner', 'priority', 'quadrant', 'reach', 'impact', 'confidence', 'effort_pm', 'fit', 'reg_complexity', 'signals_30d', 'evidence', 'case_studies']].concat(ideas().map((x) => [x.id, x.title, x.theme, x.status, x.owner, scoreFmt(x.score), x.quad, x.metrics.reach, x.metrics.impact, x.metrics.confidence, x.metrics.effort, x.metrics.fit, x.metrics.regRisk, x.n30, (x.evidence || []).length, (x.cases || []).length])); download('ideas-bank.csv', rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv'); }
       if (a === 'export-json') download('ideas-bank.json', JSON.stringify({ exportedAt: new Date().toISOString(), ideas: ideas().map(strip) }, null, 1), 'application/json');
       if (a === 'import') document.querySelector('#idea-import')?.click();

@@ -2,11 +2,13 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js';
-import { registerMarket } from './market.js';
-import { registerWork } from './work.js';
-import { registerStrategy } from './strategy.js';
-import { registerTeam } from './team.js';
+import { registerIntel } from './intel.js?v=2c7f67e7a6d2';
+import { registerMarket } from './market.js?v=2c7f67e7a6d2';
+import { registerWork } from './work.js?v=2c7f67e7a6d2';
+import { registerStrategy } from './strategy.js?v=2c7f67e7a6d2';
+import { registerTeam } from './team.js?v=2c7f67e7a6d2';
+import { registerReports } from './reports.js?v=2c7f67e7a6d2';
+import { programmePortfolio } from './programme.js?v=2c7f67e7a6d2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,11 +24,11 @@ const ago = (iso) => {
   if (h < 48) return h + ' h ago';
   return Math.round(h / 24) + ' days ago';
 };
-const daysUntil = (d) => Math.round((new Date(d + 'T00:00:00') - todayStart()) / DAY);
+const daysUntil = (d) => !d ? 'unavailable' : Math.round((new Date(d + 'T00:00:00') - todayStart()) / DAY);
 const todayStart = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('tower:' + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('tower:' + k, JSON.stringify(v)); } catch {} },
+  set(k, v) { try { localStorage.setItem('tower:' + k, JSON.stringify(v)); } catch { throw new Error('Browser storage is unavailable or full. Export your work or use the shared workspace.'); } },
 };
 const toast = (msg) => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
 
@@ -72,13 +74,14 @@ const NAV = [
   { id: 'tickets', label: 'Review tickets', href: '#/tickets' },
   { id: 'deps', label: 'Dependencies', href: '#/deps' },
   { id: 'raid', label: 'RAID & gates', href: '#/raid' },
-  { id: 'ai', label: 'AI pipeline', href: '#/ai' },
-  { id: 'report', label: 'Reports by audience', href: '#/report' },
+  { id: 'reporting', label: 'Reporting', href: '#/reporting' },
   { id: 'plan', label: 'PMO offer & 90 days', href: '#/plan' },
   { grp: 'Platform' },
   { id: 'aiops', label: 'AI operations', href: '#/aiops' },
+  { id: 'datahealth', label: 'Data health', href: '#/datahealth' },
   { id: 'connect', label: 'Connect AI (MCP)', href: '#/connect' },
   { id: 'admin', label: 'Members & audit', href: '#/admin' },
+  { id: 'notifications', label: 'Notifications', href: '#/notifications' },
 ];
 const INTEL_VIEWS = new Set(['tickets', 'digest', 'company', 'aiops', 'briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
 
@@ -89,10 +92,10 @@ async function getJSON(url, optional) {
   try {
     const r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
-    return await r.json();
+    const data=await r.json(); S.loadErr=S.loadErr.filter(x=>x!==url); return data;
   } catch (e) {
     if (!optional) throw e;
-    S.loadErr.push(url);
+    if (!S.loadErr.includes(url)) S.loadErr.push(url);
     return null;
   }
 }
@@ -137,7 +140,7 @@ const kwRe = (k) => new RegExp((/^\w/.test(k) ? '\\b' : '') + k.replace(/[.*+?^$
 function buildSignals() {
   const P = S.P;
   const matchers = P.initiatives.filter((i) => i.keywords?.length).map((i) => ({ id: i.id, res: i.keywords.map(kwRe) }));
-  const regMatch = P.regulators.map((r) => ({ id: r.id, ents: r.match.map((m) => m.toLowerCase()), re: new RegExp('\\b(' + [r.id === 'BI' ? 'Bank Indonesia' : r.id, r.name].map((x) => x.replace(/[()]/g, '')).join('|') + ')\\b', 'i') }));
+  const regMatch = (S.exampleProgram?.regulators || P.regulators || []).map((r) => ({ id: r.id, ents: r.match.map((m) => m.toLowerCase()), re: new RegExp('\\b(' + [r.id === 'BI' ? 'Bank Indonesia' : r.id, r.name].map((x) => x.replace(/[()]/g, '')).join('|') + ')\\b', 'i') }));
   const newIds = new Set();
   const runs = S.monitor?.news?.runs || [];
   const lastRun = runs[0]?.checked_at;
@@ -183,7 +186,7 @@ const isoDay = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(
 function reportWeeks(n = 6) { const a = new Date(S.P.meta.asOf + 'T00:00:00'); const out = []; for (let k = n - 1; k >= 0; k--) out.push(isoDay(new Date(a.getTime() - k * 7 * DAY))); return out; }
 const activeInits = () => S.P.initiatives.filter((i) => i.stage !== 'Proposed');
 const latestUpdate = (i) => (i.updates || []).at(-1);
-const updateOverdue = (i) => i.stage !== 'Proposed' && (i.updates || []).length > 0 && latestUpdate(i).week < S.P.meta.asOf;
+const updateOverdue = (i) => i.stage !== 'Proposed' && (!latestUpdate(i)?.week || latestUpdate(i).week < reportWeeks(1)[0]);
 const slipDays = (i) => (i.nextGate?.baseline ? Math.round((new Date(i.nextGate.date) - new Date(i.nextGate.baseline)) / DAY) : 0);
 function portfolioMetrics() {
   const a = activeInits();
@@ -247,58 +250,33 @@ function lastCollection() {
 const V = {};
 
 V.overview = () => {
-  const P = S.P;
-  const M = portfolioMetrics();
-  const active = M.a;
-  const red = active.filter((i) => i.rag === 'red').length, amber = active.filter((i) => i.rag === 'amber').length;
-  const lc = lastCollection();
-  const top = S.signals.filter((s) => !s.noise && (s.links.length || s.regs.length) && s.age <= 14).sort((a, b) => b.score - a.score || (b.date || '').localeCompare(a.date || '')).slice(0, 5);
-  const upcoming = [...active].sort((a, b) => a.nextGate.date.localeCompare(b.nextGate.date)).slice(0, 6);
-  const changes = active.filter((i) => i.ragLastWeek && i.ragLastWeek !== i.rag);
-  return `
-  <div class="page-head"><div>
-    <p class="eyebrow">${esc(P.meta.scenario)} · portfolio as of ${esc(fmtD(P.meta.asOf))}</p>
-    <h1>Digital assets & AI portfolio</h1>
-    <p class="lede">${active.length} active initiatives across stablecoin rails and practical AI. ${changes.length} changed status this week; ${P.decisionsNeeded.length} decisions needed; ${M.total} days of cumulative gate slip, ${M.extPct}% from external dependencies.</p>
-  </div><div class="row no-print"><a class="btn" href="#/report?for=ceo">CEO one-pager</a><a class="btn primary" href="#/report">Steering report</a></div></div>
-
-  <div class="kpis">
-    <a class="kpi ${red ? 'alert' : ''}" href="#/portfolio"><div class="v">${red} / ${amber}</div><div class="l">Red / amber<br><span class="tiny">of ${active.length} active · +${P.initiatives.length - active.length} proposed</span></div></a>
-    <a class="kpi warn" href="#decisions"><div class="v">${P.decisionsNeeded.length}</div><div class="l">Decisions needed<br><span class="tiny">${P.decisionsNeeded.filter((d) => /CEO/.test(d.level || '')).length} at CEO / ExCo level</span></div></a>
-    <a class="kpi ${M.total ? 'warn' : 'good'}" href="#/portfolio"><div class="v">+${M.total}d</div><div class="l">Gate slip vs baseline<br><span class="tiny">${M.extPct}% external · ${M.onBaseline}/${active.length} on baseline</span></div></a>
-    <a class="kpi ${M.onTime < active.length ? 'warn' : 'good'}" href="#/report?for=team"><div class="v">${M.onTime}/${active.length}</div><div class="l">Weekly updates on time<br><span class="tiny">missed updates flagged</span></div></a>
-    <a class="kpi" href="#/deps"><div class="v">${S.P.crossDeps.edges.filter((e) => e.status === 'blocked').length}</div><div class="l">Blocked dependencies<br><span class="tiny">across the portfolio</span></div></a>
-    <a class="kpi ${M.rcOpen ? 'warn' : 'good'}" href="#/regulators"><div class="v">${M.rcOpen}</div><div class="l">Regulatory changes in impact assessment<br><span class="tiny">${regChangesPending().length} page changes unreviewed</span></div></a>
+  const P=S.P, d=C.reports.snapshot(), candidates=P.initiatives.filter(i=>i.stage==='Proposed'), active=P.initiatives.filter(i=>i.stage!=='Proposed');
+  const pilotIds=new Set((S.strategy?.pilots || []).flatMap(p=>p.ideas));
+  const tasks=d.tasks.filter(t=>pilotIds.has(t.idea)), done=tasks.filter(t=>t.status==='Done'), blocked=tasks.filter(t=>t.status==='Blocked');
+  const high=d.risks.filter(r=>!['Mitigated','Closed'].includes(r.status)&&(r.impact==='High'||r.likelihood==='High'));
+  const decisions=[...d.decisions].sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+  const lc=lastCollection();
+  return `<div class="page-head"><div><p class="eyebrow">Executive workspace · ${esc(fmtD(P.meta.asOf))}</p><h1>Portfolio overview</h1><p class="lede">${active.length ? `${active.length} initiatives have a recorded delivery stage.` : 'Five candidate charters are ready for assessment; delivery approval is not recorded.'} Review the next decisions, then open a charter to assign work or remove a blocker.</p></div><div class="row no-print"><a class="btn" href="#/reporting?for=ceo">CEO one-pager</a><a class="btn primary" href="#/reporting">Reporting</a></div></div>
+  <div class="kpis k4">
+    <a class="kpi" href="#/portfolio"><div class="v">${candidates.length} / ${active.length}</div><div class="l">Proposed / in delivery<br><span class="tiny">Delivery stage is recorded by the team</span></div></a>
+    <a class="kpi" href="#/strategy"><div class="v">${done.length}/${tasks.length}</div><div class="l">Pilot and baseline tasks complete<br><span class="tiny">Recorded task progress, not launch readiness</span></div></a>
+    <a class="kpi ${blocked.length?'alert':''}" href="#/notifications"><div class="v">${blocked.length}</div><div class="l">Blocked pilot tasks<br><span class="tiny">Open the action inbox to resolve</span></div></a>
+    <a class="kpi ${decisions.length?'warn':''}" href="#decisions"><div class="v">${decisions.length}</div><div class="l">Open programme decisions<br><span class="tiny">Proposed dates until a baseline is approved</span></div></a>
   </div>
-  ${C.strategy?.execPanels ? C.strategy.execPanels() : ''}
-
-  <div class="split">
-    <div class="stack">
-      <section class="card" id="decisions"><div class="card-h"><h2>Decisions needed this week</h2><span class="sub">Framed by the PMO, with a recommendation</span></div>
-        <div class="grid">${P.decisionsNeeded.map((d) => `<div class="decision"><div class="row" style="justify-content:space-between"><h3>${esc(d.title)}</h3><span class="row">${levelPill(d.level)}<span class="pill amber">due ${esc(fmtShort(d.due))}</span></span></div><p class="ask">${esc(d.ask)}</p><div class="meta">${initChip(d.initiative)} &nbsp;Impact if not decided: ${esc(d.impact)}</div></div>`).join('')}</div>
-      </section>
-      <section class="card flush"><div class="card-h" style="padding:16px 18px 0"><h2>Portfolio health</h2><span class="sub">6-week trend from weekly updates · <a href="#/portfolio">board →</a></span></div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Initiative</th><th>Status</th><th>6-week trend</th><th>Next gate</th><th>Latest update</th></tr></thead><tbody>
-        ${active.map((i) => { const u = latestUpdate(i); return `<tr class="link" data-href="#/initiative/${i.id}"><td><span class="code">${esc(i.code)}</span></td><td style="min-width:170px"><a href="#/initiative/${i.id}">${esc(i.name)}</a><div class="tiny muted">${esc(i.stage)} · ${esc(S.P.tracks[i.track].short)}</div></td><td>${ragDot(i.rag)}<div>${trend(i)}</div></td><td>${healthStrip(i)}</td><td class="small" style="white-space:nowrap">${esc(fmtShort(i.nextGate.date))}<div>${slipPill(i)}</div></td><td class="small" style="min-width:220px">${updateOverdue(i) ? '<span class="pill red">update overdue</span> ' : ''}${u ? esc(u.summary) : '—'}</td></tr>`; }).join('')}
-        </tbody></table></div>
-      </section>
-    </div>
-    <div class="stack">
-      ${card('What changed this week', `<ul class="plain small">${changes.map((i) => `<li><span>${ragDot(i.rag)} <a href="#/initiative/${i.id}">${esc(i.code)} ${esc(i.name)}</a> <span class="muted">${trend(i)}</span></span></li>`).join('')}${(S.P.regImpacts || []).filter((r) => r.detected >= reportWeeks(1)[0] && r.stage < 5).map((r) => `<li><span><span class="pill blue">${esc(r.regulator)}</span> <a href="#/regulators">${esc(r.id)} regulatory change</a> → ${r.initiatives.map((x) => esc((S.init[x]?.code || x))).join(', ')}</span></li>`).join('')}</ul>`)}
-      <section class="card flush"><div class="card-h" style="padding:16px 18px 4px"><h2>Signals that touch the portfolio</h2><a class="small" href="#/signals">All signals →</a></div>
-        ${top.length ? top.map((s) => sigRow(s, { compact: true })).join('') : '<div class="empty">No linked signals in the last 14 days.</div>'}
-        <div class="tiny muted" style="padding:10px 16px">Last collection ${esc(ago(lc.at))} · ${lc.ok}/${lc.total} feeds retrieved</div>
-      </section>
-      ${card('Upcoming gates', `<div class="timeline">${upcoming.map((i) => `<div class="tl-item"><div class="when">${esc(fmtShort(i.nextGate.date))}</div><div class="node" style="background:var(--${i.rag})"></div><div class="what"><a href="#/initiative/${i.id}">${esc(i.code)} · ${esc(i.nextGate.name)}</a> ${slipPill(i)}<div class="tiny muted">${esc(i.name)}</div></div></div>`).join('')}</div>`)}
-    </div>
-  </div>`;
+  <div class="split"><div class="stack">
+    ${card('What needs a decision',`<div id="decisions">${decisions.slice(0,4).map(x=>`<div class="decision"><div class="row" style="justify-content:space-between"><h3>${esc(x.title)}</h3><span class="pill amber">${esc(fmtD(x.due))}</span></div><p class="small">${esc(x.ask || x.detail || 'Decision brief required')}</p><div class="tiny muted">${esc(x.owner || 'Decision owner unassigned')} · ${x.candidate?'candidate gate':'shared decision'}</div><a class="small" href="#/strategy">Review decision and entry criteria</a></div>`).join('') || '<p>No open decision recorded.</p>'}</div>`)}
+    ${card('Baseline and pilot charters',`<p class="small muted">Proposed owners and dates require confirmation. Open a charter for its work plan, permissions and weekly updates.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Charter</th><th>Stage</th><th>Proposed owner</th><th>Next gate</th><th>Recorded progress</th></tr></thead><tbody>${P.initiatives.map(i=>`<tr><td><span class="code">${esc(i.code)}</span> <a href="#/initiative/${esc(i.id)}">${esc(i.name)}</a>${i.fromIdea?`<div class="tiny"><a href="#/ideas/${esc(i.fromIdea)}?tab=plan">Open work plan</a></div>`:''}</td><td>${esc(i.stage)}</td><td class="small">${esc(i.owner || 'Unassigned')}</td><td class="small">${esc(i.nextGate.name)}<div class="tiny muted">${esc(fmtShort(i.nextGate.date))}</div></td><td>${i.fromIdea&&C.strategy.items().find(x=>x.id===i.fromIdea)?`${C.strategy.prog_(C.strategy.items().find(x=>x.id===i.fromIdea)).done}/${C.strategy.prog_(C.strategy.items().find(x=>x.id===i.fromIdea)).total} tasks`:latestUpdate(i)?esc(latestUpdate(i).summary):'No update recorded'}</td></tr>`).join('')}</tbody></table></div>`)}
+  </div><div class="stack">
+    ${card('PMO priorities',`<ul class="plain small"><li><span><b>${high.length} open high-exposure risks</b><br>Candidate assessments; review mitigations with Legal and Risk.<br><a href="#/reporting?for=risk">Risk & compliance report</a></span></li><li><span><b>${d.tickets.filter(t=>t.priority==='P1'&&!/Closed|Resolved|Duplicate/i.test(t.status)).length} P1 review tickets</b><br>Automated triage of public comments; validate against support cases.<br><a href="#/tickets?pr=P1">Triage customer issues</a></span></li><li><span><b>Internal results unavailable</b><br>Revenue, budget actuals, partner commitments and realised savings need authorised Fazz data.<br><a href="#/strategy">Day-30 data request</a></span></li></ul>`)}
+    ${card('Data and workspace status',`<p class="small"><b>${S.team?.mode==='team'?'Shared workspace':'Browser-local workspace'}</b><br>${S.team?.mode==='team'?'Records are shared under your account and changes are audited.':'Edits stay on this device. Use the private team edition for collaboration.'}</p><p class="small">Public news collected ${esc(ago(lc.at))}. ${lc.ok}/${lc.total} feeds retrieved in that collection.</p><p class="tiny muted">Provider retrieval does not verify a headline. Internal portfolio updates are posted by the team; public collectors cannot update them.</p><a class="small" href="#/aiops">Collection and AI run evidence</a><br><a class="small" href="#/connect">Team and MCP connection</a>`)}
+  </div></div>`;
 };
 
 V.portfolio = (q) => {
   const P = S.P;
   const tr = q.get('track') || 'all';
   const list = P.initiatives.filter((i) => tr === 'all' || i.track === tr);
-  const teamBar = S.team?.mode === 'team' ? `<div class="decision" style="border-left-color:var(--accent);margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>${S.workspaceSource === 'team' ? 'Shared workspace' : 'Your shared workspace is empty'}</h3><p class="ask">${S.workspaceSource === 'team' ? 'Initiatives, updates, RAID and decisions below are your team\'s records.' : 'You are seeing the example portfolio. Import it as a starting point or create your first initiative.'}</p></div><div class="row">${S.workspaceSource !== 'team' && C.teamApi?.can('editor') ? '<button class="btn" data-team="seed">Import example as starting point</button>' : ''}${C.teamApi?.can('editor') ? '<button class="btn primary" data-team="form" data-kind="initiative">New initiative</button>' : ''}</div></div></div>` : '';
+  const teamBar = S.team?.mode === 'team' ? `<div class="decision" style="border-left-color:var(--accent);margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>${S.workspaceSource === 'team' ? 'Shared workspace' : 'Your shared workspace is empty'}</h3><p class="ask">${S.workspaceSource === 'team' ? 'Initiatives, updates, RAID and decisions below are your team\'s records.' : 'The five candidate charters below derive from the strategy. Import them to start shared delivery records, or create an initiative.'}</p></div><div class="row">${S.workspaceSource !== 'team' && C.teamApi?.can('editor') ? '<button class="btn" data-team="seed">Import candidate charters</button>' : ''}${C.teamApi?.can('editor') ? '<button class="btn primary" data-team="form" data-kind="initiative">New initiative</button>' : ''}</div></div></div>` : '';
   return teamBar + `<div class="page-head"><div><p class="eyebrow">Portfolio</p><h1>Initiatives by stage</h1><p class="lede">Every card has an owner, a dated next gate with written entry criteria, and its current blocker. Proposed items come from the strategy deck and wait for the investment committee.</p></div>
   <div class="seg" role="group" aria-label="Track">${[['all', 'All'], ['rails', 'Stablecoin rails'], ['ai', 'Practical AI']].map(([k, l]) => `<button data-q="track=${k}" aria-pressed="${tr === k}">${l}</button>`).join('')}</div></div>
   <div class="board">${P.stages.map((st) => { const items = list.filter((i) => i.stage === st); return `<div class="col"><div class="col-h"><span>${esc(st)}</span><span>${items.length}</span></div>${items.map((i) => `<a class="icard ${esc(i.rag)}" href="#/initiative/${i.id}">
@@ -314,7 +292,8 @@ V.portfolio = (q) => {
 
 function gantt(ms) {
   if (!ms.length) return '<div class="empty">Milestones are set after the investment committee.</div>';
-  const t0 = new Date('2026-10-01T00:00:00'), t1 = new Date('2027-03-31T00:00:00');
+  const dates = ms.flatMap(m => [m.start,m.end,m.baseline]).filter(Boolean).sort();
+  const t0 = new Date(dates[0] + 'T00:00:00'), t1 = new Date(dates.at(-1) + 'T00:00:00'); t0.setDate(1); t1.setMonth(t1.getMonth()+1,1);
   const span = t1 - t0, pos = (d) => Math.max(0, Math.min(100, ((new Date(d + 'T00:00:00') - t0) / span) * 100));
   const months = []; for (let d = new Date(t0); d <= t1; d.setMonth(d.getMonth() + 1)) months.push(new Date(d));
   const today = (Date.now() - t0) / span * 100;
@@ -333,8 +312,8 @@ V.initiative = (q, id) => {
   const sigs = S.signals.filter((s) => s.links.includes(id) && !s.noise).slice(0, 8);
   const rules = (i.regs || []).map((rid) => S.regs.items.find((r) => r.id === rid)).filter(Boolean);
   return `<div class="page-head"><div><p class="eyebrow"><span class="code">${esc(i.code)}</span> · ${esc(P.tracks[i.track].name)} · ${esc(i.stage)}${i.flagship ? ' · <span class="pill accent">flagship worked example</span>' : ''}</p>
-    <h1>${esc(i.name)}</h1><p class="lede">${esc(i.objective)}</p></div>
-    <div class="row no-print">${S.team?.mode === 'team' ? `<button class="btn" data-team="form" data-kind="update" data-ref="initiative:${esc(id)}">Post weekly update</button><button class="btn" data-team="form" data-kind="raid" data-ref="initiative:${esc(id)}">Add RAID item</button><button class="btn" data-team="form" data-kind="decision" data-ref="initiative:${esc(id)}">Request decision</button>` : ''}<button class="btn primary" data-act="update" data-id="${esc(id)}">Generate exec update</button></div></div>
+    <h1>${esc(i.name)}</h1><p class="lede">${esc(i.objective)}</p>${i.fromIdea?`<p class="small"><a href="#/ideas/${esc(i.fromIdea)}?tab=plan">Work plan</a> · <a href="#/ideas/${esc(i.fromIdea)}?tab=risks">Risks & permissions</a> · <a href="#/reporting?for=ic&pilot=${encodeURIComponent(i.fromIdea)}">Decision pack</a></p>`:''}</div>
+    <div class="row no-print">${C.teamApi?.can('editor') ? `${i._rid?`<button class="btn" data-team="edit-initiative" data-id="${esc(i._rid)}">Edit initiative</button>`:''}<button class="btn" data-team="form" data-kind="update" data-ref="initiative:${esc(id)}">Post weekly update</button><button class="btn" data-team="form" data-kind="raid" data-ref="initiative:${esc(id)}">Add RAID item</button><button class="btn" data-team="form" data-kind="decision" data-ref="initiative:${esc(id)}">Request decision</button>` : ''}<button class="btn primary" data-act="update" data-id="${esc(id)}">Generate exec update</button></div></div>
   <div class="kpis k4">
     <div class="kpi"><div class="l">Status</div><div style="margin-top:6px">${ragDot(i.rag)} ${trend(i)}</div><div style="margin-top:6px">${healthStrip(i)}</div></div>
     <div class="kpi"><div class="l">Next gate</div><div style="margin-top:4px;font-weight:600">${esc(i.nextGate?.name || '—')}</div><div class="tiny muted">${esc(fmtD(i.nextGate?.date))} · ${daysUntil(i.nextGate.date)} days</div><div style="margin-top:4px">${slipPill(i)}${i.nextGate.baseline && slipDays(i) > 0 ? `<span class="tiny muted"> baseline ${esc(fmtShort(i.nextGate.baseline))}</span>` : ''}</div></div>
@@ -344,9 +323,9 @@ V.initiative = (q, id) => {
   ${i.blocker ? `<div class="decision" style="border-left-color:var(--red);margin-bottom:16px"><h3>Current blocker</h3><p class="ask">${esc(i.blocker)}</p>${i.nextGate.slipReason ? `<div class="meta">Slip attribution: ${esc(i.nextGate.slipCause)} — ${esc(i.nextGate.slipReason)}</div>` : ''}</div>` : ''}
   <div class="split">
     <div class="stack">
-      ${i.updates ? card('Weekly status updates', `${updateOverdue(i) ? `<div class="note" style="border-color:var(--red);color:var(--red);margin-bottom:10px">Update overdue: last posted ${esc(fmtShort(latestUpdate(i).week))}. The PMO chases on Tuesday and flags it in the steering report.</div>` : ''}<div class="updates">${[...i.updates].reverse().map((u) => `<div class="upd"><div class="uh"><span class="dot ${esc(u.health)}"></span><b class="small">Week of ${esc(fmtShort(u.week))}</b><span class="tiny muted">${esc(i.owner.split(' · ')[0])}</span></div><p>${esc(u.summary)}</p><p class="muted"><b>Next:</b> ${esc(u.next)}</p>${u.ask ? `<p class="ask-l"><b>Ask:</b> ${esc(u.ask)}</p>` : ''}</div>`).join('')}</div>`, 'health · what changed · next · ask') : ''}
+      ${i.updates ? card('Weekly status updates', `${updateOverdue(i) ? `<div class="note" style="border-color:var(--red);color:var(--red);margin-bottom:10px">Update overdue: last posted ${esc(fmtShort(latestUpdate(i)?.week))}. The PMO chases on Tuesday and flags it in the steering report.</div>` : ''}<div class="updates">${[...i.updates].reverse().map((u) => `<div class="upd"><div class="uh"><span class="dot ${esc(u.health)}"></span><b class="small">Week of ${esc(fmtShort(u.week))}</b><span class="tiny muted">${esc(i.owner.split(' · ')[0])}</span></div><p>${esc(u.summary)}</p><p class="muted"><b>Next:</b> ${esc(u.next)}</p>${u.ask ? `<p class="ask-l"><b>Ask:</b> ${esc(u.ask)}</p>` : ''}</div>`).join('')}</div>`, 'health · what changed · next · ask') : ''}
       ${card('Why this matters', `<p style="margin:0">${esc(i.why)}</p>${i.sources?.length ? `<p class="small" style="margin:10px 0 0">Public sources: ${i.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : ''}`)}
-      ${card('Plan & stage gates', gantt(i.milestones || []), 'Oct 2026 – Mar 2027')}
+      ${card('Plan & stage gates', gantt(i.milestones || []), 'Dates from the recorded work plan')}
       ${i.acceptance ? card('Acceptance test matrix', `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Area</th><th>Test</th><th>Status</th></tr></thead><tbody>${i.acceptance.map((a) => `<tr><td class="small"><b>${esc(a.area)}</b></td><td class="small">${esc(a.test)}</td><td>${statusPill(a.status)}</td></tr>`).join('')}</tbody></table></div>`, `${i.acceptance.filter((a) => a.status === 'pass').length}/${i.acceptance.length} passing`, 'flush-tbl') : ''}
       ${i.dependencies ? card('Dependencies', `<div class="deps">${i.dependencies.map((d) => `<div class="dep ${esc(d.status)}"><div class="box">${esc(d.from)}</div><div class="arr"></div><div class="box">${esc(d.to)}<div class="tiny muted">${esc(d.label)}</div></div>${statusPill(d.status)}</div>`).join('')}</div>`) : ''}
       ${raid.length ? card('RAID for this initiative', `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Item</th><th>Owner</th><th>Trigger</th><th>Status</th></tr></thead><tbody>${raid.map((r) => `<tr><td class="code">${esc(r.id)}</td><td class="small"><b>${esc(r.title)}</b><div class="tiny muted">${esc(r.mitigation)}</div></td><td class="small">${esc(r.owner)}</td><td class="small">${esc(r.trigger)}</td><td>${statusPill(r.status)}</td></tr>`).join('')}</tbody></table></div>`) : ''}
@@ -487,7 +466,7 @@ V.deps = () => {
   const markers = Object.entries(colr).map(([k, c]) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('');
   const svg = `<svg class="depmap" viewBox="0 0 ${W + 10} ${H}" role="img" aria-label="Dependency map"><defs>${markers}</defs>${heads.map((h) => `<text x="${h.x}" y="${h.y}" class="dh">${h.t}</text>`).join('')}${edges}${nodes}</svg>`;
   const blocked = D.edges.filter((e) => e.status !== 'on-track');
-  return `<div class="page-head"><div><p class="eyebrow">Cross-functional orchestration</p><h1>Portfolio dependency map</h1><p class="lede">What each initiative waits on — partners, regulators, decisions and other initiatives. Red lines are blocked, amber at risk. Most slip in this portfolio comes from the left-hand column, which is why the PMO escalates there first.</p></div></div>
+  return `<div class="page-head"><div><p class="eyebrow">Cross-functional orchestration</p><h1>Portfolio dependency map</h1><p class="lede">What each initiative waits on — partners, regulators, decisions and other initiatives. Red lines are blocked, amber at risk. Dependencies shown here are candidate planning requirements until owners confirm them.</p></div></div>
   <section class="card"><div class="tbl-wrap">${svg}</div>
     <div class="legend"><span><i style="background:var(--red)"></i>Blocked</span><span><i style="background:var(--amber)"></i>At risk</span><span><i style="background:var(--line-2)"></i>On track</span></div></section>
   <div class="grid g2" style="margin-top:16px">
@@ -500,54 +479,30 @@ V.raid = (q) => {
   const P = S.P;
   const type = q.get('type') || 'all', ini = q.get('ini') || 'all';
   const list = P.raid.filter((r) => (type === 'all' || r.type === type) && (ini === 'all' || r.initiative === ini));
+  const selected=P.raid.find(r=>r.id===q.get('item'));
+  const related=selected ? C.strategy.items().filter(i=>(i.playbook?.risks || []).some(r=>r.ref===selected.id || i.id+':'+r.title===selected.id)) : [];
+  const detail=selected ? `<p class="eyebrow">${esc(selected.type)} · ${esc(selected.id)}</p><h2>${esc(selected.title)}</h2><p class="note">${selected.candidate?'Candidate risk assessment; validate with the accountable owner.':'Shared team record; changes are audited.'}</p><p class="small">${esc(selected.detail || 'No additional rationale recorded.')}</p><dl class="small"><dt><b>Accountable owner</b></dt><dd>${esc(selected.owner || 'Unassigned')}</dd><dt><b>Likelihood × impact</b></dt><dd>${selected.likelihood && selected.impact ? esc(selected.likelihood+' × '+selected.impact+' = '+selected.likelihood*selected.impact)+' (1–5 scale)' : 'Not assessed'}</dd><dt><b>Status</b></dt><dd>${esc(selected.status || 'Unassigned')}</dd><dt><b>Early warning / trigger</b></dt><dd>${esc(selected.trigger || 'Not recorded')}</dd><dt><b>Mitigation / next action</b></dt><dd>${esc(selected.mitigation || 'Not recorded')}</dd></dl><h3>Related work and updates</h3>${related.map(i=>`<p class="small"><a href="#/ideas/${esc(i.id)}?tab=risks">${esc(i.id+' · '+i.title)} — open risk register</a></p>`).join('') || initChip(selected.initiative) || '<p class="small muted">No related initiative recorded.</p>'}${selected._rid && C.teamApi?.can('editor') ? `<button class="btn primary" data-team="edit-raid" data-id="${esc(selected._rid)}">Update RAID item</button>`:''}${C.teamApi?.notesFor('raid:'+selected.id) || ''}` : '';
   const risks = P.raid.filter((r) => r.type === 'Risk');
   const cell = (l, im) => risks.filter((r) => r.likelihood === l && r.impact === im);
   const col = (l, im) => { const s = l * im; return s >= 15 ? 'var(--red-soft)' : s >= 8 ? 'var(--amber-soft)' : 'var(--green-soft)'; };
   let heat = '';
-  for (let l = 5; l >= 1; l--) { heat += `<div class="ax">${l}</div>`; for (let im = 1; im <= 5; im++) heat += `<div class="c" style="background:${col(l, im)}">${cell(l, im).map((r) => `<a href="#rk-${esc(r.id)}" title="${esc(r.title)}">${esc(r.id.replace('RK-', 'R'))}</a>`).join('')}</div>`; }
+  for (let l = 5; l >= 1; l--) { heat += `<div class="ax">${l}</div>`; for (let im = 1; im <= 5; im++) heat += `<div class="c" style="background:${col(l, im)}">${cell(l, im).map((r) => `<a href="#/raid?item=${encodeURIComponent(r.id)}" data-q="item=${encodeURIComponent(r.id)}" data-scroll="raid-results" title="${esc(r.title)}">${esc(r.id.replace('RK-', 'R'))}</a>`).join('')}</div>`; }
   heat += `<div></div>${[1, 2, 3, 4, 5].map((n) => `<div class="ax">${n}</div>`).join('')}`;
   const gates = P.initiatives.filter((i) => i.stage !== 'Proposed' && i.nextGate).sort((a, b) => a.nextGate.date.localeCompare(b.nextGate.date));
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<div class="page-head"><div><p class="eyebrow">Governance</p><h1>RAID log & stage gates</h1><p class="lede">Risks, assumptions, issues and dependencies across the portfolio. Each has an owner and a trigger; a trigger that fires escalates to steering. Regulatory risks are tagged to the regulator.</p></div></div>
+  return `<div class="page-head"><div><p class="eyebrow">Governance</p><h1>RAID log & stage gates</h1><p class="lede">Risks, assumptions, issues and dependencies across the portfolio. Open any item or heat-map marker for its owner, trigger, mitigation and related work.</p></div>${C.teamApi?.can('editor') ? '<button class="btn primary" data-team="form" data-kind="raid">Add RAID item</button>' : ''}</div>
+  <div id="raid-results">${detail}</div>
   <div class="split">
     <section class="card flush">
-      <div class="filters"><select data-qk="type" aria-label="Type">${opt('all', 'All types', type)}${['Risk', 'Assumption', 'Issue', 'Dependency'].map((t) => opt(t, t + 's', type)).join('')}</select><select data-qk="ini" aria-label="Initiative">${opt('all', 'All initiatives', ini)}${P.initiatives.filter((i) => i.stage !== 'Proposed').map((i) => opt(i.id, i.code + ' · ' + i.name, ini)).join('')}</select><span class="small muted">${list.length} items</span></div>
+      <div class="filters"><select data-qk="type" aria-label="Type">${opt('all', 'All types', type)}${['Risk', 'Assumption', 'Issue', 'Dependency'].map((t) => opt(t, t === 'Dependency' ? 'Dependencies' : t + 's', type)).join('')}</select><select data-qk="ini" aria-label="Initiative">${opt('all', 'All initiatives', ini)}${P.initiatives.map((i) => opt(i.id, i.code + ' · ' + i.name, ini)).join('')}</select><span class="small muted">${list.length} items</span></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Item</th><th>Initiative</th><th>L×I</th><th>Owner</th><th>Trigger → mitigation</th><th>Status</th></tr></thead><tbody>
-      ${list.map((r) => `<tr id="rk-${esc(r.id)}"><td class="code">${esc(r.id)}</td><td class="small" style="min-width:190px"><b>${esc(r.title)}</b><div class="tiny muted">${esc(r.type)}${r.regulator ? ' · ' + esc(r.regulator) : ''}</div></td><td>${initChip(r.initiative)}</td><td class="num small">${r.likelihood ? `<span class="score ${r.likelihood * r.impact >= 15 ? 'hi' : r.likelihood * r.impact >= 8 ? 'md' : ''}">${r.likelihood}×${r.impact}=${r.likelihood * r.impact}</span>` : '—'}</td><td class="small">${esc(r.owner)}</td><td class="small">${esc(r.trigger)}<div class="tiny muted">→ ${esc(r.mitigation)}</div></td><td>${statusPill(r.status)}</td></tr>`).join('')}
+      ${list.map((r) => `<tr id="rk-${esc(r.id)}" class="link" data-q="item=${encodeURIComponent(r.id)}" data-scroll="raid-results"><td class="code">${esc(r.id)}</td><td class="small" style="min-width:190px"><a href="#/raid?item=${encodeURIComponent(r.id)}" data-q="item=${encodeURIComponent(r.id)}" data-scroll="raid-results"><b>${esc(r.title)}</b></a><div class="tiny muted">${esc(r.type)}${r.regulator ? ' · ' + esc(r.regulator) : ''}</div></td><td>${initChip(r.initiative)}</td><td class="num small">${r.likelihood ? `<span class="score ${r.likelihood * r.impact >= 15 ? 'hi' : r.likelihood * r.impact >= 8 ? 'md' : ''}">${r.likelihood}×${r.impact}=${r.likelihood * r.impact}</span>` : '—'}</td><td class="small">${esc(r.owner)}</td><td class="small">${esc(r.trigger)}<div class="tiny muted">→ ${esc(r.mitigation)}</div></td><td>${statusPill(r.status)}</td></tr>`).join('')}
       </tbody></table></div>
     </section>
     <div class="stack">
       ${card('Risk heat map', `<div class="heat">${heat}</div><div class="row tiny muted" style="justify-content:space-between;margin-top:4px;padding-left:32px"><span>Impact →</span><span>Likelihood ↑</span></div>`, 'before mitigation')}
       ${card('Stage gates, next 60 days', `<div class="timeline">${gates.filter((i) => daysUntil(i.nextGate.date) <= 60).map((i) => `<div class="tl-item"><div class="when">${esc(fmtShort(i.nextGate.date))}</div><div class="node" style="background:var(--${i.rag})"></div><div class="what"><a href="#/initiative/${i.id}">${esc(i.code)} · ${esc(i.nextGate.name)}</a><div class="tiny muted">${i.nextGate.criteria.length} entry criteria · ${esc(i.owner)}</div></div></div>`).join('')}</div>`)}
       ${card('Gate rules', `<ul class="ticks small"><li>Written entry criteria agreed before work starts</li><li>Accountable owner records the decision: pass, fix or stop</li><li>Legal & Compliance sign-off is an entry criterion, not a late review</li><li>AI workflows pass on measured evidence, never projected savings</li></ul>`)}
-    </div>
-  </div>`;
-};
-
-V.ai = () => {
-  const P = S.P, c = P.aiCase;
-  const saved = ((c.baselineMinutes - c.assistedMinutes) * c.casesPerWeek) / 60;
-  const pct = ((c.baselineMinutes - c.assistedMinutes) / c.baselineMinutes) * 100;
-  const wrong = (c.wrongSuggestions / c.evalSample) * 100;
-  const pts = P.aiPipeline.map((a) => ({ ...a, value: a.volume * a.minutes }));
-  const maxV = 25;
-  const quad = `<div class="quad"><span class="q" style="left:8px;top:6px">High risk · low value — avoid</span><span class="q" style="right:8px;top:6px;text-align:right">High value · high risk — design controls first</span><span class="q" style="left:8px;bottom:6px">Low value — later</span><span class="q" style="right:8px;bottom:6px;color:var(--green);font-weight:600">Start here</span>
-    ${pts.map((p) => { const x = (p.value / maxV) * 100, y = ((p.risk - 0.5) / 5) * 100, sz = 26; return `<a class="b ${p.risk >= 4 ? 'hi' : ''}" href="${S.init[p.id] ? '#/initiative/' + p.id : '#/ai'}" style="left:${x}%;bottom:${y}%;width:${sz}px;height:${sz}px" title="${esc(p.name)}">${esc(S.init[p.id]?.code || p.code || 'PMO')}</a><span class="lab ${p.side === 'left' ? 'l' : ''}" style="left:${x}%;bottom:${y}%">${esc(p.short || p.name)}</span>`; }).join('')}
-    <span class="xl">Value: volume × minutes per case →</span><span class="yl">Risk →</span></div>`;
-  return `<div class="page-head"><div><p class="eyebrow">Process & workflow transformation</p><h1>Practical AI pipeline</h1><p class="lede">Start from an existing workflow, measure its baseline, run a shadow pilot with a human approving every action, and scale only on evidence. Agentic payouts sit at the top of the risk axis on purpose.</p></div></div>
-  <div class="split">
-    <div class="stack">
-      ${card('Where to automate first', quad, 'bubble = candidate workflow')}
-      ${card('Backlog', `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Workflow</th><th>Pattern</th><th>Data</th><th>Vol.</th><th>Min.</th><th>Risk</th><th>Stage</th></tr></thead><tbody>${P.aiPipeline.map((a) => `<tr><td class="small"><span class="code">${esc(S.init[a.id]?.code || a.code)}</span> <b>${S.init[a.id] ? `<a href="#/initiative/${a.id}">${esc(a.name)}</a>` : esc(a.name)}</b></td><td class="small">${esc(a.pattern)}</td><td class="small">${esc(a.dataSensitivity)}</td><td class="num">${a.volume}</td><td class="num">${a.minutes}</td><td class="num"><span class="score ${a.risk >= 4 ? 'hi' : a.risk >= 3 ? 'md' : ''}">${a.risk}</span></td><td>${esc(a.stage)}</td></tr>`).join('')}</tbody></table></div><p class="tiny muted" style="margin:8px 0 0">Scores 1–5. "Live (PMO)" items are workflows this dashboard itself demonstrates: status consolidation and regulatory change triage.</p>`, '', '')}
-    </div>
-    <div class="stack">
-      ${card(`Worked case · ${esc(S.init[c.initiative].name)}`, `<p class="note" style="margin-top:0">${esc(c.label)}</p>
-        <div class="flow" style="margin:12px 0"><div class="st"><b>1 Baseline</b>${c.baselineMinutes} min/case</div><div class="st"><b>2 Evaluate</b>${c.evalSample} cases</div><div class="st on"><b>3 Shadow pilot</b>human approves</div><div class="st"><b>4 Scale gate</b>${esc(fmtShort(S.init[c.initiative].nextGate.date))}</div></div>
-        <div class="calc"><div><b>${pct.toFixed(0)}%</b><span>handling time reduction</span></div><div><b>${saved.toFixed(0)} h</b><span>analyst hours / week</span></div><div><b>${wrong.toFixed(1)}%</b><span>wrong suggestions</span></div><div><b>${c.autoPostings}</b><span>automatic postings</span></div></div>
-        <p class="small" style="margin:12px 0 4px"><b>Rollback.</b> ${esc(c.rollback)}</p>
-        <p class="small" style="margin:8px 0 4px"><b>Scale gate sign-offs</b></p><ul class="checklist">${c.gate.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
-        <p class="tiny muted" style="margin:8px 0 0">Capacity freed is not cash saved until headcount or volume decisions are made — reported separately.</p>`)}
-      ${card('Agent permission tiers (A4)', `<table class="tbl"><thead><tr><th>Tier</th><th>Agent may</th><th>Control</th></tr></thead><tbody><tr><td><b>Read</b></td><td class="small">Query balances, statuses, documents</td><td class="small">Scoped API keys, logged</td></tr><tr><td><b>Propose</b></td><td class="small">Draft payouts, matches, replies</td><td class="small">Human approves each; receipt stored</td></tr><tr><td><b>Execute</b></td><td class="small">Send within limit to allow-listed payees</td><td class="small">Ring-fenced wallet, per-tx & daily caps, kill switch</td></tr></tbody></table>`)}
     </div>
   </div>`;
 };
@@ -560,97 +515,31 @@ function regImpactLog(compact) {
   </div>`).join('');
 }
 
-function execText(aud = 'steering') {
-  const P = S.P, active = activeInits(), M = portfolioMetrics();
-  const sigs = S.signals.filter((s) => !s.noise && s.age <= 7 && (s.links.length || s.regs.length)).sort((a, b) => b.score - a.score).slice(0, 5);
-  const risks = P.raid.filter((r) => r.type === 'Risk').sort((a, b) => b.likelihood * b.impact - a.likelihood * a.impact);
-  const L = [];
-  if (aud === 'ceo') {
-    L.push(`CEO BRIEF — FRONTIER PORTFOLIO (${fmtD(P.meta.asOf)})`, `${P.meta.scenario}. Illustrative portfolio; not Fazz internal data.`, '');
-    L.push(`In one line: ${active.length} initiatives; ${active.filter((i) => i.rag === 'red').length} red, ${active.filter((i) => i.rag === 'amber').length} amber. ${M.total} days of gate slip, ${M.extPct}% from partners and regulators. AI pilot A1 is on track to a scale decision on ${fmtShort(S.init.recon?.nextGate?.date)}.`, '');
-    L.push('DECISION NEEDED FROM YOU'); P.decisionsNeeded.filter((d) => /CEO/.test(d.level || '')).forEach((d) => L.push(`- ${d.title} (by ${fmtShort(d.due)}). Recommendation: ${d.ask}`)); L.push('');
-    L.push('FOR AWARENESS (handled at steering)'); P.decisionsNeeded.filter((d) => !/CEO/.test(d.level || '')).forEach((d) => L.push(`- ${d.title} — ${d.level}`)); L.push('');
-    L.push(`TOP RISK: ${risks[0].title} (${risks[0].owner}). Mitigation: ${risks[0].mitigation}`);
-    return L.join('\n');
-  }
-  if (aud === 'team') {
-    L.push(`DELIVERY TEAM — THIS WEEK (${fmtD(P.meta.asOf)})`, '');
-    L.push('UPDATES OWED'); active.filter(updateOverdue).forEach((i) => L.push(`- ${i.code} ${i.name} — ${i.owner} (last update ${fmtShort(latestUpdate(i).week)})`)); if (!active.some(updateOverdue)) L.push('- None'); L.push('');
-    L.push('GATES IN THE NEXT 21 DAYS'); active.filter((i) => daysUntil(i.nextGate.date) <= 21).forEach((i) => { L.push(`- ${i.code} ${i.nextGate.name} on ${fmtShort(i.nextGate.date)}`); i.nextGate.criteria.forEach((c) => L.push('    ☐ ' + c)); }); L.push('');
-    L.push('BLOCKED DEPENDENCIES'); P.crossDeps.edges.filter((e) => e.status === 'blocked').forEach((e) => L.push(`- ${(S.init[e.to]?.code || e.to)}: ${e.label}`));
-    return L.join('\n');
-  }
-  L.push(`FRONTIER PORTFOLIO — STEERING UPDATE (${fmtD(P.meta.asOf)})`, `${P.meta.scenario}. Illustrative portfolio; not Fazz internal data.`, '');
-  L.push(`HEADLINE: ${active.length} active · ${active.filter((i) => i.rag === 'red').length} red · ${active.filter((i) => i.rag === 'amber').length} amber · +${M.total}d gate slip (${M.extPct}% external) · ${M.onTime}/${active.length} updates on time.`, '');
-  L.push('DECISIONS NEEDED'); P.decisionsNeeded.forEach((d, n) => L.push(`${n + 1}. [${d.level}] ${d.title} (due ${fmtShort(d.due)}) — ${d.ask}`)); L.push('');
-  L.push('STATUS'); active.forEach((i) => L.push(`[${i.rag.toUpperCase()}${i.ragLastWeek && i.ragLastWeek !== i.rag ? ' from ' + i.ragLastWeek : ''}] ${i.code} ${i.name} — ${i.nextGate.name} ${fmtShort(i.nextGate.date)}${slipDays(i) > 0 ? ` (+${slipDays(i)}d, ${i.nextGate.slipCause})` : ''}. ${latestUpdate(i)?.summary || ''}`)); L.push('');
-  L.push('TOP RISKS'); risks.slice(0, 4).forEach((r) => L.push(`- ${r.id} ${r.title} (${r.likelihood}×${r.impact}) — ${r.owner}; trigger: ${r.trigger}`)); L.push('');
-  L.push('REGULATORY CHANGES IN PROGRESS'); P.regImpacts.filter((r) => r.stage < 5).forEach((r) => L.push(`- ${r.id} ${r.regulator}: ${r.obligation} — ${r.owner}, due ${fmtShort(r.due)}`)); L.push('');
-  L.push('EXTERNAL SIGNALS THIS WEEK'); sigs.forEach((s) => L.push(`- ${fmtShort(s.date)} ${s.title} [${[...s.regs, ...s.links.map((x) => (S.init[x]?.code || x))].join(', ')}]`)); if (!sigs.length) L.push('- None linked to the portfolio.');
-  return L.join('\n');
-}
 function initText(id) {
   const i = S.init[id], u = latestUpdate(i);
   const raid = S.P.raid.filter((r) => r.initiative === id && r.status !== 'Closed');
-  return [`${i.code} ${i.name} — ${i.rag.toUpperCase()}${i.ragLastWeek && i.ragLastWeek !== i.rag ? ' (was ' + i.ragLastWeek + ')' : ''}`, `Stage: ${i.stage} · ${i.progress}% of milestones complete · Owner: ${i.owner}`, '', u ? `This week: ${u.summary}` : '', u ? `Next: ${u.next}` : '', '', `Next gate: ${i.nextGate.name} on ${fmtD(i.nextGate.date)} (${daysUntil(i.nextGate.date)} days)${slipDays(i) > 0 ? ` — +${slipDays(i)} days vs baseline ${fmtShort(i.nextGate.baseline)} (${i.nextGate.slipCause}: ${i.nextGate.slipReason})` : ' — on baseline'}`, ...i.nextGate.criteria.map((c) => '  ☐ ' + c), '', i.blocker ? `Blocker: ${i.blocker}` : 'Blocker: none', '', 'Open RAID:', ...(raid.length ? raid.map((r) => `- ${r.id} ${r.title} — ${r.owner}; ${r.mitigation}`) : ['- none']), '', `Ask: ${(u && u.ask) || (S.P.decisionsNeeded.find((d) => d.initiative === id) || {}).ask || 'No decision needed this week.'}`].filter((x, k, arr) => !(x === '' && arr[k - 1] === '')).join('\n');
+  return [`${i.code} ${i.name} — ${i.rag.toUpperCase()}${i.ragLastWeek && i.ragLastWeek !== i.rag ? ' (was ' + i.ragLastWeek + ')' : ''}`, `Stage: ${i.stage} · ${i.progress}% of milestones complete · Owner: ${i.owner}`, '', u ? `This week: ${u.summary}` : '', u ? `Next: ${u.next}` : '', '', `Next gate: ${i.nextGate.name} on ${fmtD(i.nextGate.date)} (${daysUntil(i.nextGate.date)} days)${slipDays(i) > 0 ? ` — +${slipDays(i)} days vs baseline ${fmtShort(i.nextGate.baseline)} (${i.nextGate.slipCause}: ${i.nextGate.slipReason})` : i.nextGate.baseline ? ' — on baseline' : ' — baseline unavailable'}`, ...i.nextGate.criteria.map((c) => '  ☐ ' + c), '', i.blocker ? `Blocker: ${i.blocker}` : 'Blocker: none recorded', '', 'Open RAID:', ...(raid.length ? raid.map((r) => `- ${r.id} ${r.title} — ${r.owner}; ${r.mitigation}`) : ['- none']), '', `Ask: ${(u && u.ask) || (S.P.decisionsNeeded.find((d) => d.initiative === id) || {}).ask || 'No decision recorded.'}`].filter((x, k, arr) => !(x === '' && arr[k - 1] === '')).join('\n');
 }
 
-V.report = (q) => {
-  const P = S.P, active = activeInits(), M = portfolioMetrics();
-  const aud = q.get('for') || 'steering';
-  const seg = `<div class="seg" role="group" aria-label="Audience">${[['ceo', 'CEO one-pager'], ['steering', 'Steering (BU leaders)'], ['team', 'Delivery team']].map(([k, l]) => `<button data-q="for=${k}" aria-pressed="${aud === k}">${l}</button>`).join('')}</div>`;
-  const head = (eyebrow, title, who) => `<div class="rhead"><div><p class="eyebrow">${eyebrow}</p><h1 style="font-size:24px">${title}</h1></div><div class="small muted" style="text-align:right">${esc(P.meta.scenario)}<br>${who}</div></div><p class="note" style="margin-top:14px">${esc(P.meta.disclaimer)}</p>`;
-  const risks = P.raid.filter((r) => r.type === 'Risk').sort((a, b) => b.likelihood * b.impact - a.likelihood * a.impact);
-  let body = '';
-  if (aud === 'ceo') {
-    const ceoDec = P.decisionsNeeded.filter((d) => /CEO/.test(d.level || '')), other = P.decisionsNeeded.filter((d) => !/CEO/.test(d.level || ''));
-    const byTrack = (t) => { const a = active.filter((i) => i.track === t); return `${a.length} initiatives · ${a.filter((i) => i.rag === 'green').length} green, ${a.filter((i) => i.rag === 'amber').length} amber, ${a.filter((i) => i.rag === 'red').length} red`; };
-    body = `${head('Frontier portfolio · CEO brief', 'Month to ' + esc(fmtD(P.meta.asOf)), 'From the PMO · 2-minute read')}
-    <div class="kpis k4" style="margin-top:16px"><div class="kpi"><div class="v">${active.length}</div><div class="l">active initiatives</div></div><div class="kpi ${active.some((i) => i.rag === 'red') ? 'alert' : ''}"><div class="v">${active.filter((i) => i.rag === 'red').length}</div><div class="l">red (external dependency)</div></div><div class="kpi warn"><div class="v">+${M.total}d</div><div class="l">gate slip, ${M.extPct}% external</div></div><div class="kpi"><div class="v">${ceoDec.length}</div><div class="l">decision for you</div></div></div>
-    <h2>The one decision we need from you</h2>${ceoDec.map((d) => `<div class="decision" style="border-left-color:var(--red)"><h3>${esc(d.title)} — by ${esc(fmtShort(d.due))}</h3><p class="ask"><b>Recommendation:</b> ${esc(d.ask)}</p><div class="meta">Why it matters: ${esc(d.impact)}</div></div>`).join('')}
-    <h2>Where we are</h2><ul><li class="small"><b>Stablecoin rails:</b> ${byTrack('rails')}. The collections cohort (R1) has moved to amber because a bank partner SLA is late; the PMO has a fallback cohort ready.</li><li class="small"><b>Practical AI:</b> ${byTrack('ai')}. Reconciliation triage (A1) shows a 36% handling-time reduction in its shadow pilot, with zero automatic postings. Scale decision ${esc(fmtShort(S.init.recon?.nextGate?.date))}.</li><li class="small"><b>Regulation:</b> MAS stablecoin amendments and the expected OJK regulation are mapped to specific gates, so neither can surprise a launch.</li></ul>
-    <h2>Top risk</h2><p class="small"><b>${esc(risks[0].title)}</b> — owner ${esc(risks[0].owner)}. ${esc(risks[0].mitigation)}.</p>
-    <h2>Handled at steering (for awareness)</h2><ul>${other.map((d) => `<li class="small">${esc(d.title)} <span class="muted">— ${esc(d.level)}, due ${esc(fmtShort(d.due))}</span></li>`).join('')}</ul>`;
-  } else if (aud === 'team') {
-    const owed = active.filter(updateOverdue), soon = active.filter((i) => daysUntil(i.nextGate.date) <= 21);
-    body = `${head('Frontier portfolio · delivery team', 'This week: ' + esc(fmtD(P.meta.asOf)), 'For initiative owners and leads')}
-    <h2>1 · Updates owed (due Monday, 5 minutes)</h2>${owed.length ? `<ul>${owed.map((i) => `<li class="small"><b>${esc(i.code)} ${esc(i.name)}</b> — ${esc(i.owner)}. Last update ${esc(fmtShort(latestUpdate(i).week))}.</li>`).join('')}</ul>` : '<p class="small">All updates are in.</p>'}<p class="tiny muted">Format: health · what changed · next step · ask. The PMO turns these into the steering report and CEO brief, so nobody writes status twice.</p>
-    <h2>2 · Gates in the next 21 days</h2>${soon.map((i) => `<div style="margin:10px 0"><b class="small">${esc(i.code)} · ${esc(i.nextGate.name)} — ${esc(fmtShort(i.nextGate.date))}</b> ${slipPill(i)}<ul class="checklist" style="margin-top:4px">${i.nextGate.criteria.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`).join('') || '<p class="small">No gates in the next three weeks.</p>'}
-    <h2>3 · Blocked — PMO is escalating</h2><ul>${P.crossDeps.edges.filter((e) => e.status === 'blocked').map((e) => `<li class="small"><b>${esc((S.init[e.to]?.code || e.to))}</b> waiting on ${esc(P.crossDeps.external.find((x) => x.id === e.from)?.name || e.from)} — ${esc(e.label)}</li>`).join('')}</ul>
-    <h2>4 · Regulatory actions assigned</h2><ul>${P.regImpacts.filter((r) => r.stage < 5).map((r) => `<li class="small"><b>${esc(r.id)}</b> ${esc(r.obligation)} <span class="muted">— ${esc(r.owner)}, due ${esc(fmtShort(r.due))}</span></li>`).join('')}</ul>`;
-  } else {
-    const sigs = S.signals.filter((s) => !s.noise && s.age <= 7 && (s.links.length || s.regs.length)).sort((a, b) => b.score - a.score).slice(0, 5);
-    body = `${head('Frontier portfolio · steering update', 'Week ending ' + esc(fmtD(P.meta.asOf)), 'Prepared by the PMO')}
-    <div class="kpis k4" style="margin-top:16px"><div class="kpi"><div class="v">${active.length}</div><div class="l">active initiatives</div></div><div class="kpi alert"><div class="v">${active.filter((i) => i.rag === 'red').length} / ${active.filter((i) => i.rag === 'amber').length}</div><div class="l">red / amber</div></div><div class="kpi warn"><div class="v">+${M.total}d</div><div class="l">gate slip (${M.extPct}% external)</div></div><div class="kpi"><div class="v">${P.decisionsNeeded.length}</div><div class="l">decisions needed</div></div></div>
-    <h2>1 · Decisions needed</h2><ol style="padding-left:18px;margin:0">${P.decisionsNeeded.map((d) => `<li style="margin:6px 0"><b>${esc(d.title)}</b> ${levelPill(d.level)} — due ${esc(fmtShort(d.due))}<br><span class="small">${esc(d.ask)} <span class="muted">Impact: ${esc(d.impact)}</span></span></li>`).join('')}</ol>
-    <h2>2 · Portfolio status</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Initiative</th><th>Status</th><th>Trend</th><th>Next gate</th><th>This week</th></tr></thead><tbody>${active.map((i) => `<tr><td class="small"><span class="code">${esc(i.code)}</span> ${esc(i.name)}</td><td>${ragDot(i.rag)}<div>${trend(i)}</div></td><td>${healthStrip(i)}</td><td class="small" style="white-space:nowrap">${esc(fmtShort(i.nextGate.date))}<div>${slipPill(i)}</div></td><td class="small">${updateOverdue(i) ? '<span class="pill red">update overdue</span> ' : ''}${esc(latestUpdate(i)?.summary || '—')}</td></tr>`).join('')}</tbody></table></div>
-    <h2>3 · Top risks</h2><ul>${risks.slice(0, 4).map((r) => `<li class="small"><b>${esc(r.title)}</b> (${r.likelihood}×${r.impact}) — ${esc(r.owner)}. <span class="muted">${esc(r.mitigation)}</span></li>`).join('')}</ul>
-    <h2>4 · Regulatory changes → impact</h2>${regImpactLog(true)}
-    <h2>5 · External signals this week</h2><ul>${sigs.map((s) => `<li class="small">${esc(fmtShort(s.date))} · <a href="${esc(s.sourceUrl)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">→ ${[...s.regs, ...s.links.map((x) => (S.init[x]?.code || x))].map(esc).join(', ')}</span></li>`).join('') || '<li class="small muted">No signals linked to the portfolio this week.</li>'}</ul>`;
-  }
-  return `<div class="row no-print" style="justify-content:space-between;margin-bottom:14px;align-items:flex-end"><div><p class="eyebrow">Executive visibility</p><h1>Reports by audience</h1><p class="lede">One set of weekly updates from owners, three outputs. The CEO gets decisions and one risk; steering gets the full picture; teams get what is owed and what is blocked.</p></div><div class="row">${seg}<button class="btn" data-act="copyreport" data-aud="${aud}">Copy as email</button><button class="btn primary" data-act="print">Print / PDF</button></div></div>
-  <article class="report">${body}</article>`;
-};
-
 V.plan = () => {
-  const P = S.P, m = P.meta;
+  const P = { ...S.exampleProgram, ...S.P }, m = P.meta;
   const links = [m.deckUrl && `<a class="btn primary" href="${esc(m.deckUrl)}" target="_blank" rel="noopener">Strategy deck</a>`, m.cvUrl && `<a class="btn" href="${esc(m.cvUrl)}" target="_blank" rel="noopener">CV</a>`, m.researchUrl && `<a class="btn" href="${esc(m.researchUrl)}">Research workspace</a>`].filter(Boolean).join('');
   return `<div class="page-head"><div><p class="eyebrow">What the PMO offers</p><h1>A PMO the CEO, executives and teams actually want</h1><p class="lede">The PMO's job is not to collect status. It is to make decisions arrive early, keep dependencies from becoming surprises, and give teams their time back. This is the offer, the rhythm that delivers it, and how I would start.</p></div><div class="row">${links}</div></div>
   <div class="grid g3">${P.pmoOffer.map((o) => `<section class="card offer"><p class="eyebrow">${esc(o.audience)} · ${esc(o.cadence)}</p><h2>${esc(o.promise)}</h2><ul class="ticks small" style="margin-top:10px">${o.gets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul><p class="tiny muted" style="margin:10px 0 0"><b>What we ask:</b> ${esc(o.ask)}</p></section>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
     ${card('Operating rhythm', `<table class="tbl"><tbody>${P.rhythm.map((r) => `<tr><td class="small" style="white-space:nowrap"><b>${esc(r.when)}</b></td><td class="small">${esc(r.what)}</td><td class="small muted">${esc(r.who)}</td></tr>`).join('')}</tbody></table>`, 'one input, three outputs')}
-    ${card('How the PMO measures itself', `<ul class="ticks small">${P.pmoKpis.map((k) => `<li>${esc(k)}</li>`).join('')}</ul><p class="tiny muted" style="margin:8px 0 0">These are computed live on this dashboard from the scenario data: slip attribution, update compliance and open regulatory impacts appear on the overview.</p>`)}
+    ${card('How the PMO measures itself', `<ul class="ticks small">${P.pmoKpis.map((k) => `<li>${esc(k)}</li>`).join('')}</ul><p class="tiny muted" style="margin:8px 0 0">Proposed measures for the role. Actual delivery baselines and internal benefits need authorised team data; task progress and open decisions are reported from working records.</p>`)}
   </div>
   <h2 style="margin:26px 0 12px">First 90 days</h2>
   <div class="grid g3">${P.plan90.map((p) => `<section class="card phase"><p class="eyebrow">${esc(p.phase)}</p><h2>${esc(p.title)}</h2><ul>${p.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
     ${card('How this maps to the job description', `<table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
-      ['Lead frontier execution: AI integration and stablecoin payment rails', 'Initiatives with stage gates, baseline vs forecast and a fully worked stablecoin-collections flagship', '#/initiative/collect'],
+      ['Lead frontier execution: AI integration and stablecoin payment rails', 'Five candidate charters with editable work plans, linked risks, permissions and reports', '#/portfolio'],
       ['Cross-functional orchestration across BU, Product, Engineering, Legal & Compliance, Ops', 'Dependency map, RACI, and one set of weekly updates turned into CEO, steering and team reports', '#/deps'],
       ['Commercial acumen and frontier opportunity spotting', 'Ideas bank: market opportunities from signals, research and benchmarking, RICE-scored with strategic fit and regulatory complexity, backed by evidence and case studies, promotable to an initiative', '#/ideas'],
       ['Executive visibility on the competitive landscape', 'Company profiles and battlecards, strategic-moves board, unusual-activity alerts and a weekly digest ready for email', '#/digest'],
       ['Operations and customer outcomes', 'Review tickets: every Fazz 1–2★ app comment is its own ticket — type, priority, owner, linked bug, suggested reply, Jira-ready text and bulk triage', '#/tickets'],
-      ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ai'],
+      ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ideas'],
       ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
       ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
       ['Executive visibility: reporting, dependency tracking, milestone updates', 'Executive briefing in 60 seconds, CEO one-pager, steering report', '#/'],
@@ -659,7 +548,7 @@ V.plan = () => {
       ['Familiarity with Bank Indonesia, OJK and MAS', 'Regulation library and rule-making calendar for BI, OJK, MAS and FATF', '#/regulators'],
       ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; team edition with work-email sign-in, roles and audit log', '#/apps'],
     ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table>`)}
-    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no runtime AI API, no credentials</li><li>Live public evidence refreshed about every 30 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Portfolio, updates, RAID and plans are curated scenario data, clearly labelled</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
+    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no browser API credentials; Claude research runs in the protected collection job</li><li>Live public evidence refreshed about every 30 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Candidate initiatives and risks derive from the editable programme; actual operating results require team records</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
   </div>`;
 };
 
@@ -668,7 +557,7 @@ function route() {
   const h = location.hash.replace(/^#/, '') || '/';
   const [path, qs] = h.split('?');
   const parts = path.split('/').filter(Boolean);
-  const view = parts[0] || 'briefing';
+  const view = parts[0] === 'ai' ? 'ideas' : parts[0] || 'briefing';
   return { view: V[view] ? view : 'overview', arg: parts[1], q: new URLSearchParams(qs || '') };
 }
 function setQuery(patch) {
@@ -683,10 +572,10 @@ function setQuery(patch) {
 function renderChrome(r) {
   const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length, newRegs: (S.regIndex?.items || []).filter((x) => x.origin === 'collected' && x.relevance !== 'other' && (Date.now() - new Date(x.firstSeenAt)) / 864e5 <= 7).length };
   const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : r.view === 'company' ? 'ecosystem' : r.view;
-  const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · example data';
-  $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id]}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
+  const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · candidate programme';
+  $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id] || I.report}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
   const m = S.P.meta;
-  const intel = INTEL_VIEWS.has(r.view) || r.view === 'connect' || r.view === 'admin';
+  const intel = r.view === 'datahealth' || INTEL_VIEWS.has(r.view) || r.view === 'connect' || r.view === 'admin';
   const team = S.team?.mode === 'team';
   const sc = $('#scenario');
   sc.className = 'scenario ' + (intel ? 'live-bar' : team && S.workspaceSource === 'team' ? 'team-bar' : '');
@@ -696,16 +585,16 @@ function renderChrome(r) {
     ? `<b>Live public data</b><span class="long">Collected automatically from official regulators, company newsrooms, news feeds, app stores and status pages. Every item links to its source and shows when it was retrieved.${team ? ' Signed in as ' + esc(S.team.me.email) + '.' : ''}</span><span class="short">Live public data · every item sourced</span>`
     : team && S.workspaceSource === 'team'
       ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
-      : `<b>Example workspace</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Example data · illustrative, not Fazz data</span>`;
+      : `<b>Candidate programme</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Candidate plan · awaiting validation</span>`;
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { strategy: 'Open Capital Network', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  const names = { strategy: 'Open Capital Network', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
   $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'company' && r.arg ? `<a href="#/ecosystem">Ecosystem news</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
-  $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
+  $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Evidence </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
 
 // Drill-down drawer: chart and word-cloud clicks open their detail in a slide-over panel.
-const DRAWER_TARGETS = new Set(['topic-results', 'day-results', 'eco-results', 'term-results', 'idea-results', 'plan-results']);
+const DRAWER_TARGETS = new Set(['topic-results', 'day-results', 'eco-results', 'term-results', 'idea-results', 'plan-results', 'raid-results']);
 const drawer = document.getElementById('drawer');
 function syncDrawer() {
   const id = drawer.dataset.target;
@@ -724,6 +613,7 @@ drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(
 
 function render(keepScroll) {
   const r = route();
+  if (C.teamApi) C.teamApi.applyWorkspace();
   renderChrome(r);
   const y = scrollY;
   $('#main').innerHTML = V[r.view](r.q, r.arg);
@@ -734,7 +624,7 @@ function render(keepScroll) {
   if (drawer.open) syncDrawer();
   else {
     // A shared link that already contains a drill-down (e.g. ?topic=Payments) opens its panel too.
-    const KEYS = { 'topic-results': 'topic', 'day-results': 'day', 'eco-results': 'co,day,ev', 'term-results': 'term,side', 'idea-results': 'sel', 'plan-results': 'ws,ph' };
+    const KEYS = { 'topic-results': 'topic', 'day-results': 'day', 'eco-results': 'co,day,ev', 'term-results': 'term,side', 'idea-results': 'sel', 'plan-results': 'ws,ph', 'raid-results': 'item' };
     const hit = [...DRAWER_TARGETS].find((id) => document.getElementById(id)?.innerHTML.trim());
     if (hit) { drawer.dataset.target = hit; drawer.dataset.keys = KEYS[hit]; syncDrawer(); }
   }
@@ -752,6 +642,7 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   if (t.matches('tr[data-href]')) { if (!e.target.closest('a,input,select,button,label,textarea')) location.hash = t.dataset.href; return; }
   if (t.dataset.q) {
+    e.preventDefault();
     // In-place filter: keep the page position, then bring the results into view.
     const patch = {};
     for (const pair of t.dataset.q.split('&')) { const [k, v] = pair.split('='); patch[k] = decodeURIComponent(v) === 'all' ? '' : decodeURIComponent(v); }
@@ -767,8 +658,9 @@ document.addEventListener('click', (e) => {
   if (t.dataset.tri) { if (S.team?.mode === 'team') { C.teamApi.setTriageShared(t.dataset.tri, t.dataset.v).then(() => render(true)); return; } setTriage(t.dataset.tri, t.dataset.v); if (t.dataset.v === 'raid') toast('Marked for the RAID log — add owner and trigger at the weekly review'); render(true); return; }
   if (t.dataset.rev) { const rev = store.get('regReviewed', {}); rev[t.dataset.rev] = new Date().toISOString(); store.set('regReviewed', rev); toast('Change marked as reviewed'); render(true); return; }
   const a = t.dataset.act;
+  if (a === 'refresh-evidence') { t.disabled=true; C.refreshEvidence?.().then(()=>toast('Latest published data loaded')).catch(e=>toast(e.message)).finally(()=>t.disabled=false); }
   if (a === 'print') window.print();
-  if (a === 'copyreport') copy(execText(t.dataset.aud));
+  if (a === 'copyreport') copy(C.reports.text(t.dataset.aud || 'steering'));
   if (a === 'update') openModal('Exec update · ' + S.init[t.dataset.id].code, initText(t.dataset.id));
   if (a === 'close') $('#modal').close();
   if (a === 'triage-reset') { store.set('triage', {}); toast('Triage cleared'); render(true); }
@@ -795,12 +687,17 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('hashchange', () => render(false));
 
+const EVIDENCE=[['news','news','News','retrievedAt',60],['monitor','public-monitor','Source checks','updatedAt',60],['market','market','Market snapshots','collectedAt',60],['regIndex','regulations-index','Regulation library','updatedAt',180],['apps','apps','App-store metrics','collectedAt',480],['voice','voice','Review analysis','collectedAt',480],['issues','review-issues','Review tickets','collectedAt',480],['status','status','Service status','collectedAt',60],['research','research','Research links','updatedAt',2880],['aiBrief','ai-brief','Claude analyst note','generatedAt',1800],['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',11520]];
+V.datahealth=()=>`<div class="page-head"><div><p class="eyebrow">Evidence operations</p><h1>Data health</h1><p class="lede">Collection times, delayed sources and unavailable feeds. Refresh loads the newest published evidence; it does not force a provider or a Claude run.</p></div><button class="btn primary" data-act="refresh-evidence">Refresh published data</button></div>${card('Collection freshness',`<p class="small">News, market snapshots and service status: scheduled about every 15 minutes. Regulations: hourly. App metrics and reviews: six hours. Research link checks and Claude note: daily. IC Q&A: weekly or when the strategy source changes. GitHub schedules and providers may delay updates.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Last collected / generated</th><th>Health</th></tr></thead><tbody>${EVIDENCE.map(([key,file,label,stamp,limit])=>{const at=S[key]?.[stamp],age=(Date.now()-new Date(at))/60000;const status=!at?'Unavailable':age>limit?'Delayed':'Within expected window';return `<tr><td>${esc(label)}</td><td class="small">${at?esc(fmtD(at))+' · '+esc(ago(at)):'Unavailable'}</td><td><span class="pill ${status==='Within expected window'?'green':'amber'}">${status}</span></td></tr>`;}).join('')}</tbody></table></div><p class="tiny muted">Last browser reload of published evidence: ${esc(S.lastBrowserRefresh || 'initial page load')}. A recent collection can still contain old publications or failed individual providers.</p>`)}${card('Provider exceptions',`<ul class="small">${[...(S.news.feeds || []),...Object.entries(S.market?.feeds || {}).map(([entity,f])=>({entity,...f}))].filter(f=>f.status && !['retrieved','ok'].includes(f.status)).map(f=>`<li>${esc(f.entity || f.name || f.provider || f.id || 'Provider')}: ${esc(f.status)} — ${esc(f.error || f.note || 'prior dated snapshot may be retained')}</li>`).join('') || '<li>No feed failures recorded in the current snapshot.</li>'}${S.loadErr.map(u=>`<li>Browser could not load ${esc(u)}; prior data retained.</li>`).join('')}</ul><p class="small"><a href="https://github.com/vitzz86/vitzz86.github.io/actions/workflows/fazz-frontier-refresh.yml" target="_blank" rel="noopener">Collection run history</a> · <a href="#/aiops">Claude run receipts and citation checks</a></p>`)}`;
+
 // Shared context for the intelligence and team modules.
 const C = { V, S, esc, fmtD, fmtShort, ago, card, store, toast, setQuery, sigRow, openModal, copy, render, statusPill, initChip, lastCollection, isoDay, teamApi: null };
 const intelApi = registerIntel(C);
 C.market = registerMarket(C, intelApi);
 C.work = registerWork(C, intelApi);
 C.strategy = registerStrategy(C, intelApi);
+C.programmePortfolio = () => programmePortfolio(S.strategy, C.strategy, S.exampleProgram?.meta);
+C.reports = registerReports(C);
 
 (async () => {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
@@ -808,14 +705,21 @@ C.strategy = registerStrategy(C, intelApi);
     await load();
     C.teamApi = registerTeam(C);
     await C.teamApi.detect();
-    if (S.team.mode === 'team') { C.teamApi.applyWorkspace(); }
+    C.teamApi.applyWorkspace();
     render(false);
-    // Re-pull live evidence every 5 minutes while the tab is open.
-    setInterval(async () => {
-      const [news, monitor] = await Promise.all([getJSON('../data/news.json', true), getJSON('../data/public-monitor.json', true)]);
-      if (news) S.news = news; if (monitor) S.monitor = monitor;
-      S.signals = buildSignals(); S.coSet = new Set((S.news.coverage || []).map((c) => c.name)); render(true);
-    }, 5 * 60 * 1000);
+    // Refresh every evidence domain without replacing local/shared programme edits.
+    let refreshing=false;
+    C.refreshEvidence = async () => {
+      if(refreshing) return; refreshing=true;
+      try {
+        await Promise.all(EVIDENCE.map(async ([key,file])=>{const d=await getJSON('../data/'+file+'.json',true);if(d)S[key]=d;}));
+        if(S.team?.mode==='team') await C.teamApi.refresh();
+        S.signals=buildSignals(); S.coSet=new Set((S.news.coverage || []).map(c=>c.name)); S.lastBrowserRefresh=new Date().toISOString(); render(true);
+      } finally {refreshing=false;}
+    };
+    setInterval(()=>{if(document.visibilityState!=='hidden')C.refreshEvidence().catch(e=>toast('Refresh failed: '+e.message));},5*60*1000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')C.refreshEvidence().catch(e=>toast('Refresh failed: '+e.message));});
+
   } catch (err) {
     $('#main').innerHTML = `<div class="empty">The portfolio data could not be loaded (${esc(err.message)}).</div>`;
   }

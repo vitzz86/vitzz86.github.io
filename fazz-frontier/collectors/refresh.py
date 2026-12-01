@@ -1,4 +1,4 @@
-"""Public evidence only. Runs on a standard free GitHub-hosted runner; no keys or AI."""
+"""Public evidence only. Runs on a standard free GitHub-hosted runner; Claude research uses the configured CI secret; public collectors use direct providers."""
 import concurrent.futures,datetime as dt,hashlib,json,os,re,runpy,urllib.request,importlib.util,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'data';NOW=dt.datetime.now(dt.timezone.utc).isoformat()
@@ -8,7 +8,9 @@ def load(name,default):
 prior=load('public-monitor',{'news':{'items':[],'updates':[],'runs':[]},'regulations':{'checks':[],'updates':[]}})
 known={r['sourceUrl'] for r in load('news',{'items':[]})['items']}
 for collector in ['market','news']:
- mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
+ try:
+  mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
+ except Exception as err:print('Collector',collector,'failed; keeping prior dated data and continuing other collectors:',type(err).__name__)
 # Public store samples have a separate six-hour cadence; they are not tick feeds.
 review_data=load('reviews',{'apps':[]});stamps=[r.get('retrievedAt','') for r in review_data['apps']]
 try:review_age=max((dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds() for t in stamps)
@@ -30,7 +32,7 @@ def run_collector(name,needs_play=False,needs=()):
   for module,spec in needs:ensure(module,spec)
   runpy.run_path(str(ROOT/'collectors'/(name+'.py')))['main']()
  except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
-run_collector('status')                                   # every run (~30 min)
+run_collector('status')                                   # every run (~15 min, subject to scheduler delays)
 if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs=[('pypdf','pypdf==6.17.0')]+([('anthropic','anthropic')] if os.environ.get('ANTHROPIC_API_KEY') else []))  # hourly; AI summaries only with a key
 if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
 if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=True)  # 2026 customer voice, every 6 hours
