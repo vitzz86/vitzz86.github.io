@@ -10,7 +10,7 @@ For each app, collects reviews newest-first back to 1 January 2026 (bounded per 
 
 Scope: Google Play only (the platform where these apps' Indonesian users are concentrated).
 """
-import collections, datetime as dt, json, math, re
+import collections, datetime as dt, hashlib, json, math, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from google_play_scraper import reviews as play_reviews, Sort
@@ -88,6 +88,46 @@ def redact(s):
     s = re.sub(r'(?<!\w)\+?\d[\d\s-]{8,}\d', '[number]', s)
     s = ' '.join(s.split())
     return (s[:180] + '…') if len(s) > 180 else s
+
+
+ISSUE_THEMES = [t for t in THEMES if t[0] != 'Ease of use'] + [('Other / unclear', r'.')]
+ISSUES_FILE = DEST.parent / 'review-issues.json'
+
+
+def redact_long(s, n=420):
+    s = re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', '[email]', s or '')
+    s = re.sub(r'(?<!\w)\+?\d[\d\s-]{8,}\d', '[number]', s)
+    s = re.sub(r'\b\d{10,}\b', '[number]', s)
+    s = ' '.join(s.split())
+    return (s[:n] + '…') if len(s) > n else s
+
+
+def write_issues(apps, raw):
+    """Fazz apps only: recent 1-2 star reviews as a triage queue (redacted text, no reviewer identity).
+    Accumulates across runs (kept 180 days, newest 600 per app)."""
+    prior = json.loads(ISSUES_FILE.read_text()) if ISSUES_FILE.exists() else {'items': []}
+    keep = {r['id']: r for r in prior.get('items', [])}
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=180)).date().isoformat()
+    for a in apps:
+        if a['group'] != 'Fazz' or a['id'] not in raw:
+            continue
+        for r in raw[a['id']]:
+            if r.get('score') not in (1, 2) or len((r.get('content') or '').split()) < 3:
+                continue
+            text = r.get('content') or ''
+            th = [t for t, p in ISSUE_THEMES[:-1] if re.search(p, text, re.I)] or ['Other / unclear']
+            rid = hashlib.sha1(str(r.get('reviewId')).encode()).hexdigest()[:14]
+            keep[rid] = {'id': rid, 'app': a['id'], 'appName': a['name'], 'date': r['at'].date().isoformat(), 'score': r['score'], 'text': redact_long(text),
+                         'version': r.get('reviewCreatedVersion') or r.get('appVersion') or None, 'thumbs': r.get('thumbsUpCount') or 0,
+                         'replied': bool(r.get('replyContent')), 'repliedAt': r['repliedAt'].date().isoformat() if r.get('repliedAt') else None, 'themes': th}
+    items = [r for r in keep.values() if r['date'] >= cutoff]
+    by_app = collections.defaultdict(list)
+    for r in sorted(items, key=lambda r: r['date'], reverse=True):
+        by_app[r['app']].append(r)
+    items = [r for rs in by_app.values() for r in rs[:600]]
+    ISSUES_FILE.write_text(json.dumps({'collectedAt': STAMP, 'themes': [t for t, _ in ISSUE_THEMES], 'items': sorted(items, key=lambda r: r['date'], reverse=True),
+        'method': 'Google Play public 1-2 star reviews of Fazz apps (Indonesian storefront), newest first, kept 180 days. Text is redacted (emails, phone and account numbers) and shortened; no reviewer names or identities are stored. Themes come from keyword rules in Bahasa Indonesia and English.'}, ensure_ascii=False, separators=(',', ':')))
+    print('review issues:', len(items))
 
 
 def fetch(aid):
@@ -194,6 +234,10 @@ def main():
            'apps': out_apps, 'groups': groups, 'daily': daily}
     DEST.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     print([(v.get('name'), v.get('n'), v.get('coverage')) for v in out_apps.values()])
+    try:
+        write_issues(apps, raw)
+    except Exception as err:
+        print('review issues unavailable:', type(err).__name__, err)
 
 
 if __name__ == '__main__':

@@ -168,5 +168,5 @@ export function registerTeam(C) {
     <div class="stack">${card('Members', `<table class="tbl"><tbody>${(T.members || []).map((m) => `<tr><td class="small"><b>${esc(m.email)}</b><div class="tiny muted">${m.lastSeenAt ? 'seen ' + esc(ago(m.lastSeenAt)) : 'not signed in yet'}</div></td><td><span class="pill">${esc(m.role)}</span></td><td>${can('admin') && m.email !== T.me.email ? `<button class="btn sm" data-team="member-del" data-email="${esc(m.email)}">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>${can('admin') ? `<div class="row" style="margin-top:10px"><input id="mem-email" type="email" placeholder="name@company.com" style="flex:1"><select id="mem-role"><option>viewer</option><option>editor</option><option>admin</option></select><button class="btn primary sm" data-team="member-add">Add</button></div>` : ''}`)}</div></div>`;
   };
 
-  return { detect, notesFor, openForm, can, setTriageShared, triageMap, applyWorkspace, mode: () => T.mode };
+  return { detect, notesFor, openForm, can, setTriageShared, triageMap, applyWorkspace, api, refresh, recs, mode: () => T.mode };
 }

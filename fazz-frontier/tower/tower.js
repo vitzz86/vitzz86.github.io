@@ -3,6 +3,8 @@
 // (refreshed by the existing GitHub Actions collector on Pages).
 
 import { registerIntel } from './intel.js';
+import { registerMarket } from './market.js';
+import { registerWork } from './work.js';
 import { registerTeam } from './team.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -45,11 +47,15 @@ const I = {
   aiops: '<path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/><path d="M5 21h14"/>',
   connect: '<path d="M9 7V3M15 7V3"/><rect x="6" y="7" width="12" height="6" rx="2"/><path d="M12 13v3a4 4 0 0 1-4 4"/>',
   admin: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M17 8h4M19 6v4"/>',
+  digest: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><circle cx="17" cy="16.5" r="1.2"/>',
+  ideas: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  tickets: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>',
   plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 };
 const NAV = [
   { grp: 'Intelligence · live data' },
   { id: 'briefing', label: 'Executive briefing', href: '#/' },
+  { id: 'digest', label: 'Weekly digest', href: '#/digest' },
   { id: 'ecosystem', label: 'Ecosystem news', href: '#/ecosystem' },
   { id: 'signals', label: 'All headlines', href: '#/signals', badge: 'newSignals' },
   { id: 'library', label: 'Regulations', href: '#/library', badge: 'newRegs' },
@@ -59,6 +65,8 @@ const NAV = [
   { grp: 'Workspace', ws: true },
   { id: 'overview', label: 'Portfolio overview', href: '#/overview' },
   { id: 'portfolio', label: 'Initiatives', href: '#/portfolio' },
+  { id: 'ideas', label: 'Ideas bank', href: '#/ideas' },
+  { id: 'tickets', label: 'Review tickets', href: '#/tickets' },
   { id: 'deps', label: 'Dependencies', href: '#/deps' },
   { id: 'raid', label: 'RAID & gates', href: '#/raid' },
   { id: 'ai', label: 'AI pipeline', href: '#/ai' },
@@ -69,7 +77,7 @@ const NAV = [
   { id: 'connect', label: 'Connect AI (MCP)', href: '#/connect' },
   { id: 'admin', label: 'Members & audit', href: '#/admin' },
 ];
-const INTEL_VIEWS = new Set(['aiops', 'briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
+const INTEL_VIEWS = new Set(['tickets', 'digest', 'company', 'aiops', 'briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
 
 // ---------- data ----------
 const S = { P: null, news: { items: [], feeds: [] }, monitor: null, regs: { items: [] }, market: null, signals: [], loadErr: [] };
@@ -87,7 +95,7 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
@@ -99,7 +107,10 @@ async function load() {
     getJSON('../data/research.json', true),
     getJSON('../data/voice.json', true),
     getJSON('../data/ai-brief.json', true),
+    getJSON('data/ideas.json'),
+    getJSON('../data/review-issues.json', true),
   ]);
+  S.ideasSeed = ideasSeed; S.issues = issues;
   S.regIndex = regIndex; S.apps = apps; S.status = status; S.research = research; S.voice = voice; S.aiBrief = aiBrief;
   S.exampleProgram = JSON.parse(JSON.stringify(P));
   S.P = P;
@@ -109,6 +120,7 @@ async function load() {
   S.market = market;
   S.init = Object.fromEntries(P.initiatives.map((i) => [i.id, i]));
   S.signals = buildSignals();
+  S.coSet = new Set((S.news.coverage || []).map((c) => c.name));
 }
 
 // ---------- signal scoring ----------
@@ -209,7 +221,7 @@ function sigRow(s, opts = {}) {
     <div class="d">${esc(fmtShort(s.date))}</div>
     <div>
       <a class="t" href="${esc(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
-      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}<span>${esc(s.entityClean)}</span><span class="pill ${s.tier.cls}">${s.tier.label}</span>${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
+      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}${S.coSet?.has(s.entityClean) ? `<a class="co-link" href="#/company/${encodeURIComponent(s.entityClean)}" title="Open company profile">${esc(s.entityClean)}</a>` : `<span>${esc(s.entityClean)}</span>`}<span class="pill ${s.tier.cls}">${s.tier.label}</span>${(s.events || []).slice(0, 2).map((e) => `<span class="pill ev" title="Business event (keyword-tagged)">${esc(e)}</span>`).join('')}${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
     </div>
     <div class="act">${opts.compact ? `<span class="score ${scoreCls(s.score)}" title="Relevance score">${s.score}</span>` : `<span class="score ${scoreCls(s.score)}" title="Relevance: source tier + initiative links + regulator + recency">${s.score}</span>
       <div class="row no-print"><button class="btn sm" data-tri="${esc(s.id)}" data-v="reviewed" aria-pressed="${t === 'reviewed'}">Reviewed</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="raid" aria-pressed="${t === 'raid'}">→ RAID</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="dismissed" aria-pressed="${t === 'dismissed'}">Dismiss</button></div>`}</div>
@@ -628,6 +640,9 @@ V.plan = () => {
     ${card('How this maps to the job description', `<table class="tbl jd"><thead><tr><th>The role asks for</th><th>Shown here (working, not slides)</th></tr></thead><tbody>${[
       ['Lead frontier execution: AI integration and stablecoin payment rails', 'Initiatives with stage gates, baseline vs forecast and a fully worked stablecoin-collections flagship', '#/initiative/collect'],
       ['Cross-functional orchestration across BU, Product, Engineering, Legal & Compliance, Ops', 'Dependency map, RACI, and one set of weekly updates turned into CEO, steering and team reports', '#/deps'],
+      ['Commercial acumen and frontier opportunity spotting', 'Ideas bank: ideas from signals, customer analysis and benchmarking, RICE-scored with strategic fit and regulatory complexity, backed by evidence and case studies, promotable to an initiative', '#/ideas'],
+      ['Executive visibility on the competitive landscape', 'Company profiles and battlecards, strategic-moves board, unusual-activity alerts and a weekly digest ready for email', '#/digest'],
+      ['Operations and customer outcomes', 'Review tickets: Fazz 1–2★ reviews grouped into owned problem tickets with severity, Jira-ready text and a “did the fix work?” check', '#/tickets'],
       ['Process & workflow transformation with AI', 'AI pipeline with measured baselines; this platform itself automates intelligence: collectors, AI-written regulation summaries, an MCP server for agents', '#/ai'],
       ['Infrastructure delivery: minting, settlement, on/off-ramp, custody', 'Acceptance matrix for mint/settle/off-ramp/custody, plus live status of Circle, Paxos, Coinbase, Fireblocks and payment peers', '#/status'],
       ['Governance & risk: milestones, regulatory bottlenecks, local compliance', 'Regulations: every OJK/BI rule in plain English, what is changing, change → impact chain; RAID with triggers', '#/library'],
@@ -660,7 +675,7 @@ function setQuery(patch) {
 
 function renderChrome(r) {
   const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length, newRegs: (S.regIndex?.items || []).filter((x) => x.origin === 'collected' && x.relevance !== 'other' && (Date.now() - new Date(x.firstSeenAt)) / 864e5 <= 7).length };
-  const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : r.view;
+  const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : r.view === 'company' ? 'ecosystem' : r.view;
   const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · example data';
   $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id]}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
   const m = S.P.meta;
@@ -674,14 +689,14 @@ function renderChrome(r) {
       ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
       : `<b>Example workspace</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Example data · illustrative, not Fazz data</span>`;
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
-  $('#crumbs').innerHTML = r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
+  const names = { ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', ai: 'AI pipeline', report: 'Reports by audience', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'company' && r.arg ? `<a href="#/ecosystem">Ecosystem news</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
   $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Live data </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
 
 // Drill-down drawer: chart and word-cloud clicks open their detail in a slide-over panel.
-const DRAWER_TARGETS = new Set(['topic-results', 'day-results', 'eco-results', 'term-results']);
+const DRAWER_TARGETS = new Set(['topic-results', 'day-results', 'eco-results', 'term-results', 'idea-results']);
 const drawer = document.getElementById('drawer');
 function syncDrawer() {
   const id = drawer.dataset.target;
@@ -710,7 +725,7 @@ function render(keepScroll) {
   if (drawer.open) syncDrawer();
   else {
     // A shared link that already contains a drill-down (e.g. ?topic=Payments) opens its panel too.
-    const KEYS = { 'topic-results': 'topic', 'day-results': 'day', 'eco-results': 'co,day', 'term-results': 'term,side' };
+    const KEYS = { 'topic-results': 'topic', 'day-results': 'day', 'eco-results': 'co,day,ev', 'term-results': 'term,side', 'idea-results': 'sel' };
     const hit = [...DRAWER_TARGETS].find((id) => document.getElementById(id)?.innerHTML.trim());
     if (hit) { drawer.dataset.target = hit; drawer.dataset.keys = KEYS[hit]; syncDrawer(); }
   }
@@ -774,6 +789,8 @@ window.addEventListener('hashchange', () => render(false));
 // Shared context for the intelligence and team modules.
 const C = { V, S, esc, fmtD, fmtShort, ago, card, store, toast, setQuery, sigRow, openModal, copy, render, statusPill, initChip, lastCollection, isoDay, teamApi: null };
 const intelApi = registerIntel(C);
+C.market = registerMarket(C, intelApi);
+C.work = registerWork(C, intelApi);
 
 (async () => {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
@@ -787,7 +804,7 @@ const intelApi = registerIntel(C);
     setInterval(async () => {
       const [news, monitor] = await Promise.all([getJSON('../data/news.json', true), getJSON('../data/public-monitor.json', true)]);
       if (news) S.news = news; if (monitor) S.monitor = monitor;
-      S.signals = buildSignals(); render(true);
+      S.signals = buildSignals(); S.coSet = new Set((S.news.coverage || []).map((c) => c.name)); render(true);
     }, 5 * 60 * 1000);
   } catch (err) {
     $('#main').innerHTML = `<div class="empty">The portfolio data could not be loaded (${esc(err.message)}).</div>`;

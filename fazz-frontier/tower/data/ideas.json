@@ -1,0 +1,1001 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-01",
+ "scoring": "Priority = Reach × Impact × Confidence ÷ Effort (RICE), × strategic fit (0.6–1.4), ÷ regulatory complexity (1.0–1.6). Scores are a starting point; the team adjusts them.",
+ "themes": [
+  "Stablecoin rails",
+  "AI & automation",
+  "Merchant & consumer",
+  "Treasury & yield",
+  "Risk & compliance",
+  "Risk & resilience"
+ ],
+ "statuses": [
+  "New",
+  "Assessing",
+  "Approved",
+  "Initiative",
+  "Parked"
+ ],
+ "ideas": [
+  {
+   "id": "I-01",
+   "title": "Stablecoin-funded payouts for SG→ID migrant-worker remittances",
+   "theme": "Stablecoin rails",
+   "origin": "Signals + benchmark",
+   "status": "Assessing",
+   "owner": "Payments product",
+   "problem": "Remittances into Indonesia still settle through correspondent and prefunded accounts; senders pay FX spread and wait. Competitors (Visa Direct, Wise) are moving into the same corridors.",
+   "proposal": "Use XSGD/XUSD to prefund rupiah payouts to Indonesian bank accounts and e-wallets for licensed remittance partners, starting with one Singapore partner and BI-FAST payouts.",
+   "beneficiaries": "Licensed remittance partners; Indonesian migrant workers and their families",
+   "related": [
+    "idramp",
+    "trade"
+   ],
+   "signals": "remit|remitansi|pekerja migran|cross-border payout|stablecoin.{0,40}(payout|prefund)|kirim uang",
+   "kpis": [
+    "Cost per payout vs current corridor",
+    "Share of payouts settled same day",
+    "Monthly payout volume (IDR)"
+   ],
+   "risks": [
+    "BI licensing for cross-border transfer operators",
+    "Partner AML/travel-rule obligations",
+    "Rupiah liquidity at payout"
+   ],
+   "next": "Map one corridor end to end with a Singapore remittance partner; confirm BI licence path with Legal.",
+   "metrics": {
+    "reach": 4,
+    "impact": 4,
+    "confidence": 0.7,
+    "effort": 9,
+    "fit": 5,
+    "regRisk": 4
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-49f73a1dc37f7cd55f1720",
+     "title": "Visa Direct to extend stablecoin prefunding for cross-border payouts to Asia-Pacific",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWXhCVUZCRHZhVURtNG1NMjcwcDAwU3VkdXB5bVBSQktXN0ROMGdPQkpvT0F2QWZpWktDdEtDYzZUR0p5Y2NlaXVxTWNMSFpxM19pS051dEZFVURSRElWRjZ3RVNTaWVJZDV6X1BkVi15NGJzWE5SSE5xdGZkQkVFNUxaZlFaU0wydzRORGFtRDhSNU9NRXhqVmhldkVWbWYtM3Z2TDFUaWFpeXpvb2RsMkhLWDJtTmdvWk1qeWk1eC1fTk5HcDJ6dk9R?oc=5",
+     "date": "2026-11-18",
+     "publisher": "The Block",
+     "note": "Visa Direct extends stablecoin prefunding for cross-border payouts to Asia-Pacific"
+    },
+    {
+     "kind": "news",
+     "id": "news-0601dd3596b8e6f0c24aa1",
+     "title": "Stablecoin Rupiah Mulai Dilirik untuk Kirim Uang Pekerja Migran, Ini Potensinya",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOVEItcV9GT1dZTGpkYkdkeDJqZ1g3VmE4cXRKbUFQbmVvZVdyak55bVVHUFZpclNWUnFvQ2FZenJWRmRfRFVCZktqZVY2M2VIbm9XVUdRQVVPT3BOVndSeWVuNjI0WXlNdjBrSU1BbmdfRkczWTZHRThWVmYtUnp5Z3FPaExFMkdtZm50bWxnY3JaZWhWMjdneFZjaF9tSUduRTZ5N3NVLXJhbkx5cXI0cDUxVHk4MFAyTzlNY2hTTm8xb0RlS0HSAcsBQVVfeXFMUDJLbkhKYlNqM2dFMkYzNkt5NWFnUmpHYXNqc0V3MjVKTTZ5WVNpNmh0TGI3N3Jic2FvelFyanduSVg3VDV3QVFKdUpVYi12NE5IZkY5a3BTa1FxUE1vUW8xRWw1RjMyWUZ3dW40bU9XMVA2dHpwMVd5amk2Tk5NMThwVERRQ2F6LXcyZ2hvSnFmMURtVjZoZ3BwbU9TUmduUUFZMzRubjdtTzZVOXhLRkFVa0RLMkVGQkV3elpXVm41a1ZMb3hzeTZIejQ?oc=5",
+     "date": "2026-11-28",
+     "publisher": "tvOneNews",
+     "note": "Indonesian media: rupiah stablecoins considered for migrant-worker remittances"
+    },
+    {
+     "kind": "news",
+     "id": "news-c8963cb4b43892007c1422",
+     "title": "Wise Platform signs new partnership with Bank Negara Indonesia",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWnI4OWNqWmVVZTRrSFlFQUFmcVBHWVNTMlRPVjhaYWhaNkUtSno0eDdCRS1pWkc1VUVTaVM0LV9IWlBabGRwa0dZZkVqVjF0U083Qzd3b29ma3hDeWg4NUpfNWt6MmVEZ09rdlg1S3dyQTlaNG4tZjlfTG8zcGxpaVpXYnFZaXBOTjA0S1VEYV90SDdKTzhjbDhxSnRJMVBSZjE1YUppb0tXR0czeHFz?oc=5",
+     "date": "2026-11-17",
+     "publisher": "TNGlobal",
+     "note": "Wise Platform now powers international payments for BNI — incumbents are moving"
+    },
+    {
+     "kind": "research",
+     "id": "artemis-stablecoin-payments-2025",
+     "title": "Stablecoin Payments from the Ground Up",
+     "publisher": "Artemis, Castle Island Ventures and Dragonfly",
+     "note": "Ground-up data on how stablecoin payments are used today"
+    },
+    {
+     "kind": "research",
+     "id": "sc-stablecoins-em",
+     "title": "Stablecoins – Implications for EM",
+     "publisher": "Standard Chartered Global Research",
+     "note": "Emerging-market implications, including remittances"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Visa Direct",
+     "title": "Visa Direct to extend stablecoin prefunding for cross-border payouts to Asia-Pacific",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWXhCVUZCRHZhVURtNG1NMjcwcDAwU3VkdXB5bVBSQktXN0ROMGdPQkpvT0F2QWZpWktDdEtDYzZUR0p5Y2NlaXVxTWNMSFpxM19pS051dEZFVURSRElWRjZ3RVNTaWVJZDV6X1BkVi15NGJzWE5SSE5xdGZkQkVFNUxaZlFaU0wydzRORGFtRDhSNU9NRXhqVmhldkVWbWYtM3Z2TDFUaWFpeXpvb2RsMkhLWDJtTmdvWk1qeWk1eC1fTk5HcDJ6dk9R?oc=5",
+     "date": "2026-11-18",
+     "source": "The Block",
+     "lesson": "A network incumbent uses stablecoins only for prefunding — the user still receives local currency. Copy the pattern: stablecoin in the back office, rupiah at the edge."
+    },
+    {
+     "who": "Wise Platform × BNI",
+     "title": "Wise Platform signs new partnership with Bank Negara Indonesia",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWnI4OWNqWmVVZTRrSFlFQUFmcVBHWVNTMlRPVjhaYWhaNkUtSno0eDdCRS1pWkc1VUVTaVM0LV9IWlBabGRwa0dZZkVqVjF0U083Qzd3b29ma3hDeWg4NUpfNWt6MmVEZ09rdlg1S3dyQTlaNG4tZjlfTG8zcGxpaVpXYnFZaXBOTjA0S1VEYV90SDdKTzhjbDhxSnRJMVBSZjE1YUppb0tXR0czeHFz?oc=5",
+     "date": "2026-11-17",
+     "source": "TNGlobal",
+     "lesson": "Banks buy cross-border capability rather than build it; a white-label payout API for Indonesian banks is a credible channel."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-02",
+   "title": "QRIS cross-border acceptance for Kasir Pintar merchants in tourist areas",
+   "theme": "Merchant & consumer",
+   "origin": "Signals",
+   "status": "New",
+   "owner": "Merchant product (Kasir Pintar)",
+   "problem": "Bank Indonesia is widening cross-border QRIS (Hong Kong trial from December 2026, more corridors in 2027) to win tourist spending; merchants on POS apps need it switched on and reported clearly.",
+   "proposal": "Enable cross-border QRIS in Kasir Pintar with a \"tourist payments\" report (currency, corridor, settlement in IDR) and target Bali, Labuan Bajo and Jakarta merchants first.",
+   "beneficiaries": "Kasir Pintar merchants in tourist areas",
+   "related": [],
+   "signals": "qris.{0,40}(antarnegara|cross|lintas negara|wisatawan|tourist|hong kong|jepang|china|korea|arab)",
+   "kpis": [
+    "Merchants with cross-border QRIS enabled",
+    "Cross-border QRIS transactions per month",
+    "Merchant retention in tourist regions"
+   ],
+   "risks": [
+    "Depends on acquirer/PJP partner support",
+    "Low volume outside tourist areas"
+   ],
+   "next": "Ask the acquiring partner for the cross-border QRIS onboarding steps and fees; size merchants in Bali and NTT.",
+   "metrics": {
+    "reach": 4,
+    "impact": 3,
+    "confidence": 0.8,
+    "effort": 4,
+    "fit": 3,
+    "regRisk": 2
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-209bdc78a7cfb119ac06a3",
+     "title": "BI Uji Coba QRIS Antarnegara Hong Kong pada Desember 2026",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwNTJWOGVnWW95SG13X0FXZ0tHdVQySlNzaGVLZTNUWkxJS0l3UnFOR3hLX3ZfUHM3Qm9YT0FzRjRsdEVTd2MwSHR5RXNzMERza09weVBpcWx5TnA1dnlEOQ?oc=5",
+     "date": "2026-11-19",
+     "publisher": "cwibc.co.id",
+     "note": "BI trials cross-border QRIS with Hong Kong in December 2026"
+    },
+    {
+     "kind": "news",
+     "id": "news-3edae60da99472912fbd45",
+     "title": "Pembayaran QRIS Antarnegara Bakal Makin Luas di 2027, Apa yang Berubah bagi Pengguna?",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeGprZzIySkZCQkhTcHNPcWlwZERFczNGdUVkREpvbTBVX0t0d3EzT2l6N3JNSTZJUjcxNmRMWVNwT1VJSDZqaEVGeF9ZNkJKWHdlQ01jY0NQeTUxVWV0eUk2V1htTmxNa1dWeEZMenNFZTU1ZWRHLWNHaDhEUnF4QlNGX1lqT0ZnbVlMdXJEd1k3bDNDZGp3Vm56ZUZBaWh4Z25xcnZUY1BSa2JiMEQ3ZmVHRnlIc2VTTC1YZEhLOA?oc=5",
+     "date": "2026-11-26",
+     "publisher": "PEWARTA",
+     "note": "Cross-border QRIS set to widen in 2027"
+    },
+    {
+     "kind": "news",
+     "id": "news-f61a6798a6f2eba330a7aa",
+     "title": "BI Perkirakan Nilai Transaksi Pembayaran lewat QRIS Tetap Tumbuh Tinggi",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGVLRjBtVGFnWVRCZUNjN3dkcWc2Q1h3bU0wbGFvNWdpZnloakRyS0Z1OHM1NlNHLUhQSlFsZ00tZ3c2YU9XQ0MyemRpdDBYUlNGeTJJVTMtamJwM1BBNmV1YVo0bjlsMmZCOUFpSEt0Tm0ybGNXamNnTDJ3c1JORXc2QVJpUXY4NnF3OG8tdnRKTE1DcmVZWEVibVBwYU5va29kdTNlNkJRZ9IBowFBVV95cUxOS2g5NXdZMXdhNjRUMV90ZTNPVzVYV3kzLWN0T0txSFFRMmlVM0hoUjVPNHozTm1UemJPQzZfY0ZkTFdac19ybi1pRmFrOEpkR0VYMmdwd1kxVVpiT0dvaXN0bXd2VGM4SkhpN0lPT0ZnclhCZk9VMWktSHpQeXM2OHN2MHFEbW9JQmRhWHhxYU9qQ29iWExNcXpxUFA1aUkxMnZn?oc=5",
+     "date": "2026-11-29",
+     "publisher": "kontan.co.id",
+     "note": "BI expects QRIS transaction value to keep growing strongly"
+    },
+    {
+     "kind": "research",
+     "id": "bi-bspi-2030",
+     "title": "Blueprint Sistem Pembayaran Indonesia 2030",
+     "publisher": "Bank Indonesia",
+     "note": "BI payment-system blueprint 2030 sets the direction"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Bank BPD Bali",
+     "title": "Dukung Mangucita 2026, Bank BPD Bali Perkuat Ekraf Badung Lewat Layanan QRIS Cross Border",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTW5WV19jdy1NaFhBZFVOMVN6VkF3SjJSZW1wXzRkdV9OS3hHOXp3RnJ3VjdKNjN6ZklFb2FMaGt0QzRidldjVGJuZmJ4UjNlZFdEWjZDOTZrcmJjUW9hdGpYcEJTQ2FfTl9aZTJZRVR4bld4MVdxY0dUZWJ6NEFBUy1LcTVhTFlvTmN6anZXZW5acTFLdVNyZ0lUR0xNMVlHczA2b1lVT3A3cjNGZ1JiRHN3?oc=5",
+     "date": "2026-11-29",
+     "source": "Pos Merdeka",
+     "lesson": "A regional bank packages cross-border QRIS for a local creative-economy event — tourist acceptance sells best when tied to a place and an occasion."
+    },
+    {
+     "who": "Government of Indonesia",
+     "title": "Indonesia promosikan Labuan Bajo dan QRIS untuk tarik wisatawan China",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVVZUMm9oRExzR3J1cXZaNXRJN2tLRklKWWtVN25vV25CdDM4ck9vWWtIMTZhdi1sMW5BUDU4SXpqYm0yQXR2NnJ4MDREOVV1ZGZBYTZkLVlyV0Q2RXZhUmN0VXViYnB6VmR6SWxlcjZWUlJ0MUpsZjB2QWhJeEdzX2l0QUJPQ3VaeVFqNk9TM0Fjc3AzblUydno3RHB5X1A0b0xCTk10VDdNRm11MHBydNIBswFBVV95cUxNRHFHYmZiOVM0dnNNXzhvdS1lbWx6OVlCYWJZaWktMTdSMk1WQWttRG5fZ1lfQ0pBR1V2NVNLUU90akc0LV8xVVhmZVBYY2RqUlFyZ0RqUERHbnFrZUMzOFB1TExrcWRGYVBJb0EwdGRRMWJfck0wVE5Ma05TcEJ6b0xJZmZhV3U2QnF2OTVMRTE1dmUwWk1qOUs3QVlCanVaODRldWZQVjI2d0VfTmpkRFR4QQ?oc=5",
+     "date": "2026-11-29",
+     "source": "ANTARA News",
+     "lesson": "QRIS is being promoted to Chinese tourists alongside destinations such as Labuan Bajo — merchant readiness there matters."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-03",
+   "title": "PayLater and card funding at QRIS checkout in Fazz consumer apps",
+   "theme": "Merchant & consumer",
+   "origin": "Benchmark",
+   "status": "New",
+   "owner": "Consumer product (Fazza)",
+   "problem": "ShopeePay now lets users pay any QRIS with SPayLater, debit or credit cards instead of only wallet balance. Fazz users who run out of balance abandon the payment.",
+   "proposal": "Offer card and partner-PayLater funding sources at QRIS checkout through a licensed lending partner; start with debit cards.",
+   "beneficiaries": "Fazza / Payfazz consumers and the merchants they pay",
+   "related": [],
+   "signals": "paylater|pay later|bnpl|qris.{0,40}(kartu kredit|credit card|debit)",
+   "kpis": [
+    "QRIS payment completion rate",
+    "Share of QRIS paid with non-balance funding",
+    "Credit losses (partner)"
+   ],
+   "risks": [
+    "OJK rules on PayLater/BNPL partners",
+    "Credit risk sits with the partner — contract carefully"
+   ],
+   "next": "Benchmark ShopeePay, GoPay and DANA checkout flows; shortlist two OJK-licensed PayLater partners.",
+   "metrics": {
+    "reach": 4,
+    "impact": 3,
+    "confidence": 0.7,
+    "effort": 6,
+    "fit": 2,
+    "regRisk": 4
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-289140f9a17c853b1c77d5",
+     "title": "ShopeePay Integrasikan SPayLater hingga Kartu Kredit dan Debit untuk Pembayaran QRIS",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOb3A0Zy16S2Y3dFhiem1Ma1RzaXRpcnlHeFlUM2VIT0dBZVhXTXZ4OUNKaC1FblA4TnRMc3pLT0k1SzA0YmJUVWswSWtUNXBFRVhXLXdTVlZTNlJXWVdRZGI5bEUzeDNDLU1LazBuajF3WDZiRkFyN05KaloxblZ0TUdZbUlhMVIycG9DZlB2V05faGFNS3pmTGlESkVLVjR4amVYandzVENySDBIdlBqSUtvU2lEOEVtWnE3cQ?oc=5",
+     "date": "2026-12-01",
+     "publisher": "KONTAN",
+     "note": "ShopeePay integrates SPayLater, credit and debit cards for QRIS payments (Dec 2026)"
+    },
+    {
+     "kind": "news",
+     "id": "news-c50919382000a7980aeb3e",
+     "title": "Bayar QRIS Tak Harus Andalkan Saldo, ShopeePay Integrasikan SPayLater hingga Kartu Kredit",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNRXUxTkNFS1g5YjcyR3A2OXNIN21xZkxveERaQnNaWFFYeXNJQ2YwYjhUVDRtOVlSdEtwVkhlR3pjRGFlTHFTQnhVOGZjWFFIM19Wdi15N0NoM1pJRlplbVY0WFMyT1gyeFpEVFFVVUs0YnFjUnZVam43OHFzeDdjeHNpUWxUaFlYVkZ5eFRNTUtNOVF5RHItRkRrU0RmMHpzWm95Z2ZyOG9leVV5RWNBQzlkMkphckY5Tkx5UFAxMEF3Y040ZmVSandRSVJWd0l4N09ETXoxaHFGanhoa1lCUDYzUQ?oc=5",
+     "date": "2026-12-01",
+     "publisher": "Kompas.com",
+     "note": "Consumer press: QRIS no longer depends on wallet balance"
+    }
+   ],
+   "cases": [
+    {
+     "who": "ShopeePay",
+     "title": "ShopeePay Integrasikan SPayLater hingga Kartu Kredit dan Debit untuk Pembayaran QRIS",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOb3A0Zy16S2Y3dFhiem1Ma1RzaXRpcnlHeFlUM2VIT0dBZVhXTXZ4OUNKaC1FblA4TnRMc3pLT0k1SzA0YmJUVWswSWtUNXBFRVhXLXdTVlZTNlJXWVdRZGI5bEUzeDNDLU1LazBuajF3WDZiRkFyN05KaloxblZ0TUdZbUlhMVIycG9DZlB2V05faGFNS3pmTGlESkVLVjR4amVYandzVENySDBIdlBqSUtvU2lEOEVtWnE3cQ?oc=5",
+     "date": "2026-12-01",
+     "source": "KONTAN",
+     "lesson": "Funding choice at checkout, bundled with cashback at launch. The competitive bar for QRIS wallets in Indonesia moved in December 2026."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-04",
+   "title": "Bahasa AI support agent for agents and merchants, grounded in live transaction status",
+   "theme": "AI & automation",
+   "origin": "Analysis (customer voice)",
+   "status": "Assessing",
+   "owner": "Customer operations",
+   "problem": "Fazz customers who leave 1–2★ reviews mostly talk about transactions, balance and slow help. Most of those questions can be answered from transaction status.",
+   "proposal": "An AI agent in the app and WhatsApp that looks up the transaction, explains the status in plain Bahasa, and hands off to a human with the case summarised. Builds on the support-classification pilot.",
+   "beneficiaries": "Payfazz agents, Kasir Pintar merchants, support team",
+   "related": [
+    "support"
+   ],
+   "signals": "(ai|chatbot|asisten).{0,40}(customer service|support|layanan|cs\\b)|customer service.{0,30}\\bai\\b|ai assistant",
+   "kpis": [
+    "Share of tickets resolved without a human",
+    "Time to first answer",
+    "1–2★ review share mentioning support"
+   ],
+   "risks": [
+    "Wrong answers about money — needs grounded tools and guardrails",
+    "Personal data handling (UU PDP)"
+   ],
+   "next": "Pull 200 recent support conversations, label intents, and test answer accuracy against transaction data.",
+   "metrics": {
+    "reach": 5,
+    "impact": 4,
+    "confidence": 0.8,
+    "effort": 5,
+    "fit": 4,
+    "regRisk": 2
+   },
+   "evidence": [
+    {
+     "kind": "voice",
+     "app": "com.payfazz.android",
+     "note": "Live: what unhappy Payfazz customers mention"
+    },
+    {
+     "kind": "voice",
+     "app": "org.owline.kasirpintar",
+     "note": "Live: what unhappy Kasir Pintar customers mention"
+    },
+    {
+     "kind": "news",
+     "id": "news-65f0766db976bca5473500",
+     "title": "Salesforce Completes Acquisition of Fin",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWDJJWmZLTzJPX3ZwcWV0dGhCVlpIQl9sQzBlOTl2M1o0TmxJSldLX1pHQnhpTElwVVhpQkRoRlNwOWhCRWh6VkNGb29OdkZuc1dfeTQ0S2RGSmRUbGU1aV9qdDNzeGtPYXRlUkh1cDhKNl9VckMwUVM4RWR1WnhXSjJXRlQ4TnB5Q2hUNktVb3RsdkhqNlNGQU01U1JHRjA?oc=5",
+     "date": "2026-09-10",
+     "publisher": "Salesforce",
+     "note": "Salesforce completes acquisition of Fin (AI customer-service agent)"
+    },
+    {
+     "kind": "news",
+     "id": "news-131f3d7129cc12179ea354",
+     "title": "Bybit Rolls Out AI Assistant to Unify Trading and Support in a Single Chat",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhaWR0ei1sbXgya2hTMXBwZnlfTjVKY0V5Nlo4RDJRbkhleDBhck1mTU44MHNCVEdjUzltcDZfRTBHWE5weWxuUjM3UmNFTGFwSUZvblJSV3NhQzZlWktaYjU1ZDJIMnMwX0hUR2ZSbDltNmxNSEE?oc=5",
+     "date": "2026-09-09",
+     "publisher": "BigGo Finance",
+     "note": "Bybit unifies trading and support in one AI chat"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Fin (acquired by Salesforce)",
+     "title": "Salesforce Completes Fin Acquisition, Adding 30,000 Customers to AI Service Platform",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTVVLY2F6b0ZmSlExRDNuc094UTM5NHJNT2NpbEFIVkFmMXV4NXQ0aHl6bkhyWkQ4UFIydDMtdGtwc1hvblFGNzZybHFQWFlQV0xEVnlMUldJM1VBZGE4ZE5RWHQwZ0Q2eXpSQTZSYzJDd3dabWhZMlZfLWJQZUV3NTRwZ0llY3daOHFwQkIza1FNNVpvUXBuWC1IdzFyRzhZMVJLQjdEX1dIalR6VTJkZVQ5dUpxbENOdmlaOXl3?oc=5",
+     "date": "2026-09-10",
+     "source": "citybiz",
+     "lesson": "AI service agents became a platform category large enough for a $3.6bn acquisition — buy-vs-build is a real option."
+    },
+    {
+     "who": "Bybit",
+     "title": "Bybit Rolls Out AI Assistant to Unify Trading and Support in a Single Chat",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhaWR0ei1sbXgya2hTMXBwZnlfTjVKY0V5Nlo4RDJRbkhleDBhck1mTU44MHNCVEdjUzltcDZfRTBHWE5weWxuUjM3UmNFTGFwSUZvblJSV3NhQzZlWktaYjU1ZDJIMnMwX0hUR2ZSbDltNmxNSEE?oc=5",
+     "date": "2026-09-09",
+     "source": "BigGo Finance",
+     "lesson": "An exchange merges product help and account support into one assistant — the same pattern fits agent apps."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-05",
+   "title": "Provider outage early-warning and automatic payout rerouting",
+   "theme": "Risk & resilience",
+   "origin": "Signals (service status)",
+   "status": "Approved",
+   "owner": "Payments operations",
+   "problem": "Payment providers publish incidents (Xendit reported a payouts disruption to Indonesian banks and e-wallets this week). Flip’s multi-day outage in October drew Bank Indonesia oversight.",
+   "proposal": "Watch provider status pages and our own success rates; when a provider degrades, alert the on-call channel and reroute payouts to a second provider automatically, with customer messaging ready.",
+   "beneficiaries": "All payout customers; operations and support teams",
+   "related": [
+    "recon"
+   ],
+   "signals": "outage|gangguan|disrupt|down\\b.{0,20}(payment|transfer)|transaksi tertunda|saldo tertahan",
+   "kpis": [
+    "Minutes from provider incident to reroute",
+    "Failed payouts during provider incidents",
+    "Support contacts per incident"
+   ],
+   "risks": [
+    "Second-provider cost and reconciliation",
+    "False alarms if thresholds are too tight"
+   ],
+   "next": "List payout providers per rail, define reroute rules, and run a game-day using a past incident.",
+   "metrics": {
+    "reach": 4,
+    "impact": 4,
+    "confidence": 0.8,
+    "effort": 3,
+    "fit": 4,
+    "regRisk": 1
+   },
+   "evidence": [
+    {
+     "kind": "status",
+     "svc": "xendit",
+     "note": "Live: production incidents at Xendit"
+    },
+    {
+     "kind": "status",
+     "svc": "airwallex",
+     "note": "Live: production incidents at Airwallex"
+    },
+    {
+     "kind": "news",
+     "id": "news-b499f88684a1b099fedb52",
+     "title": "BI Turun Tangan Pantau Penanganan Gangguan Transaksi di Aplikasi Flip",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRHZucWR5RDd3UTJGQ2pFTHJUV1R5enhPWHppeTJjMkFiUE02T3NUWnRBenZRVl8taXFDMTc2NE1LNDFzTE1nV3BIaFkwUVBibERCNmRaM0lydWlxR0drOVkwUXhtZnNaWTVoYTRSTVhqTF9NRnlWX3drcUFmLXlHQU1PY1pDSmtZSVBpQUxKUnVNSDREQXNEOG9zY0oxbzE0cHgzSXhoeUJIQ2VmbkppcGhsNVl0em1TTFBZUA?oc=5",
+     "date": "2026-10-09",
+     "publisher": "Kompas.com",
+     "note": "Bank Indonesia steps in to monitor Flip’s outage recovery"
+    },
+    {
+     "kind": "news",
+     "id": "news-1635f71dcdc2559b904c6e",
+     "title": "Gangguan Flip Berlarut, Transaksi Tertunda hingga Saldo Tertahan",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORmRWbHM5aXFIeEFsUXFWV1hiQnZWUThoSEozWkJoaV93NWpNOS1nU0liV3hHd3pHSHl3X1BQODJsRXlaMFItT05TLWhGZldYZzIwVVBtUEdsWkRiX3Nnd2NwZmNWeUtRejV0VXVrTzBlUTEwQlQzcmdBRUhkdlVPOTVrNUxfS0pIZ1FXTlBtYmVLc1BIZmxOV0hYTVV5X2hVZTdpTFZvSE1oV3VONFZWY2UzMUNkN3ZFQm9XMjhn0gHDAUFVX3lxTE94VEd4UFB1bm45cTQ4dURjeHRyZnZNX1VMRG9kdXkzaTdQdkF6OWNQcXZKX3dNaUhIQzh6NG5vUV9MSDVWWFpwUUhvTndtMWRHRTlDUDdRU2N3R0t6d0dSUzVjNWY1Z3hlcldiNnRnX3lsOVVEQS16OW5BT19wYWFoamFWQ29kX2pzX0ZxcXBpNXBTd1RCNUNFekRvR1FoYzYyQnBKVHVpcWpydmY1czBkNFFMcjhKNzhUZjdUVUlxellraw?oc=5",
+     "date": "2026-10-07",
+     "publisher": "IDN Times",
+     "note": "Flip outage drags on: transactions delayed, balances stuck"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Flip",
+     "title": "BI Turun Tangan Pantau Penanganan Gangguan Transaksi di Aplikasi Flip",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRHZucWR5RDd3UTJGQ2pFTHJUV1R5enhPWHppeTJjMkFiUE02T3NUWnRBenZRVl8taXFDMTc2NE1LNDFzTE1nV3BIaFkwUVBibERCNmRaM0lydWlxR0drOVkwUXhtZnNaWTVoYTRSTVhqTF9NRnlWX3drcUFmLXlHQU1PY1pDSmtZSVBpQUxKUnVNSDREQXNEOG9zY0oxbzE0cHgzSXhoeUJIQ2VmbkppcGhsNVl0em1TTFBZUA?oc=5",
+     "date": "2026-10-09",
+     "source": "Kompas.com",
+     "lesson": "A prolonged outage became a regulator matter within days. Rerouting and clear customer messaging limit both customer harm and supervisory attention."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-06",
+   "title": "Agentic-payments sandbox: stablecoin payouts with spend limits for AI agents",
+   "theme": "AI & automation",
+   "origin": "Signals + benchmark",
+   "status": "New",
+   "owner": "Digital assets & AI PMO",
+   "problem": "Visa, Mastercard and 140+ firms are testing payments initiated by AI agents; MAS has proposed safeguards for AI agents that pay and manage funds. Fazz needs a position before partners ask.",
+   "proposal": "A sandbox where a business’s AI agent can pay suppliers in XSGD/XUSD within limits (per payee, per day, allow-lists), with a human approval step and full audit trail.",
+   "beneficiaries": "Fazz Business customers piloting automation; partners building agents",
+   "related": [
+    "agentic"
+   ],
+   "signals": "agentic|ai agent.{0,30}(pay|payment|commerce|stablecoin)",
+   "kpis": [
+    "Pilot customers",
+    "Agent-initiated payouts executed within policy",
+    "Policy violations caught"
+   ],
+   "risks": [
+    "MAS/OJK expectations still forming",
+    "Liability when an agent errs"
+   ],
+   "next": "Write the guardrail policy (limits, approvals, audit) and test it with one friendly customer.",
+   "metrics": {
+    "reach": 2,
+    "impact": 4,
+    "confidence": 0.6,
+    "effort": 6,
+    "fit": 5,
+    "regRisk": 3
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-a82d2999b50f2d6f0ee0ce",
+     "title": "Stripe and PayPal among 140-plus firms testing Visa's AI agent payments",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZVNZRVYyS0I3ZzNzclBNaEhybERTUHBUNG1RS1hrZ0ZfNFlSekczNFpjUEJZa3NERDFPSnZwU21RQUNpTGdCUFVzY041dG5wbnhqejIzRVR1bnVUSVpMWVNKR1BhRmlHNHcxdjBsSFlCamNkMXdjaEJYN3JFX2ZSVkY1MjNBckFQU3JscDgwY2dhQQ?oc=5",
+     "date": "2026-11-30",
+     "publisher": "PPC Land",
+     "note": "Stripe and PayPal among 140+ firms testing Visa’s AI agent payments"
+    },
+    {
+     "kind": "news",
+     "id": "news-b88f7c235186e5ac665661",
+     "title": "MAS lays groundwork for AI agents to make payments, manage funds with proposed safeguards",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQTZLdUVMeXYxUXlHLUNfY1FyaVRLTktXa2hJcGpIc05wY2Z6Qm9QUnBoRjBkOGJDX0JiZ1RwbHhpQ2Ffb2RHUGx2MTIwT1B1U0FjLXo1MlN4c25JZTJoaEVZSXBYb0dHaWVYZEpmc2kta2MycFZNM2RhMWNMWkpJNHJhT3k5QkZvUVl1eW9kZi1PMXZqQ1Nja3dINTJjTXR3WjJGQk9TZnFFTFdTWDljNVFVanI1b3dmSWs5N0tSVWlKS2I4ckE?oc=5",
+     "date": "2026-11-19",
+     "publisher": "The Business Times",
+     "note": "MAS lays groundwork for AI agents to make payments, with proposed safeguards"
+    },
+    {
+     "kind": "news",
+     "id": "news-b91dae847c6bfa6fa80415",
+     "title": "Mastercard and Krungthai Bank expand agentic commerce with bank account payments",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWlFUMzJVVk9YWkZ3SGVFbm1QTjkxZjU1amsyUTh3dWdDTXBwZ3JXZWhEdlBzcVJtX3MxNEI2MmZqYUQ2U2tVY2d0elF3RGpvVjhYQnJlS0tWU1hvbFFFTEdvUDZudHdXUWIwSUlscUJNd3lfX1dYN05pUTA4M1hPcWpsVmRpTkFKSVVIQzhsZF9ZcXlfaU5yZXhCd0xpeVN1eTZ6MllyOA?oc=5",
+     "date": "2026-12-01",
+     "publisher": "Yahoo Finance",
+     "note": "Mastercard and Krungthai expand agentic commerce in Thailand"
+    },
+    {
+     "kind": "research",
+     "id": "visa-artemis-agentic-payments-2026",
+     "title": "Agentic Payments from the Ground Up",
+     "publisher": "Visa and Artemis",
+     "note": "Data on agentic payments today"
+    },
+    {
+     "kind": "research",
+     "id": "visa-10-priorities-agentic",
+     "title": "Agentic Commerce: Designing for autonomous payments",
+     "publisher": "Visa Consulting & Analytics",
+     "note": "Design priorities for autonomous payments"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Visa",
+     "title": "Stripe and PayPal among 140-plus firms testing Visa's AI agent payments",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZVNZRVYyS0I3ZzNzclBNaEhybERTUHBUNG1RS1hrZ0ZfNFlSekczNFpjUEJZa3NERDFPSnZwU21RQUNpTGdCUFVzY041dG5wbnhqejIzRVR1bnVUSVpMWVNKR1BhRmlHNHcxdjBsSFlCamNkMXdjaEJYN3JFX2ZSVkY1MjNBckFQU3JscDgwY2dhQQ?oc=5",
+     "date": "2026-11-30",
+     "source": "PPC Land",
+     "lesson": "Networks are building agent identity and spend controls now; early partners shape the rules."
+    },
+    {
+     "who": "Mastercard × Krungthai",
+     "title": "Mastercard and Krungthai Bank expand agentic commerce with bank account payments",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPWlFUMzJVVk9YWkZ3SGVFbm1QTjkxZjU1amsyUTh3dWdDTXBwZ3JXZWhEdlBzcVJtX3MxNEI2MmZqYUQ2U2tVY2d0elF3RGpvVjhYQnJlS0tWU1hvbFFFTEdvUDZudHdXUWIwSUlscUJNd3lfX1dYN05pUTA4M1hPcWpsVmRpTkFKSVVIQzhsZF9ZcXlfaU5yZXhCd0xpeVN1eTZ6MllyOA?oc=5",
+     "date": "2026-12-01",
+     "source": "Yahoo Finance",
+     "lesson": "A Southeast Asian bank is already live with agent payments from bank accounts."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-07",
+   "title": "Tokenised money-market sweep for idle business balances",
+   "theme": "Treasury & yield",
+   "origin": "Benchmark",
+   "status": "New",
+   "owner": "Treasury product",
+   "problem": "Business customers hold idle XSGD/XUSD and SGD balances. Banks and Ant International now offer tokenised deposits and money-market funds with real-time movement.",
+   "proposal": "An opt-in sweep of idle balances into a licensed tokenised money-market fund, redeemable same day, shown as one balance in the app.",
+   "beneficiaries": "Fazz Business customers with recurring balances",
+   "related": [
+    "p-treasury"
+   ],
+   "signals": "tokeni[sz]ed (deposit|money market|fund|treasur)|rwa (earn|yield)|money market fund",
+   "kpis": [
+    "Balances opted in",
+    "Customer yield earned",
+    "Redemption time"
+   ],
+   "risks": [
+    "Fund distribution licensing in Singapore",
+    "Liquidity mismatch at redemption"
+   ],
+   "next": "Shortlist two tokenised MMF providers; ask Legal what distribution licence is needed.",
+   "metrics": {
+    "reach": 3,
+    "impact": 4,
+    "confidence": 0.6,
+    "effort": 8,
+    "fit": 4,
+    "regRisk": 4
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-c413cae1389034c00e7112",
+     "title": "OCBC and Ant International launch tokenised deposit treasury solution",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVUFvMG1abjVQWVZibFRQZEFvdURXaldaeENKc1p4elpJQnZpTUhndy0ydkZyS19fUnVRSndfMjlPY0cwVE5UaFZYU3RtZ2ZYRDIyZkd0enk0WC1zV0wxb3pjM0lXaFloUjBBNEJBU2Z2M3c2RURRR1hMWXJvdk1kVWR4RmN1YWhKM1BNVDBFMmFZMVJZZUpxbm9oaktrZGF2UjFEYTFYWmRfVjlmSlRfT0tQNzlsdGVMRFdtNFUxUFREdEE?oc=5",
+     "date": "2026-10-07",
+     "publisher": "Asian Banking & Finance",
+     "note": "OCBC and Ant International launch a tokenised-deposit treasury solution"
+    },
+    {
+     "kind": "news",
+     "id": "news-7e846a57cd013360eb9e4e",
+     "title": "Introducing RWA Earn: Explore Real-World Asset Yield Opportunities in Binance Wallet",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdVQzYmpONVBWeTY5eHdnTUJjSXdmTXYwazBZOHdZVE1hYlFPS3YwalIwa0NVZnBqODFMSzJuZXg1NDJCcndtNW1RUm96QTJqTG56Z2Z0ZGNBNk5kZmh1eU5EVnRpdVp1c25IMVdrLXI3aUN2TzZwWlZqT19QRzZkeW1wMVVoVUxYaTlrNHU4S20?oc=5",
+     "date": "2026-11-30",
+     "publisher": "Binance",
+     "note": "Binance adds RWA Earn for real-world-asset yield"
+    },
+    {
+     "kind": "research",
+     "id": "citi-tokenization-2030",
+     "title": "Tokenization 2030: Wall Street On-Chain",
+     "publisher": "Citi Institute (Citi GPS)",
+     "note": "Tokenisation market sizing"
+    },
+    {
+     "kind": "research",
+     "id": "mckinsey-stable-door",
+     "title": "The stable door opens: How tokenized cash enables next-gen payments",
+     "publisher": "McKinsey & Company",
+     "note": "How tokenised cash enables next-generation payments"
+    }
+   ],
+   "cases": [
+    {
+     "who": "OCBC × Ant International",
+     "title": "OCBC and Ant International launch tokenised deposit treasury solution",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVUFvMG1abjVQWVZibFRQZEFvdURXaldaeENKc1p4elpJQnZpTUhndy0ydkZyS19fUnVRSndfMjlPY0cwVE5UaFZYU3RtZ2ZYRDIyZkd0enk0WC1zV0wxb3pjM0lXaFloUjBBNEJBU2Z2M3c2RURRR1hMWXJvdk1kVWR4RmN1YWhKM1BNVDBFMmFZMVJZZUpxbm9oaktrZGF2UjFEYTFYWmRfVjlmSlRfT0tQNzlsdGVMRFdtNFUxUFREdEE?oc=5",
+     "date": "2026-10-07",
+     "source": "Asian Banking & Finance",
+     "lesson": "A Singapore bank and a payments group made tokenised treasury a corporate product — the bar for business accounts is moving."
+    },
+    {
+     "who": "Binance",
+     "title": "Introducing RWA Earn: Explore Real-World Asset Yield Opportunities in Binance Wallet",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdVQzYmpONVBWeTY5eHdnTUJjSXdmTXYwazBZOHdZVE1hYlFPS3YwalIwa0NVZnBqODFMSzJuZXg1NDJCcndtNW1RUm96QTJqTG56Z2Z0ZGNBNk5kZmh1eU5EVnRpdVp1c25IMVdrLXI3aUN2TzZwWlZqT19QRzZkeW1wMVVoVUxYaTlrNHU4S20?oc=5",
+     "date": "2026-11-30",
+     "source": "Binance",
+     "lesson": "Exchanges put real-world-asset yield in front of retail; customers will expect yield on idle stablecoins."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-08",
+   "title": "Stablecoin payouts for platforms and marketplaces (supplier and seller payouts)",
+   "theme": "Stablecoin rails",
+   "origin": "Benchmark",
+   "status": "New",
+   "owner": "Payments product",
+   "problem": "DoorDash now pays out in stablecoins on Stripe-built rails; Visa’s stablecoin settlement runs at $25bn a year. Platforms in SEA pay thousands of cross-border sellers slowly and expensively.",
+   "proposal": "A payouts API for platforms: fund once in XSGD/XUSD, pay sellers in stablecoin or local currency in Indonesia and Singapore, with one reconciliation file.",
+   "beneficiaries": "Marketplaces and platforms paying sellers across SEA",
+   "related": [
+    "collect",
+    "trade"
+   ],
+   "signals": "stablecoin.{0,40}(payout|settle|settlement)|payouts? .{0,20}stablecoin",
+   "kpis": [
+    "Platforms live",
+    "Payout volume",
+    "Payout cost vs bank wires"
+   ],
+   "risks": [
+    "Seller KYC at scale",
+    "Local off-ramp coverage per country"
+   ],
+   "next": "Interview three platforms that pay Indonesian sellers; quantify current payout cost and delay.",
+   "metrics": {
+    "reach": 3,
+    "impact": 4,
+    "confidence": 0.7,
+    "effort": 6,
+    "fit": 5,
+    "regRisk": 3
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-c6e8a4e89a89a484eeae94",
+     "title": "DoorDash Brings Stablecoin Payouts to Stripe-Built Tempo Network",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNV9OU3hka1R1Ym9xX2tmWUp4c202cFFlQUdWdF9uZlZVbHh0bjZ5bktqYzFqWXZPUEpnb2dzOGF3UTlsd1ctYkNJYldSVi1hZnhqUGFFdWFGRVpUM3NWTTNpOVgybks0NUVhSXV5dW5KNWZRXzVFamU4WFFmZ3JsNDZVR0ZicDk1S1E5M0F1V0Q2S3luN1hCeWhfcmI3T3ZERXFmMVBTdmJIUQ?oc=5",
+     "date": "2026-11-21",
+     "publisher": "CoinMarketCap",
+     "note": "DoorDash brings stablecoin payouts to Stripe-built Tempo"
+    },
+    {
+     "kind": "news",
+     "id": "news-d00edeb37b4433ad018ae2",
+     "title": "Visa’s stablecoin settlement run rate tops $25 billion a year",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iNkEzZjhTcU5KTWU1NENCaHdqYW1LQWp1WTlSM2k2Uk1ZbTZIMEI5eVZBQXJkb1RnRVJRaU54YkdVeDhTWmVEaldENzZUcUJjZnZ1RzVvX3hvNmZwaklCNU9WYmMzNXJyXzNSV0lGVlpOa0FQQ1V1Nkk4alRmYWc?oc=5",
+     "date": "2026-11-25",
+     "publisher": "Crypto Briefing",
+     "note": "Visa’s stablecoin settlement run rate tops $25bn a year"
+    },
+    {
+     "kind": "news",
+     "id": "news-9e6253b2e727b6def0dbc1",
+     "title": "StraitsX and OCBC Pilot Cross-Border Stablecoin Payments into Business Bank Accounts",
+     "url": "https://www.straitsx.com/blog-post/straitsx-and-ocbc-pilot-cross-border-stablecoin-payments-into-business-bank-accounts",
+     "date": "2026-11-23",
+     "publisher": "StraitsX newsroom",
+     "note": "StraitsX and OCBC pilot cross-border stablecoin payments into business accounts"
+    },
+    {
+     "kind": "research",
+     "id": "fireblocks-state-of-stablecoins-2025",
+     "title": "State of Stablecoins 2025",
+     "publisher": "Fireblocks",
+     "note": "Survey of institutions using stablecoins for payments"
+    }
+   ],
+   "cases": [
+    {
+     "who": "DoorDash × Stripe (Tempo)",
+     "title": "DoorDash Brings Stablecoin Payouts to Stripe-Built Tempo Network",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNV9OU3hka1R1Ym9xX2tmWUp4c202cFFlQUdWdF9uZlZVbHh0bjZ5bktqYzFqWXZPUEpnb2dzOGF3UTlsd1ctYkNJYldSVi1hZnhqUGFFdWFGRVpUM3NWTTNpOVgybks0NUVhSXV5dW5KNWZRXzVFamU4WFFmZ3JsNDZVR0ZicDk1S1E5M0F1V0Q2S3luN1hCeWhfcmI3T3ZERXFmMVBTdmJIUQ?oc=5",
+     "date": "2026-11-21",
+     "source": "CoinMarketCap",
+     "lesson": "A mainstream platform adopted stablecoin payouts — buyers will ask Fazz for the same."
+    },
+    {
+     "who": "StraitsX × OCBC",
+     "title": "StraitsX and OCBC Pilot Cross-Border Stablecoin Payments into Business Bank Accounts",
+     "url": "https://www.straitsx.com/blog-post/straitsx-and-ocbc-pilot-cross-border-stablecoin-payments-into-business-bank-accounts",
+     "date": "2026-11-23",
+     "source": "StraitsX newsroom",
+     "lesson": "Our own group already proved stablecoin receipts into business bank accounts — reuse that rail for payouts."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-09",
+   "title": "Regulatory horizon-scanning copilot: OJK/BI changes → obligations → owners",
+   "theme": "Risk & compliance",
+   "origin": "Analysis + benchmark",
+   "status": "Assessing",
+   "owner": "Legal & compliance with PMO",
+   "problem": "OJK and BI publish new instruments every week (the library already holds 20+ recent ones). Turning them into owned obligations is manual and late; OJK’s stablecoin rules are expected from January 2027.",
+   "proposal": "Extend the regulation library: for each new instrument, draft the obligations, map them to initiatives and controls, assign an owner and track to closure — with the AI summary cited to the official PDF.",
+   "beneficiaries": "Legal, compliance, product owners, PMO",
+   "related": [
+    "evidence",
+    "idramp"
+   ],
+   "signals": "\\bojk\\b.{0,60}(aturan|pojk|rpojk|regulation|stablecoin|kripto)|bank indonesia.{0,40}(aturan|regulation|ketentuan)",
+   "kpis": [
+    "Days from publication to owned obligation",
+    "Obligations with an owner and due date",
+    "Audit findings on late changes"
+   ],
+   "risks": [
+    "AI summaries must be reviewed by Legal",
+    "Change fatigue if everything is flagged"
+   ],
+   "next": "Pilot on the next three OJK instruments: time the manual process, then the assisted one.",
+   "metrics": {
+    "reach": 2,
+    "impact": 4,
+    "confidence": 0.8,
+    "effort": 3,
+    "fit": 4,
+    "regRisk": 1
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-64f39205b66f50ff24c4f6",
+     "title": "POJK Stablecoin Terbit Januari 2027, Begini Kabar Terbaru dari OJK Termasuk Soal Rupiah Digital",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRFJ1MG9fSTY1N2RROUdheWdGVC0zTTBybFhRcG14Y1VESUJaUjdiQlRXcEh5Q3RISVB2TlhDcWx0T3hURjNHdFk3Rjd0SnhEYXRwS09HRWc3S3o3d2FhQ3dUbTVBdFh5U1d4MlNMMkl2anJWd25rczNIY2JSRlZXNVAybXdtSUViSHFEY2RvZm1rem1ubm56ck40Z29nam1tMFNBYkxhOWdZNU9ncENYYk9lTTdqa2hUMnlWampYc3Q1UjRwZWEwWVZxbzFNZw?oc=5",
+     "date": "2026-10-08",
+     "publisher": "InvestorTrust",
+     "note": "OJK stablecoin regulation (POJK) expected January 2027"
+    },
+    {
+     "kind": "news",
+     "id": "news-a82a1ca2f783749ccd504b",
+     "title": "OJK Loloskan 7 Peserta Sandbox, Inovasi Tokenisasi Emas hingga Stablecoin Rupiah",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbGVybGlOTU5TTmt6VjRmZXBuSUJtUVRObENZZ2xlWHRxNnlGeGFPV0JDRFBZbk5KYUgwRHpwVGFUX2NwalJsSmJXMmI1MlR5bmZLUU5LbDZqaER5OHlwNVNyUmk5UGRPZGstMWtINWNuQ1ItSk1lMmNhNGtNX3k5WWxsQ0lWRXZwMXJMQUM3MV9tY2J1UUJoWml0OTJKeVctX2JmOE1IUnMxWmdFOF9iRDRONU44VnUx0gG-AUFVX3lxTFA4SG1FWmZwbnlfTVVKZURxNFFsbXZZUmMyaXhDNnpzWkYzdXhfMjIxWEpzWjdiQlQ5eXR2OGIwQ3VVaFhVQ2ExenVoV25sVGJ2Z3BuNnN1LWRqSDdack1acTRqcHpJMlo1SENSc1dqQmlQYXRWdGxoSGRuYmVhSkZiemFLVW9SQUdvWXZNNVhXeWo3eng0UlVFbkZ6UnJwOWJIa1FEZjk3RWt2S2pDbWhmdHJzNGY0Y05WUVlLNUE?oc=5",
+     "date": "2026-09-07",
+     "publisher": "Warta Ekonomi",
+     "note": "OJK admits 7 sandbox participants, including rupiah stablecoin and gold tokenisation"
+    },
+    {
+     "kind": "research",
+     "id": "ojk-roadmap-itsk-akd-2024",
+     "title": "Peta Jalan Pengembangan dan Penguatan Inovasi Teknologi Sektor Keuangan, Aset Keuangan Digital dan Aset Kripto 2024–2028",
+     "publisher": "Otoritas Jasa Keuangan (OJK)",
+     "note": "OJK roadmap for digital financial innovation and crypto assets"
+    }
+   ],
+   "cases": [
+    {
+     "who": "CUBE (RegTech)",
+     "title": "CUBE acquires 4CRisk.ai to link regulatory horizon scanning with policy and control mapping",
+     "url": "https://a-teaminsight.com/briefs/cube-acquires-silicon-valley-regtech-4crisk-delivering-next-generation-compliance-and-risk-mapping-automation/?brand=rti",
+     "date": "2026-02",
+     "source": "A-Team Insight",
+     "lesson": "The regtech market is converging on change → obligation → control mapping; a light in-house version gives most of the value."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-10",
+   "title": "Rupiah stablecoin (XIDR) readiness for local payments under the new OJK rules",
+   "theme": "Stablecoin rails",
+   "origin": "Signals",
+   "status": "Assessing",
+   "owner": "Digital assets & AI PMO",
+   "problem": "OJK is preparing stablecoin and tokenisation rules and has admitted a rupiah stablecoin to its sandbox; Indonesian media now discuss rupiah stablecoins for local payments and remittances.",
+   "proposal": "A readiness plan for XIDR in Indonesia: licence path, reserve and attestation model, on/off-ramp partners, and two first use cases (B2B settlement, remittance payout).",
+   "beneficiaries": "Fazz group (strategic position), Indonesian businesses",
+   "related": [
+    "idramp"
+   ],
+   "signals": "stablecoin.{0,40}rupiah|rupiah.{0,40}stablecoin|xidr|rupiah digital",
+   "kpis": [
+    "Licence milestones met",
+    "Banking partners signed",
+    "First live transactions"
+   ],
+   "risks": [
+    "Rules not final; BI’s digital rupiah may overlap",
+    "Reserve and banking-partner concentration"
+   ],
+   "next": "Brief the executive team on the POJK timeline and the decision needed before January 2027.",
+   "metrics": {
+    "reach": 5,
+    "impact": 5,
+    "confidence": 0.5,
+    "effort": 12,
+    "fit": 5,
+    "regRisk": 5
+   },
+   "evidence": [
+    {
+     "kind": "news",
+     "id": "news-a82a1ca2f783749ccd504b",
+     "title": "OJK Loloskan 7 Peserta Sandbox, Inovasi Tokenisasi Emas hingga Stablecoin Rupiah",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbGVybGlOTU5TTmt6VjRmZXBuSUJtUVRObENZZ2xlWHRxNnlGeGFPV0JDRFBZbk5KYUgwRHpwVGFUX2NwalJsSmJXMmI1MlR5bmZLUU5LbDZqaER5OHlwNVNyUmk5UGRPZGstMWtINWNuQ1ItSk1lMmNhNGtNX3k5WWxsQ0lWRXZwMXJMQUM3MV9tY2J1UUJoWml0OTJKeVctX2JmOE1IUnMxWmdFOF9iRDRONU44VnUx0gG-AUFVX3lxTFA4SG1FWmZwbnlfTVVKZURxNFFsbXZZUmMyaXhDNnpzWkYzdXhfMjIxWEpzWjdiQlQ5eXR2OGIwQ3VVaFhVQ2ExenVoV25sVGJ2Z3BuNnN1LWRqSDdack1acTRqcHpJMlo1SENSc1dqQmlQYXRWdGxoSGRuYmVhSkZiemFLVW9SQUdvWXZNNVhXeWo3eng0UlVFbkZ6UnJwOWJIa1FEZjk3RWt2S2pDbWhmdHJzNGY0Y05WUVlLNUE?oc=5",
+     "date": "2026-09-07",
+     "publisher": "Warta Ekonomi",
+     "note": "Rupiah stablecoin among OJK sandbox participants"
+    },
+    {
+     "kind": "news",
+     "id": "news-cea32d28b29893e693659b",
+     "title": "Stablecoin rupiah bidik local payment, jadi sorotan Certenx Cashflow Connect 2026",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQLWxDdmNBOTEzRmk1RUtJbEZCT2wwTlZ0aFlPRV94UUUwQlRQU2Q5TzdhaUxHSnE0a3FDWF9VRHFuVy15R0FJR0E3RUlYSXE1bWd4RG5ZMGcyNHJWWTZiM0J4bzZjV3hUQTFsaUJVWW00ekJXUzRSNTZXRm9qYmZoMEdfNE9MYmdDSUlWNGxSSXJCUXlvZ1Z1bGtyTHpDY3lsN2tNNU5Vb3I0Z2FpWWlvRzRJMXFmbjRHckZsRFBXS1FwQVU5Snc?oc=5",
+     "date": "2026-11-28",
+     "publisher": "Elshinta",
+     "note": "Rupiah stablecoin targets local payments"
+    },
+    {
+     "kind": "news",
+     "id": "news-64f39205b66f50ff24c4f6",
+     "title": "POJK Stablecoin Terbit Januari 2027, Begini Kabar Terbaru dari OJK Termasuk Soal Rupiah Digital",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRFJ1MG9fSTY1N2RROUdheWdGVC0zTTBybFhRcG14Y1VESUJaUjdiQlRXcEh5Q3RISVB2TlhDcWx0T3hURjNHdFk3Rjd0SnhEYXRwS09HRWc3S3o3d2FhQ3dUbTVBdFh5U1d4MlNMMkl2anJWd25rczNIY2JSRlZXNVAybXdtSUViSHFEY2RvZm1rem1ubm56ck40Z29nam1tMFNBYkxhOWdZNU9ncENYYk9lTTdqa2hUMnlWampYc3Q1UjRwZWEwWVZxbzFNZw?oc=5",
+     "date": "2026-10-08",
+     "publisher": "InvestorTrust",
+     "note": "POJK on stablecoins expected January 2027"
+    },
+    {
+     "kind": "research",
+     "id": "bi-garuda-whitepaper",
+     "title": "Project Garuda: Navigating the Architecture of Digital Rupiah",
+     "publisher": "Bank Indonesia",
+     "note": "Bank Indonesia’s digital rupiah architecture (Project Garuda)"
+    }
+   ],
+   "cases": [
+    {
+     "who": "OJK sandbox cohort",
+     "title": "OJK Loloskan 7 Peserta Sandbox, Inovasi Tokenisasi Emas hingga Stablecoin Rupiah",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbGVybGlOTU5TTmt6VjRmZXBuSUJtUVRObENZZ2xlWHRxNnlGeGFPV0JDRFBZbk5KYUgwRHpwVGFUX2NwalJsSmJXMmI1MlR5bmZLUU5LbDZqaER5OHlwNVNyUmk5UGRPZGstMWtINWNuQ1ItSk1lMmNhNGtNX3k5WWxsQ0lWRXZwMXJMQUM3MV9tY2J1UUJoWml0OTJKeVctX2JmOE1IUnMxWmdFOF9iRDRONU44VnUx0gG-AUFVX3lxTFA4SG1FWmZwbnlfTVVKZURxNFFsbXZZUmMyaXhDNnpzWkYzdXhfMjIxWEpzWjdiQlQ5eXR2OGIwQ3VVaFhVQ2ExenVoV25sVGJ2Z3BuNnN1LWRqSDdack1acTRqcHpJMlo1SENSc1dqQmlQYXRWdGxoSGRuYmVhSkZiemFLVW9SQUdvWXZNNVhXeWo3eng0UlVFbkZ6UnJwOWJIa1FEZjk3RWt2S2pDbWhmdHJzNGY0Y05WUVlLNUE?oc=5",
+     "date": "2026-09-07",
+     "source": "Warta Ekonomi",
+     "lesson": "The regulator is testing rupiah stablecoins now — being in the first cohort shapes the rules."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-11",
+   "title": "Working-capital loans for merchants, underwritten on settlement history",
+   "theme": "Treasury & yield",
+   "origin": "Research + benchmark",
+   "status": "New",
+   "owner": "Lending partnerships",
+   "problem": "Merchants who settle through Fazz have a clear cash-flow history but little access to fast working capital. Onchain lending markets are maturing (Coinbase × Morpho, XRP Ledger lending).",
+   "proposal": "Partner with a licensed lender to offer short working-capital advances repaid from settlement, using Fazz settlement data for underwriting; explore stablecoin funding pools later.",
+   "beneficiaries": "Kasir Pintar and Fazz Business merchants",
+   "related": [
+    "p-mca"
+   ],
+   "signals": "(onchain|on-chain|defi).{0,30}(lend|credit|loan)|merchant cash advance|modal kerja|working capital",
+   "kpis": [
+    "Advances issued",
+    "Repayment rate",
+    "Merchant retention uplift"
+   ],
+   "risks": [
+    "OJK lending licence sits with the partner",
+    "Credit losses in a downturn"
+   ],
+   "next": "Model default rates on 12 months of settlement data with a lending partner.",
+   "metrics": {
+    "reach": 3,
+    "impact": 4,
+    "confidence": 0.5,
+    "effort": 9,
+    "fit": 3,
+    "regRisk": 5
+   },
+   "evidence": [
+    {
+     "kind": "research",
+     "id": "visa-onchain-lending",
+     "title": "Stablecoins beyond payments: The onchain lending opportunity",
+     "publisher": "Visa (with Allium)",
+     "note": "Stablecoins beyond payments: the onchain lending opportunity"
+    },
+    {
+     "kind": "news",
+     "id": "news-3176d7fd39fee46656c406",
+     "title": "Coinbase expands onchain crypto loans to New York via Morpho",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaUVhZ0FLbjVKdzR0SnRIU0FGV0pmb1hJTnk1Vk9XNVhHaUlpQkdsS0g4bGlFR2p6OF8zLXAwOWJBUGNVNHpLeXNCUWQya0tuU1FFSzR3eURnVGVaMk9abXpjVVdHdFNqTEdlSUFSSU14MXBQS3BDNDdSanZZX2dOQUlHU09WMDd5QlBUNjRWNjc?oc=5",
+     "date": "2026-11-17",
+     "publisher": "The Block",
+     "note": "Coinbase expands onchain crypto loans via Morpho"
+    },
+    {
+     "kind": "news",
+     "id": "news-aac924ae3ddc84d859fecd",
+     "title": "Ripple's lending proposal wins enough votes to bring interest payments to XRP Ledger",
+     "url": "https://www.coindesk.com/tech/2026/11/30/ripple-s-lending-system-wins-enough-votes-to-bring-interest-payments-to-xrp-ledger",
+     "date": "2026-11-30",
+     "publisher": "CoinDesk",
+     "note": "XRP Ledger lending proposal passes"
+    }
+   ],
+   "cases": [
+    {
+     "who": "Coinbase × Morpho",
+     "title": "Coinbase expands onchain crypto loans to New York via Morpho",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaUVhZ0FLbjVKdzR0SnRIU0FGV0pmb1hJTnk1Vk9XNVhHaUlpQkdsS0g4bGlFR2p6OF8zLXAwOWJBUGNVNHpLeXNCUWQya0tuU1FFSzR3eURnVGVaMk9abXpjVVdHdFNqTEdlSUFSSU14MXBQS3BDNDdSanZZX2dOQUlHU09WMDd5QlBUNjRWNjc?oc=5",
+     "date": "2026-11-17",
+     "source": "The Block",
+     "lesson": "A regulated front end on top of an onchain lending market — a template for partner-led lending."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  },
+  {
+   "id": "I-12",
+   "title": "Weekly review-intelligence loop: complaint themes to product and ops owners",
+   "theme": "Risk & resilience",
+   "origin": "Analysis (customer voice)",
+   "status": "Approved",
+   "owner": "Product operations",
+   "problem": "Complaints in 1–2★ reviews repeat for weeks before anyone owns them, and Fazz replies to only part of them.",
+   "proposal": "Use the Review tickets queue in this platform: auto-group 1–2★ reviews into problem tickets by app and theme, assign an owner, reply, and report trend weekly.",
+   "beneficiaries": "Fazz app users; product, engineering and support teams",
+   "related": [
+    "support"
+   ],
+   "signals": "gangguan|eror|error|gagal|saldo tertahan",
+   "kpis": [
+    "Median days from first complaint to owned ticket",
+    "Review reply rate",
+    "1–2★ share per app (monthly)"
+   ],
+   "risks": [
+    "Low effort, mostly a process change"
+   ],
+   "next": "Assign one owner per Fazz app and review the open tickets every Monday.",
+   "metrics": {
+    "reach": 3,
+    "impact": 3,
+    "confidence": 0.9,
+    "effort": 1,
+    "fit": 3,
+    "regRisk": 1
+   },
+   "evidence": [
+    {
+     "kind": "voice",
+     "app": "com.payfazz.android",
+     "note": "Live: Payfazz complaint themes"
+    },
+    {
+     "kind": "voice",
+     "app": "com.fazz.fazza_android",
+     "note": "Live: Fazza complaint themes"
+    },
+    {
+     "kind": "link",
+     "title": "Review tickets queue",
+     "url": "#/tickets",
+     "note": "Built in this platform"
+    }
+   ],
+   "cases": [
+    {
+     "who": "AppFollow (category benchmark)",
+     "title": "App-review management tools combine semantic tagging, alerts and reply workflows",
+     "url": "https://appfollow.io/blog/what-is-appfollow",
+     "date": "",
+     "source": "AppFollow",
+     "lesson": "Review management is a recognised workflow: tag, route to an owner, reply, measure."
+    }
+   ],
+   "created": "2026-12-01",
+   "updated": "2026-12-01",
+   "seed": true
+  }
+ ]
+}

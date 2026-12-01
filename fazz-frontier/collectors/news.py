@@ -16,7 +16,7 @@ DEST = ROOT / 'data/news.json'
 CFG = json.loads((ROOT / 'data/news-sources.json').read_text())
 PRIOR = json.loads(DEST.read_text()) if DEST.exists() else {'items': []}
 NOW = dt.datetime.now(dt.timezone.utc); STAMP = NOW.isoformat()
-KEEP_DAYS, PER_FEED, TOTAL = 120, 40, 5000
+KEEP_DAYS, PER_FEED, TOTAL = 120, 100, 9000
 FEEDS = CFG['items']
 rx = lambda p: re.compile(p, re.I) if p else None
 COMPANIES = [dict(c, _m=rx(c.get('media')), _not=rx(c.get('not'))) for c in CFG.get('companies', []) if c.get('media')]
@@ -24,7 +24,8 @@ GROUP_OF = {c['name']: c['group'] for c in CFG.get('companies', [])}
 MONTH = r'(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}'
 JUNK = re.compile(r'^convert \d|\bconverter\b|exchange rate today|kurs .{0,12} hari ini|price (prediction|forecast|target|analysis)|weekly forecast|support near|resistance level|live stream|top \d+ business accounts|\bpresale\b|\bairdrop\b|^(bitcoin|ethereum|chainlink|aave|uniswap|morpho|xrp|solana|bnb) price|harga (bitcoin|kripto|emas) hari ini'
                   r'|saldo (dana )?gratis|penghasil (uang|saldo)|dana kaget|klaim (saldo|hari ini)|^(cara|panduan|tutorial|tips) |\bcara (cairkan|daftar|isi|top ?up|bayar|cek|mengatasi|membeli|menjual)\b|referral code|kode (referral|promo)|promo code|best .{0,30} alternatives|review 20\d\d|pros,? (and )?cons|\bvs\.? .{0,40}\(20\d\d\)|sampai kapan\?|free fire|\bdiamond\b|\bmlbb\b|mobile legends|top up game|\bwdp\b|spin ruby|kumpulkan saldo|halaman \d|^foto ?:'
-                  r'|mahjong|bonanza|gates of olympus|megaways|\bscatter|gacor|maxwin|tembak ikan|bocoran|sticky respin|new member|\bslot\b|\bspin\b', re.I)  # slot-game SEO spam on hijacked sites
+                  r'|mahjong|bonanza|gates of olympus|megaways|\bscatter|gacor|maxwin|tembak ikan|bocoran|sticky respin|new member|\bslot\b|\bspin\b'
+                  r'|fortune rabbit|pg soft|game arcade|(bisa|mampu) (menghasilkan|cairkan|ubah) saldo|menghasilkan (saldo|uang)|cairkan saldo|saldo dana (rp|gratis|hingga)|gratis tanpa|diklaim bisa|aplikasi nonton .{0,30}saldo|cat match', re.I)  # slot-game SEO spam on hijacked sites
 
 
 def clean(s): return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', re.sub(r'<(style|script)\b[^>]*>[\s\S]*?</\1>', ' ', s, flags=re.I)))).strip()
@@ -34,6 +35,22 @@ def bare(t): return re.sub(r'\s+-\s+[^-]+$', '', t)  # Google News appends " - P
 def topic(t):
     t = t.lower()
     return next((label for label, pat in [('Stablecoins', r'stablecoin|usdc|usdt|rlusd|xusd|xsgd|pyusd|fdusd|circle|tether'), ('Payments', r'payment|pembayaran|settlement|wallet|dompet|cross.border|remit|qris|transfer|card|kartu'), ('AI & operations', r'\bai\b|agent|automation|saas|\bllm'), ('Regulation', r'regulat|\bsec\b|\bmas\b|\bojk\b|bank indonesia|licen[cs]|izin|banking|compliance|aturan|fatf'), ('DeFi & infrastructure', r'aave|morpho|defi|liquidity|ethereum|blockchain|tokeni[sz]|custody|rwa|real-world'), ('Exchanges', r'exchange|bursa|binance|coinbase|okx|bybit|kraken|indodax|tokocrypto|pintu|listing')] if re.search(pat, t)), 'Digital assets')
+
+
+# Business-event taxonomy (English + Bahasa Indonesia), in the spirit of Feedly "Strategic Moves" / CB Insights event types.
+EVENTS = [
+    ('Funding & M&A', r'\braises?\b|raised|(?<!pre)(?<!pre-)funding|series [a-f]\b|seed round|pre-seed|investment (from|by|in)|invests? in|acquir|akuisisi|merger|\bmerge|\bstake\b|\bipo\b|go(es|ing)? public|listing on (nasdaq|nyse|idx|bei)|pendanaan|suntikan (dana|modal)|valuation|valuasi|buys (a |an |stake|majority)|takeover|backs\b'),
+    ('Partnership', r'partner|kerja ?sama|kolaborasi|collaborat|teams? up|gandeng|joins? forces|integrat|alliance|\bmou\b|memorandum|sinergi|tie-up|selects?\b|picks?\b|taps\b'),
+    ('Product launch', r'launch|introduc|unveil|rolls? out|debut|meluncurkan|luncurkan|hadirkan|rilis|new feature|fitur baru|now (supports|available|live)|goes live|pilot|beta|perkenalkan|menghadirkan'),
+    ('Licence & approval', r'licen[cs]|approv|in-principle|\bizin\b|perizinan|registered|registration|charter|authori[sz]|granted|green ?light|clearance|terdaftar|mendapat izin|kantongi izin|sandbox'),
+    ('Enforcement & legal', r'\bfined?\b|penalt|sanction|lawsuit|\bsue[sd]?\b|court|probe|investigat|\bban(s|ned)?\b|cease|blokir|denda|cabut izin|enforcement|settle(s|d|ment) with|charged|indict|halts?|warning letter|teguran|gugat|exit[s]? (the )?uk|ordered to'),
+    ('Outage & security', r'outage|\bdown\b|disrupt|gangguan|\beror\b|\berror\b|hack|exploit|breach|stolen|theft|bocor|security incident|scam|fraud|penipuan|phishing|drain|frozen|freez|stuck funds|tertahan'),
+    ('Expansion', r'expan|enters?\b|new market|ekspansi|masuk pasar|\bhub\b|opens? (office|in)|go(es)? global|into (indonesia|singapore|thailand|vietnam|malaysia|philippines|asia)|cross-border|lintas negara|regional'),
+    ('Leadership', r'\bceo\b|appoint|hires?\b|names? .{0,40} as|steps? down|resign|\bchief\b|direktur utama|menunjuk|executive|\bcfo\b|\bcoo\b|president|komisaris|leadership|bos '),
+    ('Results & metrics', r'revenue|profit|\bloss(es)?\b|earnings|quarterly|\bq[1-4] (20\d\d|results)|transaction volume|\bgmv\b|\btpv\b|\baum\b|\blaba\b|pendapatan|\brugi\b|kinerja|annual report|laporan keuangan|(\d|juta|million|ribu|thousand) (users|pengguna|merchants?|mitra|nasabah|customers)|user base|market share|pangsa pasar'),
+]
+EVENTS_RE = [(n, re.compile(p, re.I)) for n, p in EVENTS]
+def events(title): return [n for n, r in EVENTS_RE if r.search(bare(title))]
 
 
 def credit(title):
@@ -108,7 +125,7 @@ def item(f, title, link, when, pub, entity):
     names = credit(title)
     grp = GROUP_OF.get(entity) or f.get('group')
     return {'id': 'news-' + hashlib.sha256(link.encode()).hexdigest()[:22], 'entity': entity, 'group': grp, 'mentions': [n for n in names if n != entity][:4],
-            'publisher': pub or f.get('label') or f['entity'], 'sourceType': f['sourceType'], 'title': title, 'date': when.date().isoformat(), 'category': topic(title),
+            'publisher': pub or f.get('label') or f['entity'], 'sourceType': f['sourceType'], 'title': title, 'date': when.date().isoformat(), 'category': topic(title), 'events': events(title),
             'sourceUrl': link, 'sourceName': f.get('label') or f['entity'], 'feed': fid(f['url']), 'language': f.get('language', 'en'), 'logo': entity.lower(),
             'evidence': {'discovery': 'Aggregator lead; publisher article not reviewed', 'media': 'Publisher headline; not independently verified'}.get(f['sourceType'], 'Primary-source headline'),
             'retrievedAt': STAMP}  # evidence/logo/retrievedAt are read by the original Frontier dashboard
@@ -138,7 +155,7 @@ def main():
         f = byurl.get(r.get('feed'))
         if not f or r['date'] < cutoff: continue
         ent = accept(f, r['title'], r['sourceUrl'])
-        if ent: rows[r['sourceUrl']] = dict({'logo': ent.lower(), 'retrievedAt': r.get('date'), 'evidence': {'discovery': 'Aggregator lead; publisher article not reviewed', 'media': 'Publisher headline; not independently verified'}.get(r['sourceType'], 'Primary-source headline')} | r, entity=ent, group=GROUP_OF.get(ent) or f.get('group'), mentions=[n for n in credit(r['title']) if n != ent][:4], category=topic(r['title']))
+        if ent: rows[r['sourceUrl']] = dict({'logo': ent.lower(), 'retrievedAt': r.get('date'), 'evidence': {'discovery': 'Aggregator lead; publisher article not reviewed', 'media': 'Publisher headline; not independently verified'}.get(r['sourceType'], 'Primary-source headline')} | r, entity=ent, group=GROUP_OF.get(ent) or f.get('group'), mentions=[n for n in credit(r['title']) if n != ent][:4], category=topic(r['title']), events=events(r['title']))
     # 2) this run's headlines (fresh retrieval wins)
     for got, fd in results:
         for r in got: rows[r['sourceUrl']] = r
