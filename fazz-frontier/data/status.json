@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-01T15:05:49.945886+00:00",
+ "collectedAt": "2026-12-01T15:36:00.185265+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -48,12 +48,6 @@
      "environment": "production"
     },
     {
-     "name": "Virtual Account - BSS",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - ECPay Loans",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -72,31 +66,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 10,
-   "degradedProduction": 10,
+   "degradedCount": 9,
+   "degradedProduction": 9,
    "active": [
-    {
-     "id": "8cj3tv51g7l7",
-     "name": "VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-01T21:27:41.955+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.64,
-     "components": [
-      "Virtual Account - BSS"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other payment channels Sorry for the inconvenience caused. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-01T21:27:42.093+07:00",
-       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the…"
-      }
-     ],
-     "url": "https://stspg.io/fkvmyydhlh7f"
-    },
     {
      "id": "4r30w62x1ysq",
      "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
@@ -104,7 +76,7 @@
      "impact": "minor",
      "createdAt": "2026-12-01T15:22:06.121+07:00",
      "resolvedAt": null,
-     "durationHours": 6.73,
+     "durationHours": 7.23,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -126,7 +98,7 @@
      "impact": "minor",
      "createdAt": "2026-11-25T15:33:21.000+07:00",
      "resolvedAt": null,
-     "durationHours": 150.54,
+     "durationHours": 151.04,
      "components": [
       "Virtual Account - BRI"
      ],
@@ -158,7 +130,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 586.39,
+     "durationHours": 586.89,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -180,7 +152,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 828.01,
+     "durationHours": 828.52,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -213,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 867.47,
+     "durationHours": 867.97,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -235,7 +207,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1353.56,
+     "durationHours": 1354.06,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -269,7 +241,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1350.17,
+     "durationHours": 1350.68,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -286,16 +258,6 @@
     }
    ],
    "maintenance": [
-    {
-     "name": "Scheduled Maintenance for BANK_TRANSFER Virtual Account",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-01T22:30:00.000+07:00",
-     "scheduledUntil": "2026-12-01T23:30:00.000+07:00",
-     "components": [
-      "Virtual Account - BANK_TRANSFER"
-     ],
-     "url": "https://stspg.io/khh6kdykffxf"
-    },
     {
      "name": "Scheduled Maintenance for BPI Direct Debit",
      "status": "scheduled",
@@ -385,9 +347,53 @@
       "Direct Debit - BPI"
      ],
      "url": "https://stspg.io/9j6k2fbj6bsx"
+    },
+    {
+     "name": "Scheduled Maintenance Notice: December 17, 2026",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-17T03:00:00.000+07:00",
+     "scheduledUntil": "2026-12-17T04:00:00.000+07:00",
+     "components": [
+      "Dashboard",
+      "Disbursement - BCA",
+      "Disbursement - BDO",
+      "TH All Destinations",
+      "Disbursement - UOB",
+      "Global Payouts - EUR",
+      "Disbursement - SPEI",
+      "Disbursement - BRI"
+     ],
+     "url": "https://stspg.io/3w12jcvv0mcg"
     }
    ],
    "incidents": [
+    {
+     "id": "8cj3tv51g7l7",
+     "name": "VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-01T21:27:41.955+07:00",
+     "resolvedAt": "2026-12-01T22:06:41.688+07:00",
+     "durationHours": 0.65,
+     "components": [
+      "Virtual Account - BSS"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-01T21:27:42.093+07:00",
+       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-01T22:06:41.688+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/fkvmyydhlh7f"
+    },
     {
      "id": "tpbj0gbc4q4v",
      "name": "Payouts Disruption in Indonesia",
@@ -443,28 +449,6 @@
       }
      ],
      "url": "https://stspg.io/2grg5b38nkp4"
-    },
-    {
-     "id": "8cj3tv51g7l7",
-     "name": "VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-01T21:27:41.955+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.64,
-     "components": [
-      "Virtual Account - BSS"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other payment channels Sorry for the inconvenience caused. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-01T21:27:42.093+07:00",
-       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT SAHABAT_SAMPOERNA payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the…"
-      }
-     ],
-     "url": "https://stspg.io/fkvmyydhlh7f"
     },
     {
      "id": "rdwf2n90vx94",
@@ -527,7 +511,7 @@
      "impact": "minor",
      "createdAt": "2026-12-01T15:22:06.121+07:00",
      "resolvedAt": null,
-     "durationHours": 6.73,
+     "durationHours": 7.23,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -1765,10 +1749,10 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 72.0,
-    "unresolved": 2,
+    "productionHours90d": 72.7,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 79.4,
+    "incidentHours90d": 79.9,
     "capped": true
    },
    "monthlyProduction": {
@@ -1776,7 +1760,7 @@
     "2026-12": 17
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "airwallex",
@@ -1816,7 +1800,7 @@
      "impact": "minor",
      "createdAt": "2026-12-01T14:51:38.894Z",
      "resolvedAt": null,
-     "durationHours": 0.24,
+     "durationHours": 0.74,
      "components": [
       "Global Accounts",
       "Linked Accounts",
@@ -1904,7 +1888,7 @@
      "impact": "minor",
      "createdAt": "2026-12-01T14:51:38.894Z",
      "resolvedAt": null,
-     "durationHours": 0.24,
+     "durationHours": 0.74,
      "components": [
       "Global Accounts",
       "Linked Accounts",
@@ -2187,7 +2171,7 @@
     "productionHours90d": 83.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 172.3,
+    "incidentHours90d": 172.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -2197,7 +2181,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "stripe",
@@ -3145,7 +3129,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "wise",
@@ -3173,7 +3157,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 284.97,
+     "durationHours": 285.48,
      "components": [
       "💸 Payments"
      ],
@@ -3236,7 +3220,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 284.97,
+     "durationHours": 285.48,
      "components": [
       "💸 Payments"
      ],
@@ -3379,7 +3363,7 @@
     "productionHours90d": 5.7,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 290.7,
+    "incidentHours90d": 291.2,
     "capped": false
    },
    "monthlyProduction": {
@@ -3387,7 +3371,7 @@
     "2026-11": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "circle",
@@ -3439,7 +3423,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 113.15,
+     "durationHours": 113.65,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -3461,7 +3445,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 1967.05,
+     "durationHours": 1967.55,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3485,7 +3469,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1801.98,
+     "durationHours": 1802.48,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3515,7 +3499,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24363.09,
+     "durationHours": 24363.59,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3556,7 +3540,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 113.15,
+     "durationHours": 113.65,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -4701,7 +4685,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1801.98,
+     "durationHours": 1802.48,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4756,7 +4740,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 1967.05,
+     "durationHours": 1967.55,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -4821,7 +4805,7 @@
     "productionHours90d": 421.9,
     "unresolved": 3,
     "majorOrCritical90d": 40,
-    "incidentHours90d": 4670.6,
+    "incidentHours90d": 4672.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4830,7 +4814,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "paxos",
@@ -5444,7 +5428,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "coinbase",
@@ -5472,7 +5456,7 @@
      "impact": "major",
      "createdAt": "2026-11-30T16:39:04.943-08:00",
      "resolvedAt": null,
-     "durationHours": 14.45,
+     "durationHours": 14.95,
      "components": [
       "Cosmos"
      ],
@@ -5494,7 +5478,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 531.97,
+     "durationHours": 532.47,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -5545,7 +5529,7 @@
      "impact": "major",
      "createdAt": "2026-11-30T16:39:04.943-08:00",
      "resolvedAt": null,
-     "durationHours": 14.45,
+     "durationHours": 14.95,
      "components": [
       "Cosmos"
      ],
@@ -6083,7 +6067,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 531.97,
+     "durationHours": 532.47,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7093,7 +7077,7 @@
     "productionHours90d": 2270.1,
     "unresolved": 2,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2816.5,
+    "incidentHours90d": 2817.5,
     "capped": true
    },
    "monthlyProduction": {
@@ -7102,7 +7086,7 @@
     "2026-11": 24
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "fireblocks",
@@ -7593,7 +7577,7 @@
     "2026-11": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   },
   {
    "id": "chainalysis",
@@ -7621,7 +7605,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 695.25,
+     "durationHours": 695.76,
      "components": [
       "KYT API",
       "Reactor",
@@ -7913,7 +7897,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 695.25,
+     "durationHours": 695.76,
      "components": [
       "KYT API",
       "Reactor",
@@ -8361,7 +8345,7 @@
     "productionHours90d": 306.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1001.9,
+    "incidentHours90d": 1002.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -8370,7 +8354,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-01T15:05:49.945886+00:00"
+   "retrievedAt": "2026-12-01T15:36:00.185265+00:00"
   }
  ]
 }
