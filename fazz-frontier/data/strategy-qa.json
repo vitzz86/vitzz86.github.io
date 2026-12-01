@@ -1,0 +1,4576 @@
+{
+ "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+ "contentHash": "8417e4abcb1d2722",
+ "model": "claude-opus-5-5",
+ "promptVersion": "ic-qa-v1",
+ "items": {
+  "B0": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why should Fazz run it?",
+     "answer": "Media reports question the credit quality of affiliated lenders. These reports are not yet validated, and this is rated our top risk (High likelihood, High impact). No partner should fund Fazz-originated loans until the baseline is reconciled, so this check must come before every lending pilot. Fazz reconciles its own loan books and reports the results to the IC.",
+     "sources": [
+      "problem",
+      "why",
+      "risk:0",
+      "oneLine",
+      "fazzDoes"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not say why Fazz should do this internally rather than use an independent reviewer.",
+     "id": "516157fdd5"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "The only commitment is Finance and Risk team time. No partner money is involved. No partner funds Fazz-originated loans until the check passes. No revenue is expected from this item.",
+     "sources": [
+      "who",
+      "commits",
+      "revenue",
+      "partners"
+     ],
+     "confidence": "high",
+     "gap": "The cost of the team time is not quantified. It is also unclear which 2027 budget line covers it.",
+     "id": "c90e0767f7"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and what happens if the check fails?",
+     "answer": "The gate is a baseline report to the IC at Day 30. The target is 100% of loans reconciled before any partner funding. If gaps remain at Day 30, the merchant advance pilot runs only on a partner lender.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "target",
+      "kpi:0",
+      "kpi:1",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "675ec02435"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions apply, and what is not yet confirmed?",
+     "answer": "P2P lending rules (POJK 40/2024) apply. Under them the operator may not lend, borrowers are capped, and operator equity is set at Rp12.5bn. Status is 'Validate', and the General Counsel must still confirm Fazz Capital Finance's operating status and licences. Personal data rules (PDP) are at 'To design', and the supervisory agency is still pending.",
+     "sources": [
+      "perm:ID1",
+      "perm:ID9",
+      "task:2",
+      "proposal"
+     ],
+     "confidence": "high",
+     "gap": "Fazz Capital Finance's current licence and operating status is unknown until the General Counsel confirms it.",
+     "id": "51069a90e3"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The main risk is the financing baseline itself. The early warning is gaps remaining at Day 30, and the response is that pilots use partner lenders until the baseline is confirmed. A second risk is merchant data shared without valid consent (Low likelihood, High impact). Its early warning is any complaint or breach, and it is handled by consent at onboarding and an audit trail.",
+     "sources": [
+      "risk:0",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "4d8c88ba4e"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "When can partners fund loans, and on what terms?",
+     "answer": "Partners should not fund Fazz-originated loans until 100% of loans are reconciled and the baseline passes. If gaps remain, the merchant advance pilot uses a partner lender instead.",
+     "sources": [
+      "problem",
+      "commits",
+      "kpi:0",
+      "stopIf",
+      "perm:ID1"
+     ],
+     "confidence": "medium",
+     "gap": "No partner lender is named, and no commercial terms are stated.",
+     "id": "1cb43bfd57"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What reporting will partners see on credit performance?",
+     "answer": "Monthly loss and repayment reporting starts in months 4–6. Each pilot has one dashboard covering volume, losses, repayment and retention. The IC reviews at Day 90 and at each gate.",
+     "sources": [
+      "task:8",
+      "prog:governance",
+      "prog:decisions"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not say whether partners get direct access to the dashboards or reports.",
+     "id": "da60c9a4f9"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What data work is needed, and who does it?",
+     "answer": "In days 1–30, the CFO and Head of Risk reconcile the Modal Rakyat and Fazz Capital Finance loan books with OJK data. They also send and track a 7-item data request. In days 31–60, they pull corridor, merchant, balance and Fazza user data to replace funnel assumptions. The next step is to send the Day-30 data request.",
+     "sources": [
+      "task:0",
+      "task:1",
+      "task:3",
+      "task:6",
+      "kpi:2",
+      "next"
+     ],
+     "confidence": "high",
+     "gap": "The 7 items in the data request are not listed.",
+     "id": "9a519443e0"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan to hold?",
+     "answer": "The plan needs revenue to pass cost in 2029 (about US$17.1m against US$11.7m), paying back about US$4.6m invested over two years. If volumes came in at half, 2029 revenue would be about US$8.5m, so pilots are judged on volume. This baseline check is a prerequisite for every lending pilot, so it must pass for lending volumes to start.",
+     "sources": [
+      "prog:finance",
+      "oneLine",
+      "prog:ask"
+     ],
+     "confidence": "medium",
+     "gap": "The impact on 2029 revenue of a failed baseline, with lending running only through partners, is not quantified.",
+     "id": "53d7a314de"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "If the check finds problems, what remediation is needed and what will it cost?",
+     "answer": "",
+     "sources": [
+      "task:4",
+      "proposal"
+     ],
+     "confidence": "low",
+     "gap": "The facts say only that any remediation will be determined. Scope, cost and timing are unknown. Owner: CFO / Head of Risk.",
+     "id": "d5b716784a"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What is Fazz Capital Finance's current operating status and licence position?",
+     "owner": "General Counsel",
+     "sources": [
+      "task:2",
+      "proposal",
+      "perm:ID1"
+     ]
+    },
+    {
+     "question": "What are the 7 items in the Day-30 data request, and can they be answered in full by Day 30?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "task:3",
+      "kpi:2",
+      "next"
+     ]
+    },
+    {
+     "question": "Which partner lender would fund the merchant advance pilot if gaps remain, and on what terms?",
+     "owner": "Programme lead (with partnerships)",
+     "sources": [
+      "stopIf",
+      "partners",
+      "perm:ID1"
+     ]
+    },
+    {
+     "question": "What does the Finance and Risk time cost, and which 2027 budget line covers it?",
+     "owner": "CFO",
+     "sources": [
+      "who",
+      "commits",
+      "prog:budget"
+     ]
+    },
+    {
+     "question": "If remediation is needed, what is its scope and cost, and how does it affect the 2029 plan?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "task:4",
+      "prog:finance"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Maple",
+    "commits",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID1",
+    "perm:ID9",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "L1": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right company to do it?",
+     "answer": "SMEs cannot get enough credit. The global trade-finance gap is US$2.5tn and about 41% of SME requests are rejected (ADB). This pilot starts first (month 4) because it has the strongest evidence: a StraitsX–OCBC cross-border pilot and an ADATA trade MOU, both from Nov 2026. Fazz verifies invoices, collects, settles and reports, while a bank or credit fund lends, as Figure does on its rails.",
+     "sources": [
+      "problem",
+      "oneLine",
+      "why",
+      "fazzDoes",
+      "who",
+      "case:Figure"
+     ],
+     "confidence": "medium",
+     "gap": "The OCBC pilot and ADATA MOU are company-reported only. Their scope, volumes and results are not given.",
+     "id": "704217d6cd"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit loss?",
+     "answer": "Fazz lends none of its own money. It commits product and legal time. The funder, a bank or credit fund, advances 80% of a confirmed invoice and is repaid first, so the 20% left over is a buffer against late or short payment.",
+     "sources": [
+      "commits",
+      "who",
+      "proposal",
+      "flow:3",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "The 2027 programme budget (US$4.5m across core team, technology/legal/custody and the Fazza squad) is not split by pilot. The facts also do not say who bears losses from fraud or Fazz operating errors.",
+     "id": "552a3722fa"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What does Fazz earn, and is the price competitive?",
+     "answer": "The year-1 target is US$50m of trade flow, giving about US$0.50m of Fazz revenue (1.0%). For a 60-day US$ invoice the all-in cost is about 17%: funder yield 9.0%, Fazz arranging fee 0.75% of the invoice (5.7%), and settlement and FX 0.25% of the invoice (1.9%). That is cheaper than payment financing (22–37%) and the P2P cap (up to 36%), but dearer than prime-SME bank loans (7–10%). So it targets the ~41% of SME requests that banks reject.",
+     "sources": [
+      "target",
+      "revenue",
+      "kpi:0",
+      "drivers",
+      "pricing"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "7c8391be6d"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "At month 6 the gate needs three things: 5+ sellers live, matching breaks under 0.5%, and the funder renewing. We stop if the funder will not renew, or if losses pass its limit. A year-1 gate at end 2027 tests US$50m of flow. The Day-90 IC pack sets limits and the launch decision.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:13",
+      "task:16",
+      "task:19",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The funder's loss limit, which triggers the stop rule, is not yet set. It is expected in the Day-90 IC pack.",
+     "id": "a0da83aadf"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are in place, and which are not yet confirmed?",
+     "answer": "Only Singapore is live: StraitsX holds four MAS Major Payment Institution licences. In Indonesia, the payment rules (StraitsX Indonesia holds a BI PSP Category 1 licence) and the offshore funding and tax rules are still under legal check, and personal-data compliance is still to be designed. Counsel's opinion on the settlement split and on assigning receivables (fiducia) is due in days 31–60. Talks with regulators (BI, MAS) follow in days 61–90.",
+     "sources": [
+      "perm:SG1",
+      "perm:ID3",
+      "perm:ID8",
+      "perm:ID9",
+      "task:1",
+      "task:6",
+      "task:12",
+      "collateral:invoice"
+     ],
+     "confidence": "high",
+     "gap": "No Indonesian permission is confirmed. BI rules say payment providers may not process payments in virtual currency, yet the flow allows advances in stablecoin. How these fit together is not resolved.",
+     "id": "f3938b31d9"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "Three risks are rated medium likelihood and high impact. First, the funder pulls back; the warning is no renewal confirmed by month 6. Second, fraud or double financing; the warning is any duplicate hit. Third, permission gaps; the warning is no counsel's opinion by Day 60. Two medium risks complete the list: currency mismatch (warning: unhedged exposure above limit) and late-paying or disputing buyers (warning: invoice 7+ days past due).",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "The hedging limit for unhedged currency exposure is not stated.",
+     "id": "fb44906335"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What terms would a funder get?",
+     "answer": "The funder advances 80% of a buyer-confirmed invoice and is repaid first from the buyer's payment into the collection account. Indicative yield is 9.0% on a 60-day US$ invoice. Security is an assignment of receivables, registrable as fiducia, backed by a duplicate-financing registry check. Fazz sends monthly loss and repayment reports. OCBC and Standard Chartered are targets only: a term sheet is sought in days 31–60, and a pilot agreement, subject to IC, in days 61–90.",
+     "sources": [
+      "proposal",
+      "pricing",
+      "collateral:invoice",
+      "task:15",
+      "partners",
+      "task:5",
+      "task:10"
+     ],
+     "confidence": "medium",
+     "gap": "No funder has committed. Line size, notice periods, the loss limit and who bears Indonesian withholding tax (20%, or 10% under the Singapore treaty) are not agreed.",
+     "id": "2413573e70"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will the flow run day to day, and what data do we need?",
+     "answer": "The seller uploads an invoice, the buyer confirms it, and a registry checks it for duplicates. The funder then pays the seller early in stablecoin or dollars. The buyer pays the collection account through StraitsX, the funder is repaid first, and the remainder goes to the seller. The build covers the invoice check, Capital API v1, funder reporting, a registry link (MonetaGo / TradeTrust) and a full end-to-end test by Day 90. A baseline of StraitsX B2B corridor flow, by month and by buyer, is due in days 1–30, and each pilot has one dashboard (volume, losses, repayment, retention).",
+     "sources": [
+      "flow:0",
+      "flow:1",
+      "flow:2",
+      "flow:3",
+      "task:2",
+      "task:4",
+      "task:7",
+      "task:8",
+      "task:11",
+      "case:MonetaGo · TradeTrust",
+      "prog:governance",
+      "perm:ID9"
+     ],
+     "confidence": "medium",
+     "gap": "The registry provider is not chosen. 'Matching break' is not defined. Data-consent design under Indonesia's personal-data law is still 'to design'.",
+     "id": "90fa367544"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for this pilot to deliver its part of the 2029 plan?",
+     "answer": "Financed trade flow must grow along US$50m, 250m, 600m, 1.0bn and 1.5bn at a 1.0% take rate. The 2029 point is US$600m (0.2% of Indonesian exports), which implies about US$6m of revenue at 1.0%. This requires a second funder in months 7–12 (two funders by 2028), funders that keep renewing, and the price holding at 1.0% of invoice. The programme pays back in 2029 only if volumes arrive; at half volume, 2029 programme revenue falls to about US$8.5m against roughly US$11.7m of cost.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "pricing",
+      "task:17",
+      "risk:0",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "The US$6m figure is derived from the drivers, not stated. The facts do not show funder capacity for US$600m, or corridors beyond the first.",
+     "id": "38b90d5050"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Which funder and which first corridor (OCBC pilot or ADATA MOU), and on what line size, notice period and loss limit?",
+     "owner": "Head of Partnerships with Commercial lead",
+     "sources": [
+      "decision",
+      "next",
+      "partners",
+      "task:3",
+      "task:5",
+      "stopIf",
+      "risk:0"
+     ]
+    },
+    {
+     "question": "Can the repayment split and stablecoin advances be done under BI rules, and is the fiducia assignment enforceable?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID3",
+      "flow:1",
+      "task:6",
+      "risk:2",
+      "collateral:invoice"
+     ]
+    },
+    {
+     "question": "What loss limit and currency-hedging limit go into the Day-90 IC pack, and who bears offshore withholding tax?",
+     "owner": "CFO / Head of Risk with Treasury",
+     "sources": [
+      "stopIf",
+      "risk:3",
+      "perm:ID8",
+      "task:13"
+     ]
+    },
+    {
+     "question": "How much of the 2027 programme budget does this pilot use, and does Fazz carry any fraud or operational loss?",
+     "owner": "CFO",
+     "sources": [
+      "prog:budget",
+      "commits",
+      "risk:1"
+     ]
+    },
+    {
+     "question": "Do the baseline StraitsX corridor flows independently support the company-reported OCBC pilot and ADATA MOU evidence?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "why",
+      "task:4",
+      "prog:decisions"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Figure",
+    "case:Maple",
+    "case:MonetaGo · TradeTrust",
+    "collateral:invoice",
+    "commits",
+    "decision",
+    "driver2029",
+    "drivers",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "kpi:3",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID3",
+    "perm:ID8",
+    "perm:ID9",
+    "perm:SG1",
+    "pricing",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "risk:4",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:11",
+    "task:12",
+    "task:13",
+    "task:14",
+    "task:15",
+    "task:16",
+    "task:17",
+    "task:18",
+    "task:19",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "L2": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right company to do it?",
+     "answer": "MSME credit grows 2.68% a year, against 13.26% for all bank credit, and only about 30.5% of MSMEs use bank credit. Fazz sees the daily takings of 1M+ merchants, but those merchants cannot borrow against them. Fazz Business already offers settlement financing. Fazz would score the takings and repay advances from settlement, while a licensed lender provides the money.",
+     "sources": [
+      "problem",
+      "why",
+      "proposal",
+      "fazzDoes"
+     ],
+     "confidence": "high",
+     "gap": "The 1M+ merchant figure and the existing settlement financing are company-reported and not independently checked. The facts give no specific trigger for timing beyond the credit gap.",
+     "id": "91dfe17fa8"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "The partner lender funds the advances from its own balance sheet, not from Modal Rakyat. The lender sets the limit and prices in a 6% expected loss. Fazz earns 2% of the amount disbursed, which is about US$0.15m in year 1 on 3,000 merchants. Fazz's own spend comes from the 2027 programme budget of US$4.5m, which is shared across four pilots.",
+     "sources": [
+      "commits",
+      "proposal",
+      "pricing",
+      "drivers",
+      "kpi:0",
+      "prog:budget",
+      "prog:ask"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not give this pilot's share of the 2027 budget. They do not say whether Fazz carries any first loss, guarantee or servicing cost if merchants default.",
+     "id": "2c40bc4710"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "No Fazz-originated loan is offered until the baseline check (B0) has passed. At month 6, the pilot passes only if 90%+ of advances are repaid from settlement and defaults stay inside the lender's limit. We stop if defaults pass that limit or if settlement splits are not permitted. The investment committee then decides to scale, fix or stop.",
+     "sources": [
+      "task:0",
+      "depends:B0",
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:16",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The lender's default limit is not yet set as a number, so the default test has no threshold today.",
+     "id": "7f60c3e6d3"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are confirmed, and which are not?",
+     "answer": "None are confirmed yet. The settlement split must follow Bank Indonesia rules and is under legal check; StraitsX Indonesia holds a BI PSP Category 1 licence. Alternative scoring (PKA) and showing partner offers inside Fazz apps (aggregation) are also under legal check. Personal data controls are still to be designed. Counsel's opinion is due in Days 31–60, with a licensed distributor or lender as the fallback.",
+     "sources": [
+      "perm:ID3",
+      "perm:ID4",
+      "perm:ID5",
+      "perm:ID9",
+      "perm:ID1",
+      "task:3",
+      "task:7",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not say which Fazz entity would run the split. The proposal says Fazz scores the takings, but the permission entry says the lender scores until the PKA scope is confirmed. The offer is shown inside Fazz Business, so aggregation rules probably apply; this is not confirmed.",
+     "id": "9425a44b36"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The top risk is the financing baseline (high likelihood, high impact): media reports on affiliated lenders' credit quality are not yet validated. Its warning sign is gaps still open at Day 30. Permission gaps are flagged if there is no counsel's opinion by Day 60. Other warnings are any data complaint or breach, repayment pace below 70% of plan, and take-up below 10% of offers because of cheaper KUR credit.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "5f456d6c47"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the terms for the lender, and how does the price compare?",
+     "answer": "The merchant pays about 28% all-in over 6 months. That breaks down into lender funding 10%, expected loss 6%, lender operations 2%, Fazz servicing 8.1% (2% of the advance, amortising) and lender margin 2%. The lender funds the advances and sets the limit; Fazz scores, splits settlement, services and keeps the record. KUR costs 6% and typical productive P2P costs 18–30%, so KUR-eligible merchants are referred rather than competed for.",
+     "sources": [
+      "pricing",
+      "proposal",
+      "fazzDoes",
+      "flow:1",
+      "flow:2",
+      "task:9",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "No term sheet exists yet. Exclusivity, renewal, data rights and loss sharing are not stated.",
+     "id": "7b3452c33f"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Which lender is lined up, and when will terms be signed?",
+     "answer": "Funding Societies / Modalku is a target only. Funding Societies has lent US$4bn+ to about 100k SMEs, and Modalku has lent Rp9.2tn to 74k+ businesses. The plan is a lender long-list in Days 1–30, then a term sheet or clear refusal from each lender in Days 31–60. A signed agreement, subject to IC, follows in Days 61–90.",
+     "sources": [
+      "partners",
+      "case:Funding Societies · Modalku",
+      "task:2",
+      "task:6",
+      "task:10",
+      "next"
+     ],
+     "confidence": "high",
+     "gap": "No lender has committed yet, and no backup lender is named.",
+     "id": "5b68b5e9aa"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How does it work for the merchant, and what must operations build?",
+     "answer": "Fazz Business offers up to Rp40m, sized from six months of QRIS and EDC takings, with the lender setting the limit. The merchant accepts a fixed fee (Rp2.78m on Rp40m) and consents to share data. Payout takes minutes, and 15% of each day's takings is deducted at settlement; slow days repay less, with no extra fee. A 500-merchant split test and an end-to-end test come before launch in month 5, followed by monthly reporting on repayment and defaults.",
+     "sources": [
+      "flow:0",
+      "flow:1",
+      "flow:2",
+      "flow:3",
+      "collateral:takings",
+      "task:4",
+      "task:5",
+      "task:12",
+      "task:14",
+      "task:15",
+      "launch"
+     ],
+     "confidence": "high",
+     "gap": "The facts give no process for when takings stop or a merchant moves payments away from Fazz, beyond the lender's normal recovery.",
+     "id": "9fc18b3036"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "How do we make sure merchant data is shared lawfully?",
+     "answer": "Consent is built into onboarding, and data is shared only with named partners. A consent screen is built in Days 31–60, and the consent, disclosure and complaint process is set up in Days 61–90. Planned controls include PDP-ready controls and an audit trail. The data protection regulator is still pending as of Nov 2026.",
+     "sources": [
+      "perm:ID9",
+      "risk:2",
+      "task:8",
+      "task:11",
+      "flow:1"
+     ],
+     "confidence": "high",
+     "gap": "PDP controls are still marked 'to design'. No date is set for having them ready.",
+     "id": "d7c0aa5a30"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "By 2029, this item needs 30,000 merchants advanced, which is 3% of merchants. The volume path is 3k, 12k, 30k, 45k and 60k merchants at Rp40m, with Fazz earning 2% of disbursed. At programme level, 2029 revenue of about US$17.1m beats cost of about US$11.7m. If every volume came in at half, 2029 revenue would fall to about US$8.5m, so pilots are judged on volume.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not give this item's share of 2029 revenue. They do not confirm that lenders will fund 30,000 advances.",
+     "id": "c813f112c9"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What default limit will the lender set, so the month-6 gate and the stop rule have a clear number?",
+     "owner": "CFO / Head of Risk with Head of Partnerships",
+     "sources": [
+      "gate",
+      "stopIf",
+      "kpi:2",
+      "proposal"
+     ]
+    },
+    {
+     "question": "Is the 15% settlement split permitted under Bank Indonesia rules, and which Fazz entity will run it?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID3",
+      "risk:1",
+      "task:7",
+      "stopIf"
+     ]
+    },
+    {
+     "question": "Can Fazz give lenders a takings score without a PKA licence, and do aggregation rules apply to offers shown in Fazz Business?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID4",
+      "perm:ID5",
+      "proposal",
+      "task:8",
+      "flow:0"
+     ]
+    },
+    {
+     "question": "What is this pilot's share of the 2027 budget, and does Fazz carry any loss, guarantee or servicing cost?",
+     "owner": "CFO",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "pricing",
+      "drivers"
+     ]
+    },
+    {
+     "question": "Will a lender commit enough capacity to scale to 30,000 merchants by 2029, and who is the backup to Funding Societies / Modalku?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "partners",
+      "driver2029",
+      "drivers",
+      "task:18"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Aave",
+    "case:Figure",
+    "case:Funding Societies · Modalku",
+    "case:Maple",
+    "collateral:takings",
+    "commits",
+    "decision",
+    "depends:B0",
+    "driver2029",
+    "drivers",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID1",
+    "perm:ID3",
+    "perm:ID4",
+    "perm:ID5",
+    "perm:ID9",
+    "pricing",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "risk:4",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:11",
+    "task:12",
+    "task:13",
+    "task:14",
+    "task:15",
+    "task:16",
+    "task:17",
+    "task:18",
+    "task:19",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "L3": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right company to do it?",
+     "answer": "Indonesian multifinance receivables are Rp518.3tn. Vehicle titles (BPKB) are already registered and enforceable, but funding for small lenders is expensive. Fazz already serves these borrowers and can originate, verify, service and report on its own rails. As with Figure, partners would lend on Fazz's rails while Fazz earns fees, and StraitsX already settles the stablecoins.",
+     "sources": [
+      "problem",
+      "beneficiaries",
+      "fazzDoes",
+      "why",
+      "case:Figure"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not explain why 2028 is the right timing beyond extending the 2027 pilots. They also give no evidence of borrower demand for BPKB loans within Fazz's current base.",
+     "id": "e8f4a71856"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What exactly are we being asked to approve today for this item?",
+     "answer": "Readiness work only, in 2027 H2. The loans start in 2028 only if the 2027 gates pass. The item goes into the 2028 board plan only if those gates pass, and it reports back through the end-2027 gate pack.",
+     "sources": [
+      "commits",
+      "next",
+      "task:4",
+      "reportsBack",
+      "launch"
+     ],
+     "confidence": "high",
+     "gap": "The programme ask covers four partner-funded pilots in 2027. The facts do not say whether this item is one of them or only a follow-on.",
+     "id": "a5535a776d"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit loss?",
+     "answer": "",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "risk:1",
+      "collateral:bpkb",
+      "who"
+     ],
+     "confidence": "low",
+     "gap": "There is no budget specific to this item; the 2027 budget is shown only for the whole programme. The facts say the licensed lender holds the security and its custodian holds the BPKB. They do not say who bears losses between Fazz, the lender and funders, or whether Fazz takes any first-loss or balance-sheet exposure. Owner: CFO.",
+     "id": "653623de2f"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "To start in 2028, three things must happen: the related 2027 pilot gates pass, a licensed partner is signed, and permissions are confirmed. We stop if the gates on the related 2027 pilot fail. After launch there is a month-6 gate to scale, fix or stop. The item also depends on L2 and L6 being in place first.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "task:6",
+      "depends:L2",
+      "depends:L6",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The pass thresholds for the related 2027 pilot gates are not given. The facts also do not say whether 'related pilot' means L2, L6 or both.",
+     "id": "b2d8b00fc5"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and what is not yet confirmed?",
+     "answer": "Nothing is confirmed yet. Multifinance (POJK 46/2024, amended by POJK 35/2025) is covered by using a licensed multifinance partner from 2028, but that partner is still 'to sign'. Offshore funding and tax rules are at 'legal check'. Personal data under UU 27/2022 is 'to design', and the supervisory agency was still pending as of Nov 2026.",
+     "sources": [
+      "perm:ID2",
+      "perm:ID8",
+      "perm:ID9",
+      "task:1",
+      "risk:0"
+     ],
+     "confidence": "high",
+     "gap": "The counsel's opinion and permission map are still to be produced in 2027 H2.",
+     "id": "7d896d7711"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what early warnings will we watch?",
+     "answer": "The first risk is permission gaps: the fund distribution role or settlement split may not be permitted. The early warning is no counsel's opinion by Day 60; the fallback is a licensed distributor or lender. The second risk is slow enforcement, because since 2020 vehicles cannot be repossessed without the borrower's consent or a court order. The early warning is recovery time above plan; mitigation is 50–70% advance rates, with recovery data setting limits.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "collateral:bpkb"
+     ],
+     "confidence": "high",
+     "gap": "The planned recovery time and loss rate are not stated. Those are what the early warning is measured against.",
+     "id": "f2dd721a03"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Who is the partner, and on what terms would they work with Fazz?",
+     "answer": "The partner is a licensed multifinance company. It keeps the title and holds the security through fiducia registered at Ditjen AHU. Fazz originates and verifies borrowers, services the loans and reports to funders. Advance rates are planned at 50–70% of collateral value.",
+     "sources": [
+      "who",
+      "partners",
+      "proposal",
+      "fazzDoes",
+      "collateral:bpkb",
+      "task:0"
+     ],
+     "confidence": "medium",
+     "gap": "No partner is named; only a shortlist is planned for 2027 H2. Fees, revenue split, exclusivity and the loss-sharing terms are not given. Owner: Head of Partnerships.",
+     "id": "c3e7b3aa51"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "If we fund these pools from offshore, what tax and reporting applies?",
+     "answer": "Tax of 20% applies to interest paid abroad. This falls to 10% under the Singapore treaty if the recipient passes the PMK 112/2025 tests. Offshore debt needs hedging and reporting. The plan is to price the gross-up and hedge cost into the pools, with the lender reporting to BI.",
+     "sources": [
+      "perm:ID8"
+     ],
+     "confidence": "high",
+     "gap": "It is not confirmed whether the intended funders qualify for the treaty rate. The effect of hedge and gross-up costs on funder returns is not quantified.",
+     "id": "d4e9e83a35"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will operations and data work day to day?",
+     "answer": "Fazz originates, verifies and services the loans on its rails and reports to funders. The lender's custodian holds the BPKB, with registration and fiducia searches done at onboarding. The loan tape (hashes, status, arrears) will be recorded on-chain, while legal title stays in Indonesia. Consent is built into onboarding, and data is shared only with named partners.",
+     "sources": [
+      "fazzDoes",
+      "collateral:bpkb",
+      "task:3",
+      "proposal",
+      "perm:ID9",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "The on-chain tape and the data-consent design are still to be specified. Valuation method and servicing capacity are not described.",
+     "id": "67bdd6927a"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for this item to support the 2029 plan?",
+     "answer": "This item is part of Lend's revenue of about US$12.2m in 2029. For that to happen, the 2027 gates must pass, a licensed partner must sign, permissions must be confirmed, and launch must happen in 2028. Across the programme, half the planned volume would cut 2029 revenue to about US$8.5m, so volume is the key test.",
+     "sources": [
+      "revenue",
+      "gate",
+      "launch",
+      "prog:finance"
+     ],
+     "confidence": "low",
+     "gap": "The facts do not give this item's share of Lend revenue or its volume, pricing and loss assumptions. Owner: CFO.",
+     "id": "fcab2ca0dc"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What share of Lend's ≈US$12.2m 2029 revenue comes from vehicle-backed loans, and what volume, pricing and loss assumptions sit behind it?",
+     "owner": "CFO",
+     "sources": [
+      "revenue",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Who carries credit losses between Fazz, the licensed lender and funders, and does Fazz take any first-loss or balance-sheet exposure?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "risk:1",
+      "collateral:bpkb",
+      "fazzDoes"
+     ]
+    },
+    {
+     "question": "What are the planned recovery time and starting advance rate within the 50–70% range?",
+     "owner": "Head of Risk",
+     "sources": [
+      "risk:1",
+      "collateral:bpkb",
+      "task:2"
+     ]
+    },
+    {
+     "question": "Which licensed multifinance partner will sign, and on what fee, split and exclusivity terms?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "who",
+      "task:0",
+      "kpi:1",
+      "perm:ID2"
+     ]
+    },
+    {
+     "question": "Which 2027 pilot gates apply to this item, what is the status of the L2 and L6 dependencies, and what readiness budget is allocated to this item?",
+     "owner": "Programme lead",
+     "sources": [
+      "gate",
+      "stopIf",
+      "depends:L2",
+      "depends:L6",
+      "commits",
+      "prog:budget"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Figure",
+    "case:Maple",
+    "collateral:bpkb",
+    "commits",
+    "depends:L2",
+    "depends:L6",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID2",
+    "perm:ID8",
+    "perm:ID9",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "L4": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why is Fazz the right company to do this?",
+     "answer": "Indonesian bullion banks held 177t of gold in August 2026. Gold is liquid collateral with a live price. Fazz already serves the borrowers and would originate and verify them, service the loans on its rails and report to funders. The item builds on the 2027 pilots once their servicing and repayment data are proven.",
+     "sources": [
+      "problem",
+      "beneficiaries",
+      "fazzDoes",
+      "why"
+     ],
+     "confidence": "medium",
+     "gap": "No figures on how many current Fazz borrowers hold gold or want gold-backed loans.",
+     "id": "d072949f74"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What exactly are we approving now, and when do we hear back?",
+     "answer": "Only readiness work in 2027 H2. That covers a partner shortlist, a permission map and counsel's opinion, loss and pricing data, and the loan-tape specification. Lending starts in 2028 only if the 2027 gates pass. The team reports back in the end-2027 gate pack.",
+     "sources": [
+      "commits",
+      "next",
+      "task:0",
+      "task:1",
+      "task:2",
+      "task:3",
+      "task:4",
+      "reportsBack"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "89c3e6fa17"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit loss?",
+     "answer": "In 2027 the spend is readiness work only, funded from the shared programme budget of about US$4.5m. Loans would be secured on gold, advanced at 70–85% of value, priced off the live gold price and sold at market by the custodian if needed. Fazz originates and services the loans, while licensed lenders and funders are named as beneficiaries.",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "collateral:gold",
+      "risk:1",
+      "fazzDoes",
+      "beneficiaries"
+     ],
+     "confidence": "low",
+     "gap": "The facts do not give L4's share of the 2027 budget, the loan volumes, who funds the loans, or who absorbs losses beyond the collateral.",
+     "id": "70f9928b97"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "To start in 2028, three things must hold: the related 2027 pilot gates pass, a licensed partner is signed and permissions are confirmed. The item stops if the related 2027 pilot's gates fail. A month-6 gate follows launch. The item also needs L6 to be in place first.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "kpi:0",
+      "kpi:1",
+      "kpi:2",
+      "task:6",
+      "depends:L6"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not say which 2027 pilot is the related one, what L6 is, or give number thresholds for the month-6 gate.",
+     "id": "443385ebbb"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and what is not yet confirmed?",
+     "answer": "Gold-backed tokens may only go through OJK-licensed traders. Token eligibility is still to be confirmed. Rewards that convert to value may count as e-money, and the status is still a legal check. A permission map and counsel's opinion are planned for 2027 H2, with a licensed distributor or lender as the fallback.",
+     "sources": [
+      "perm:ID7",
+      "task:1",
+      "risk:0",
+      "gate"
+     ],
+     "confidence": "medium",
+     "gap": "No permission entry covers gold-backed lending itself or the party that would hold that licence. The multifinance permission (perm:ID2) covers vehicle and equipment finance, not gold.",
+     "id": "532d3b5d41"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "If the loan is recorded on-chain, can we still enforce against the gold under Indonesian law?",
+     "answer": "The proposal keeps legal title in Indonesia, with the gold in licensed custody and only a record on-chain. The Aave lesson is to keep collateral and enforcement off-chain under Indonesian law. Enforcement is by the custodian selling at market price.",
+     "sources": [
+      "proposal",
+      "case:Aave",
+      "collateral:gold"
+     ],
+     "confidence": "medium",
+     "gap": "Counsel's opinion confirming that this structure can be enforced has not yet been given.",
+     "id": "0372eb7e51"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The first risk is permission gaps (medium likelihood, high impact), owned by Legal. The early warning is no counsel's opinion by Day 60. The second risk is a fall in the gold price (medium likelihood, medium impact), owned by Risk. The early warning is a loan-to-value above the limit, and the mitigation is a 70–85% advance, a live price and a market sale by the custodian.",
+     "sources": [
+      "risk:0",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "9d3820844c"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the partner terms, and what would the custodian and funders do?",
+     "answer": "The custody partner would be Pegadaian or BSI bullion bank, which is still at shortlist stage. The custodian verifies through assay and a custodian statement, and sells at market if needed. For offshore funders, tax on interest paid abroad is 20%, or 10% under the Singapore treaty if tests are met. The gross-up and hedge cost are priced into the pools, and this is still under legal check.",
+     "sources": [
+      "who",
+      "task:0",
+      "collateral:gold",
+      "perm:ID8",
+      "kpi:1"
+     ],
+     "confidence": "medium",
+     "gap": "The facts give no commercial terms: no custody fees, revenue split, funding commitments or sale process. No partner has been signed.",
+     "id": "a128646a54"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will operations and data work day to day?",
+     "answer": "The CTO and Product lead will specify an on-chain loan tape covering hashes, status and arrears, plus funder reporting. Collateral is checked by assay and custodian statement against a live gold price. The CFO and Head of Risk will collect recovery, loss and pricing data to set advance rates. Each pilot has one dashboard covering volume, losses, repayment and retention.",
+     "sources": [
+      "task:3",
+      "task:2",
+      "collateral:gold",
+      "prog:governance",
+      "task:5"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not describe who monitors loan-to-value each day, how top-up or sale is triggered, or how the operations staff (one person) scale.",
+     "id": "f5b6f71a38"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for this to deliver in the 2029 plan?",
+     "answer": "L4 is part of Lend revenue of about US$12.2m in 2029. The programme reaches about US$17.1m in revenue against about US$11.7m in cost in 2029, and falls to about US$8.5m if volumes come in at half. For that, the 2027 gates must pass, a partner must be signed, permissions must be confirmed and L6 must be in place. The 2028 launch with one partner must also pass its month-6 gate on volume.",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "gate",
+      "depends:L6",
+      "task:5",
+      "task:6"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not give L4's own share of Lend revenue, its volumes or its cost.",
+     "id": "0c59319609"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Who funds the gold-backed loans, and who absorbs losses beyond the collateral?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "fazzDoes",
+      "beneficiaries",
+      "collateral:gold"
+     ]
+    },
+    {
+     "question": "Which 2027 pilot is the related gate for L4, and what is L6 and its status?",
+     "owner": "Programme lead",
+     "sources": [
+      "gate",
+      "stopIf",
+      "depends:L6"
+     ]
+    },
+    {
+     "question": "Which licence covers gold-backed lending itself, and which party holds it?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID7",
+      "perm:ID2",
+      "risk:0",
+      "task:1"
+     ]
+    },
+    {
+     "question": "What commercial terms would Pegadaian or BSI accept (custody fees, sale process, revenue split)?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "who",
+      "task:0",
+      "kpi:1"
+     ]
+    },
+    {
+     "question": "What is L4's share of Lend's ≈US$12.2m 2029 revenue, and what does it cost?",
+     "owner": "CFO",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "prog:budget"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Aave",
+    "case:Maple",
+    "collateral:gold",
+    "commits",
+    "depends:L6",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID2",
+    "perm:ID7",
+    "perm:ID8",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "L5": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right company to do it?",
+     "answer": "Traders need working capital across the supply chain, and purchase orders and warehouse receipts can be registered as collateral. Fazz already serves these borrowers and can originate, verify, service loans on its own rails and report to funders. The plan builds on the 2027 pilots once servicing and repayment data are proven. Like Figure, partners would lend on Fazz's rails while Fazz earns fees.",
+     "sources": [
+      "problem",
+      "beneficiaries",
+      "fazzDoes",
+      "why",
+      "case:Figure"
+     ],
+     "confidence": "medium",
+     "gap": "No demand sizing, borrower pipeline or competitor view for supply-chain finance in the facts.",
+     "id": "99f07a2b2e"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit losses?",
+     "answer": "In 2027 Fazz commits to readiness work only; the launch is in 2028. The lending is done by a licensed lender with funders, and Fazz originates, services and reports. The facts do not give a separate 2027 cost for this item or say whether Fazz takes any share of losses.",
+     "sources": [
+      "commits",
+      "launch",
+      "who",
+      "beneficiaries",
+      "fazzDoes",
+      "prog:budget"
+     ],
+     "confidence": "low",
+     "gap": "No L5 readiness cost within the US$4.5m 2027 budget, and no statement on whether Fazz holds first-loss or any credit exposure.",
+     "id": "3d8e538215"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "L5 only goes into the 2028 board plan if the related 2027 pilot gates pass, a licensed partner is signed and permissions are confirmed. If the related 2027 pilot gates fail, it stops. Results come back in the end-2027 gate pack, and there is a further gate six months after launch.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "next",
+      "task:4",
+      "task:6",
+      "reportsBack",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "Which 2027 pilot is the 'related' one is not named, beyond 'Needs L1 first'.",
+     "id": "0b4b21cbe2"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are confirmed, and which are still open?",
+     "answer": "None are confirmed yet. The multifinance partner route is 'to sign', and the payments and offshore funding and tax rules are both under legal check. The General Counsel will prepare a permission map and counsel's opinion in 2027 H2.",
+     "sources": [
+      "perm:ID2",
+      "perm:ID3",
+      "perm:ID8",
+      "task:1",
+      "gate"
+     ],
+     "confidence": "high",
+     "gap": "The multifinance route in the facts covers vehicle and equipment finance; it is not stated that it covers supply-chain finance. No counsel's opinion yet.",
+     "id": "65e7c279ee"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The first is fraud and double financing, such as the same invoice financed twice or fake buyers; the early warning is any duplicate hit. The second is warehouse fraud, such as missing goods or receipts pledged twice; the early warning is a registry mismatch. Controls include registry checks, buyer confirmation, an independent agent, certified warehouses only, the KBI registry and a commodity price feed.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "case:MonetaGo · TradeTrust"
+     ],
+     "confidence": "high",
+     "gap": "No risks or loss limits are set out for payables and imports, and there are no numeric loss thresholds for the stop rule.",
+     "id": "81681fcbca"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What terms would a lender or funder get?",
+     "answer": "Indicative advance rates are 60–70% on warehouse receipts and 70–80% on invoices and purchase orders. On invoices, buyers pay a collection account directly; on receipts, the receipt is sold at auction while the goods stay in the warehouse. For offshore funding, the tax gross-up and hedge cost are priced into the pools, and the lender reports to Bank Indonesia.",
+     "sources": [
+      "collateral:srg",
+      "collateral:invoice",
+      "perm:ID8",
+      "fazzDoes"
+     ],
+     "confidence": "medium",
+     "gap": "No named partner, fee split, pricing or funding size. Advance rates still depend on recovery and loss data being collected.",
+     "id": "843c989c4a"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Who does what between Fazz, the lender and the warehouses?",
+     "answer": "The licensed lender lends, and certified warehouses hold goods behind the receipts. Fazz originates and verifies borrowers, services loans on its rails and reports to funders. Launch is planned with one licensed partner in 2028.",
+     "sources": [
+      "who",
+      "partners",
+      "fazzDoes",
+      "task:5"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "a996160c81"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What has to be built, and what data do we need?",
+     "answer": "The CTO and Product lead will specify the API and servicing integration in 2027 H2. The CFO and Head of Risk will collect recovery, loss and pricing data to set advance rates. Checks include buyer confirmation, a duplicate-financing registry and the KBI registry. Loan repayments split from settlement must follow Bank Indonesia rules.",
+     "sources": [
+      "task:3",
+      "task:2",
+      "collateral:invoice",
+      "collateral:srg",
+      "case:MonetaGo · TradeTrust",
+      "perm:ID3"
+     ],
+     "confidence": "medium",
+     "gap": "No integration cost, no timeline beyond 2027 H2, and no data sources named.",
+     "id": "a2cce90c89"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "Which products launch first: purchase orders, warehouse receipts, payables or imports?",
+     "answer": "Invoices and purchase orders start in the 2027 pilot. Warehouse receipts start in 2028.",
+     "sources": [
+      "proposal",
+      "collateral:invoice",
+      "collateral:srg"
+     ],
+     "confidence": "medium",
+     "gap": "No collateral, timing or controls are given for payables and imports.",
+     "id": "57a11ecea1"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan to hold?",
+     "answer": "This item is part of Lend revenue of about US$12.2m in 2029. The programme needs about US$17.1m of revenue against about US$11.7m of cost in 2029; at half the volume, revenue would be about US$8.5m. So the 2027 gates must pass, L1 must come first, a licensed partner must be signed and permissions must be confirmed before 2028.",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "depends:L1",
+      "gate",
+      "kpi:0",
+      "kpi:1",
+      "kpi:2"
+     ],
+     "confidence": "medium",
+     "gap": "No split of L5's share within Lend's ≈US$12.2m, and no volume target for L5.",
+     "id": "c2eeec36a9"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Which licensed lender will we sign, and does its licence cover supply-chain finance and not only vehicle and equipment finance?",
+     "owner": "Head of Partnerships with General Counsel",
+     "sources": [
+      "perm:ID2",
+      "task:0",
+      "kpi:1",
+      "gate"
+     ]
+    },
+    {
+     "question": "What does L5 readiness cost in 2027, and what share of the ≈US$12.2m 2029 Lend revenue does L5 provide?",
+     "owner": "CFO",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "revenue",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Does Fazz carry any credit loss, first-loss or guarantee, or is all credit risk held by the lender and funders?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "who",
+      "fazzDoes",
+      "beneficiaries"
+     ]
+    },
+    {
+     "question": "Which 2027 pilot is the 'related' gate, what is L1, and what results must it show?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:L1",
+      "gate",
+      "stopIf",
+      "kpi:2"
+     ]
+    },
+    {
+     "question": "What are the collateral, controls and permissions for payables and imports financing?",
+     "owner": "Head of Risk with General Counsel",
+     "sources": [
+      "proposal",
+      "collateral:invoice",
+      "collateral:srg",
+      "perm:ID8"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Figure",
+    "case:MonetaGo · TradeTrust",
+    "collateral:invoice",
+    "collateral:srg",
+    "commits",
+    "depends:L1",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID2",
+    "perm:ID3",
+    "perm:ID8",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "L6": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why is Fazz the right company to do this?",
+     "answer": "Small lenders and P2P platforms pay 13–18% for funding. Global stablecoin lending pools have originated US$670bn since 2020 but cannot reach Indonesian borrowers directly. Fazz already serves these borrowers. It can originate and verify them, service loans on its rails and report to funders. The item extends the 2027 pilots once servicing and repayment data are proven.",
+     "sources": [
+      "problem",
+      "beneficiaries",
+      "fazzDoes",
+      "why"
+     ],
+     "confidence": "medium",
+     "gap": "No figures on how many borrowers Fazz serves today, or on its servicing track record.",
+     "id": "a1f84c654f"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "In 2027 the only commitment is readiness work. The 2027 programme budget is about US$4.5m in total: US$2.0m core team, US$2.0m technology, legal, compliance and custody, and US$0.5m squad and integration. It is not split by item. Funding risk sits with the offshore investors. They hold a claim on loans through an SPV-style structure benchmarked on Kraken × Maple.",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "proposal",
+      "case:Kraken × Maple"
+     ],
+     "confidence": "low",
+     "gap": "There is no readiness budget for this item. The facts do not say who takes first loss, or whether Fazz keeps any credit exposure from 2028.",
+     "id": "a0dfc3ebf9"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "The item starts in 2028 only if three things hold: the related 2027 pilot gates pass, a licensed partner is signed, and permissions are confirmed. We stop if the gates on the related 2027 pilot fail. Results come back in the end-2027 gate pack. A month-6 gate follows after launch. The item depends on B0, L1 and L2 first.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "next",
+      "reportsBack",
+      "task:4",
+      "task:6",
+      "depends:B0",
+      "depends:L1",
+      "depends:L2"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not say which 2027 pilot is the related one. Pass thresholds for the month-6 gate are not defined.",
+     "id": "b2c38f5c02"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are needed, and what is not yet confirmed?",
+     "answer": "None are confirmed yet. Indonesian offshore-loan and tax rules (BI, PPh 26), the Singapore DTSP regime and the Singapore fund-distribution licence are all still under legal check. MAS has signalled very limited DTSP approvals. From 2028, private-credit tokens follow fund and securities rules. The General Counsel owns a permission map and counsel's opinion. The early warning is no opinion by Day 60, with a licensed distributor or lender as fallback.",
+     "sources": [
+      "perm:ID8",
+      "perm:SG4",
+      "perm:SG5",
+      "perm:SG6",
+      "task:1",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "No counsel's opinion exists yet. The licensing route in Singapore has not been chosen: a CMS licence for a Fazz entity, or a licensed partner.",
+     "id": "19143e672c"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are their early warnings?",
+     "answer": "The financing baseline is high likelihood and high impact. Media reports on affiliated lenders' credit quality are unvalidated. Warning: gaps remain at Day 30. Cross-border cost is high likelihood: tax, hedging and BI rules lift lender cost to about 14–15%. Warning: pipeline comes only from lenders with bank lines. Funder pull-back has a warning of renewal not confirmed by month 6. Currency mismatch has a warning of unhedged exposure above limit.",
+     "sources": [
+      "risk:0",
+      "risk:2",
+      "risk:3",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "Hedge limits are not defined.",
+     "id": "6e354368d1"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the pricing terms, and is the product competitive?",
+     "answer": "The all-in cost to the lender is about 14%. That is a 9.0% US$ investor yield, 1.0% tax gross-up, 3.0% FX hedge, 1.0% Fazz fee and 0.5% SPV and admin. It beats the 13–18% that small lenders and P2P platforms pay. It cannot compete with 8–10% bank lines for large multifinance firms. So it targets small and mid lenders funding at 13% or more.",
+     "sources": [
+      "pricing",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "The 1.0% gross-up assumes the 10% treaty rate. If investors fail the PMK 112/2025 tests, tax is 20% and the extra cost has not been calculated.",
+     "id": "7401670a1e"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Which funders are lined up, and has anyone committed?",
+     "answer": "No one has committed. The Head of Partnerships will shortlist institutional credit capital such as Maple, Huma and banks in 2027 H2. Launch would be with one licensed partner. To reduce pull-back risk, the plan is two funders by 2028, on committed lines with notice periods.",
+     "sources": [
+      "partners",
+      "task:0",
+      "task:5",
+      "risk:2",
+      "kpi:1"
+     ],
+     "confidence": "high",
+     "gap": "There is no signed partner or term sheet. Line size, tenor and notice periods are not set.",
+     "id": "075596a700"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "What does the investor actually own, and where does legal title sit?",
+     "answer": "Loans are recorded on-chain, but legal title stays in Indonesia. Collateral and enforcement stay off-chain under Indonesian law. The benchmark is a bankruptcy-remote offshore SPV in which investors hold a claim on loans, not on the borrower's assets. Permission depends on licences in both countries.",
+     "sources": [
+      "proposal",
+      "case:Aave",
+      "case:Kraken × Maple"
+     ],
+     "confidence": "medium",
+     "gap": "The Indonesian title structure and the SPV have not been confirmed by counsel.",
+     "id": "e59b2279bd"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What must operations and data deliver before launch?",
+     "answer": "Fazz originates, verifies and services loans, and reports to funders. In 2027 H2 the CTO specifies an on-chain loan tape covering hashes, status and arrears, plus reporting. The CFO and Head of Risk collect recovery, loss and pricing data to set advance rates. A readiness checklist must be complete before 2028. Each pilot is tracked on one dashboard covering volume, losses, repayment and retention.",
+     "sources": [
+      "fazzDoes",
+      "task:2",
+      "task:3",
+      "kpi:0",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "Advance rates and the loan-tape specification do not exist yet. The ops headcount for this item is not stated.",
+     "id": "00c3e2adea"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "This item is part of Lend revenue of about US$12.2m in 2029. The programme expects revenue above cost in 2029 (about US$17.1m vs US$11.7m). If volumes came in at half, revenue would fall to about US$8.5m. For that, the 2027 gates must pass and permissions must be confirmed. The baseline must also be validated, two funders signed and pricing kept competitive for small and mid lenders.",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "gate",
+      "risk:2",
+      "risk:3",
+      "pricing"
+     ],
+     "confidence": "medium",
+     "gap": "This item's share of the US$12.2m and its volume assumptions are not stated.",
+     "id": "8cd1b945ae"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Which 2027 pilot(s) gate this item, and what pass thresholds apply at end-2027 and at month 6 after launch?",
+     "owner": "Programme lead",
+     "sources": [
+      "gate",
+      "stopIf",
+      "kpi:2",
+      "task:6",
+      "depends:B0",
+      "depends:L1",
+      "depends:L2"
+     ]
+    },
+    {
+     "question": "What share of the ≈US$12.2m Lend revenue in 2029 comes from this item, and on what volumes?",
+     "owner": "CFO",
+     "sources": [
+      "revenue",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Will offshore investors pass the PMK 112/2025 treaty tests, and what is the all-in cost if 20% tax applies?",
+     "owner": "General Counsel with Treasury",
+     "sources": [
+      "perm:ID8",
+      "pricing",
+      "risk:4"
+     ]
+    },
+    {
+     "question": "Which Singapore licensing route will we use (CMS licence, licensed partner, DTSP), and can counsel's opinion land by Day 60?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:SG4",
+      "perm:SG5",
+      "perm:SG6",
+      "risk:1",
+      "task:1"
+     ]
+    },
+    {
+     "question": "What is the 2027 H2 readiness budget for this item, and what are the hedge limits?",
+     "owner": "CFO / Treasury",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "risk:0"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Aave",
+    "case:Kraken × Maple",
+    "case:Maple",
+    "commits",
+    "depends:B0",
+    "depends:L1",
+    "depends:L2",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID8",
+    "perm:SG4",
+    "perm:SG5",
+    "perm:SG6",
+    "pricing",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "risk:4",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "L7": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why should Fazz do property-backed loans?",
+     "answer": "Land and houses are the largest collateral pool. Electronic land certificates (about 25% by Jan 2025) now make checks digital. Fazz already serves these borrowers and would originate, verify, service and report on its own rails, while licensed lenders lend, much as partners do on Figure's rails. Starting in 2029 builds on the 2027 pilots once servicing and repayment data are proven.",
+     "sources": [
+      "problem",
+      "beneficiaries",
+      "fazzDoes",
+      "why",
+      "case:Figure",
+      "target"
+     ],
+     "confidence": "medium",
+     "gap": "No Fazz-specific estimate of borrower demand or loan volume for property loans.",
+     "id": "c5ee3a5824"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "L7 goes ahead only if the related 2027 pilot gates pass, a licensed partner is signed and permissions are confirmed. It stops if the related 2027 pilot gates fail. Results come back in the end-2027 gate pack, and L7 enters the 2028 board plan only if those gates pass. After the 2029 launch there is a month-6 gate.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:4",
+      "task:6",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not name the 'related' 2027 pilot or set pass/fail thresholds for the month-6 gate after launch.",
+     "id": "7dde03c036"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What must happen before L7, and what does L3 have to prove?",
+     "answer": "The facts say L7 needs L3 first. The risk mitigation adds that property loans come only after servicing is proven on vehicles. The facts do not say what L3 is or what result it must deliver.",
+     "sources": [
+      "depends:L3",
+      "risk:1",
+      "why"
+     ],
+     "confidence": "low",
+     "gap": "No description of L3, its success measures or its timing.",
+     "id": "50f1a8b176"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the loan losses?",
+     "answer": "In 2027 Fazz commits to readiness work only, not lending. The whole programme's 2027 budget is about US$4.5m (core team US$2.0m; technology, legal, compliance and custody US$2.0m; Fazza squad and integration US$0.5m). Loans are made by a licensed lender holding Hak Tanggungan. Fazz originates, verifies, services and reports.",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "who",
+      "fazzDoes"
+     ],
+     "confidence": "medium",
+     "gap": "L7's share of the 2027 budget is not given. The facts do not say whether Fazz holds any first-loss, guarantee or balance-sheet exposure.",
+     "id": "39792f4d9f"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What has to be true for L7 to support the 2029 plan?",
+     "answer": "L7 is part of Lend, about US$12.2m in 2029. The programme needs about US$17.1m revenue against about US$11.7m cost in 2029 to pay back two investment years (about US$4.6m). At half volume, 2029 revenue falls to about US$8.5m. So the 2027 gates must pass, L3 must come first, a partner must be signed, permissions confirmed and the readiness checklist done before 2029.",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "gate",
+      "depends:L3",
+      "kpi:0",
+      "kpi:1",
+      "kpi:2"
+     ],
+     "confidence": "medium",
+     "gap": "L7's own share of the US$12.2m Lend revenue, and the volumes behind it, are not stated.",
+     "id": "a2c4915cc5"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and what is still unconfirmed?",
+     "answer": "None of the listed permissions is confirmed. The multifinance partner is 'to sign' and covers vehicle and equipment finance. Offshore funding and tax are under 'legal check'. Personal data consent is 'to design', and the data regulator was still pending in Nov 2026. The General Counsel will produce a permission map and counsel's opinion in 2027 H2. Legal title stays in Indonesia; only the record is on-chain.",
+     "sources": [
+      "perm:ID2",
+      "perm:ID8",
+      "perm:ID9",
+      "task:1",
+      "proposal"
+     ],
+     "confidence": "medium",
+     "gap": "No listed permission specifically covers property-backed lending, Hak Tanggungan or Fazz's servicing role for it.",
+     "id": "fdf02f2291"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "First, permission gaps: the distribution role or settlement split may not be allowed (medium likelihood, high impact). The early warning is no counsel's opinion by Day 60, with a licensed distributor or lender as fallback. Second, slow recovery through state auction (KPKNL) (medium likelihood, high impact). The early warning is recovery time above plan, mitigated by 40–60% advance rates, licensed appraisers and proven vehicle servicing first.",
+     "sources": [
+      "risk:0",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "The planned recovery time is not set, and it is unclear which start date 'Day 60' counts from for L7.",
+     "id": "178eb5b865"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What would the partner terms look like?",
+     "answer": "The partner is a licensed lender with Hak Tanggungan. Fazz originates and verifies borrowers, services loans on its rails and reports to funders, earning fees as Figure does. The Head of Partnerships shortlists lenders in 2027 H2, and launch is with one licensed partner in 2029. For offshore funders, gross-up and hedge costs are priced into pools, with 20% tax on interest abroad or 10% under the Singapore treaty if tests are met.",
+     "sources": [
+      "partners",
+      "fazzDoes",
+      "case:Figure",
+      "task:0",
+      "task:5",
+      "perm:ID8"
+     ],
+     "confidence": "medium",
+     "gap": "No fee levels, risk sharing, exclusivity or funding commitments are stated, and no partner is named.",
+     "id": "d42b6778e6"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "How is the lender's money protected if a borrower defaults?",
+     "answer": "Security is a Hak Tanggungan registered with BPN. Checks cover the certificate, BPN, a licensed appraiser and the title chain. Advances are limited to 40–60% of value. Enforcement is by state auction (KPKNL), which is slow but enforceable.",
+     "sources": [
+      "collateral:land",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "Recovery, loss and pricing data are still to be collected in 2027 H2 to set the final advance rates.",
+     "id": "d8375bbe53"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What must operations and data look like at launch?",
+     "answer": "Fazz services loans on its own rails and reports to funders. The CTO will specify an on-chain loan tape (hashes, status, arrears) and reporting in 2027 H2. Consent is built into onboarding, with data shared only with named partners. Each pilot has one dashboard covering volume, losses, repayment and retention.",
+     "sources": [
+      "fazzDoes",
+      "task:3",
+      "perm:ID9",
+      "prog:governance",
+      "proposal"
+     ],
+     "confidence": "medium",
+     "gap": "No plan for borrowers whose certificates are not yet electronic (about 75% in Jan 2025), and no detail on how BPN checks connect to Fazz systems.",
+     "id": "51780abd88"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Which 2027 pilot is the 'related' gate for L7, what must L3 prove, and what are the pass/fail thresholds for the month-6 gate after launch?",
+     "owner": "Programme lead",
+     "sources": [
+      "gate",
+      "stopIf",
+      "depends:L3",
+      "task:6"
+     ]
+    },
+    {
+     "question": "Which permission covers property-backed lending and Fazz's servicing role, and can counsel's opinion be in hand by Day 60?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID2",
+      "risk:0",
+      "task:1",
+      "gate"
+     ]
+    },
+    {
+     "question": "Who carries credit losses, does Fazz hold any first-loss or guarantee, and what fees will the licensed lender pay?",
+     "owner": "CFO / Head of Partnerships",
+     "sources": [
+      "who",
+      "fazzDoes",
+      "partners",
+      "case:Figure"
+     ]
+    },
+    {
+     "question": "What is L7's share of the US$12.2m 2029 Lend revenue, and what auction recovery time is assumed in the plan?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "risk:1",
+      "task:2"
+     ]
+    },
+    {
+     "question": "How will paper (non-electronic) certificates, BPN checks and personal data consent be handled in onboarding and on the loan tape?",
+     "owner": "CTO / Product lead",
+     "sources": [
+      "problem",
+      "collateral:land",
+      "perm:ID9",
+      "task:3"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Figure",
+    "collateral:land",
+    "commits",
+    "depends:L3",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID2",
+    "perm:ID8",
+    "perm:ID9",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "L8": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this, and why is Fazz the right player?",
+     "answer": "Partner apps want to offer credit to their own merchants without building a lender. Fazz can originate and verify borrowers, service loans on its rails and report to funders, while licensed lenders underwrite and fund. The model mirrors Figure, where partners lend on its rails and it earns fees, and Funding Societies and Modalku, which Fazz would feed with flow-verified borrowers rather than compete with for capital.",
+     "sources": [
+      "problem",
+      "fazzDoes",
+      "case:Figure",
+      "case:Funding Societies · Modalku"
+     ],
+     "confidence": "medium",
+     "gap": "No evidence of demand from named partner apps is given.",
+     "id": "7a09158d02"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, when launch is not until 2029?",
+     "answer": "Nothing launches now. 2027 H2 covers readiness work only. The item builds on the 2027 pilots once servicing and repayment data are proven, and it starts in 2029 only if the 2027 gates pass. It also needs L2 first.",
+     "sources": [
+      "next",
+      "commits",
+      "why",
+      "target",
+      "depends:L2"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not say what L2 is or which 2027 pilot is the related one.",
+     "id": "5ec056eaf7"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit losses?",
+     "answer": "In 2027 the commitment is readiness work only. The 2027 budget is set for the whole programme, not for this item. Fazz originates, verifies and services the loans, while licensed lenders and funders underwrite and fund them. That suggests the lender carries the credit risk, but the facts do not state this directly.",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "fazzDoes",
+      "case:Funding Societies · Modalku",
+      "beneficiaries"
+     ],
+     "confidence": "low",
+     "gap": "There is no spend figure for this item. The split of credit losses between Fazz, the lender and partner apps is not stated, and advance rates are not yet set.",
+     "id": "5bf1ecbcaa"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "The item goes ahead only if three things are true: the related 2027 pilot gates have passed, a licensed partner is signed, and permissions are confirmed. It stops if the related 2027 pilot gates fail. It goes into the 2028 board plan only if the 2027 gates pass. After launch there is a month-6 gate, and the team reports back in the end-2027 gate pack.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "task:4",
+      "task:6",
+      "reportsBack",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The measurable pass and fail thresholds for the gates are not given.",
+     "id": "0403662f1a"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions apply, and what is not yet confirmed?",
+     "answer": "Three permissions are open. Showing partner offers falls under POJK 4/2025 (aggregation) and is at legal check. Alternative credit scoring falls under POJK 29/2024 (PKA) and is at legal check; until its scope is confirmed, the lender does the scoring. Personal data falls under UU 27/2022 (PDP) and is still to design, and its supervisory agency was still pending in Nov 2026. The General Counsel will produce a permission map and counsel's opinion in 2027 H2.",
+     "sources": [
+      "perm:ID5",
+      "perm:ID4",
+      "perm:ID9",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "No permission is confirmed yet. It is unclear whether POJK 4/2025 applies, since that depends on partner offers appearing inside Fazz apps.",
+     "id": "8ed0b6598c"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are their early warnings?",
+     "answer": "First, partners may market directly to Fazz clients (medium likelihood, medium impact); the early warning is partner cross-selling to Fazz clients. Second, merchant data may be shared without valid consent (low likelihood, high impact); the early warning is any complaint or breach. Third, partner apps may mis-sell credit without proper disclosure (medium likelihood, medium impact); the early warning is a complaint from a partner-app user. Each risk has a named owner and a mitigation.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2"
+     ],
+     "confidence": "high",
+     "gap": "Credit-loss and funding risks are not listed in the risk register.",
+     "id": "ca4effb8ec"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What terms will partners sign, and how does Fazz get paid?",
+     "answer": "Contracts will include customer ownership and non-solicit terms to stop partners marketing directly to Fazz clients. The API will carry standard disclosure, and partners will be audited. The Figure comparison points to Fazz earning fees while partners lend on its rails.",
+     "sources": [
+      "risk:0",
+      "risk:2",
+      "case:Figure"
+     ],
+     "confidence": "medium",
+     "gap": "Fee levels, revenue share, funding commitments and the licensed lender's identity are not stated. The Head of Partnerships has only to shortlist partners in 2027 H2.",
+     "id": "2ea7343ec8"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What will Fazz deliver to lenders and funders?",
+     "answer": "Fazz will originate and verify borrowers, service the loans on its rails and report to funders. Borrowers are ones Fazz already serves. Consented data will be shared only with named partners, and the lender does the scoring until the PKA scope is confirmed.",
+     "sources": [
+      "fazzDoes",
+      "beneficiaries",
+      "perm:ID4",
+      "perm:ID9"
+     ],
+     "confidence": "high",
+     "gap": "The reporting format and frequency for funders are not defined.",
+     "id": "fa2e7e17b2"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What operations and data work is needed before launch?",
+     "answer": "The CTO and Product lead will specify the API and servicing integration in 2027 H2. The CFO and Head of Risk will collect recovery, loss and pricing data to set advance rates. Consent will be built into onboarding, with PDP-ready controls and an audit trail. Launch is with one licensed partner in 2029, and the readiness checklist must be complete first.",
+     "sources": [
+      "task:3",
+      "task:2",
+      "risk:1",
+      "task:5",
+      "kpi:0"
+     ],
+     "confidence": "high",
+     "gap": "The readiness checklist items and the staffing for loan servicing are not detailed.",
+     "id": "4e002e8f52"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for this item to deliver in the 2029 plan?",
+     "answer": "Several things must hold: L2 is in place, the related 2027 pilot gates pass, a licensed partner is signed, permissions are confirmed and the readiness checklist is complete before 2029. The item is part of Lend at about US$12.2m in 2029. The programme expects revenue of about US$17.1m against cost of about US$11.7m in 2029. If every volume came in at half, revenue would fall to about US$8.5m, so volume is the key test.",
+     "sources": [
+      "depends:L2",
+      "gate",
+      "kpi:0",
+      "kpi:1",
+      "kpi:2",
+      "revenue",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "This item's own share of the Lend US$12.2m and its volume assumptions are not given.",
+     "id": "a16075dea7"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What share of the Lend ≈US$12.2m in 2029 comes from embedded lending, and on what volume assumptions?",
+     "owner": "CFO",
+     "sources": [
+      "revenue",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Who carries credit losses between Fazz, the licensed lender and partner apps, and what advance rates apply?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "fazzDoes",
+      "task:2",
+      "beneficiaries"
+     ]
+    },
+    {
+     "question": "Which licensed lender and partner apps will sign, and on what fee and non-solicit terms?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "task:0",
+      "kpi:1",
+      "risk:0"
+     ]
+    },
+    {
+     "question": "Does POJK 4/2025 apply, what is the PKA scope under POJK 29/2024, and how will PDP consent be designed while the supervisor is pending?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID5",
+      "perm:ID4",
+      "perm:ID9",
+      "task:1"
+     ]
+    },
+    {
+     "question": "What is L2, which 2027 pilot is the related one, and what thresholds define a pass at its gate?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:L2",
+      "gate",
+      "stopIf",
+      "kpi:2"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Figure",
+    "case:Funding Societies · Modalku",
+    "commits",
+    "depends:L2",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID4",
+    "perm:ID5",
+    "perm:ID9",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "who",
+    "why"
+   ]
+  },
+  "E1": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why should we do this now, and why is Fazz the right company to do it?",
+     "answer": "Business cash on StraitsX earns 0% today. Aspire and Airwallex already pay SMEs about 4% on USD through licensed funds, and they serve the same clients as Fazz Business. Fazz can match this inside the account clients already use and add stablecoin on- and off-ramps. Tokenised funds such as BUIDL show that a fund which redeems into the stablecoin clients hold can work as everyday cash.",
+     "sources": [
+      "problem",
+      "why",
+      "oneLine",
+      "case:Aspire · Airwallex Yield",
+      "case:Tokenised money-market funds",
+      "case:BlackRock BUIDL · Franklin BENJI"
+     ],
+     "confidence": "medium",
+     "gap": "The competitor yield figures are company-reported. We have no Fazz data yet on how much cash sits idle; the Day-30 baseline will provide it. The facts give no specific reason the timing must be 2027.",
+     "id": "d37fc67924"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "The money swept into the fund is the clients' own idle cash. Returns are indicative and not guaranteed, so clients carry the fund risk. Fazz offers the fund, onboards clients and reports. The pilot is meant to be partner-funded, inside a shared 2027 programme budget of US$4.5m.",
+     "sources": [
+      "who",
+      "fazzDoes",
+      "flow:2",
+      "prog:ask",
+      "prog:budget"
+     ],
+     "confidence": "medium",
+     "gap": "The facts give no separate budget or cost for this pilot, and do not say what the partner pays for. Fazz's own exposure, for example if a redemption fails, is not quantified.",
+     "id": "95a07d2171"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "The month-6 gate needs 50+ clients, US$20m swept into the fund and legal sign-off on distribution. We stop if the distribution role or return sharing is not permitted. A year-1 gate at the end of 2027 checks for US$20m more held. Launch happens only after legal sign-off, planned for month 5.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "commits",
+      "launch",
+      "task:15",
+      "task:17",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "Launch in month 5 leaves about one month to reach 50 clients and US$20m before the month-6 gate. The facts do not say whether that is enough time.",
+     "id": "01e43b6d26"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "What permissions do we need, and what is not yet confirmed?",
+     "answer": "Payment services are live: StraitsX holds four MAS Major Payment Institution licences. Fund distribution under the Securities and Futures Act needs a licence or an exemption, and is still under legal check. The route is either a licensed partner or a licensed Fazz entity. The MAS stablecoin framework is not yet in force and proposes no interest on regulated stablecoins, so returns will come only from the licensed fund; this is also still under legal check.",
+     "sources": [
+      "perm:SG1",
+      "perm:SG2",
+      "perm:SG5",
+      "task:2",
+      "task:5"
+     ],
+     "confidence": "high",
+     "gap": "The distribution route has not been chosen. Counsel's opinion on distribution and on return sharing is due in Days 31–60 and has not been given.",
+     "id": "683dd3b2ce"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The top risk is a permission gap (medium likelihood, high impact); the warning is no counsel's opinion by Day 60. Tighter stablecoin rules or rate cuts could reduce income; the warnings are the final framework or rate cuts, and the downside plan assumes 2% reserve yield. Clients may read returns as guaranteed (high impact); the warning is any complaint about returns. Other risks are partners selling directly to Fazz clients, and mass redemptions, flagged when redemptions pass 20% of fund assets in a week.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3",
+      "risk:4"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "e905a43ca6"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What terms are we offering the fund manager, and what is agreed so far?",
+     "answer": "Fullerton Fund Management is the target, but only a long-list of managers is planned. We want a term sheet or a clear refusal in Days 31–60, and a signed agreement in Days 61–90, subject to IC and legal sign-off. The contract should cover customer ownership, non-solicit and fund liquidity. The plan assumes 0.3% on fund assets.",
+     "sources": [
+      "partners",
+      "task:1",
+      "task:6",
+      "task:9",
+      "risk:2",
+      "risk:3",
+      "drivers"
+     ],
+     "confidence": "medium",
+     "gap": "Nothing is agreed with Fullerton. The facts do not set out the fee split, how returns are shared, or who receives the 0.3%.",
+     "id": "1bee11babf"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How does the product work day to day, and what data will we track?",
+     "answer": "The account flags balances idle for 30+ days and suggests a sweep. The client keeps a payment buffer in XUSD and sweeps the rest daily, with a 3pm SGT cut-off. Supplier payments use XUSD first, then redeem from the fund, and balances never leave the network. We will baseline idle balances by client segment and report balances held and amount swept, with one dashboard per pilot.",
+     "sources": [
+      "flow:0",
+      "flow:1",
+      "flow:2",
+      "flow:3",
+      "task:0",
+      "task:3",
+      "task:7",
+      "task:11",
+      "task:14",
+      "prog:governance"
+     ],
+     "confidence": "high",
+     "gap": "The standard dashboard measures (volume, losses, repayment, retention) are not tailored to treasury. Redemption and fund-liquidity operations depend on partner terms that are not yet agreed.",
+     "id": "807d72f890"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "How do we stop clients thinking their returns are guaranteed?",
+     "answer": "Clients read a factsheet and risk disclosure before their first sweep. Every screen states that returns are not guaranteed. A factsheet, risk disclosure and complaint process are due in Days 61–90, owned by the General Counsel.",
+     "sources": [
+      "risk:4",
+      "flow:1",
+      "flow:2",
+      "task:10"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "4ab89b6dfb"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan to work?",
+     "answer": "By 2029 the plan needs US$300m distributed into money-market funds (about 2% of more than US$15bn in tokenised funds) and US$150m of extra stablecoin balances. The drivers assume 0.3% on fund assets, and 3.5% gross on balances with 60% retained. The programme as a whole must reach about US$17.1m revenue against about US$11.7m cost in 2029. At half the volumes, programme revenue falls to about US$8.5m.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "case:Tokenised money-market funds",
+      "prog:finance",
+      "risk:1"
+     ],
+     "confidence": "medium",
+     "gap": "The driver series is not labelled by year and does not clearly match the US$300m and US$150m figures. This pilot's share of 2029 revenue is not stated. The plan assumes 3.5% on balances, against a 2% downside.",
+     "id": "7a037a1d54"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Will we distribute through a licensed partner or license a Fazz entity, and is return sharing permitted?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:SG5",
+      "risk:0",
+      "stopIf",
+      "task:5"
+     ]
+    },
+    {
+     "question": "What is this pilot's own budget, what does the partner fund, and what is Fazz's exposure if a sweep or redemption fails?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "prog:budget",
+      "prog:ask",
+      "who",
+      "fazzDoes"
+     ]
+    },
+    {
+     "question": "Which year does each driver figure refer to, and how do they reconcile with US$300m fund assets and US$150m balances in 2029?",
+     "owner": "CFO with Programme lead",
+     "sources": [
+      "drivers",
+      "driver2029",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Will Fullerton agree to a fee split, liquidity terms, customer ownership and non-solicit, and who is the fallback manager?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "partners",
+      "task:6",
+      "task:9",
+      "risk:2",
+      "risk:3"
+     ]
+    },
+    {
+     "question": "How will the final MAS stablecoin framework, including the proposed ban on interest, affect sweeps from XSGD and XUSD and the reserve income assumed on extra balances?",
+     "owner": "General Counsel with StraitsX",
+     "sources": [
+      "perm:SG2",
+      "risk:1",
+      "drivers"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Aspire · Airwallex Yield",
+    "case:BlackRock BUIDL · Franklin BENJI",
+    "case:Tokenised money-market funds",
+    "commits",
+    "decision",
+    "driver2029",
+    "drivers",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "kpi:3",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:SG1",
+    "perm:SG2",
+    "perm:SG5",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "risk:4",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:11",
+    "task:12",
+    "task:13",
+    "task:14",
+    "task:15",
+    "task:16",
+    "task:17",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "E2": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right firm to do it?",
+     "answer": "Exchanges and wallets on StraitsX hold large stablecoin balances that earn nothing for them. E2 builds on the business treasury pilot (E1) and the Lend pools. StraitsX already holds the balances and FX, so Fazz only needs to distribute and report. Comparable products such as BlackRock BUIDL show that a fund redeeming into the stablecoin clients already hold can work as everyday cash.",
+     "sources": [
+      "problem",
+      "proposal",
+      "why",
+      "fazzDoes",
+      "case:Tokenised money-market funds",
+      "case:BlackRock BUIDL · Franklin BENJI"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not size the idle balances on StraitsX. They also give no sign of demand from named exchanges or wallets.",
+     "id": "ecf99d1880"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk before launch, and who carries it?",
+     "answer": "In 2027 the only commitment is readiness work. Any launch waits until 2028 and the 2027 gates. The programme's 2027 budget is US$4.5m in total: US$2.0m core team, US$2.0m technology, legal, compliance and custody, and US$0.5m Fazza squad and integration. Client returns sit only inside the licensed partner's fund.",
+     "sources": [
+      "commits",
+      "next",
+      "prog:budget",
+      "who",
+      "risk:0"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not say how much of the programme budget E2 readiness uses. They also do not say who carries losses if the fund or a platform fails.",
+     "id": "cf1b1d426f"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "E2 goes into the 2028 plan only if three things hold: E1's gates have passed, a licensed partner is signed and permissions are confirmed. It stops if the related 2027 gates fail. The team reports back in the end-2027 gate pack. A month-6 gate follows the 2028 launch.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:3",
+      "task:5",
+      "next",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not set numeric pass marks for the month-6 gate after launch.",
+     "id": "bbd5464e99"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and which are not yet confirmed?",
+     "answer": "Payment services under Singapore's Payment Services Act are live: StraitsX holds four MAS Major Payment Institution licences. The stablecoin framework is still a legal check. It is not yet in force, its consultation runs to 16 Oct 2026, and StraitsX has in-principle approval. Fund distribution under the Securities and Futures Act is also a legal check: it needs either a licensed partner or a licensed Fazz entity.",
+     "sources": [
+      "perm:SG1",
+      "perm:SG2",
+      "perm:SG5",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "Counsel's opinion and the permission map are not yet done. The team has not chosen between distributing through a partner and licensing a Fazz entity.",
+     "id": "fcccd7ff72"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Does the proposed ban on interest for regulated stablecoins block this product?",
+     "answer": "The MAS consultation proposes no interest on regulated stablecoins. The plan answers this by paying returns only inside a licensed fund, not on the stablecoin itself. Whether this structure is acceptable is still marked as a legal check.",
+     "sources": [
+      "perm:SG2",
+      "risk:0",
+      "task:1"
+     ],
+     "confidence": "medium",
+     "gap": "There is no counsel's opinion yet confirming that fund-only returns comply with the final MAS framework.",
+     "id": "f4be4597f0"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "First, stablecoin rules and rates: final MAS rules could tighten, or rate cuts could reduce reserve income. The plan uses a 2% downside yield, and the warnings are the final framework and rate cuts. Second, partner conflict: partners could market directly to Fazz clients. Contracts will hold customer-ownership and non-solicit terms, and the warning is partner cross-sell. Third, platform concentration: a few platforms could dominate balances. The answer is limits per platform and daily liquidity, and the warning is one platform above 30% of assets under management.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2"
+     ],
+     "confidence": "high",
+     "gap": "The facts do not set the actual per-platform limit or say what happens when a warning triggers.",
+     "id": "dc33de026c"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What would the partner do, and on what terms?",
+     "answer": "The partner would be a MAS-licensed fund manager running the fund. Fazz distributes and reports, and StraitsX keeps balances and FX. Contracts would include customer-ownership and non-solicit terms. Case evidence suggests redemption into the clients' stablecoin is what makes the fund usable as working cash.",
+     "sources": [
+      "who",
+      "partners",
+      "fazzDoes",
+      "risk:1",
+      "case:BlackRock BUIDL · Franklin BENJI",
+      "task:0"
+     ],
+     "confidence": "medium",
+     "gap": "No partner is named or shortlisted yet. Fee split, minimum size, redemption terms and exclusivity are not stated.",
+     "id": "75b25b7610"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What yield will platforms receive, and what fee does Fazz keep?",
+     "answer": "",
+     "sources": [
+      "revenue",
+      "case:Tokenised money-market funds"
+     ],
+     "confidence": "low",
+     "gap": "The facts give a typical 3–5% market yield for tokenised money-market funds, and a 2% downside reserve yield. They give no fee or revenue-share model for Fazz. The CFO and Head of Partnerships should set this.",
+     "id": "bbde79c8fd"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What has to be built, and how will we run and monitor it?",
+     "answer": "In 2027 H2 the CTO and Product lead specify the integration and reporting. They launch with one licensed partner in 2028. Treasury runs per-platform limits and daily liquidity. The programme keeps one dashboard per pilot (volume, losses, repayment, retention), with monthly CEO steering.",
+     "sources": [
+      "task:2",
+      "task:4",
+      "fazzDoes",
+      "risk:2",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "The integration and reporting spec does not exist yet. Dashboard metrics for a treasury product, such as assets under management and redemptions, are not defined.",
+     "id": "0db8b8721b"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "E2 is part of Earn, which is planned at about US$3.7m of revenue in 2029. To get there, E1 must pass its gates, a licensed partner must be signed, permissions must be confirmed and launch must happen in 2028. The programme overall needs about US$17.1m of revenue against about US$11.7m of cost in 2029. If every volume came in at half, revenue would be about US$8.5m, so pilots are judged on volume.",
+     "sources": [
+      "revenue",
+      "depends:E1",
+      "gate",
+      "launch",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "E2's own share of Earn revenue, and the volume or AUM it needs, are not stated.",
+     "id": "ae897f2436"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What revenue and assets under management does E2 itself need in 2029, and what is the fee model?",
+     "owner": "CFO",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "case:Tokenised money-market funds"
+     ]
+    },
+    {
+     "question": "How large are the idle stablecoin balances on StraitsX, and which platforms would sign up?",
+     "owner": "Head of Partnerships with StraitsX",
+     "sources": [
+      "problem",
+      "proposal",
+      "risk:2"
+     ]
+    },
+    {
+     "question": "Should we distribute through a licensed partner or license a Fazz entity, and do fund-only returns comply with the final MAS stablecoin rules?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:SG5",
+      "perm:SG2",
+      "task:1",
+      "risk:0"
+     ]
+    },
+    {
+     "question": "Which MAS-licensed fund manager will we sign, and on what terms (redemption into StraitsX stablecoin, non-solicit, customer ownership)?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "task:0",
+      "who",
+      "risk:1",
+      "case:BlackRock BUIDL · Franklin BENJI"
+     ]
+    },
+    {
+     "question": "How much of the 2027 budget does E2 readiness use, and who carries losses if the fund or a platform fails?",
+     "owner": "Programme lead with CFO",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "risk:2"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:BlackRock BUIDL · Franklin BENJI",
+    "case:Tokenised money-market funds",
+    "commits",
+    "depends:E1",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:SG1",
+    "perm:SG2",
+    "perm:SG5",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "who",
+    "why"
+   ]
+  },
+  "E3": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this now, and why is Fazz the right firm to do it?",
+     "answer": "Investors want yield from real-economy credit, and our Lend pools hold Indonesian credit they cannot reach today. E3 builds on the business treasury pilot (E1) and the Lend pools. Fazz distributes and reports, and StraitsX keeps balances and handles FX. 'Now' means readiness work in 2027 H2; launch happens only in 2028, and only if the 2027 gates pass.",
+     "sources": [
+      "problem",
+      "why",
+      "fazzDoes",
+      "next",
+      "proposal"
+     ],
+     "confidence": "medium",
+     "gap": "The facts hold no evidence of investor demand, such as surveys or letters of intent. They also do not explain why 2028 is the right launch year, other than that it follows the gates.",
+     "id": "67d7ab8f4c"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries the credit losses?",
+     "answer": "In 2027 we commit to readiness work only. The 2027 budget is set for the whole programme: US$2.0m core team, US$2.0m technology, legal, compliance and custody, and US$0.5m Fazza squad and partner integration. Investors buy the Lend pools, which suggests they carry the credit risk. An 80/10/10 senior/mezzanine/first-loss split is proposed, but it is only an assumption.",
+     "sources": [
+      "commits",
+      "prog:budget",
+      "proposal",
+      "risk:2"
+     ],
+     "confidence": "low",
+     "gap": "The facts give no E3-specific readiness cost. They do not say who holds the first-loss tranche, or whether Fazz or StraitsX ever carries credit exposure on its own balance sheet.",
+     "id": "e6b6fe79e4"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and what makes us stop?",
+     "answer": "E3 goes ahead only if three things hold: the E1 gates have passed, a licensed partner is signed, and permissions are confirmed. We stop if the related 2027 gates fail. Results come back in the end-2027 gate pack, and there is a month-6 gate after the 2028 launch.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:3",
+      "task:5",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "31519ce5e6"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and which are not yet confirmed?",
+     "answer": "In Singapore, fund distribution needs a CMS licence or an exemption. We plan to distribute through a licensed partner or license a Fazz entity, and this is still under legal check. From 2028, private-credit tokens must follow fund and securities rules. Serving overseas-only clients under the token-services regime is also under legal check, and the plan is to serve each market from a locally licensed entity.",
+     "sources": [
+      "perm:SG5",
+      "perm:SG6",
+      "perm:SG4",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "No counsel's opinion exists yet. The facts list no Indonesian permissions, even though legal title to the pools stays in Indonesia.",
+     "id": "347f39d58b"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "First, permission gaps (medium likelihood, high impact). The early warning is no counsel's opinion by Day 60. Second, the financing baseline (high likelihood, high impact): media reports on affiliated lenders' credit quality are not yet checked. The early warning is gaps still open at Day 30. Third, weak investor appetite for Indonesian credit (medium likelihood, medium impact). The early warning is no anchor investor by the time of the 2028 plan.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "1fbfce905d"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "Is the credit quality of the underlying Lend pools proven?",
+     "answer": "Not yet. Media reports on affiliated lenders' credit quality have not been checked. The fix is to validate the baseline, with a baseline report due at Day 30. Until then, pilots use partner lenders.",
+     "sources": [
+      "risk:1",
+      "prog:decisions"
+     ],
+     "confidence": "medium",
+     "gap": "Baseline results are not yet available. The facts do not say whether E3 pools would exclude affiliated lenders.",
+     "id": "601f87d287"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the terms for the fund manager and investors?",
+     "answer": "We plan to launch with one licensed fund manager in 2028 and to start with a known institutional partner. Fazz distributes and reports, and StraitsX keeps balances and FX. A senior/mezzanine/first-loss structure of 80/10/10 is assumed.",
+     "sources": [
+      "task:4",
+      "risk:2",
+      "fazzDoes",
+      "who",
+      "kpi:1"
+     ],
+     "confidence": "low",
+     "gap": "No partner is named. Fees, revenue split, exclusivity, minimum commitments and target returns are not stated.",
+     "id": "ec471ec146"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will operations and data work, and what must be built first?",
+     "answer": "Investor holdings are recorded on-chain, while legal title stays in Indonesia. The CTO / Product lead will specify integration and reporting in 2027 H2. E3 needs L6 and B0 first. Each pilot gets a dashboard covering volume, losses, repayment and retention.",
+     "sources": [
+      "proposal",
+      "task:2",
+      "depends:L6",
+      "depends:B0",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not describe L6 and B0 or their timing. They do not say how the on-chain record will be reconciled with Indonesian legal title, or how redemptions will work.",
+     "id": "3a1b986c1f"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan to hold?",
+     "answer": "Several things must hold. The E1 gates must pass, a licensed partner must be signed, and permissions must be confirmed so that E3 can launch in 2028. An anchor investor is needed by the 2028 plan. Volumes must also land: E3 is part of Earn's ≈US$3.7m in 2029, and if all programme volumes came in at half, 2029 revenue would drop from ≈US$17.1m to ≈US$8.5m.",
+     "sources": [
+      "gate",
+      "launch",
+      "risk:2",
+      "revenue",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "E3's share of Earn revenue is not split out. The volume and fee assumptions behind that revenue are not given.",
+     "id": "534176cad5"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Who holds the first-loss tranche, and could Fazz or StraitsX end up with credit exposure on its own balance sheet?",
+     "owner": "Finance and risk",
+     "sources": [
+      "risk:2",
+      "proposal",
+      "fazzDoes"
+     ]
+    },
+    {
+     "question": "What is E3's own readiness cost in 2027, and what share of Earn's ≈US$3.7m 2029 revenue does it contribute?",
+     "owner": "Finance and risk",
+     "sources": [
+      "revenue",
+      "commits",
+      "prog:budget",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Which Indonesian and Singapore permissions are needed to sell pool exposure while legal title stays in Indonesia, and will counsel's opinion arrive by Day 60?",
+     "owner": "General Counsel",
+     "sources": [
+      "proposal",
+      "perm:SG5",
+      "perm:SG4",
+      "risk:0",
+      "task:1"
+     ]
+    },
+    {
+     "question": "Which licensed fund manager and anchor investor are on the shortlist, and on what commercial terms?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "task:0",
+      "kpi:1",
+      "risk:2"
+     ]
+    },
+    {
+     "question": "What are dependencies L6 and B0, and will they be ready in time for a 2028 launch?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:L6",
+      "depends:B0",
+      "launch"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:Maple",
+    "case:Tokenised money-market funds",
+    "commits",
+    "depends:B0",
+    "depends:L6",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:SG4",
+    "perm:SG5",
+    "perm:SG6",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "who",
+    "why"
+   ]
+  },
+  "E4": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this, why now, and why is Fazz the right home for it?",
+     "answer": "Fazza users who already swap and invest want simple multi-asset products in rupiah. E4 builds on the business treasury pilot (E1) and the Lend pools. GCash shows that investing grows inside a daily payments wallet, and Fazza is that wallet for rupiah. 'Now' means readiness work only in 2027 H2; launch is not before 2029.",
+     "sources": [
+      "problem",
+      "why",
+      "case:GCash",
+      "next",
+      "commits"
+     ],
+     "confidence": "medium",
+     "gap": "No Fazza-specific data on how many users swap or invest today, or on demand for multi-asset products. Beneficiaries are listed as businesses, platforms and investors, which does not clearly match a retail personal-wealth product.",
+     "id": "931585d542"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk in 2027, and who carries the investment risk?",
+     "answer": "In 2027 the commitment is readiness work only, with no launch. Licensed investment managers are the providers and hold the assets. Fazz distributes and reports, and StraitsX keeps balances and FX. The 2027 programme budget is US$4.5m across all items, but the facts do not split out E4's share.",
+     "sources": [
+      "commits",
+      "who",
+      "fazzDoes",
+      "risk:0",
+      "prog:budget"
+     ],
+     "confidence": "medium",
+     "gap": "No E4-specific budget, loss limits or exposure figure. It is not stated whether Fazz carries any balance-sheet or compensation risk if a product fails.",
+     "id": "d2a6128845"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate to launch, and what is the stop rule?",
+     "answer": "E4 launches only if three things are true: the E1 gates have passed, a licensed partner is signed, and permissions are confirmed. It stops if the related 2027 gates fail. It goes into the 2028 plan only if those gates pass. After launch, there is a month-6 gate. Results come back in the end-2027 gate pack.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "task:3",
+      "task:5",
+      "reportsBack",
+      "next"
+     ],
+     "confidence": "high",
+     "gap": "'Related 2027 gates' is not defined beyond E1. The E4 dependency on S2 is not explained. No measurable pass/fail thresholds are set for the month-6 gate.",
+     "id": "7691955982"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions apply, and what is not yet confirmed?",
+     "answer": "None of the three permissions is confirmed. Indonesian digital financial asset rules under UU 4/2026, supervised by OJK, are at legal check, and OJK stablecoin rules are still pending. POJK 4/2025 on showing partner offers inside Fazz apps is at legal check. Singapore's retail token conduct rule (PS-G03) is only at proposed status; the plan is no Singapore retail token products in 2027–2028 and serving Indonesian users through OJK-licensed partners.",
+     "sources": [
+      "perm:ID6",
+      "perm:ID5",
+      "perm:SG3",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "No counsel's opinion yet. The licence category for fund distribution by Fazz is not named.",
+     "id": "d609d104bf"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "What are the biggest risks, and what are their early warnings?",
+     "answer": "There are three risks, each rated Medium likelihood and High impact. Consumer protection: rewards may be treated as e-money, or members may misread asset risk; the early warning is any complaint or regulator query. Permission gaps: the distribution role or settlement split may not be permitted; the early warning is no counsel's opinion by Day 60. Suitability: products may not fit first-time investors; the early warning is a complaint or regulator query.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2"
+     ],
+     "confidence": "high",
+     "gap": "It is unclear which start date 'Day 60' counts from for a readiness workstream that runs in 2027 H2.",
+     "id": "f751349fd0"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the partner terms: who does what, and how is revenue shared?",
+     "answer": "",
+     "sources": [
+      "partners",
+      "fazzDoes",
+      "task:0",
+      "kpi:1"
+     ],
+     "confidence": "low",
+     "gap": "The facts say only that licensed investment managers are the partners, and that Fazz distributes and reports while StraitsX handles balances and FX. A shortlist is planned for 2027 H2. There are no fee splits, exclusivity terms, minimum volumes or named partners. Owner: Head of Partnerships.",
+     "id": "7e69cf4fa3"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will it run day to day, and what data will we track?",
+     "answer": "Fazz distributes and reports. StraitsX keeps balances and FX, and licensed partners hold the assets. The CTO / Product lead will specify integration and reporting in 2027 H2, then launch with one licensed partner in 2029. Each pilot has one dashboard tracking volume, losses, repayment and retention. The team includes one data analyst and one operations person.",
+     "sources": [
+      "fazzDoes",
+      "risk:0",
+      "task:2",
+      "task:4",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "No E4-specific KPIs for investors, such as assets held, number of investors or complaints. Redemption and settlement flows are not defined.",
+     "id": "73433cc4e1"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What protections will retail users get?",
+     "answer": "Mitigations include suitability checks, caps, plain disclosure and licensed partners holding the assets. A legal check comes before the Fazza pilot. In Indonesia, the Fazza pilot buys crypto only through an OJK-licensed trader.",
+     "sources": [
+      "risk:0",
+      "risk:2",
+      "perm:ID6"
+     ],
+     "confidence": "high",
+     "gap": "Cap levels, the suitability method and the product list (which assets) are not defined.",
+     "id": "8f745644d3"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "E4 is part of Earn revenue of about US$3.7m in 2029. The programme expects 2029 revenue of about US$17.1m against costs of about US$11.7m, paying back two investment years of about US$4.6m. If volumes came in at half, 2029 revenue would be about US$8.5m. E1 and S2 must come first, and a licensed partner and permissions must be in place before 2029.",
+     "sources": [
+      "revenue",
+      "prog:finance",
+      "depends:E1",
+      "depends:S2",
+      "gate",
+      "kpi:0"
+     ],
+     "confidence": "medium",
+     "gap": "E4's own share of the US$3.7m Earn revenue, and the volume assumptions behind it, are not given.",
+     "id": "a3b101f800"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Can the products redeem into cash quickly enough to be useful?",
+     "answer": "BlackRock BUIDL redeems 1:1 into USDC, and Franklin BENJI is open to retail from US$20. The lesson from these cases is that redemption into the stablecoin makes a fund usable as working cash.",
+     "sources": [
+      "case:BlackRock BUIDL · Franklin BENJI"
+     ],
+     "confidence": "low",
+     "gap": "No E4 decision yet on redemption terms in rupiah or stablecoin, or on whether such funds would be offered at all.",
+     "id": "6ae1a0c0d8"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What is E4's share of the 2027 budget and of the 2029 Earn revenue (≈US$3.7m), and what volumes sit behind it?",
+     "owner": "Programme lead with CFO",
+     "sources": [
+      "prog:budget",
+      "revenue",
+      "prog:finance"
+     ]
+    },
+    {
+     "question": "Which licensed investment managers are shortlisted, and on what fee split and terms?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "partners",
+      "task:0",
+      "kpi:1"
+     ]
+    },
+    {
+     "question": "Can Fazz legally distribute funds and split settlement with StraitsX in Indonesia? This needs a counsel's opinion, with a clear date for the 'Day 60' warning.",
+     "owner": "General Counsel",
+     "sources": [
+      "task:1",
+      "risk:1",
+      "perm:ID5",
+      "perm:ID6"
+     ]
+    },
+    {
+     "question": "What is S2, and which 'related 2027 gates' must pass, with measurable thresholds?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:S2",
+      "depends:E1",
+      "stopIf",
+      "gate"
+     ]
+    },
+    {
+     "question": "Which assets will be offered, at what caps, and with what suitability checks for first-time investors?",
+     "owner": "CTO / Product lead with Legal",
+     "sources": [
+      "proposal",
+      "risk:0",
+      "risk:2"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:BlackRock BUIDL · Franklin BENJI",
+    "case:GCash",
+    "commits",
+    "depends:E1",
+    "depends:S2",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "kpi:1",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID5",
+    "perm:ID6",
+    "perm:SG3",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "who",
+    "why"
+   ]
+  },
+  "S1": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why is Fazz the right company to do this?",
+     "answer": "Demand is large and poorly served. 23.5m Indonesians hold crypto, but gold tokens, rupiah stablecoins and property tokens each sit in a separate app. Fazz already has the rails: StraitsX settles stablecoin payments for OKX and Grab in Singapore, and StraitsX Indonesia holds a BI PSP Category 1 licence. GCash shows that investing grows inside a daily payments wallet, and Fazza is meant to be that wallet for rupiah.",
+     "sources": [
+      "problem",
+      "why",
+      "case:OKX Pay · Grab on StraitsX",
+      "perm:ID3",
+      "case:GCash",
+      "case:Pluang · GORO"
+     ],
+     "confidence": "medium",
+     "gap": "The facts give no specific reason for 2027 timing beyond OJK now supervising crypto under UU 4/2026. There is no Fazza baseline yet on how many users would swap; the data pull is a Days 1–30 task.",
+     "id": "30c8f42048"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "Users swap their own rupiah and bear the price risk. Licensed partners hold every asset, and merchants fund the rewards. On Fazz's side, the 2027 budget includes US$0.5m for the Fazza squad and partner integration, and the Fazza cost to cover is put at US$1.2m.",
+     "sources": [
+      "who",
+      "commits",
+      "guardrails",
+      "prog:budget",
+      "econ:2",
+      "prog:ask"
+     ],
+     "confidence": "medium",
+     "gap": "No spend is shown for S1 alone; Fazza costs are shared across S1–S3. It is unclear how the 'partner-funded' pilot wording fits with the US$0.5m Fazz budget line. No loss or exposure limit for Fazz is stated.",
+     "id": "103232534b"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "At month 6, retention and cross-use must beat a control group, and merchants must renew their reward budgets. We stop if there is no lift over control, or if tokens, property-token distribution or reward conversion are not permitted. A Year-1 gate follows at end 2027: 50k active users, shared across S1–S3, earning about US$0.10m.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:10",
+      "task:13",
+      "kpi:0",
+      "target",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "Launch is also planned for month 6, so it is unclear how retention can be measured against control at the month-6 gate. No numeric lift threshold is defined.",
+     "id": "7ecd1bd670"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and what is not yet confirmed?",
+     "answer": "No permission is confirmed yet. Crypto under UU 4/2026 is at 'legal check', and OJK stablecoin rules are still pending. Gold-token eligibility must be confirmed, and rewards that convert to value may count as e-money. Payments under BI rules are at 'legal check', and personal-data controls are still 'to design' because the PDP supervisory agency is not yet in place.",
+     "sources": [
+      "perm:ID6",
+      "perm:ID7",
+      "perm:ID3",
+      "perm:ID9",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "Counsel's opinion has not been obtained. The facts give no expected date for OJK stablecoin rules or the PDP agency.",
+     "id": "414c3805e2"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are the early warnings?",
+     "answer": "The two main risks are consumer protection and permission gaps, both medium likelihood and high impact. Consumer protection covers rewards being treated as e-money or users misreading asset risk; the early warning is any complaint or regulator query. For permission gaps, the early warning is no counsel's opinion by Day 60. Price swings hurting first-time users is a medium risk, signalled by complaints after a price drop; data shared without consent is low likelihood but high impact.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3"
+     ],
+     "confidence": "high",
+     "gap": "The permission-gap risk describes fund distribution and settlement split, which may relate more to other pilots than to swaps. The S1-specific fallback if crypto or gold permissions fail is not stated.",
+     "id": "f0ebc1514c"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What terms are on offer to the crypto trader, gold-token and property partners?",
+     "answer": "Partners are targets only: an OJK-licensed crypto trader, a gold-token partner and one sandbox-graduated property issuer. Term sheets with the crypto trader and the gold-token partner are due in Days 31–60. Users pay a 0.75% swap fee, partners hold the assets, and StraitsX settles stablecoins.",
+     "sources": [
+      "partners",
+      "task:0",
+      "task:5",
+      "task:6",
+      "proposal",
+      "commits"
+     ],
+     "confidence": "low",
+     "gap": "There is no fee split, exclusivity, volume commitment, integration cost-sharing or custody terms. No partner is named or signed. The timing of the property-issuer term sheet is not given.",
+     "id": "41ef451ad5"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What do merchants fund, and what do they get back?",
+     "answer": "Merchants fund rewards that arrive in users' wallets as gold. The economics assume Fazz earns 20% on about US$5 of rewards per active user a year. Merchants renewing their budgets is part of the month-6 gate.",
+     "sources": [
+      "commits",
+      "flow:0",
+      "econ:0",
+      "gate",
+      "beneficiaries"
+     ],
+     "confidence": "medium",
+     "gap": "No merchants are named, and no reward budget size is given. The return merchants get (traffic, repeat visits) is not quantified. Whether rewards count as e-money is unresolved.",
+     "id": "2c153d61fe"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What has to be built and run, and what data do we need?",
+     "answer": "The swap flow shows the price, the 0.75% fee and who holds the asset before the user confirms. Holdings are shown apart from rupiah, and suitability checks and caps apply. Build steps are a trader API integration with StraitsX settling stablecoins, then an end-to-end test from top-up to swap back in Days 61–90. Fazza user data on activity, balances and QRIS use is pulled in Days 1–30, consent is built into onboarding, and each pilot gets one dashboard.",
+     "sources": [
+      "task:4",
+      "task:6",
+      "task:8",
+      "task:3",
+      "guardrails",
+      "flow:1",
+      "flow:3",
+      "perm:ID9",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "Customer support, complaint handling and reconciliation processes are not described. Ops staffing is only 1 operations person plus a 2–3 person Fazza squad.",
+     "id": "3e0d6f7886"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "Fazza needs 0.6m active users in 2029 at US$1.90 each, rising from 0.05m and 0.25m in earlier years. To cover the US$1.2m Fazza cost, Fazz needs 632k users at the base rate, or 480k if 30% of users hold US$200 in property tokens at a 1% yearly fee. Programme-wide, 2029 revenue of about US$17.1m must pass about US$11.7m of cost; at half volume, revenue falls to about US$8.5m.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "econ:0",
+      "econ:1",
+      "econ:2",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "0.6m users at US$1.90 falls just short of the 632k needed at the base rate, so the plan relies on investing uptake. That uptake is not tested by any stated KPI. S1's share of 2029 revenue is not separated from S2–S3.",
+     "id": "3cd892bba0"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "How can the month-6 gate measure retention and cross-use against control if swaps only launch in month 6? What numeric lift counts as a pass?",
+     "owner": "Programme lead",
+     "sources": [
+      "launch",
+      "task:9",
+      "task:10",
+      "gate",
+      "reportsBack"
+     ]
+    },
+    {
+     "question": "Will counsel confirm by Day 60 that gold tokens are eligible, that rewards are not e-money, and that crypto swaps comply while OJK stablecoin rules are pending?",
+     "owner": "General Counsel",
+     "sources": [
+      "perm:ID6",
+      "perm:ID7",
+      "risk:0",
+      "risk:1",
+      "task:1"
+     ]
+    },
+    {
+     "question": "What does S1 cost Fazz in 2027, and how does the 'partner-funded' pilot fit with the US$0.5m Fazza squad budget?",
+     "owner": "CFO",
+     "sources": [
+      "prog:ask",
+      "prog:budget",
+      "econ:2"
+     ]
+    },
+    {
+     "question": "How is the 0.75% fee split with the crypto trader, gold-token partner and StraitsX, and what custody and liquidity terms apply?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "proposal",
+      "partners",
+      "task:5",
+      "task:6",
+      "perm:ID7"
+     ]
+    },
+    {
+     "question": "What investing uptake must the pilot prove so that 0.6m users in 2029 can cover the Fazza cost, given that 632k are needed at the base rate?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "driver2029",
+      "econ:0",
+      "econ:1",
+      "econ:2",
+      "kpi:2"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:GCash",
+    "case:OKX Pay · Grab on StraitsX",
+    "case:Pluang · GORO",
+    "commits",
+    "decision",
+    "driver2029",
+    "drivers",
+    "econ:0",
+    "econ:1",
+    "econ:2",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "guardrails",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID3",
+    "perm:ID6",
+    "perm:ID7",
+    "perm:ID9",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:11",
+    "task:12",
+    "task:13",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "S2": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why should Fazz do this?",
+     "answer": "23.5m Indonesians hold crypto, and gold tokens, rupiah stablecoins and fractional property exist, but each sits in a separate app. Pluang and GORO show Indonesians invest from small tickets when the product is simple. GCash shows investing grows inside a daily payments wallet, and Fazza is that wallet for rupiah. OKX Pay launched stablecoin scan-to-pay in Singapore in Sep 2025.",
+     "sources": [
+      "problem",
+      "why",
+      "case:Pluang · GORO",
+      "case:GCash"
+     ],
+     "confidence": "medium",
+     "gap": "No evidence yet that Fazza users want to invest. The baseline pull of Fazza user data (Days 1–30) should show this.",
+     "id": "2d95361cdd"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "Users invest their own rupiah and bear the price risk. Licensed partners hold every asset, and merchants fund the rewards. The pilot targets about US$0.10m revenue. The 2027 programme budget includes US$0.5m for the Fazza squad and partner integration, within four partner-funded pilots.",
+     "sources": [
+      "who",
+      "commits",
+      "revenue",
+      "prog:budget",
+      "prog:ask"
+     ],
+     "confidence": "medium",
+     "gap": "No S2-specific budget is given. Fazz's exposure (complaints, reputation, remediation) if an issuer defaults is not sized.",
+     "id": "89e0cf7759"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "At month 6, retention and cross-use must beat a control group and merchants must renew their reward budgets. We stop if there is no lift over control, or if tokens, RWA distribution or reward conversion are not permitted. A Year-1 gate at the end of 2027 requires 50k active users.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "task:11",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "The size of lift that counts as a pass and the merchant renewal rate needed are not set.",
+     "id": "ed350cc837"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions do we need, and what is not yet confirmed?",
+     "answer": "None is confirmed yet. Crypto under UU 4/2026 is at 'legal check'. OJK stablecoin rules are pending, and no stablecoin may be used for domestic payment. Data protection (PDP) is 'to design' and its supervisory agency is still pending. A permission map on rewards as e-money is due by Day 30, and counsel's opinion on RWA distribution inside Fazza by Day 60; sukuk and US stocks wait for a POJK in 2028.",
+     "sources": [
+      "perm:ID6",
+      "perm:ID9",
+      "task:1",
+      "task:5",
+      "task:9",
+      "risk:1",
+      "guardrails"
+     ],
+     "confidence": "high",
+     "gap": "The facts give no permission status for gold tokens or for property tokens from a sandbox-graduated issuer.",
+     "id": "a0d176752a"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and how will we see them early?",
+     "answer": "Consumer protection: rewards treated as e-money, or users misreading risk. Early warning is any complaint or regulator query. Permission gaps: early warning is no counsel's opinion by Day 60. Issuer default or illiquid tokens: early warning is sell orders unfilled for 7+ days. Data consent: early warning is any complaint or breach (low likelihood, high impact).",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "4172d48e2c"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What are the partner terms, and who does what?",
+     "answer": "Fazz runs the app, disclosure and rewards. Licensed partners hold every asset, and merchants fund rewards. The partners are still targets: an OJK-licensed crypto trader, a gold-token partner and one sandbox-graduated property issuer. A term sheet with the property issuer is due in Days 31–60.",
+     "sources": [
+      "fazzDoes",
+      "commits",
+      "partners",
+      "task:0",
+      "task:4"
+     ],
+     "confidence": "medium",
+     "gap": "No fee split, revenue share, exclusivity or integration cost terms are given. Users see a 0.75% swap fee, but how it is shared is not stated.",
+     "id": "c0b70618a1"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Why would merchants keep funding rewards?",
+     "answer": "",
+     "sources": [
+      "beneficiaries",
+      "gate",
+      "econ:0"
+     ],
+     "confidence": "low",
+     "gap": "The facts say merchants fund rewards and that renewal is a gate condition. Fazz earns 20% on US$5 of rewards per user. But the facts do not say what merchants get back or how they measure it. Owner: Commercial lead.",
+     "id": "f283501f81"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will it run day to day, and how is data handled?",
+     "answer": "One wallet shows rupiah next to assets. One-tap swaps show price, fee and custodian before confirming, and there is a one-tap sell back to rupiah. Consent is built into onboarding, and data is shared only with named partners. One dashboard per pilot tracks volume, losses, repayment and retention; the team has 1 operations person and a 2–3 person Fazza squad.",
+     "sources": [
+      "flow:0",
+      "flow:1",
+      "flow:2",
+      "flow:3",
+      "perm:ID9",
+      "risk:2",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "The design of suitability checks and the cap amounts are not given; they are due in Days 61–90. Customer support and complaint handling are not described.",
+     "id": "c9cc8d6c43"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What must be in place before the month-6 launch?",
+     "answer": "S2 needs S1 first. The invest flow from Rp10,000, with plain risk warnings and in-app sell, is built in Days 61–90. Suitability checks and caps are a gate in the same window, and one-issuer property investing launches at month 6.",
+     "sources": [
+      "depends:S1",
+      "task:6",
+      "task:7",
+      "task:8",
+      "launch"
+     ],
+     "confidence": "high",
+     "gap": "The status and timeline of S1 are not in the facts.",
+     "id": "2bef33d620"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "Fazza needs 0.6m active users in 2029 at US$1.90 each, up from 50k in year 1 and 250k in year 2. That gives about US$1.14m, slightly below the US$1.2m Fazza cost, which needs 632k users. With investing (30% of users holding US$200 at a 1% fee, US$2.50 each), break-even falls to 480k users. Programme-wide, revenue must pass cost in 2029 (≈US$17.1m vs ≈US$11.7m), and half volumes would give only ≈US$8.5m.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "econ:0",
+      "econ:1",
+      "econ:2",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "Nothing explains how users grow from 50k to 0.6m. It is unclear whether the 2029 figure includes the investing uplift.",
+     "id": "37e36d6df1"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "What lift over control and what merchant renewal rate count as passing the month-6 gate?",
+     "owner": "Programme lead with CFO / Head of Risk",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack"
+     ]
+    },
+    {
+     "question": "Are asset-converting rewards e-money, and is RWA distribution inside Fazza permitted? What is the status of gold and property tokens?",
+     "owner": "General Counsel",
+     "sources": [
+      "task:1",
+      "task:5",
+      "risk:0",
+      "risk:1",
+      "perm:ID6"
+     ]
+    },
+    {
+     "question": "What is S2's own budget, and how are fees and revenue shared with the trader, gold partner and issuer?",
+     "owner": "CFO with Head of Partnerships",
+     "sources": [
+      "prog:budget",
+      "partners",
+      "econ:0",
+      "task:4"
+     ]
+    },
+    {
+     "question": "How do Fazza users grow from 50k to 0.6m by 2029? Base economics give about US$1.14m against a US$1.2m cost.",
+     "owner": "Commercial lead with CFO",
+     "sources": [
+      "drivers",
+      "driver2029",
+      "econ:2",
+      "kpi:0"
+     ]
+    },
+    {
+     "question": "What is the status of S1, which S2 depends on, and does it support a month-6 launch?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:S1",
+      "launch"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:GCash",
+    "case:Pluang · GORO",
+    "commits",
+    "decision",
+    "depends:S1",
+    "driver2029",
+    "drivers",
+    "econ:0",
+    "econ:1",
+    "econ:2",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "guardrails",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID6",
+    "perm:ID9",
+    "perm:SG6",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:11",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "S3": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why now, and why is Fazz the right company to do this?",
+     "answer": "23.5m Indonesians already hold crypto, but gold tokens, rupiah stablecoins and fractional property each sit in a separate app. Stablecoin scan-to-pay is already live in Singapore (OKX Pay, Sep 2025), and StraitsX already runs the swap rails that settle these payments for OKX and Grab. GCash shows that investing grows inside a daily payments wallet, and Fazza aims to be that wallet for rupiah.",
+     "sources": [
+      "problem",
+      "why",
+      "case:OKX Pay · Grab on StraitsX",
+      "case:GCash"
+     ],
+     "confidence": "medium",
+     "gap": "No Indonesian evidence yet that rewards paid in gold bring users back. The pilot's control group is meant to test this.",
+     "id": "25ebb62c1c"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk, and who carries it?",
+     "answer": "Users invest their own rupiah and bear the price risk. Merchants fund the rewards, and licensed partners hold every asset. Fazz's money at risk is the programme budget. The 2027 budget includes US$0.5m for the Fazza squad and partner integration, which is shared across the pilots.",
+     "sources": [
+      "who",
+      "commits",
+      "guardrails",
+      "prog:budget"
+     ],
+     "confidence": "medium",
+     "gap": "The facts do not separate S3's own cost from the shared Fazza budget. They also set no loss or exposure limit for S3; limits are due in the Day-90 pack.",
+     "id": "a1c6b38604"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and when do we stop?",
+     "answer": "At month 6, retention and cross-use must beat a control group, and merchants must renew their reward budgets. We stop if there is no lift over the control group. We also stop if tokens, distribution of real-world assets (such as gold or property tokens) or reward conversion are not permitted. The investment committee decides at the month-6 gate whether to scale, fix or stop.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "reportsBack",
+      "prog:decisions"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "be49aadf5f"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are confirmed, and which are still open?",
+     "answer": "None is confirmed yet; both relevant permissions are at 'legal check'. Rewards that convert to value may count as e-money under Bank Indonesia rules. Gold tokens must go through OJK-licensed traders, and token eligibility still has to be confirmed. Counsel's opinion on reward conversion is a gate in days 31–60. A permission map covering the new digital financial asset law (UU 4/2026) is due in days 1–30.",
+     "sources": [
+      "perm:ID7",
+      "perm:ID3",
+      "task:1",
+      "task:4",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "Counsel's opinion has not been given. Token eligibility is unconfirmed.",
+     "id": "16e95b0a61"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are their early warnings?",
+     "answer": "Consumer protection is rated medium likelihood and high impact. Rewards may be treated as e-money, or users may misread asset risk; the early warning is any complaint or regulator query. Permission gaps are also medium likelihood and high impact; the early warning is no counsel's opinion by Day 60. Merchants not renewing budgets is medium likelihood and medium impact; the early warning is renewal below 50% at month 6. Data consent is low likelihood and high impact; the early warning is any complaint or breach.",
+     "sources": [
+      "risk:0",
+      "risk:1",
+      "risk:2",
+      "risk:3"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "c698141905"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Who are the partners, and on what terms?",
+     "answer": "The target partners are an OJK-licensed crypto trader, a gold-token partner and one sandbox-graduated property issuer. None is signed yet; the decision asked for is to sign them. The model assumes a 0.75% swap fee and 20% on rewards.",
+     "sources": [
+      "partners",
+      "decision",
+      "task:0",
+      "econ:0",
+      "flow:1"
+     ],
+     "confidence": "low",
+     "gap": "There are no commercial terms, revenue shares, custody terms or named partners. The facts do not say who keeps the 20% on rewards or the 0.75% fee.",
+     "id": "f74774a53a"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "What do merchants fund, and what do they get back?",
+     "answer": "Merchants fund rewards that arrive in the user's wallet as gold, for example +Rp5,000 in gold. They are judged on whether rewards bring customers back, measured as repeat visits against a control group. The pilot starts with merchants already on Fazz tools. Renewal below 50% at month 6 is the warning sign.",
+     "sources": [
+      "proposal",
+      "flow:0",
+      "kpi:1",
+      "kpi:2",
+      "risk:3",
+      "task:5"
+     ],
+     "confidence": "medium",
+     "gap": "No merchant budget size, number of merchants or reward cost per user is given.",
+     "id": "8fc8fe5681"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "What has to be built, and how are data and consent handled?",
+     "answer": "Rewards are paid straight into gold, and holdings are shown apart from rupiah. This is built in days 61–90, with launch at month 6. The pilot needs S1 first and shares its 50k-user pilot with S1 and S2. Fazza user data (activity, balances, QRIS use) is pulled in the first 30 days. Consent is captured at onboarding, with controls ready for the personal data protection (PDP) law and an audit trail.",
+     "sources": [
+      "task:6",
+      "task:7",
+      "depends:S1",
+      "target",
+      "task:3",
+      "risk:2",
+      "guardrails"
+     ],
+     "confidence": "medium",
+     "gap": "No date is given for S1 being ready. Cohort size and control group size for S3 are not stated.",
+     "id": "1dcba741f4"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for the 2029 plan?",
+     "answer": "Fazza needs 0.6m active users in 2029 at US$1.90 each, growing to 1.5m by 2031. Covering the US$1.2m Fazza cost needs 632k users at the base rate, or 480k if 30% hold US$200 in real-world assets at a 1% fee. So 0.6m users covers the cost only if investing takes off. Programme revenue must pass cost in 2029 (≈US$17.1m vs ≈US$11.7m); at half volume, revenue would be ≈US$8.5m.",
+     "sources": [
+      "driver2029",
+      "drivers",
+      "econ:0",
+      "econ:1",
+      "econ:2",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "S3's own share of the US$1.90 per user is not separated from swaps and investing.",
+     "id": "c056a35ae0"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Will counsel confirm that rewards converting into gold are not treated as e-money, and which gold tokens are eligible?",
+     "owner": "General Counsel",
+     "sources": [
+      "task:4",
+      "perm:ID7",
+      "risk:0",
+      "stopIf"
+     ]
+    },
+    {
+     "question": "Which trader, gold-token partner and property issuer will we sign, and on what fees, revenue share and custody terms?",
+     "owner": "Head of Partnerships",
+     "sources": [
+      "partners",
+      "decision",
+      "task:0",
+      "econ:0"
+     ]
+    },
+    {
+     "question": "What are S3's own cost, revenue and exposure limits within the shared Fazza pilot budget?",
+     "owner": "CFO / Head of Risk",
+     "sources": [
+      "prog:budget",
+      "revenue",
+      "target",
+      "prog:decisions"
+     ]
+    },
+    {
+     "question": "How do we close the gap between 0.6m users in 2029 and the 632k needed to cover Fazza cost at the base rate?",
+     "owner": "Programme lead",
+     "sources": [
+      "driver2029",
+      "econ:2",
+      "econ:1"
+     ]
+    },
+    {
+     "question": "How large are the first merchant reward budgets, and when will S1 be ready for S3 to launch on?",
+     "owner": "Commercial lead",
+     "sources": [
+      "task:5",
+      "kpi:1",
+      "depends:S1",
+      "launch"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:GCash",
+    "case:OKX Pay · Grab on StraitsX",
+    "commits",
+    "decision",
+    "depends:S1",
+    "driver2029",
+    "drivers",
+    "econ:0",
+    "econ:1",
+    "econ:2",
+    "fazzDoes",
+    "flow:0",
+    "flow:1",
+    "flow:2",
+    "flow:3",
+    "gate",
+    "guardrails",
+    "kpi:0",
+    "kpi:1",
+    "kpi:2",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID3",
+    "perm:ID7",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "risk:3",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:10",
+    "task:2",
+    "task:3",
+    "task:4",
+    "task:5",
+    "task:6",
+    "task:7",
+    "task:8",
+    "task:9",
+    "who",
+    "why"
+   ]
+  },
+  "S4": {
+   "generatedAt": "2026-12-01T06:07:09.688323+00:00",
+   "questions": [
+    {
+     "audience": "Investment committee / CEO",
+     "question": "Why do this, why now, and why is Fazz the right player?",
+     "answer": "Fazza users who hold gold or dollars still need rupiah to pay at QRIS merchants. The idea is already proven abroad: OKX Pay lets users pay with USDT or USDC at GrabPay merchants in Singapore, and StraitsX settles those payments. Fazza would reuse the same rails in Indonesia, where StraitsX Indonesia holds a BI PSP Category 1 licence. It is not a 'now' item: nothing is built until regulators allow it, with a 2029 start.",
+     "sources": [
+      "problem",
+      "why",
+      "case:OKX Pay · Grab on StraitsX",
+      "perm:ID3",
+      "commits",
+      "target"
+     ],
+     "confidence": "medium",
+     "gap": "No figures on how many Fazza users hold gold or dollars, or how often they would pay with them at QRIS.",
+     "id": "4cf4f5a005"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "How much money is at risk before 2029, and who carries it?",
+     "answer": "Fazz commits to monitoring only until regulators permit the swap. There is no build spend until then. The money being swapped is the users' own assets, and licensed partners hold those assets.",
+     "sources": [
+      "commits",
+      "next",
+      "who",
+      "risk:1"
+     ],
+     "confidence": "medium",
+     "gap": "No S4 cost line in the 2027 budget. No loss limits. It is not stated who absorbs a price or exchange-rate move between the swap and the payment.",
+     "id": "7d0f376b4c"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What revenue does this bring, and how sensitive is the 2029 plan to it?",
+     "answer": "S4 is part of Swap revenue of about US$1.1m in 2029. Programme revenue is expected to pass cost in 2029 (about US$17.1m against about US$11.7m). If every volume came in at half, 2029 revenue would be about US$8.5m.",
+     "sources": [
+      "revenue",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "S4's own share of the US$1.1m Swap revenue is not given, so we cannot say how much of the 2029 plan depends on it.",
+     "id": "7f8e50d8a1"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What is the gate, and what is the stop rule?",
+     "answer": "The gate is that BI and OJK permit swap-to-rupiah at the till. If it is not permitted, we stop. Regulatory permission must be confirmed before any build. The team reports back through an annual regulatory review.",
+     "sources": [
+      "gate",
+      "stopIf",
+      "kpi:0",
+      "reportsBack",
+      "task:1"
+     ],
+     "confidence": "high",
+     "gap": "No deadline for getting an answer from regulators. It is unclear how this fits the programme's month-6 pilot gates.",
+     "id": "4f441f1135"
+    },
+    {
+     "audience": "Legal and compliance",
+     "question": "Which permissions are needed, and what is not yet confirmed?",
+     "answer": "BI rules require a licensed PSP for acceptance and settlement, and PSPs may not process payments in virtual currency. OJK supervises crypto, and its stablecoin rules are still pending. Gold tokens may only be offered through OJK-licensed traders, and token eligibility still has to be confirmed. All three permission areas are still at 'Legal check'.",
+     "sources": [
+      "perm:ID3",
+      "perm:ID6",
+      "perm:ID7",
+      "partners"
+     ],
+     "confidence": "high",
+     "gap": "No counsel opinion yet on whether swapping to rupiah before payment avoids the virtual-currency ban. No BI or OJK answer yet.",
+     "id": "cf82c59de2"
+    },
+    {
+     "audience": "CFO and Risk",
+     "question": "What are the biggest risks, and what are their early warnings?",
+     "answer": "The biggest risk is that BI does not allow asset or stablecoin payments at QRIS (high likelihood, high impact). Its early warning is a BI statement on virtual-currency payments. Second, permission gaps, with the early warning being no counsel opinion by Day 60. Third, consumer protection: rewards treated as e-money, or users misreading asset risk. Its early warning is any complaint or regulator query.",
+     "sources": [
+      "risk:2",
+      "risk:0",
+      "risk:1"
+     ],
+     "confidence": "high",
+     "gap": "",
+     "id": "3cddfbcda7"
+    },
+    {
+     "audience": "Partner (funder, lender or fund manager)",
+     "question": "Who are the partners, and on what terms?",
+     "answer": "The plan needs an OJK-licensed trader and a BI-licensed PSP. StraitsX already runs the swap rails for OKX and Grab, and StraitsX Indonesia holds a BI PSP licence.",
+     "sources": [
+      "partners",
+      "case:OKX Pay · Grab on StraitsX",
+      "perm:ID3"
+     ],
+     "confidence": "medium",
+     "gap": "No partner terms are given: fees, revenue share, liability, or who funds the work. The OJK-licensed trader is not named. It is not stated whether S4 is one of the four partner-funded pilots.",
+     "id": "ec5de45928"
+    },
+    {
+     "audience": "Product and operations",
+     "question": "How will it work day to day, and what data will we track?",
+     "answer": "Fazz swaps the user's asset to rupiah at the till, and the merchant receives rupiah. The CTO and Product lead design this only after permission, in the launch year. It needs S1 first. The programme tracks one dashboard per pilot covering volume, losses, repayment and retention.",
+     "sources": [
+      "fazzDoes",
+      "task:2",
+      "depends:S1",
+      "prog:governance"
+     ],
+     "confidence": "medium",
+     "gap": "What S1 is and its status are not described. No details on swap pricing, settlement timing, user limits or build lead time.",
+     "id": "81fa948c49"
+    },
+    {
+     "audience": "Investment committee / CEO",
+     "question": "What has to be true for this to deliver in the 2029 plan?",
+     "answer": "BI and OJK must permit swap-to-rupiah at the till early enough to build for a 2029 launch. S1 must be in place first. Licensed partners must hold assets and settle in rupiah. Volumes must hold up, because the programme is judged on volume.",
+     "sources": [
+      "gate",
+      "launch",
+      "depends:S1",
+      "partners",
+      "prog:finance"
+     ],
+     "confidence": "medium",
+     "gap": "No date is set by which permission must arrive to launch in 2029. The volume needed for S4's share of the US$1.1m is not given.",
+     "id": "15fd0c4c5d"
+    }
+   ],
+   "openQuestions": [
+    {
+     "question": "Does swap-to-rupiah at the till fall under BI's ban on PSPs processing virtual-currency payments? We need a counsel opinion by Day 60 and a formal BI/OJK answer.",
+     "owner": "General Counsel",
+     "sources": [
+      "task:1",
+      "perm:ID3",
+      "risk:0",
+      "risk:2"
+     ]
+    },
+    {
+     "question": "What does S4 monitoring cost before permission, and what is S4's share of the ≈US$1.1m Swap revenue?",
+     "owner": "CFO",
+     "sources": [
+      "commits",
+      "revenue",
+      "prog:budget"
+     ]
+    },
+    {
+     "question": "What is S1, what is its status, and what does S4 need from it?",
+     "owner": "Programme lead",
+     "sources": [
+      "depends:S1"
+     ]
+    },
+    {
+     "question": "What terms would StraitsX and an OJK-licensed trader offer for fees, liability and funding? Which trader would we use?",
+     "owner": "Partnerships lead",
+     "sources": [
+      "partners",
+      "case:OKX Pay · Grab on StraitsX"
+     ]
+    },
+    {
+     "question": "By what date must permission arrive to launch in 2029, and when do we stop monitoring if no answer comes?",
+     "owner": "Programme lead with CTO / Product lead",
+     "sources": [
+      "target",
+      "task:2",
+      "reportsBack",
+      "stopIf"
+     ]
+    }
+   ],
+   "factKeys": [
+    "beneficiaries",
+    "case:OKX Pay · Grab on StraitsX",
+    "commits",
+    "depends:S1",
+    "fazzDoes",
+    "gate",
+    "kpi:0",
+    "launch",
+    "next",
+    "oneLine",
+    "partners",
+    "perm:ID3",
+    "perm:ID6",
+    "perm:ID7",
+    "problem",
+    "prog:ask",
+    "prog:budget",
+    "prog:decisions",
+    "prog:finance",
+    "prog:governance",
+    "proposal",
+    "reportsBack",
+    "revenue",
+    "risk:0",
+    "risk:1",
+    "risk:2",
+    "stopIf",
+    "target",
+    "task:0",
+    "task:1",
+    "task:2",
+    "who",
+    "why"
+   ]
+  }
+ },
+ "lastRun": {
+  "at": "2026-12-01T06:07:09.688323+00:00",
+  "runner": "github-actions",
+  "items": 17,
+  "ok": 17,
+  "costUsd": 1.7373
+ },
+ "runs": [
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "B0",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 39,
+   "runner": "github-actions",
+   "latencyMs": 29510,
+   "inputTokens": 3151,
+   "outputTokens": 3405,
+   "costUsd": 0.0807,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L1",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 66,
+   "runner": "github-actions",
+   "latencyMs": 45183,
+   "inputTokens": 5057,
+   "outputTokens": 5333,
+   "costUsd": 0.1269,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L2",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 68,
+   "runner": "github-actions",
+   "latencyMs": 48050,
+   "inputTokens": 5497,
+   "outputTokens": 5578,
+   "costUsd": 0.1335,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L3",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 41,
+   "runner": "github-actions",
+   "latencyMs": 32708,
+   "inputTokens": 3447,
+   "outputTokens": 3872,
+   "costUsd": 0.0912,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L4",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 40,
+   "runner": "github-actions",
+   "latencyMs": 37341,
+   "inputTokens": 3402,
+   "outputTokens": 4381,
+   "costUsd": 0.1012,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L5",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 41,
+   "runner": "github-actions",
+   "latencyMs": 35585,
+   "inputTokens": 3468,
+   "outputTokens": 4068,
+   "costUsd": 0.0952,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L6",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 47,
+   "runner": "github-actions",
+   "latencyMs": 41262,
+   "inputTokens": 4086,
+   "outputTokens": 4731,
+   "costUsd": 0.111,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L7",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 39,
+   "runner": "github-actions",
+   "latencyMs": 43771,
+   "inputTokens": 3265,
+   "outputTokens": 5082,
+   "costUsd": 0.1147,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "L8",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 40,
+   "runner": "github-actions",
+   "latencyMs": 28319,
+   "inputTokens": 3247,
+   "outputTokens": 3428,
+   "costUsd": 0.0815,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "E1",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 61,
+   "runner": "github-actions",
+   "latencyMs": 40382,
+   "inputTokens": 4755,
+   "outputTokens": 4704,
+   "costUsd": 0.1131,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "E2",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 38,
+   "runner": "github-actions",
+   "latencyMs": 33102,
+   "inputTokens": 3205,
+   "outputTokens": 3864,
+   "costUsd": 0.0901,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "E3",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 39,
+   "runner": "github-actions",
+   "latencyMs": 33134,
+   "inputTokens": 3210,
+   "outputTokens": 3991,
+   "costUsd": 0.0927,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "E4",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 39,
+   "runner": "github-actions",
+   "latencyMs": 31321,
+   "inputTokens": 3230,
+   "outputTokens": 3509,
+   "costUsd": 0.0831,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "S1",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 60,
+   "runner": "github-actions",
+   "latencyMs": 42938,
+   "inputTokens": 4867,
+   "outputTokens": 4992,
+   "costUsd": 0.1193,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "S2",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 57,
+   "runner": "github-actions",
+   "latencyMs": 40016,
+   "inputTokens": 4411,
+   "outputTokens": 4722,
+   "costUsd": 0.1121,
+   "validation": {
+    "questions": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "S3",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 55,
+   "runner": "github-actions",
+   "latencyMs": 34913,
+   "inputTokens": 4328,
+   "outputTokens": 4059,
+   "costUsd": 0.0985,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  },
+  {
+   "at": "2026-12-01T06:07:09.688323+00:00",
+   "item": "S4",
+   "model": "claude-opus-5-5",
+   "promptVersion": "ic-qa-v1",
+   "facts": 33,
+   "runner": "github-actions",
+   "latencyMs": 35112,
+   "inputTokens": 3084,
+   "outputTokens": 4008,
+   "costUsd": 0.0925,
+   "validation": {
+    "questions": 9,
+    "kept": 9,
+    "dropped": 0,
+    "rule": "answers must cite fact keys that exist in the item playbook; unanswerable questions must state the gap"
+   },
+   "status": "ok"
+  }
+ ],
+ "method": "Drafted by claude-opus-5-5 from each item’s playbook only (deck-derived facts with stable keys). Answers without valid citations are dropped; unanswerable questions are kept as gaps. AI draft — review before use in an IC pack."
+}
