@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-02T20:05:48.389920+00:00",
+ "collectedAt": "2026-12-02T20:35:23.468183+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -76,7 +76,7 @@
      "impact": "minor",
      "createdAt": "2026-12-02T21:10:10.131+07:00",
      "resolvedAt": null,
-     "durationHours": 5.93,
+     "durationHours": 6.42,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -120,7 +120,7 @@
      "impact": "minor",
      "createdAt": "2026-11-25T15:33:21.000+07:00",
      "resolvedAt": null,
-     "durationHours": 179.54,
+     "durationHours": 180.03,
      "components": [
       "Virtual Account - BRI"
      ],
@@ -152,7 +152,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 615.39,
+     "durationHours": 615.88,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -174,7 +174,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 857.01,
+     "durationHours": 857.51,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -207,7 +207,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 896.47,
+     "durationHours": 896.96,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -229,7 +229,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1382.55,
+     "durationHours": 1383.05,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -263,7 +263,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1379.17,
+     "durationHours": 1379.67,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -518,7 +518,7 @@
      "impact": "minor",
      "createdAt": "2026-12-02T21:10:10.131+07:00",
      "resolvedAt": null,
-     "durationHours": 5.93,
+     "durationHours": 6.42,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -1753,7 +1753,7 @@
     "productionHours90d": 74.8,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 80.7,
+    "incidentHours90d": 81.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -1761,7 +1761,7 @@
     "2026-12": 33
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "airwallex",
@@ -2168,7 +2168,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "stripe",
@@ -3116,7 +3116,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "wise",
@@ -3144,7 +3144,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 8.75,
+     "durationHours": 9.25,
      "components": [
       "💸 Payments"
      ],
@@ -3166,7 +3166,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 313.97,
+     "durationHours": 314.47,
      "components": [
       "💸 Payments"
      ],
@@ -3201,7 +3201,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 8.75,
+     "durationHours": 9.25,
      "components": [
       "💸 Payments"
      ],
@@ -3251,7 +3251,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 313.97,
+     "durationHours": 314.47,
      "components": [
       "💸 Payments"
      ],
@@ -3394,7 +3394,7 @@
     "productionHours90d": 5.7,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 328.4,
+    "incidentHours90d": 329.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3403,7 +3403,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "circle",
@@ -3455,7 +3455,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 142.15,
+     "durationHours": 142.64,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -3477,7 +3477,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 1996.05,
+     "durationHours": 1996.54,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3501,7 +3501,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1830.98,
+     "durationHours": 1831.47,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3531,7 +3531,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24392.09,
+     "durationHours": 24392.58,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3599,7 +3599,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 142.15,
+     "durationHours": 142.64,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -4744,7 +4744,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1830.98,
+     "durationHours": 1831.47,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4799,7 +4799,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 1996.05,
+     "durationHours": 1996.54,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -4826,7 +4826,7 @@
     "productionHours90d": 350.3,
     "unresolved": 3,
     "majorOrCritical90d": 40,
-    "incidentHours90d": 4686.1,
+    "incidentHours90d": 4687.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4836,7 +4836,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "paxos",
@@ -5428,7 +5428,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "coinbase",
@@ -5449,7 +5449,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 560.97,
+     "durationHours": 561.46,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6053,7 +6053,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 560.97,
+     "durationHours": 561.46,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7063,7 +7063,7 @@
     "productionHours90d": 2289.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2850.2,
+    "incidentHours90d": 2850.7,
     "capped": true
    },
    "monthlyProduction": {
@@ -7072,7 +7072,7 @@
     "2026-11": 24
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "fireblocks",
@@ -7563,7 +7563,7 @@
     "2026-11": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   },
   {
    "id": "chainalysis",
@@ -7591,7 +7591,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 724.25,
+     "durationHours": 724.75,
      "components": [
       "KYT API",
       "Reactor",
@@ -7883,7 +7883,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 724.25,
+     "durationHours": 724.75,
      "components": [
       "KYT API",
       "Reactor",
@@ -8331,7 +8331,7 @@
     "productionHours90d": 306.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1030.9,
+    "incidentHours90d": 1031.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -8340,7 +8340,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-02T20:05:48.389920+00:00"
+   "retrievedAt": "2026-12-02T20:35:23.468183+00:00"
   }
  ]
 }
