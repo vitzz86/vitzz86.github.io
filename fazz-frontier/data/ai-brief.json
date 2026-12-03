@@ -1,107 +1,106 @@
 {
- "generatedAt": "2026-12-02T20:06:48.691581+00:00",
+ "generatedAt": "2026-12-03T16:35:19.781369+00:00",
  "brief": {
-  "headline": "Consumer-protection deadlines, USDC chain exits and record rupiah weakness demand fast compliance, treasury and agent-app fixes",
+  "headline": "Complaint-rule deadline, USDC chain cutbacks and Payfazz agent friction need decisions as QRIS volumes surge",
   "bullets": [
    {
-    "text": "Regulation: OJK complaint-publication rules take effect 1 January 2027, alongside BI's new consumer-protection procedures with risk-based complaint service levels and BI payment-data rules. Complaint handling across e-money, PPOB and QRIS products needs readiness now.",
+    "text": "Regulation: OJK's complaint-publication circular takes effect 1 Jan 2027. BI's consumer-protection PADG adds risk-based complaint categories with service levels. Complaint handling becomes a published, auditable metric for our e-money and payment entities.",
     "sources": [
      "ojk-5dc9e3b95269632a",
-     "bi-af2a50d76687589a",
-     "bi-cd23c246b8496183"
+     "bi-af2a50d76687589a"
     ]
    },
    {
-    "text": "Customers: Payfazz shows a 34.9% negative review share, with complaints about balance, account, login and verification. That is far worse than Mitra Bukalapak at 8.1%. Fazza's verification friction (17.1%) also risks agent churn and complaint volumes under the new reporting rules.",
+    "text": "Regulation: BI PBI 10/2026 on payment-system data has been effective since 29 Oct 2026, aligning payment data processing with the PDP Law. OJK PADK 16 sets six risk types and self-assessed risk profiles for ITSK providers. Data and risk frameworks need re-mapping.",
+    "sources": [
+     "bi-cd23c246b8496183",
+     "id-pdp",
+     "ojk-a3d24ab07417361c"
+    ]
+   },
+   {
+    "text": "Customers: Payfazz has a 34.8% negative review share, with complaints about saldo, login and verification. That is well above Mitra Bukalapak at 8.1% and Mitra Shopee at 17.9%. Kasir Pintar is at only 3.8%, so the agent app is our weak flank.",
     "sources": [
      "voice:com.payfazz.android",
-     "voice:com.fazz.fazza_android",
-     "voice:com.bukalapak.mitra"
+     "voice:com.bukalapak.mitra",
+     "voice:com.shopee.mitra.id",
+     "voice:org.owline.kasirpintar"
     ]
    },
    {
-    "text": "Partners: Circle is phasing out USDC on TRON and Noble, and Chainalysis reports major security-related maintenance. Both could disrupt stablecoin rails and compliance screening. StraitsX's cross-border stablecoin exploration with OCBC and NTT DOCOMO is a positive partnership signal.",
+    "text": "Partners/competitors: Circle shows a major status and is phasing out USDC on TRON and Noble. Chainalysis shows a major status during security maintenance. Stripe now powers branded stablecoin cards for fintechs, a direct threat to our stablecoin distribution.",
     "sources": [
      "status:circle",
      "status:chainalysis",
-     "news-7ccea1fee37c08fe408519"
+     "news-9122b4bac4753a43fca907",
+     "news-fd703a6f7346e1ef1e4de8",
+     "news-d53dba244c614ec74489e9"
     ]
    },
    {
-    "text": "Competitors: ShopeePay now lets users pay QRIS with SPayLater and cards, and GoPay reports Dukcapil verification up 50%. Xendit has an open Indonesia payouts disruption and 50 incidents in 90 days, creating a reliability opening.",
+    "text": "Market: Indonesian QRIS value rose 71.88% to Rp220T in September 2026. LinkAja's QRIS transactions grew 30%, and BI/ASPI target QRIS in Saudi Arabia by 2027. Crypto risk sentiment is weak: Binance reports a $6.3b North Korea-linked hack and Bitcoin is below 60,000.",
     "sources": [
-     "news-9cd8dd872b8cad97d36ec6",
-     "news-dee20e5ba4c707327867d7",
-     "status:xendit"
-    ]
-   },
-   {
-    "text": "Market: the rupiah hit a record low of Rp18,400 per dollar, and BI raised its policy rate to 6%. This pressures FX costs and USD-stablecoin demand. QRIS keeps scaling, with Central Java at Rp159 trillion and Riau Islands up 72.11%.",
-    "sources": [
-     "news-7034636a7310b596cfadf2",
-     "news-404c1aabc3bf46b11233b6",
-     "news-3fd897d53535d78fc2e8f5",
-     "news-5ddc4b7a1393924311e645"
+     "news-99dc368c42e7eca2d37d82",
+     "news-07648d72556073508a81c2",
+     "news-4a09378dcc26544572701a",
+     "news-8cd6143c9a2c36d2a30ffa",
+     "news-67f5ee910b2244d05bf09f"
     ]
    }
   ],
   "actions": [
    {
-    "text": "Run a gap assessment against OJK complaint-publication rules and BI PADG 32 service levels. Target readiness before 1 January 2027, prioritising Payfazz and Fazza complaint flows.",
+    "text": "Run a gap assessment of complaint publication, reporting and SLA categories against the OJK circular and BI PADG 32, and close gaps before 1 Jan 2027.",
     "owner": "Chief Compliance Officer",
     "sources": [
      "ojk-5dc9e3b95269632a",
-     "bi-af2a50d76687589a",
-     "voice:com.payfazz.android"
+     "bi-af2a50d76687589a"
     ]
    },
    {
-    "text": "Inventory USDC exposure on TRON and Noble and approve a migration plan. Confirm fallback screening if Chainalysis maintenance degrades service.",
+    "text": "Inventory USDC exposure on TRON and Noble across treasury, merchants and partners. Agree migration chains and a customer communication plan before Circle's phased cutoffs.",
     "owner": "Head of Stablecoin Treasury & Operations",
     "sources": [
-     "status:circle",
-     "status:chainalysis"
+     "status:circle"
     ]
    },
    {
-    "text": "Launch a sprint to fix Payfazz login, balance and verification issues. Benchmark the onboarding flow against Mitra Bukalapak and GoPay's Dukcapil approach.",
-    "owner": "Head of Agent Product",
+    "text": "Launch a sprint to fix Payfazz saldo, login and verification failures. Target a negative review share closer to agent-app peers.",
+    "owner": "Head of Product, Agent Network",
     "sources": [
      "voice:com.payfazz.android",
-     "voice:com.bukalapak.mitra",
-     "news-dee20e5ba4c707327867d7"
+     "voice:com.bukalapak.mitra"
     ]
    }
   ],
   "watch": [
    {
-    "text": "Stablecoin rulemaking: the MAS framework consultation has closed, and the USD1 depeg is fuelling scrutiny of yield workarounds.",
+    "text": "Whether Stripe's branded stablecoin cards launch with Singapore/SEA fintechs, which would compress our stablecoin card and distribution opportunity.",
     "sources": [
-     "sg-scs-2026",
-     "news-11c20d74ef1c12389a7692"
+     "news-fd703a6f7346e1ef1e4de8",
+     "news-9122b4bac4753a43fca907"
     ]
    },
    {
-    "text": "Agentic payments momentum: Mastercard–Krungthai, Kernel's $60 million raise and Kakao Pay's push for standards signal an emerging Asian rails battle.",
+    "text": "BI/ASPI progress on QRIS Saudi Arabia for 2027, which could open a cross-border merchant acceptance opportunity.",
     "sources": [
-     "news-fe68ea858190aceff16c09",
-     "news-48b09cbe9094b7aa526e1c",
-     "news-aaaf1966db668e90942759"
+     "news-4a09378dcc26544572701a",
+     "news-f2ce68ba1991b641b0bc8f"
     ]
    }
   ]
  },
  "lastRun": {
-  "at": "2026-12-02T20:06:48.691581+00:00",
+  "at": "2026-12-03T16:35:19.781369+00:00",
   "model": "claude-opus-5-5",
   "promptVersion": "brief-v1",
   "inputItems": 146,
   "runner": "github-actions",
-  "latencyMs": 21603,
+  "latencyMs": 19812,
   "servedBy": "claude-opus-5-5",
-  "inputTokens": 19610,
-  "outputTokens": 2236,
-  "costUsd": 0.1232,
+  "inputTokens": 19733,
+  "outputTokens": 2119,
+  "costUsd": 0.1213,
   "validation": {
    "claims": 10,
    "kept": 10,
@@ -111,6 +110,25 @@
   "status": "ok"
  },
  "runs": [
+  {
+   "at": "2026-12-03T16:35:19.781369+00:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": "brief-v1",
+   "inputItems": 146,
+   "runner": "github-actions",
+   "latencyMs": 19812,
+   "servedBy": "claude-opus-5-5",
+   "inputTokens": 19733,
+   "outputTokens": 2119,
+   "costUsd": 0.1213,
+   "validation": {
+    "claims": 10,
+    "kept": 10,
+    "dropped": 0,
+    "rule": "every claim cites at least one id present in the collected data"
+   },
+   "status": "ok"
+  },
   {
    "at": "2026-12-02T20:06:48.691581+00:00",
    "model": "claude-opus-5-5",
