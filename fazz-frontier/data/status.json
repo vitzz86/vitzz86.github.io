@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-03T18:35:07.054147+00:00",
+ "collectedAt": "2026-12-03T19:05:41.553735+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -76,7 +76,7 @@
      "impact": "minor",
      "createdAt": "2026-12-03T16:01:05.446+07:00",
      "resolvedAt": null,
-     "durationHours": 9.57,
+     "durationHours": 10.08,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -98,7 +98,7 @@
      "impact": "minor",
      "createdAt": "2026-11-25T15:33:21.000+07:00",
      "resolvedAt": null,
-     "durationHours": 202.03,
+     "durationHours": 202.54,
      "components": [
       "Virtual Account - BRI"
      ],
@@ -130,7 +130,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 637.87,
+     "durationHours": 638.38,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -152,7 +152,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 879.5,
+     "durationHours": 880.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -185,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 918.96,
+     "durationHours": 919.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -207,7 +207,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1405.04,
+     "durationHours": 1405.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -241,7 +241,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1401.66,
+     "durationHours": 1402.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -371,7 +371,7 @@
      "impact": "minor",
      "createdAt": "2026-12-03T16:01:05.446+07:00",
      "resolvedAt": null,
-     "durationHours": 9.57,
+     "durationHours": 10.08,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -1713,7 +1713,7 @@
     "productionHours90d": 84.1,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 93.7,
+    "incidentHours90d": 94.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -1721,26 +1721,19 @@
     "2026-12": 41
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "airwallex",
    "name": "Airwallex",
    "role": "Cross-border competitor",
    "url": "https://status.airwallex.com",
-   "indicator": "maintenance",
-   "description": "Service Under Maintenance",
+   "indicator": "none",
+   "description": "All Systems Operational",
    "componentCount": 22,
-   "degraded": [
-    {
-     "name": "Payments",
-     "group": "Product",
-     "status": "under_maintenance",
-     "environment": "production"
-    }
-   ],
-   "degradedCount": 1,
-   "degradedProduction": 1,
+   "degraded": [],
+   "degradedCount": 0,
+   "degradedProduction": 0,
    "active": [],
    "maintenance": [
     {
@@ -2155,7 +2148,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "stripe",
@@ -2170,6 +2163,16 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
+    {
+     "name": "Scheduled maintenance for TWINT",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-03T21:00:00.000Z",
+     "scheduledUntil": "2026-12-04T00:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/b95fsbj5ccqw"
+    },
     {
      "name": "Scheduled maintenance for BLIK",
      "status": "scheduled",
@@ -2259,16 +2262,6 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/0y03fxrtkv1h"
-    },
-    {
-     "name": "Scheduled maintenance for MB WAY",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-07T03:00:00.000Z",
-     "scheduledUntil": "2026-12-07T04:30:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/6m93lz1fdbbz"
     }
    ],
    "incidents": [
@@ -3103,7 +3096,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "wise",
@@ -3131,7 +3124,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 31.24,
+     "durationHours": 31.75,
      "components": [
       "💸 Payments"
      ],
@@ -3153,7 +3146,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 336.46,
+     "durationHours": 336.97,
      "components": [
       "💸 Payments"
      ],
@@ -3188,7 +3181,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 31.24,
+     "durationHours": 31.75,
      "components": [
       "💸 Payments"
      ],
@@ -3238,7 +3231,7 @@
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
      "resolvedAt": null,
-     "durationHours": 336.46,
+     "durationHours": 336.97,
      "components": [
       "💸 Payments"
      ],
@@ -3381,7 +3374,7 @@
     "productionHours90d": 5.7,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 373.4,
+    "incidentHours90d": 374.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3390,7 +3383,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "circle",
@@ -3442,7 +3435,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 164.64,
+     "durationHours": 165.14,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -3464,7 +3457,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2018.54,
+     "durationHours": 2019.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3488,7 +3481,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1853.47,
+     "durationHours": 1853.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3518,7 +3511,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24414.58,
+     "durationHours": 24415.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3586,7 +3579,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 164.64,
+     "durationHours": 165.14,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -4731,7 +4724,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1853.47,
+     "durationHours": 1853.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4786,7 +4779,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2018.54,
+     "durationHours": 2019.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -4813,7 +4806,7 @@
     "productionHours90d": 350.3,
     "unresolved": 3,
     "majorOrCritical90d": 40,
-    "incidentHours90d": 4753.5,
+    "incidentHours90d": 4755.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4823,7 +4816,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "paxos",
@@ -5370,7 +5363,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "coinbase",
@@ -5391,7 +5384,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 583.46,
+     "durationHours": 583.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6003,7 +5996,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 583.46,
+     "durationHours": 583.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7013,7 +7006,7 @@
     "productionHours90d": 2289.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2872.7,
+    "incidentHours90d": 2873.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -7022,7 +7015,7 @@
     "2026-11": 24
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "fireblocks",
@@ -7513,7 +7506,7 @@
     "2026-11": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   },
   {
    "id": "chainalysis",
@@ -7541,7 +7534,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 746.74,
+     "durationHours": 747.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7833,7 +7826,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 746.74,
+     "durationHours": 747.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8281,7 +8274,7 @@
     "productionHours90d": 306.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1053.4,
+    "incidentHours90d": 1053.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -8290,7 +8283,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-03T18:35:07.054147+00:00"
+   "retrievedAt": "2026-12-03T19:05:41.553735+00:00"
   }
  ]
 }
