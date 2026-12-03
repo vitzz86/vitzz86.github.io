@@ -7,7 +7,7 @@ export function addDays(date, days) {
 }
 export const DISCLAIMER = 'Candidate programme, not Fazz internal operating data. Targets, partners, owner roles, economics and timing require validation and approval. Recorded task completion is not evidence of regulatory or launch approval.';
 export function formatWib(value) {
-  const date=new Date(value); if(!Number.isFinite(date.getTime()))return 'Unavailable';
+  const date=value==null || value===''?new Date(NaN):new Date(value); if(!Number.isFinite(date.getTime()))return 'Unavailable';
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
   const part=k=>parts.find(x=>x.type===k)?.value;
   return `${part('day')} ${part('month')} ${part('year')}, ${part('hour')}:${part('minute')} WIB`;
@@ -23,7 +23,7 @@ export function isRecentCriticalReview(t,today=new Date().toISOString().slice(0,
 export function isUrgentReview(t,today) {return t.priority==='P1'&&!/Closed|Resolved|Duplicate/i.test(t.status || '')&&isRecentCriticalReview(t,today);}
 export function programmeProgress(tasks,start,today=new Date().toISOString().slice(0,10)) {
  const done=tasks.filter(t=>t.status==='Done').length;
- return start>today&&!done?`Plan starts Day 0 = ${formatPlanDate(start)}; ${tasks.length} tasks scheduled`:`${done}/${tasks.length} recorded tasks complete`;
+ return start>today&&!done?`Plan starts Day 0 = ${formatPlanDate(start)}; ${tasks.length} ${tasks.length===1?'task':'tasks'} scheduled`:`${done}/${tasks.length} recorded tasks complete`;
 }
 export function programmePortfolio(strategy, api, meta = {}) {
   const items = api.items(), start = api.startDate();

@@ -2,30 +2,23 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=4211c7375093';
-import { registerMarket } from './market.js?v=4211c7375093';
-import { registerWork } from './work.js?v=4211c7375093';
-import { registerStrategy } from './strategy.js?v=4211c7375093';
-import { registerTeam } from './team.js?v=4211c7375093';
-import { registerDocuments } from './documents.js?v=4211c7375093';
-import { registerGates } from './gates.js?v=4211c7375093';
-import { registerReports } from './reports.js?v=4211c7375093';
-import { programmePortfolio, isUrgentReview, programmeProgress } from './programme.js?v=4211c7375093';
+import { registerIntel } from './intel.js?v=f33b9b2fea52';
+import { registerMarket } from './market.js?v=f33b9b2fea52';
+import { registerWork } from './work.js?v=f33b9b2fea52';
+import { registerStrategy } from './strategy.js?v=f33b9b2fea52';
+import { registerTeam } from './team.js?v=f33b9b2fea52';
+import { registerDocuments } from './documents.js?v=f33b9b2fea52';
+import { registerGates } from './gates.js?v=f33b9b2fea52';
+import { registerReports } from './reports.js?v=f33b9b2fea52';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=f33b9b2fea52';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=f33b9b2fea52';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 864e5;
 const fmtD = (d, o = { day: '2-digit', month: 'short', year: 'numeric' }) => (d ? new Date(d + (String(d).length === 10 ? 'T00:00:00' : '')).toLocaleDateString('en-GB', o) : '—');
 const fmtShort = (d) => fmtD(d, { day: '2-digit', month: 'short' });
-const ago = (iso) => {
-  if (!iso) return 'unknown';
-  const m = Math.round((Date.now() - new Date(iso)) / 6e4);
-  if (m < 1) return 'just now';
-  if (m < 60) return m + ' min ago';
-  const h = Math.round(m / 60);
-  if (h < 48) return h + ' h ago';
-  return Math.round(h / 24) + ' days ago';
-};
+const ago = relativeTime;
 const daysUntil = (d) => !d ? 'unavailable' : Math.round((new Date(d + 'T00:00:00') - todayStart()) / DAY);
 const todayStart = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 const store = {
@@ -257,13 +250,14 @@ V.overview = () => {
   const P=S.P, d=C.reports.snapshot(), candidates=P.initiatives.filter(i=>i.stage==='Proposed'), active=P.initiatives.filter(i=>i.stage!=='Proposed');
   const pilotIds=new Set((S.strategy?.pilots || []).flatMap(p=>p.ideas));
   const tasks=d.tasks.filter(t=>pilotIds.has(t.idea)), done=tasks.filter(t=>t.status==='Done'), blocked=tasks.filter(t=>t.status==='Blocked');
+  const showCompletion=done.length>0 || C.strategy.startDate()<=isoDay(new Date());
   const high=d.risks.filter(r=>!['Mitigated','Closed'].includes(r.status)&&(r.impact==='High'||r.likelihood==='High'));
   const decisions=[...d.decisions].sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   const lc=lastCollection();
   return `<div class="page-head"><div><p class="eyebrow">Executive workspace · ${esc(fmtD(P.meta.asOf))}</p><h1>Portfolio overview</h1><p class="lede">${active.length ? `${active.length} initiatives have a recorded delivery stage.` : 'Five candidate charters are ready for assessment; delivery approval is not recorded.'} Review the next decisions, then open a charter to assign work or remove a blocker.</p></div><div class="row no-print"><a class="btn" href="#/reporting?for=ceo">CEO one-pager</a><a class="btn primary" href="#/reporting">Reporting</a></div></div>
   <div class="kpis k4">
     <a class="kpi" href="#/portfolio"><div class="v">${candidates.length} / ${active.length}</div><div class="l">Proposed / in delivery<br><span class="tiny">Delivery stage is recorded by the team</span></div></a>
-    <a class="kpi" href="#/strategy"><div class="v">${done.length?done.length+'/'+tasks.length:tasks.length}</div><div class="l">${done.length?'Pilot and baseline tasks complete':'Tasks scheduled'}<br><span class="tiny">${esc(programmeProgress(tasks,C.strategy.startDate()))}</span></div></a>
+    <a class="kpi" href="#/strategy"><div class="v">${showCompletion?done.length+'/'+tasks.length:tasks.length}</div><div class="l">${showCompletion?'Pilot and baseline tasks complete':'Pilot and baseline tasks scheduled'}<br><span class="tiny">${esc(programmeProgress(tasks,C.strategy.startDate()))}</span></div></a>
     <a class="kpi ${blocked.length?'alert':''}" href="#/notifications"><div class="v">${blocked.length}</div><div class="l">Blocked pilot tasks<br><span class="tiny">Open the action inbox to resolve</span></div></a>
     <a class="kpi ${decisions.length?'warn':''}" href="#decisions"><div class="v">${decisions.length}</div><div class="l">Open programme decisions<br><span class="tiny">Proposed dates until a baseline is approved</span></div></a>
   </div>
@@ -379,7 +373,7 @@ V.signals = (q) => {
     <div class="kpi"><div class="v">${base.filter((s) => !s.noise && (s.links.length || s.regs.length)).length}</div><div class="l">Linked to an initiative or regulator</div></div>
     <div class="kpi"><div class="v">${base.filter((s) => s.score >= 6).length}</div><div class="l">High relevance (score ≥ 6)</div></div>
     <div class="kpi ${lc.ok < lc.total ? 'warn' : 'good'}"><div class="v">${lc.ok}/${lc.total}</div><div class="l">Feeds retrieved</div></div>
-    <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(lc.at))}</div><div class="l">Last collection<br><span class="tiny">auto-refresh every 30 min</span></div></div>
+    <div class="kpi"><div class="v" style="font-size:17px;padding:6px 0">${esc(ago(lc.at))}</div><div class="l">Last collection<br><span class="tiny">scheduled refresh · 15–30 min</span></div></div>
   </div>
   <div class="split">
     <section class="card flush">
@@ -530,7 +524,7 @@ function initText(id) {
 V.plan = () => {
   const P = { ...S.exampleProgram, ...S.P }, m = P.meta;
   const links = [m.deckUrl && `<a class="btn primary" href="${esc(m.deckUrl)}" target="_blank" rel="noopener">Strategy deck</a>`, m.cvUrl && `<a class="btn" href="${esc(m.cvUrl)}" target="_blank" rel="noopener">CV</a>`, m.researchUrl && `<a class="btn" href="${esc(m.researchUrl)}">Research workspace</a>`].filter(Boolean).join('');
-  return `<div class="page-head"><div><p class="eyebrow">What the PMO offers</p><h1>A PMO the CEO, executives and teams actually want</h1><p class="lede">The PMO's job is not to collect status. It is to make decisions arrive early, keep dependencies from becoming surprises, and give teams their time back. This is the offer, the rhythm that delivers it, and how I would start.</p></div><div class="row">${links}</div></div>
+  return `<div class="page-head"><div><p class="eyebrow">What the PMO offers</p><h1>PMO operating model and first 90 days</h1><p class="lede">The PMO's job is not to collect status. It is to make decisions arrive early, keep dependencies from becoming surprises, and give teams their time back. This is the offer, the rhythm that delivers it, and how I would start.</p></div><div class="row">${links}</div></div>
   <div class="grid g3">${P.pmoOffer.map((o) => `<section class="card offer"><p class="eyebrow">${esc(o.audience)} · ${esc(o.cadence)}</p><h2>${esc(o.promise)}</h2><ul class="ticks small" style="margin-top:10px">${o.gets.map((g) => `<li>${esc(g)}</li>`).join('')}</ul><p class="tiny muted" style="margin:10px 0 0"><b>What we ask:</b> ${esc(o.ask)}</p></section>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px">
     ${card('Operating rhythm', `<table class="tbl"><tbody>${P.rhythm.map((r) => `<tr><td class="small" style="white-space:nowrap"><b>${esc(r.when)}</b></td><td class="small">${esc(r.what)}</td><td class="small muted">${esc(r.who)}</td></tr>`).join('')}</tbody></table>`, 'one input, three outputs')}
@@ -552,9 +546,9 @@ V.plan = () => {
       ['AI application potential (LLM workflows, automation, productivity)', 'Ask-AI from official sources, AI regulation summaries in the data pipeline, agents connected through MCP with audited writes', '#/connect'],
       ['Web3 infrastructure: stablecoin rails, settlement, on/off-ramps', 'Research library on stablecoins and tokenised cash; ecosystem news on issuers, rails and competitors', '#/research'],
       ['Familiarity with Bank Indonesia, OJK and MAS', 'Regulation library and rule-making calendar for BI, OJK, MAS and FATF', '#/regulators'],
-      ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; team edition with work-email sign-in, roles and audit log', '#/apps'],
+      ['Commercial acumen; enterprise AI adoption', 'Customer voice for Fazz vs 14 competitors; private team edition with individual account access, roles and audit log', '#/apps'],
     ].map(([a, b2, h]) => `<tr><td class="small"><b>${a}</b></td><td class="small"><a href="${h}">${b2} →</a></td></tr>`).join('')}</tbody></table></div>`)}
-    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no browser API credentials; Claude research runs in the protected collection job</li><li>Live public evidence refreshed about every 15 minutes by a GitHub Actions collector (163 sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Candidate initiatives and risks derive from the editable programme; actual operating results require team records</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
+    ${card('How it is built', `<ul class="ticks small"><li>Static site on GitHub Pages: no server, no browser API credentials; Claude research runs in the protected collection job</li><li>Public evidence collected directly from providers on a 15-minute schedule, with a separate 30-minute backup trigger and visible provider delays (163 configured sources: company newsrooms, crypto-exchange announcement feeds, industry media, Google News, regulator pages)</li><li>Signals scored and linked to initiatives and regulators in the browser</li><li>Regulator source pages fingerprinted on every run; changes go through a detect → assess → obligation → control chain</li><li>Candidate initiatives and risks derive from the editable programme; actual operating results require team records</li></ul><p class="tiny muted" style="margin:8px 0 0">${esc(m.disclaimer)}</p>`)}
   </div>`;
 };
 
@@ -596,7 +590,7 @@ function renderChrome(r) {
   const names = { strategy: 'Open Capital Network', documents: 'Strategy documents', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
   $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'company' && r.arg ? `<a href="#/ecosystem">Ecosystem news</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
-  $('#top-r').innerHTML = `${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Evidence </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
+  $('#top-r').innerHTML = `${S.loadErr.length?`<a class="pill amber" href="#/datahealth">${S.loadErr.length} datasets unavailable</a>`:''}${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Evidence </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
 
 // Drill-down drawer: chart and word-cloud clicks open their detail in a slide-over panel.
@@ -626,7 +620,7 @@ function render(keepScroll) {
   $('#main').innerHTML = V[r.view](r.q, r.arg);
   document.title = ($('#crumbs').textContent || 'Overview') + ' · Frontier Control Tower';
   if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); }
-  $('#side').classList.remove('open');
+  $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false'); $('#menu').setAttribute('aria-label','Open navigation');
   if (!keepScroll && drawer.open) drawer.close('nav'); // navigation: drop the old panel, then reopen if the new URL has a drill-down
   if (drawer.open) syncDrawer();
   else {
@@ -665,7 +659,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.tri) { if (S.team?.mode === 'team') { C.teamApi.setTriageShared(t.dataset.tri, t.dataset.v).then(() => render(true)); return; } setTriage(t.dataset.tri, t.dataset.v); if (t.dataset.v === 'raid') toast('Marked for the RAID log — add owner and trigger at the weekly review'); render(true); return; }
   if (t.dataset.rev) { const rev = store.get('regReviewed', {}); rev[t.dataset.rev] = new Date().toISOString(); store.set('regReviewed', rev); toast('Change marked as reviewed'); render(true); return; }
   const a = t.dataset.act;
-  if (a === 'refresh-evidence') { t.disabled=true; C.refreshEvidence?.().then(()=>toast('Latest published data loaded')).catch(e=>toast(e.message)).finally(()=>t.disabled=false); }
+  if (a === 'refresh-evidence') { t.disabled=true; C.refreshEvidence?.().then(result=>toast(result?.failures?.length?'Refresh completed with unavailable datasets. See Data health.':'Latest published data loaded')).catch(e=>toast(e.message)).finally(()=>t.disabled=false); }
   if (a === 'print') window.print();
   if (a === 'copyreport') copy(C.reports.text(t.dataset.aud || 'steering'));
   if (a === 'update') openModal('Exec update · ' + S.init[t.dataset.id].code, initText(t.dataset.id));
@@ -690,12 +684,19 @@ document.addEventListener('click', (e) => {
     const next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next; store.set('theme', next);
   }
-  if (e.target.closest('#menu')) { const s = $('#side'); s.classList.toggle('open'); $('#menu').setAttribute('aria-expanded', s.classList.contains('open')); }
+  if (e.target.closest('#menu')) { const s = $('#side'); s.classList.toggle('open'); const open=s.classList.contains('open'); $('#menu').setAttribute('aria-expanded',open); $('#menu').setAttribute('aria-label',open?'Close navigation':'Open navigation'); }
 });
 window.addEventListener('hashchange', () => render(false));
 
-const EVIDENCE=[['news','news','News','retrievedAt',60],['monitor','public-monitor','Source checks','updatedAt',60],['market','market','Market snapshots','collectedAt',60],['regIndex','regulations-index','Regulation library','updatedAt',180],['apps','apps','App-store metrics','collectedAt',480],['voice','voice','Review analysis','collectedAt',480],['issues','review-issues','Review tickets','collectedAt',480],['status','status','Service status','collectedAt',60],['research','research','Research links','updatedAt',2880],['aiBrief','ai-brief','Claude analyst note','generatedAt',1800],['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',11520]];
-V.datahealth=()=>`<div class="page-head"><div><p class="eyebrow">Evidence operations</p><h1>Data health</h1><p class="lede">Collection times, delayed sources and unavailable feeds. Refresh loads the newest published evidence; it does not force a provider or a Claude run.</p></div><button class="btn primary" data-act="refresh-evidence">Refresh published data</button></div>${card('Collection freshness',`<p class="small">News, market snapshots and service status: scheduled about every 15 minutes. Regulations: hourly. App metrics and reviews: six hours. Research link checks and Claude note: daily. IC Q&A: weekly or when the strategy source changes. GitHub schedules and providers may delay updates.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Last collected / generated</th><th>Health</th></tr></thead><tbody>${EVIDENCE.map(([key,file,label,stamp,limit])=>{const at=S[key]?.[stamp],age=(Date.now()-new Date(at))/60000;const status=!at?'Unavailable':age>limit?'Delayed':'Within expected window';return `<tr><td>${esc(label)}</td><td class="small">${at?esc(fmtD(at))+' · '+esc(ago(at)):'Unavailable'}</td><td><span class="pill ${status==='Within expected window'?'green':'amber'}">${status}</span></td></tr>`;}).join('')}</tbody></table></div><p class="tiny muted">Last browser reload of published evidence: ${esc(S.lastBrowserRefresh || 'initial page load')}. A recent collection can still contain old publications or failed individual providers.</p>`)}${card('Provider exceptions',`<ul class="small">${[...(S.news.feeds || []),...Object.entries(S.market?.feeds || {}).map(([entity,f])=>({entity,...f}))].filter(f=>f.status && !['retrieved','ok'].includes(f.status)).map(f=>`<li>${esc(f.entity || f.name || f.provider || f.id || 'Provider')}: ${esc(f.status)} — ${esc(f.error || f.note || 'prior dated snapshot may be retained')}</li>`).join('') || '<li>No feed failures recorded in the current snapshot.</li>'}${S.loadErr.map(u=>`<li>Browser could not load ${esc(u)}; prior data retained.</li>`).join('')}</ul><p class="small"><a href="https://github.com/vitzz86/vitzz86.github.io/actions/workflows/fazz-frontier-refresh.yml" target="_blank" rel="noopener">Collection run history</a> · <a href="#/aiops">Claude run receipts and citation checks</a></p>`)}`;
+V.datahealth=()=>{
+  const exceptions=providerExceptions(S);
+  const rows=EVIDENCE.map(([key,file,label,stamp,limit])=>{
+    const at=S[key]?.[stamp],health=collectionHealth(at,limit);
+    const meaning=key==='research'?'Last automated link check; the report publication date is separate.':key==='aiBrief'||key==='strategyQa'?'AI draft generation time; source references need human review.':'Collection time; individual providers may retain older observations.';
+    return `<tr><td>${esc(label)}</td><td class="small">${health.valid?esc(formatWib(at))+' · '+esc(ago(at)):esc(at || 'Unavailable')}</td><td><span class="pill ${health.healthy?'green':'amber'}">${esc(health.status)}</span></td><td class="tiny muted">${esc(meaning)}</td></tr>`;
+  }).join('');
+  return `<div class="page-head"><div><p class="eyebrow">Evidence operations</p><h1>Data health</h1><p class="lede">Check when each dataset was collected, which providers could not be reached, and where a previous snapshot is retained. Refresh loads the newest published files; it does not force a provider or an AI run.</p></div><button class="btn primary" data-act="refresh-evidence">Refresh published data</button></div>${card('Collection freshness',`<p class="small">Public collection is scheduled every 15 minutes, with a separate 30-minute backup trigger. GitHub and provider delays can extend this. Regulations: hourly. App metrics and reviews: six hours. Research link checks and Claude note: daily. IC Q&A: weekly or after a strategy change.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Last collected / checked / generated</th><th>Health</th><th>How to read it</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tiny muted">Last browser reload: ${S.lastBrowserRefresh?esc(formatWib(S.lastBrowserRefresh)):'initial page load'}. A recent collection does not establish that every provider succeeded or that every claim is correct.</p>`)}${card('Provider exceptions',`<p class="small">${exceptions.length?exceptions.length+' provider or link checks need attention. Previous dated evidence remains available where possible.':'No provider exceptions recorded in the current snapshots.'}</p><ul class="small">${exceptions.map(x=>`<li><b>${esc(x.label)}</b> · ${esc(x.status)} — ${esc(x.detail)}</li>`).join('')}${S.loadErr.map(u=>`<li>Browser could not load ${esc(u)}; a previous snapshot is used only if one was already loaded.</li>`).join('')}</ul><p class="small"><a href="https://github.com/vitzz86/vitzz86.github.io/actions/workflows/fazz-frontier-refresh.yml" target="_blank" rel="noopener">Collection run history</a> · <a href="#/aiops">AI run receipts and source-reference checks</a></p>`)}`;
+};
 
 // Shared context for the intelligence and team modules.
 const C = { V, S, esc, fmtD, fmtShort, ago, card, store, toast, setQuery, sigRow, openModal, copy, render, statusPill, initChip, lastCollection, isoDay, teamApi: null };
@@ -723,7 +724,7 @@ registerDocuments(C);
       try {
         await Promise.all(EVIDENCE.map(async ([key,file])=>{const d=await getJSON('../data/'+file+'.json',true);if(d)S[key]=d;}));
         if(S.team?.mode==='team') await C.teamApi.refresh();
-        S.signals=buildSignals(); S.coSet=new Set((S.news.coverage || []).map(c=>c.name)); S.lastBrowserRefresh=new Date().toISOString(); render(true);
+        S.signals=buildSignals(); S.coSet=new Set((S.news.coverage || []).map(c=>c.name)); S.lastBrowserRefresh=new Date().toISOString(); render(true); return {failures:[...S.loadErr]};
       } finally {refreshing=false;}
     };
     setInterval(()=>{if(document.visibilityState!=='hidden')C.refreshEvidence().catch(e=>toast('Refresh failed: '+e.message));},5*60*1000);
