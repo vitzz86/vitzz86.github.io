@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-04T19:57:50.500Z",
-  "headline": "Xendit reported Indonesia payouts disruption; Fazza Android version change observed",
+  "reviewedAt": "2026-12-04T20:16:07.167Z",
+  "headline": "No material change; Xendit Indonesia payouts disruption remains identified",
   "items": [
     {
-      "title": "Xendit Indonesia payouts: reported production disruption",
+      "title": "Carry-forward — Xendit Indonesia payouts production disruption",
       "date": "2026-12-04",
-      "fact": "Xendit's official incident feed reported an Indonesia payouts/disbursements/remittance disruption starting 4 Dec at 23:30 WIB. As collected 5 Dec at 02:35 WIB, it remained identified, with delays involving BCA, BNI, Mandiri and other IDR destinations. Resolution was not verified.",
-      "implication": "Monitor official incident resolution and affected banking rails; consider contingency-routing and customer-communication readiness. This is not evidence of a Fazz outage or exposure.",
+      "fact": "Carry-forward from 4 Dec: Xendit's official incident feed still classified the Indonesia payouts, disbursements, remittance and escrow disruption as identified at the 5 Dec 03:07 WIB collection. A 03:00 WIB update still reported delays for specified BCA, BNI, Mandiri and other IDR destination ranges; resolution was not verified.",
+      "implication": "Continue monitoring the official resolution and affected rail ranges; keep contingency-routing and customer-communication readiness under review. This is not evidence of Fazz impact.",
       "sources": [
         {
           "label": "Xendit official incident status",
@@ -15,10 +15,10 @@
       ]
     },
     {
-      "title": "Fazza Android v1.4.3 first observed",
+      "title": "Carry-forward — Fazza Android v1.4.3 observation",
       "date": "2026-12-04",
-      "fact": "The Indonesian Google Play collection first observed Fazza version 1.4.3 on 4 Dec at 15:05 WIB; the store listed 4 Dec as its update date. The 02:06 WIB, 5 Dec snapshot showed approximately 4.40 aggregate rating and 16 one- or two-star reviews among the newest 100 sampled. Version observation is not evidence of a production feature launch.",
-      "implication": "Check the release notes and track subsequent login/verification review themes and ratings; avoid interpreting sampled comments as uptime or download metrics.",
+      "fact": "Carry-forward from 4 Dec: the Indonesian Google Play collection still showed Fazza v1.4.3 and an aggregate rating of about 4.40 at the 5 Dec 03:03 WIB collection. The sampled 2026 review set continued to emphasize data, verification, account and login difficulty; reviews are not uptime or download evidence.",
+      "implication": "Track release notes, aggregate rating movement and verification/login review themes after the version change; do not infer production performance or adoption from review samples.",
       "sources": [
         {
           "label": "Fazza official Google Play listing",
@@ -27,5 +27,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 5 Dec 2026 ~02:58 WIB. News 162/163 (CoinDesk retained after HTTP error), apps 17/17, review voice 17/17, chart categories 3/3, public status feeds 9/9; regulatory library checked. Last collections 4 Dec 19:05–19:35 UTC; none >90 minutes old. No other new material primary-source development confirmed. Incident start and storefront update dates are distinguished from first observation; sampled reviews are not outages, rankings are not downloads, and no Fazz internal impacts or approvals are implied. Public session-brief.json retrieval was unsuccessful, so cloud publication remains unverified/pending."
+  "coverageNote": "Review snapshot 5 Dec 2026 ~03:14 WIB. Evidence collections were current at 03:03–03:07 WIB; none exceeded 90 minutes. No new material primary-source development was confirmed. Public monitoring.json and session-brief.json plus direct primary-page opens failed in the web reader, and GitHub file reads returned not found; publication verification therefore remains pending for the next cycle. News and sentiment coverage were preserved; original 4 Dec dates are retained, sampled reviews are not outages or downloads, and no Fazz internal results, owners or approvals are implied."
 }
