@@ -6,6 +6,7 @@ import datetime as dt
 import ipaddress
 import json
 import os
+import re
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -22,7 +23,7 @@ def stamp(value):
     return parsed.astimezone(UTC)
 
 def plain(value, limit):
-    if not isinstance(value, str) or not value.strip() or len(value) > limit or '<' in value or '>' in value:
+    if not isinstance(value, str) or not value.strip() or len(value) > limit or re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', value):
         raise ValueError('Invalid bounded plain-text field')
     return value.strip()
 
@@ -54,7 +55,7 @@ def validate(data, now=None):
         if not isinstance(row, dict) or set(row) != {'title','date','fact','implication','sources'}:
             raise ValueError('Unexpected development fields')
         date = dt.date.fromisoformat(row['date'])
-        if date.isoformat() != row['date'] or date > now.date():
+        if date.isoformat() != row['date'] or date > (now + dt.timedelta(hours=14)).date():
             raise ValueError('Invalid publication date')
         refs = row['sources']
         if not isinstance(refs, list) or not 1 <= len(refs) <= 4:
