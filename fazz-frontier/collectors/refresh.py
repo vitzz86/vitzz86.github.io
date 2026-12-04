@@ -5,6 +5,11 @@ ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'data';NOW=dt.datetime.now(dt
 def load(name,default):
  try:return json.loads((DATA/(name+'.json')).read_text())
  except FileNotFoundError:return default
+def new_hour(stamp):
+ try:
+  at=dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))
+  return not at.tzinfo or at.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H')!=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H')
+ except (AttributeError,ValueError,TypeError):return True
 prior=load('public-monitor',{'news':{'items':[],'updates':[],'runs':[]},'regulations':{'checks':[],'updates':[]}})
 known={r['sourceUrl'] for r in load('news',{'items':[]})['items']}
 for collector in ['market','news']:
@@ -15,7 +20,7 @@ for collector in ['market','news']:
 review_data=load('reviews',{'apps':[]});stamps=[r.get('retrievedAt','') for r in review_data['apps']]
 try:review_age=max((dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds() for t in stamps)
 except Exception:review_age=999999
-if review_age>=3300:
+if not stamps or any(new_hour(t) for t in stamps):
  try:
   if not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
   runpy.run_path(str(ROOT/'collectors/reviews.py'))['main']()
@@ -34,11 +39,11 @@ def run_collector(name,needs_play=False,needs=()):
  except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
 run_collector('status')                                   # every run (~15 min, subject to scheduler delays)
 if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs=[('pypdf','pypdf==6.17.0')]+([('anthropic','anthropic')] if os.environ.get('ANTHROPIC_API_KEY') else []))  # hourly; AI summaries only with a key
-if age_seconds('apps','collectedAt')>=3300:run_collector('apps',needs_play=True)
-if age_seconds('rankings','collectedAt')>=3300:
+if new_hour(load('apps',{}).get('collectedAt')):run_collector('apps',needs_play=True)
+if new_hour(load('rankings',{}).get('collectedAt')):
  try:subprocess.run(['node',str(ROOT/'collectors/rankings.mjs')],check=True,timeout=180)
  except Exception as err:print('Rankings collector failed; prior dated chart retained:',type(err).__name__)
-if age_seconds('voice','collectedAt')>=3300:run_collector('voice',needs_play=True)
+if new_hour(load('voice',{}).get('collectedAt')):run_collector('voice',needs_play=True)
 if age_seconds('research','linksCheckedAt')>=86400:run_collector('research_check')         # daily link check
 # Daily AI analyst note (needs the ANTHROPIC_API_KEY secret). Also runs once in Actions after a local run, to prove the secret works in production.
 if os.environ.get('FRONTIER_ENABLE_AI')=='true' and os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
