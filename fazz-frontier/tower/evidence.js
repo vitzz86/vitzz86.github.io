@@ -10,7 +10,7 @@ export const EVIDENCE = [
   ['status','status','Service status','collectedAt',60],
   ['rankings','rankings','Public app charts','collectedAt',90],
   ['monitoring','monitoring','Hourly coverage receipt','checkedAt',60],
-  ['sessionBrief','session-brief','ChatGPT session review','reviewedAt',120],
+  ['sessionBrief','session-brief','AI Notes review','reviewedAt',120],
   ['research','research','Research links','linksCheckedAt',2880],
   ['aiBrief','ai-brief','Claude analyst note','generatedAt',Infinity],
   ['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',Infinity],

@@ -1,4 +1,4 @@
-import {collectionHealth} from './evidence.js?v=1c99655e73b5';
+import {collectionHealth} from './evidence.js?v=df43447fb3c0';
 
 export function rankText(row) {
   if(!row || row.status==='unavailable')return 'Unavailable';
@@ -21,10 +21,4 @@ export function renderAppMonitor(S,esc,formatWib) {
   }).join('');
   const changes=(S.apps?.changes || []).slice(0,8);
   return `<section class="card"><h2>Hourly app watch</h2><p class="small">Ratings, recent review signals, versions and public chart positions across ${apps.length} apps. Last storefront check: ${esc(formatWib(S.apps?.collectedAt))}. Charts checked: ${esc(formatWib(S.rankings?.collectedAt))}.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>App and collection</th><th>Google Play rating</th><th>Recent negative reviews</th><th>Store version</th><th>Public chart position</th><th>Operational evidence</th></tr></thead><tbody>${rows || '<tr><td colspan="6">Awaiting public collection.</td></tr>'}</tbody></table></div><p class="tiny muted">Chart positions are not exact download counts. “Not in observed chart” does not establish a rank beyond that chart. Review sentiment uses stars and keyword rules, not an AI model or a representative survey. Reliability complaints are unverified customer reports; they do not establish an outage. <a href="#/status">Official competitor and infrastructure status feeds</a> are monitored separately.</p><h3>Version changes observed</h3>${changes.length?'<ul class="small">'+changes.map(c=>`<li><a href="#/apps/${esc(c.appId)}">${esc(c.name)}</a> · ${esc(c.from)} to ${esc(c.to)} · first observed ${esc(formatWib(c.observedAt))}</li>`).join('')+'</ul>':'<p class="small muted">No version change observed since the recorded baseline. This is not proof that no staged release exists.</p>'}</section>`;
-}
-
-export function renderSessionBrief(d,esc,formatWib) {
-  if(!d?.reviewedAt)return '';
-  const delayed=!collectionHealth(d.reviewedAt,120).healthy;
-  return `<section class="card"><p class="eyebrow">ChatGPT session research · ${delayed?'previous review':'latest review'}</p><h2>${esc(d.headline || 'What needs attention')}</h2><p class="tiny muted">Reviewed ${esc(formatWib(d.reviewedAt))} · analyst interpretation for review · no Claude API</p>${(d.items || []).slice(0,4).map(i=>`<p class="small"><b>${esc(i.title)}</b> ${esc(i.fact)}<br><span class="muted">PMO implication:</span> ${esc(i.implication)} ${(i.sources || []).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'Source')}</a>`).join(' · ')}</p>`).join('') || '<p class="small muted">No material development recorded in this review.</p>'}<p class="tiny muted">${esc(d.coverageNote || 'Source dates, evidence gaps and proposals remain distinct from confirmed outcomes.')}</p></section>`;
 }
