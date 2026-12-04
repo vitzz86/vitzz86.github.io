@@ -1,43 +1,31 @@
 {
-  "reviewedAt": "2026-12-04T07:30:57.229Z",
-  "headline": "No new material development verified; app and provider monitoring is current",
+  "reviewedAt": "2026-12-04T19:57:50.500Z",
+  "headline": "Xendit reported Indonesia payouts disruption; Fazza Android version change observed",
   "items": [
     {
-      "title": "Carry-forward: Stripe: post-quantum readiness",
-      "date": "2026-12-03",
-      "fact": "Stripe published its post-quantum cryptography migration update.",
-      "implication": "Ask Engineering and Security to inventory cryptographic dependencies and vendor readiness before committing a migration timetable.",
+      "title": "Xendit Indonesia payouts: reported production disruption",
+      "date": "2026-12-04",
+      "fact": "Xendit's official incident feed reported an Indonesia payouts/disbursements/remittance disruption starting 4 Dec at 23:30 WIB. As collected 5 Dec at 02:35 WIB, it remained identified, with delays involving BCA, BNI, Mandiri and other IDR destinations. Resolution was not verified.",
+      "implication": "Monitor official incident resolution and affected banking rails; consider contingency-routing and customer-communication readiness. This is not evidence of a Fazz outage or exposure.",
       "sources": [
         {
-          "label": "Stripe · 3 Dec",
-          "url": "https://stripe.com/blog/pqc"
+          "label": "Xendit official incident status",
+          "url": "https://stspg.io/6ds2rcrkt5xh"
         }
       ]
     },
     {
-      "title": "Carry-forward: KuCoin Pay: merchant acceptance partnership",
-      "date": "2026-12-03",
-      "fact": "KuCoin announced integration with PolyFlow and Airswift payment flows for eligible users. This is a company announcement, not independently verified adoption.",
-      "implication": "Benchmark settlement, acceptance, refunds and compliance responsibilities; verify market eligibility before comparing with Fazz.",
+      "title": "Fazza Android v1.4.3 first observed",
+      "date": "2026-12-04",
+      "fact": "The Indonesian Google Play collection first observed Fazza version 1.4.3 on 4 Dec at 15:05 WIB; the store listed 4 Dec as its update date. The 02:06 WIB, 5 Dec snapshot showed approximately 4.40 aggregate rating and 16 one- or two-star reviews among the newest 100 sampled. Version observation is not evidence of a production feature launch.",
+      "implication": "Check the release notes and track subsequent login/verification review themes and ratings; avoid interpreting sampled comments as uptime or download metrics.",
       "sources": [
         {
-          "label": "KuCoin · 3 Dec",
-          "url": "https://www.kucoin.com/announcement/KuCoinPay-PolyFlow-Partnership-Announcement"
-        }
-      ]
-    },
-    {
-      "title": "Carry-forward: Stablecoin card distribution: carry-forward",
-      "date": "2026-12-02",
-      "fact": "Stripe announced a managed stablecoin card programme on 2 December; later media coverage does not make it a new 3 December launch.",
-      "implication": "Compare partner-led card delivery with building in-house, including KYC, fraud, customer support and settlement responsibilities.",
-      "sources": [
-        {
-          "label": "Stripe · 2 Dec",
-          "url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program"
+          "label": "Fazza official Google Play listing",
+          "url": "https://play.google.com/store/apps/details?id=com.fazz.fazza_android&hl=id&gl=ID"
         }
       ]
     }
   ],
-  "coverageNote": "News and monitoring snapshots checked: 4 Dec 2026, 14:04–14:06 WIB. No additional material announcement was found after the previous review. The developments above were published on 2–3 December and remain earlier context. App ratings, versions and recent reviews: 17/17; broader review analysis: 17/17; public category charts: 3/3; official service feeds: 9/9. News coverage: 160/163; CoinDesk, Kontan and Detik retained earlier evidence. Customer reports do not establish outages; provider incidents do not establish Fazz exposure. Chart positions are not download counts."
+  "coverageNote": "Review snapshot 5 Dec 2026 ~02:58 WIB. News 162/163 (CoinDesk retained after HTTP error), apps 17/17, review voice 17/17, chart categories 3/3, public status feeds 9/9; regulatory library checked. Last collections 4 Dec 19:05–19:35 UTC; none >90 minutes old. No other new material primary-source development confirmed. Incident start and storefront update dates are distinguished from first observation; sampled reviews are not outages, rankings are not downloads, and no Fazz internal impacts or approvals are implied. Public session-brief.json retrieval was unsuccessful, so cloud publication remains unverified/pending."
 }
