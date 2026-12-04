@@ -1,6 +1,11 @@
 name: Fazz Frontier public evidence refresh
 on:
   workflow_dispatch:
+    inputs:
+      run_ai:
+        description: 'Opt in to on-demand Claude summaries (uses the configured API key)'
+        type: boolean
+        default: false
   schedule:
     - cron: '7,22,37,52 * * * *'
   # GitHub's timer does not fire in this repository; ride the existing 30-minute Cockpit Sync cadence instead.
@@ -9,6 +14,7 @@ on:
     types: [completed]
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: fazz-frontier-public-evidence
   cancel-in-progress: false
@@ -23,9 +29,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Collect public sources (optional AI summaries only if the ANTHROPIC_API_KEY secret is set)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked free public chart collector
+        run: npm ci --prefix fazz-frontier/collectors/play-charts --ignore-scripts --no-audit --no-fund
+      - name: Collect public sources (no AI API calls by default)
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FRONTIER_ENABLE_AI: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ai && 'true' || 'false' }}
+          ANTHROPIC_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ai && secrets.ANTHROPIC_API_KEY || '' }}
         run: python fazz-frontier/collectors/refresh.py
       - name: Commit only Fazz public data
         run: |
@@ -36,3 +48,11 @@ jobs:
           git commit -m 'fazz-frontier: refresh public evidence'
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Verify all hourly collection contracts
+        run: python fazz-frontier/collectors/verify-refresh.py --data fazz-frontier/data
+      - name: Publish the refreshed Pages data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds" --silent
+      - name: Verify the actual public dashboard receipt
+        run: python fazz-frontier/collectors/verify-refresh.py --data fazz-frontier/data --published https://vitzz86.github.io/fazz-frontier/data

@@ -131,16 +131,19 @@ def write_issues(apps, raw):
 
 
 def fetch(aid):
-    rows, token, reached = [], None, False
+    rows, token, reached, seen = [], None, False, set()
     while len(rows) < CAP:
         batch, token = play_reviews(aid, lang='id', country='id', sort=Sort.NEWEST, count=PAGE, continuation_token=token)
         if not batch:
             break
         for r in batch:
+            rid = r.get('reviewId')
+            if not r.get('at') or r['at'].date() > NOW.date() or (rid and rid in seen): continue
             if r.get('at') and r['at'] < SINCE:
                 reached = True
                 break
             rows.append(r)
+            if rid: seen.add(rid)
         if reached or not token:
             break
     return rows, reached
@@ -202,7 +205,7 @@ def main():
         results = list(pool.map(one, apps))
     for a, rows, reached, err in results:
         if err or not rows:
-            out_apps[a['id']] = {**(prior.get('apps', {}).get(a['id']) or {}), 'status': 'retained' if prior.get('apps', {}).get(a['id']) else 'unavailable', 'error': err}
+            out_apps[a['id']] = {**(prior.get('apps', {}).get(a['id']) or {}), 'name': a['name'], 'group': a['group'], 'status': 'retained' if prior.get('apps', {}).get(a['id']) else 'unavailable', 'error': err or 'No public reviews returned', 'lastAttemptAt': STAMP}
             continue
         res = analyse(rows)
         if not res:
@@ -229,7 +232,7 @@ def main():
         res = analyse(items) if items else None
         if res:
             groups[g] = res[0]
-    out = {'collectedAt': STAMP, 'since': SINCE.date().isoformat(), 'platforms': ['Google Play (Indonesia)'],
+    out = {'collectedAt': STAMP, 'cadenceMinutes': 60, 'coverage': {'retrievedApps': sum(a.get('status')=='retrieved' for a in out_apps.values()), 'totalApps': len(apps)}, 'since': SINCE.date().isoformat(), 'platforms': ['Google Play (Indonesia)'],
            'method': 'Google Play public reviews, Indonesian storefront, newest first back to 1 Jan 2026 (up to ' + str(CAP) + ' per app per run; high-volume apps are covered by their most recent window and a daily timeline that accumulates across runs). Words and phrases are counted once per review; positive = 4-5 stars, negative = 1-2 stars; ranking uses a log-odds ratio with an informative prior so words common to both sides are excluded. Example quotes are short and redacted; no reviewer identity or full text is stored.',
            'apps': out_apps, 'groups': groups, 'daily': daily}
     DEST.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

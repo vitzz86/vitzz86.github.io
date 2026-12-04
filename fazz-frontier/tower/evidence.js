@@ -4,13 +4,16 @@ export const EVIDENCE = [
   ['monitor','public-monitor','Source checks','updatedAt',60],
   ['market','market','Market snapshots','collectedAt',60],
   ['regIndex','regulations-index','Regulation library','updatedAt',180],
-  ['apps','apps','App-store metrics','collectedAt',480],
-  ['voice','voice','Review analysis','collectedAt',480],
-  ['issues','review-issues','Review tickets','collectedAt',480],
+  ['apps','apps','App-store metrics','collectedAt',90],
+  ['voice','voice','Review analysis','collectedAt',90],
+  ['issues','review-issues','Review tickets','collectedAt',90],
   ['status','status','Service status','collectedAt',60],
+  ['rankings','rankings','Public app charts','collectedAt',90],
+  ['monitoring','monitoring','Hourly coverage receipt','checkedAt',60],
+  ['sessionBrief','session-brief','ChatGPT session review','reviewedAt',120],
   ['research','research','Research links','linksCheckedAt',2880],
-  ['aiBrief','ai-brief','Claude analyst note','generatedAt',1800],
-  ['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',11520],
+  ['aiBrief','ai-brief','Claude analyst note','generatedAt',Infinity],
+  ['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',Infinity],
 ];
 
 export function collectionHealth(at, limitMinutes, now = Date.now()) {
@@ -51,7 +54,9 @@ export function providerExceptions(state) {
   for(const [name,row] of Object.entries(state.market?.feeds || {})) check(row,'Market · '+name);
   for(const row of state.status?.services || []) check(row,'Service status · '+row.name);
   for(const row of state.regIndex?.sources || []) check(row,'Regulations · '+row.regulator);
-  for(const row of state.apps?.apps || []) check(row,'App store · '+row.name);
+  for(const row of state.apps?.apps || []) {check(row,'App store · '+row.name);if(row.sample?.status==='unavailable')check(row.sample,'Review sample · '+row.name);}
+  for(const row of Object.values(state.voice?.apps || {}))check(row,'Review analysis · '+(row.name || 'app'));
+  for(const row of state.rankings?.charts || [])check(row,'App chart · '+row.category);
   for(const row of state.research?.items || []) {
     if(!['broken','unverified'].includes(row.linkStatus)) continue;
     failures.push({label:'Research · '+row.title,status:row.linkStatus,

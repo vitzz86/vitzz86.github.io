@@ -111,6 +111,7 @@ def fetch(f):
 
 def accept(f, title, link=''):
     """Today's relevance rules for a headline from feed f; returns the credited entity or None."""
+    if title and re.search(r'live charts.{0,30}market\s*cap|\bprice,\s*[A-Z0-9]+\s+price|^wrapped .{0,100} to .{0,50}\([A-Z]{3}\)|^.+\([A-Z0-9]{2,12}\) to .{0,50}\([A-Z]{3}\)', title, re.I): return None
     if not title or len(title) < 15 or JUNK.search(title) or (bare(title) == bare(title).lower() and len(bare(title).split()) > 3) or not link.startswith('https://'): return None
     t = bare(title) if f['sourceType'] == 'discovery' else title
     if f.get('must') and not re.search(f['must'], t, re.I): return None

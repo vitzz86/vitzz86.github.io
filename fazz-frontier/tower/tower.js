@@ -2,16 +2,16 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=f33b9b2fea52';
-import { registerMarket } from './market.js?v=f33b9b2fea52';
-import { registerWork } from './work.js?v=f33b9b2fea52';
-import { registerStrategy } from './strategy.js?v=f33b9b2fea52';
-import { registerTeam } from './team.js?v=f33b9b2fea52';
-import { registerDocuments } from './documents.js?v=f33b9b2fea52';
-import { registerGates } from './gates.js?v=f33b9b2fea52';
-import { registerReports } from './reports.js?v=f33b9b2fea52';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=f33b9b2fea52';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=f33b9b2fea52';
+import { registerIntel } from './intel.js?v=1c99655e73b5';
+import { registerMarket } from './market.js?v=1c99655e73b5';
+import { registerWork } from './work.js?v=1c99655e73b5';
+import { registerStrategy } from './strategy.js?v=1c99655e73b5';
+import { registerTeam } from './team.js?v=1c99655e73b5';
+import { registerDocuments } from './documents.js?v=1c99655e73b5';
+import { registerGates } from './gates.js?v=1c99655e73b5';
+import { registerReports } from './reports.js?v=1c99655e73b5';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=1c99655e73b5';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=1c99655e73b5';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -97,7 +97,7 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents, rankings, monitoring, sessionBrief] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
@@ -114,7 +114,11 @@ async function load() {
     getJSON('data/strategy.json', true),
     getJSON('../data/strategy-qa.json', true),
     getJSON('documents/manifest.json', true),
+    getJSON('../data/rankings.json', true),
+    getJSON('../data/monitoring.json', true),
+    getJSON('../data/session-brief.json', true),
   ]);
+  S.rankings=rankings; S.monitoring=monitoring; S.sessionBrief=sessionBrief;
   S.strategyQa = strategyQa; S.documents=documents;
   S.ideasSeed = ideasSeed; S.issues = issues; S.strategy = strategy;
   S.regIndex = regIndex; S.apps = apps; S.status = status; S.research = research; S.voice = voice; S.aiBrief = aiBrief;
@@ -692,10 +696,10 @@ V.datahealth=()=>{
   const exceptions=providerExceptions(S);
   const rows=EVIDENCE.map(([key,file,label,stamp,limit])=>{
     const at=S[key]?.[stamp],health=collectionHealth(at,limit);
-    const meaning=key==='research'?'Last automated link check; the report publication date is separate.':key==='aiBrief'||key==='strategyQa'?'AI draft generation time; source references need human review.':'Collection time; individual providers may retain older observations.';
+    const meaning=key==='research'?'Last automated link check; the report publication date is separate.':key==='aiBrief'||key==='strategyQa'?'On-demand AI draft generation time; automatic Claude calls are off.':'Collection time; individual providers may retain older observations.';
     return `<tr><td>${esc(label)}</td><td class="small">${health.valid?esc(formatWib(at))+' · '+esc(ago(at)):esc(at || 'Unavailable')}</td><td><span class="pill ${health.healthy?'green':'amber'}">${esc(health.status)}</span></td><td class="tiny muted">${esc(meaning)}</td></tr>`;
   }).join('');
-  return `<div class="page-head"><div><p class="eyebrow">Evidence operations</p><h1>Data health</h1><p class="lede">Check when each dataset was collected, which providers could not be reached, and where a previous snapshot is retained. Refresh loads the newest published files; it does not force a provider or an AI run.</p></div><button class="btn primary" data-act="refresh-evidence">Refresh published data</button></div>${card('Collection freshness',`<p class="small">Public collection is scheduled every 15 minutes, with a separate 30-minute backup trigger. GitHub and provider delays can extend this. Regulations: hourly. App metrics and reviews: six hours. Research link checks and Claude note: daily. IC Q&A: weekly or after a strategy change.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Last collected / checked / generated</th><th>Health</th><th>How to read it</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tiny muted">Last browser reload: ${S.lastBrowserRefresh?esc(formatWib(S.lastBrowserRefresh)):'initial page load'}. A recent collection does not establish that every provider succeeded or that every claim is correct.</p>`)}${card('Provider exceptions',`<p class="small">${exceptions.length?exceptions.length+' provider or link checks need attention. Previous dated evidence remains available where possible.':'No provider exceptions recorded in the current snapshots.'}</p><ul class="small">${exceptions.map(x=>`<li><b>${esc(x.label)}</b> · ${esc(x.status)} — ${esc(x.detail)}</li>`).join('')}${S.loadErr.map(u=>`<li>Browser could not load ${esc(u)}; a previous snapshot is used only if one was already loaded.</li>`).join('')}</ul><p class="small"><a href="https://github.com/vitzz86/vitzz86.github.io/actions/workflows/fazz-frontier-refresh.yml" target="_blank" rel="noopener">Collection run history</a> · <a href="#/aiops">AI run receipts and source-reference checks</a></p>`)}`;
+  return `<div class="page-head"><div><p class="eyebrow">Evidence operations</p><h1>Data health</h1><p class="lede">Check when each dataset was collected, which providers could not be reached, and where a previous snapshot is retained. Refresh loads the newest published files; it does not force a provider or an AI run.</p></div><button class="btn primary" data-act="refresh-evidence">Refresh published data</button></div>${card('Collection freshness',`<p class="small">Public collection is scheduled every 15 minutes, with a separate 30-minute backup trigger. GitHub and provider delays can extend this. Regulations: hourly. App ratings, review sentiment, public chart positions and version checks: hourly. Service-status feeds: each collection run. Research links: daily. ChatGPT session interpretation: hourly when the Codex automation can run. Claude API: manual opt-in only; no routine token spend.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Last collected / checked / generated</th><th>Health</th><th>How to read it</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tiny muted">Last browser reload: ${S.lastBrowserRefresh?esc(formatWib(S.lastBrowserRefresh)):'initial page load'}. A recent collection does not establish that every provider succeeded or that every claim is correct.</p>`)}${card('Hourly coverage receipt',`<p class="small">Last verified ${esc(formatWib(S.monitoring?.checkedAt))} · ${esc(S.monitoring?.status || 'unavailable')}. A successful run can still contain individual provider gaps.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Task</th><th>Collected</th><th>Coverage</th><th>Status</th></tr></thead><tbody>${(S.monitoring?.datasets || []).map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(formatWib(r.collectedAt))}</td><td>${r.retrieved}/${r.total}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table></div><p class="tiny muted">Exact download counts and app-specific uptime remain unavailable where publishers provide no public evidence. No value is inferred from install bands or an absence of complaints.</p>`)}${card('Provider exceptions',`<p class="small">${exceptions.length?exceptions.length+' provider or link checks need attention. Previous dated evidence remains available where possible.':'No provider exceptions recorded in the current snapshots.'}</p><ul class="small">${exceptions.map(x=>`<li><b>${esc(x.label)}</b> · ${esc(x.status)} — ${esc(x.detail)}</li>`).join('')}${S.loadErr.map(u=>`<li>Browser could not load ${esc(u)}; a previous snapshot is used only if one was already loaded.</li>`).join('')}</ul><p class="small"><a href="https://github.com/vitzz86/vitzz86.github.io/actions/workflows/fazz-frontier-refresh.yml" target="_blank" rel="noopener">Collection run history</a> · <a href="#/aiops">AI run receipts and source-reference checks</a></p>`)}`;
 };
 
 // Shared context for the intelligence and team modules.

@@ -1,5 +1,5 @@
-import {isUrgentReview} from './programme.js?v=f33b9b2fea52';
-import { addDays } from './programme.js?v=f33b9b2fea52';
+import {isUrgentReview} from './programme.js?v=1c99655e73b5';
+import { addDays } from './programme.js?v=1c99655e73b5';
 // Strategy workspace: "Fazz Open Capital Network" (candidate strategy deck, Nov 2026) as a working programme.
 //   • V.strategy — programme cockpit: the ask, decision points with dates, network map (3 jobs × 16 ideas), pilots,
 //     workstream × phase plan with an action tracker, revenue vs cost, risk register + heat map, permission map,

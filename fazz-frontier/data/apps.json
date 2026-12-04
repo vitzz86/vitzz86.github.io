@@ -1,10 +1,11 @@
 {
- "collectedAt": "2026-12-04T03:05:18.057045+00:00",
+ "collectedAt": "2026-12-04T05:46:55.371789+00:00",
+ "cadenceMinutes": 60,
  "storefront": "Indonesia",
  "sources": [
   "Google Play public storefront (google-play-scraper)"
  ],
- "method": "Store rating and rating count are the stores' own all-time figures. Sample statistics use the newest 100 public Google Play reviews per app (Indonesian storefront): a recent-experience signal, not a representative survey. Themes are explicit keyword matches (multiple can apply). History adds one point per app per day from the first collection.",
+ "method": "Hourly public storefront checks. Store rating and rating count are Google Play aggregate figures; install bands are not download rankings. Sample sentiment is star-based: 1-2 negative, 3 neutral, 4-5 positive, using the newest 100 public reviews per app, not a representative survey. Themes are keyword matches. Daily and hourly histories start from actual collection. Version changes record first observation, not a verified release time. App-specific operational status is unavailable without an official feed; review reliability reports are unverified customer signals.",
  "themes": [
   "Transactions & balance",
   "Login & verification",
@@ -20,30 +21,50 @@
    "group": "Fazz",
    "segment": "Agent & PPOB",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Payfazz: Pulsa PPOB QRIS EDC",
    "developer": "PT Payfazz Teknologi Nusantara",
-   "rating": 4.5768538,
-   "ratingCount": 273218,
+   "rating": 4.5768695,
+   "ratingCount": 273219,
    "reviewCount": 119591,
    "installs": "5.000.000+",
    "minInstalls": 8323129,
    "histogram": [
-    15839,
+    15838,
     3798,
     7378,
-    26095,
-    220104
+    26094,
+    220106
    ],
    "version": "5.78.1",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-12",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/2stLJycXpBPWH1Wr37krY4V-AGPK7fEwtUtO2i0DEgmAPPACoQm0promxyotdlz6w566Pd2myd_hV6Xpr6FjHg",
    "url": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 6,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 64,
+    "spanDays": 65,
     "avgScore": 3.44,
     "negativeShare": 0.35,
     "distribution": {
@@ -70,6 +91,7 @@
      "Fees & pricing": 2,
      "Fraud & security": 4
     },
+    "positiveShare": 0.59,
     "latestVersionSeen": "3.4.3",
     "negativeExamples": [
      {
@@ -79,7 +101,7 @@
      },
      {
       "score": 1,
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "excerpt": "Riwayat Transaksi Hilang, bikin bingung pernah transaksi apa"
      }
     ]
@@ -92,7 +114,8 @@
    "group": "Fazz",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Fazza: Tabungan & Pinjaman",
    "developer": "PT Payfazz Teknologi Nusantara",
    "rating": 4.415686,
@@ -108,11 +131,30 @@
     2087
    ],
    "version": "1.4.2",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-10-08",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/JslAhaSlfnOMhBtUaD9gncdM8WeX5ZttqJLt3hA0SVEEbFxkJ8F2fOtVD3pNt4B0QYJOQ1Gq43qpB0I_u4_lEQ",
    "url": "https://play.google.com/store/apps/details?id=com.fazz.fazza_android&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 2,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 44,
@@ -142,6 +184,7 @@
      "Fees & pricing": 0,
      "Fraud & security": 4
     },
+    "positiveShare": 0.84,
     "latestVersionSeen": "1.4.2",
     "negativeExamples": [
      {
@@ -164,11 +207,12 @@
    "group": "Fazz",
    "segment": "Merchant POS",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Kasir Pintar® - POS",
    "developer": "PT Kasir Pintar Internasional",
-   "rating": 4.8344893,
-   "ratingCount": 53806,
+   "rating": 4.8345203,
+   "ratingCount": 53807,
    "reviewCount": 22370,
    "installs": "1.000.000+",
    "minInstalls": 2479938,
@@ -177,17 +221,36 @@
     200,
     765,
     4426,
-    47824
+    47826
    ],
    "version": "5.1.5",
+   "genreId": "BUSINESS",
+   "genre": "Bisnis",
    "updatedAt": "2026-11-17",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/hEeMTABBsIyBX4FP830ZenFFzzIivImjWJ9iKl1eDed07N3R4FHaSG_uinQe4YVDWxWI9JEQJvfZn8cjuNu7Sg",
    "url": "https://play.google.com/store/apps/details?id=org.owline.kasirpintar&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "no_reports_in_sample",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 9,
+    "reliabilityReports": 0,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 45,
+    "spanDays": 46,
     "avgScore": 4.8,
     "negativeShare": 0.03,
     "distribution": {
@@ -214,6 +277,7 @@
      "Fees & pricing": 0,
      "Fraud & security": 0
     },
+    "positiveShare": 0.95,
     "latestVersionSeen": "5.1.5",
     "negativeExamples": [
      {
@@ -223,7 +287,7 @@
      },
      {
       "score": 1,
-      "date": "2026-11-13",
+      "date": "2026-11-14",
       "excerpt": "susah daftarnya dri malem di coba regis filled trus"
      }
     ]
@@ -236,27 +300,47 @@
    "group": "Competitor",
    "segment": "Agent & PPOB",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Pulsa & Kuota Mitra Bukalapak",
    "developer": "PT Bukalapak.com",
-   "rating": 4.7674284,
-   "ratingCount": 333578,
-   "reviewCount": 127715,
+   "rating": 4.767479,
+   "ratingCount": 333597,
+   "reviewCount": 127720,
    "installs": "10.000.000+",
    "minInstalls": 13266047,
    "histogram": [
-    8514,
-    2808,
-    7614,
-    19866,
-    294772
+    8508,
+    2792,
+    7627,
+    19899,
+    294766
    ],
    "version": "2.82.0",
+   "genreId": "SHOPPING",
+   "genre": "Belanja",
    "updatedAt": "2026-11-25",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/duv2AAd7tiDrnCkZSJ3Ix6jjQ3Wf-x0nKCv6sgQr8ubIF6o9fr5EyOc1W1H7VFK22JC5jXg1O0jgdj-jx0Zz8Q",
    "url": "https://play.google.com/store/apps/details?id=com.bukalapak.mitra&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 94,
+    "reliabilityReports": 2,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 8,
@@ -286,6 +370,7 @@
      "Fees & pricing": 0,
      "Fraud & security": 3
     },
+    "positiveShare": 0.83,
     "latestVersionSeen": "2.82.0",
     "negativeExamples": [
      {
@@ -308,27 +393,47 @@
    "group": "Competitor",
    "segment": "Agent & PPOB",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Mitra Shopee: Kirim Uang, PPOB",
    "developer": "PT Dana Sukses Nusantara",
-   "rating": 4.6074657,
-   "ratingCount": 96118,
-   "reviewCount": 60618,
+   "rating": 4.6075478,
+   "ratingCount": 96120,
+   "reviewCount": 60619,
    "installs": "1.000.000+",
    "minInstalls": 4111292,
    "histogram": [
-    6075,
+    6074,
     1468,
-    2098,
-    4816,
-    81655
+    2097,
+    4815,
+    81660
    ],
    "version": "Varies with device",
+   "genreId": "SHOPPING",
+   "genre": "Belanja",
    "updatedAt": null,
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/ZuuY8YEUqRBt849AI-fexqy3EFEw853XslpcbhiszDD-GQOv0XZqL_xAe72jLev0Tepd1gPxiyb9KeXh8QE1InM",
    "url": "https://play.google.com/store/apps/details?id=com.shopee.mitra.id&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 22,
+    "reliabilityReports": 2,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 31,
@@ -358,6 +463,7 @@
      "Fees & pricing": 2,
      "Fraud & security": 2
     },
+    "positiveShare": 0.67,
     "latestVersionSeen": "2.2.0",
     "negativeExamples": [
      {
@@ -380,67 +486,88 @@
    "group": "Competitor",
    "segment": "Agent & PPOB",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "BukuWarung - Aplikasi UMKM",
    "developer": "PT Buku Usaha Digital",
-   "rating": 3.1783714,
-   "ratingCount": 94688,
+   "rating": 3.1770117,
+   "ratingCount": 94690,
    "reviewCount": 78925,
    "installs": "5.000.000+",
    "minInstalls": 7752509,
    "histogram": [
-    33198,
-    6749,
-    6739,
-    5959,
-    42038
+    33222,
+    6758,
+    6748,
+    5957,
+    42002
    ],
    "version": "3.93.1",
+   "genreId": "BUSINESS",
+   "genre": "Bisnis",
    "updatedAt": "2026-11-16",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/yuH6zbqo0yiwDhrU_uMg6x7lCM8_a3PGNZ-A0VI97dxUDinpiYqyi7wcRMN_TZFRpWyU8AJJ9j677rP8VspR4A",
    "url": "https://play.google.com/store/apps/details?id=com.bukuwarung&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 35,
+    "reliabilityReports": 6,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 67,
-    "avgScore": 2.7,
-    "negativeShare": 0.55,
+    "spanDays": 65,
+    "avgScore": 2.74,
+    "negativeShare": 0.54,
     "distribution": {
-     "1": 42,
+     "1": 41,
      "2": 13,
      "3": 9,
      "4": 5,
-     "5": 31
+     "5": 32
     },
     "devReplyRate": 0.11,
     "themes": {
-     "Transactions & balance": 30,
-     "Login & verification": 9,
-     "Reliability & speed": 21,
+     "Transactions & balance": 31,
+     "Login & verification": 8,
+     "Reliability & speed": 20,
      "Customer support": 15,
-     "Fees & pricing": 1,
-     "Fraud & security": 7
+     "Fees & pricing": 2,
+     "Fraud & security": 6
     },
     "negativeThemes": {
-     "Transactions & balance": 23,
-     "Login & verification": 5,
-     "Reliability & speed": 12,
+     "Transactions & balance": 24,
+     "Login & verification": 4,
+     "Reliability & speed": 11,
      "Customer support": 13,
-     "Fees & pricing": 0,
-     "Fraud & security": 4
+     "Fees & pricing": 1,
+     "Fraud & security": 3
     },
+    "positiveShare": 0.37,
     "latestVersionSeen": "3.93.1",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "Gmna ini penyelesaiannya min,saya Bru selse top up malah gabisa di pakek saldonya,di tarikpun tidak bisaa,mohon segera di perbaiki"
+      "excerpt": "aplikasi mengecewakan', TDK bs digunakan transaksi tapi di isi saldonya bisa. jadi tertahan saldo saya , admin di chat GK ada solusi, saya minta cara agar saldo saya bisa ditarik semua TDK ada jawaban"
      },
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "Cara tarik kembali saldo buku warung yang tidak dapat digunakan akibat kelalaian aplikasi. TOLONG AGAR SALDO YANG DI APLIKASI BISA DITARIK ATAU DI TRANSFER KE REKENING"
+      "excerpt": "to up Ewalet tidak bisa digunakan payah"
      }
     ]
    },
@@ -452,67 +579,88 @@
    "group": "Competitor",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "DANA Dompet Digital Indonesia",
    "developer": "PT Espay Debit Indonesia Koe",
-   "rating": 4.6318917,
-   "ratingCount": 11142507,
-   "reviewCount": 2433686,
+   "rating": 4.63139,
+   "ratingCount": 11143367,
+   "reviewCount": 2433755,
    "installs": "100.000.000+",
    "minInstalls": 265032396,
    "histogram": [
-    640306,
-    142721,
-    233702,
-    644850,
-    9480923
+    641492,
+    142977,
+    233746,
+    645154,
+    9479993
    ],
    "version": "2.154.0",
-   "updatedAt": "2026-11-27",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
+   "updatedAt": "2026-12-04",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/3pjYaXJAV8Q05NwQbvsGCnkflnR8Sh_5xLoj92Uq5ptmnn2nbfp0WrCzKPPyI3eYpMz1f8mxd-RWm-1NrWzhPQ",
    "url": "https://play.google.com/store/apps/details?id=id.dana&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 10,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 2,
-    "avgScore": 3.71,
+    "spanDays": 1,
+    "avgScore": 3.8,
     "negativeShare": 0.28,
     "distribution": {
-     "1": 25,
-     "2": 3,
-     "3": 6,
+     "1": 22,
+     "2": 6,
+     "3": 3,
      "4": 8,
-     "5": 58
+     "5": 61
     },
-    "devReplyRate": 0.37,
+    "devReplyRate": 0.32,
     "themes": {
-     "Transactions & balance": 23,
-     "Login & verification": 15,
-     "Reliability & speed": 8,
-     "Customer support": 3,
-     "Fees & pricing": 3,
-     "Fraud & security": 4
+     "Transactions & balance": 15,
+     "Login & verification": 8,
+     "Reliability & speed": 11,
+     "Customer support": 2,
+     "Fees & pricing": 0,
+     "Fraud & security": 6
     },
     "negativeThemes": {
-     "Transactions & balance": 13,
-     "Login & verification": 12,
-     "Reliability & speed": 4,
-     "Customer support": 2,
-     "Fees & pricing": 2,
+     "Transactions & balance": 10,
+     "Login & verification": 6,
+     "Reliability & speed": 10,
+     "Customer support": 1,
+     "Fees & pricing": 0,
      "Fraud & security": 4
     },
-    "latestVersionSeen": "2.154.0",
+    "positiveShare": 0.69,
+    "latestVersionSeen": "2.151.0",
     "negativeExamples": [
      {
-      "score": 1,
+      "score": 2,
       "date": "2026-12-03",
-      "excerpt": "saya gak pernah makai dana cicilan . kok muncul dana cicilan .. tidak sukaaa"
+      "excerpt": "bonusan diamond nya belum masuk juga ya baru 170 diamond doang padahal kasih bonus 154+16 diamond tapi belum masuk juga dana scam"
      },
      {
-      "score": 1,
+      "score": 2,
       "date": "2026-12-03",
-      "excerpt": "dana cicil saya di bekukan"
+      "excerpt": "akhir akhir ini dana kalau di buka suka macet layar biru atau cuma muter aja .. tau tau ada akun terpaut dengan tulisan bisa menarik dana tanpa korvirmasi.."
      }
     ]
    },
@@ -524,44 +672,64 @@
    "group": "Competitor",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "OVO",
    "developer": "PT Visionet Internasional",
-   "rating": 3.3748229,
-   "ratingCount": 1205526,
-   "reviewCount": 578372,
+   "rating": 3.374827,
+   "ratingCount": 1205530,
+   "reviewCount": 578378,
    "installs": "50.000.000+",
    "minInstalls": 88665426,
    "histogram": [
-    415054,
-    49822,
-    46152,
-    57200,
-    637294
+    415052,
+    49820,
+    46161,
+    57198,
+    637295
    ],
    "version": "3.174.0",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-26",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/0XYmd1gzDUNsADj-RjCeaUF_Zr1kvAhhE8k7cUoXd-5sFRzC9lYMcf6pPh5sEZJb12m_89ZZ-u0xnYbONAfA",
    "url": "https://play.google.com/store/apps/details?id=ovo.id&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 12,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 3,
-    "avgScore": 2.18,
-    "negativeShare": 0.69,
+    "avgScore": 2.14,
+    "negativeShare": 0.7,
     "distribution": {
-     "1": 66,
+     "1": 67,
      "2": 3,
      "3": 4,
      "4": 1,
-     "5": 26
+     "5": 25
     },
     "devReplyRate": 0.03,
     "themes": {
      "Transactions & balance": 42,
      "Login & verification": 20,
-     "Reliability & speed": 17,
+     "Reliability & speed": 18,
      "Customer support": 8,
      "Fees & pricing": 19,
      "Fraud & security": 6
@@ -569,22 +737,23 @@
     "negativeThemes": {
      "Transactions & balance": 35,
      "Login & verification": 15,
-     "Reliability & speed": 11,
+     "Reliability & speed": 12,
      "Customer support": 8,
      "Fees & pricing": 19,
      "Fraud & security": 5
     },
+    "positiveShare": 0.26,
     "latestVersionSeen": "3.174.0",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "aplikasi ini mau masuk aja ga bisa udah beberapa kali aku coba masukin verifikasi security kode tapi tetap aja masih ga bisa jujur aja apk nya buruk ga sesuai sama yang asli."
+      "excerpt": "kode qrsnya sering kaga bisa digunakan dan sering banget errornya"
      },
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "wkwkwkwk cuman di ovo biaya layanan di tanggung penerima, payahh ewallet macam apa ini"
+      "excerpt": "aplikasi ini mau masuk aja ga bisa udah beberapa kali aku coba masukin verifikasi security kode tapi tetap aja masih ga bisa jujur aja apk nya buruk ga sesuai sama yang asli."
      }
     ]
    },
@@ -596,67 +765,88 @@
    "group": "Competitor",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "GoPay: Transfer, Bayar, QRIS",
    "developer": "PT. GoTo Gojek Tokopedia Tbk",
-   "rating": 4.6921177,
-   "ratingCount": 2207933,
-   "reviewCount": 519989,
+   "rating": 4.6919885,
+   "ratingCount": 2208175,
+   "reviewCount": 520041,
    "installs": "100.000.000+",
    "minInstalls": 119761361,
    "histogram": [
-    90885,
-    23516,
-    48790,
-    148106,
-    1896631
+    90944,
+    23528,
+    48830,
+    148115,
+    1896754
    ],
    "version": "2.24.1",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-25",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZOZVlh3zwghq4A0ohluyrXCSZmepoVkOQZwUwKMVWJML0eO0inWkcdw6v4dDN_xMr9MNC-mNBLDmsu5DZGI4PbU3bRU0Lf",
    "url": "https://play.google.com/store/apps/details?id=com.gojek.gopay&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 3,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 2,
-    "avgScore": 3.92,
-    "negativeShare": 0.24,
+    "spanDays": 1,
+    "avgScore": 3.85,
+    "negativeShare": 0.26,
     "distribution": {
-     "1": 23,
-     "2": 1,
-     "3": 3,
-     "4": 7,
-     "5": 66
+     "1": 24,
+     "2": 2,
+     "3": 4,
+     "4": 5,
+     "5": 65
     },
-    "devReplyRate": 0.25,
+    "devReplyRate": 0.27,
     "themes": {
-     "Transactions & balance": 14,
-     "Login & verification": 7,
-     "Reliability & speed": 4,
+     "Transactions & balance": 21,
+     "Login & verification": 10,
+     "Reliability & speed": 3,
      "Customer support": 8,
-     "Fees & pricing": 1,
-     "Fraud & security": 12
+     "Fees & pricing": 0,
+     "Fraud & security": 10
     },
     "negativeThemes": {
-     "Transactions & balance": 9,
-     "Login & verification": 5,
+     "Transactions & balance": 13,
+     "Login & verification": 9,
      "Reliability & speed": 3,
-     "Customer support": 5,
-     "Fees & pricing": 1,
-     "Fraud & security": 4
+     "Customer support": 4,
+     "Fees & pricing": 0,
+     "Fraud & security": 5
     },
-    "latestVersionSeen": "2.23.3",
+    "positiveShare": 0.7,
+    "latestVersionSeen": "2.24.1",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "Saya top up tapi masih belum masuk masuk, sudah 2 hari kerja. tolong perbaiki sistemnya! kembalikan uang saya"
+      "excerpt": "tolong gopay transaksi berhasil tapi tidak masuk uang nya tolong di perbaiki sistem nya"
      },
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "Bagus"
+      "excerpt": "verifikasi wajahnya gagal mulu padahal udh sesuai aama tutorial"
      }
     ]
    },
@@ -668,67 +858,88 @@
    "group": "Competitor",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "ShopeePay – Dompet Serba Bisa",
    "developer": "PT. AIRPAY INTERNATIONAL INDONESIA",
-   "rating": 4.758663,
-   "ratingCount": 1683291,
-   "reviewCount": 213622,
+   "rating": 4.758411,
+   "ratingCount": 1683617,
+   "reviewCount": 213637,
    "installs": "50.000.000+",
    "minInstalls": 74639838,
    "histogram": [
-    49173,
-    16771,
-    31080,
-    97066,
-    1489196
+    49234,
+    16797,
+    31196,
+    97012,
+    1489372
    ],
    "version": "1.67.06",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-12-01",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZ1SkuPWL2xdMiUlNU2b1CxVpb3KQJp8vVLFuu6h6YDbPsm_wchwu4tnOIuyaj_mSJhrtzmPulFi9ruPqnnjJnAdMmSawg",
    "url": "https://play.google.com/store/apps/details?id=com.shopeepay.id&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 2,
-    "avgScore": 4.44,
-    "negativeShare": 0.11,
+    "spanDays": 1,
+    "avgScore": 4.51,
+    "negativeShare": 0.09,
     "distribution": {
-     "1": 10,
-     "2": 1,
-     "3": 4,
+     "1": 7,
+     "2": 2,
+     "3": 5,
      "4": 5,
-     "5": 80
+     "5": 81
     },
-    "devReplyRate": 0.99,
+    "devReplyRate": 0.98,
     "themes": {
-     "Transactions & balance": 13,
-     "Login & verification": 8,
-     "Reliability & speed": 7,
-     "Customer support": 2,
-     "Fees & pricing": 4,
-     "Fraud & security": 5
+     "Transactions & balance": 9,
+     "Login & verification": 4,
+     "Reliability & speed": 2,
+     "Customer support": 1,
+     "Fees & pricing": 5,
+     "Fraud & security": 7
     },
     "negativeThemes": {
-     "Transactions & balance": 6,
-     "Login & verification": 5,
-     "Reliability & speed": 3,
-     "Customer support": 1,
-     "Fees & pricing": 0,
-     "Fraud & security": 2
+     "Transactions & balance": 3,
+     "Login & verification": 1,
+     "Reliability & speed": 1,
+     "Customer support": 0,
+     "Fees & pricing": 1,
+     "Fraud & security": 4
     },
+    "positiveShare": 0.86,
     "latestVersionSeen": "1.67.06",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "playlater selalu gagal"
+      "excerpt": "sekali aja saldo hilang itu gak akan balik lagi, walau lapor sampai kiamat"
      },
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "untuk transfer uang yang darurat sangat lah tidak rekomendasi, saya mau transfer uang saja harus nunggu 24 jam baru masuk"
+      "excerpt": "ga jelas kirim uang dari gopay udh kena admin malah di potong lagi di shopepay nya, ga amanah."
      }
     ]
    },
@@ -740,67 +951,88 @@
    "group": "Competitor",
    "segment": "Consumer wallet & savings",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Flip: Transfer & Cashback",
    "developer": "PT Fliptech Lentera Inspirasi Pertiwi",
-   "rating": 4.6470532,
-   "ratingCount": 737328,
+   "rating": 4.647021,
+   "ratingCount": 737344,
    "reviewCount": 242061,
    "installs": "10.000.000+",
    "minInstalls": 20927109,
    "histogram": [
-    43747,
-    7863,
-    11181,
-    39290,
-    635242
+    43758,
+    7861,
+    11178,
+    39282,
+    635258
    ],
    "version": "4.31.0",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-20",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/bvG3Eoo78sDIuh6Hah76NAzZpqorQ4Rv_ojwRsmka8H6KcqejOyl8PgyGSdtwxMEd8-16RKMRSwW3skXh35zSQ",
    "url": "https://play.google.com/store/apps/details?id=id.flip&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 15,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 7,
-    "avgScore": 2.24,
-    "negativeShare": 0.67,
+    "avgScore": 2.2,
+    "negativeShare": 0.68,
     "distribution": {
-     "1": 56,
+     "1": 57,
      "2": 11,
      "3": 7,
      "4": 5,
-     "5": 21
+     "5": 20
     },
-    "devReplyRate": 0.74,
+    "devReplyRate": 0.75,
     "themes": {
      "Transactions & balance": 39,
-     "Login & verification": 12,
-     "Reliability & speed": 21,
+     "Login & verification": 13,
+     "Reliability & speed": 20,
      "Customer support": 20,
      "Fees & pricing": 7,
      "Fraud & security": 8
     },
     "negativeThemes": {
      "Transactions & balance": 33,
-     "Login & verification": 12,
-     "Reliability & speed": 16,
+     "Login & verification": 13,
+     "Reliability & speed": 15,
      "Customer support": 18,
      "Fees & pricing": 5,
      "Fraud & security": 8
     },
+    "positiveShare": 0.25,
     "latestVersionSeen": "4.31.0",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "Aplikasi sampah, makin kesini makin buruk..Banyak uang tertahan dibuatnya, Bantuan Flip diaplikasi tak bisa diakses masa maintenance terus, Respon Tim Support baik di dm IG dan CALL CENTER JELEK sekal…"
+      "excerpt": "ini gimana ya verifilasi akun untuk top up todak bisa²... mohonsegera ditindaklanjuti pdhl sblumnya sdh pernah verifikasi malah sekarang diminta verifilasi sampai sekarang tdk bisa top up"
      },
      {
       "score": 1,
-      "date": "2026-12-02",
-      "excerpt": "knp aku sy logout sendiri dan pas login lg , dinotif \" anda sdh terlalu sering masuk lewat perangkat lain\" btw hp cuma ada 1 sptnya server lg down pdhl abis di-update"
+      "date": "2026-12-03",
+      "excerpt": "jelek banget yg belum instal jgn instal, yg udh instal buruan uninstall. aplikasi ga guna, bisa ilang duit kalian ati2 gais."
      }
     ]
    },
@@ -812,56 +1044,77 @@
    "group": "Competitor",
    "segment": "Merchant POS",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "POS Qasir: Aplikasi Kasir UMKM",
    "developer": "PT Solusi Teknologi Niaga",
-   "rating": 3.958818,
-   "ratingCount": 31989,
-   "reviewCount": 17447,
+   "rating": 3.9573133,
+   "ratingCount": 31988,
+   "reviewCount": 17446,
    "installs": "1.000.000+",
    "minInstalls": 2017722,
    "histogram": [
-    6466,
-    1155,
-    1176,
-    1618,
-    21570
+    6475,
+    1153,
+    1184,
+    1616,
+    21555
    ],
    "version": "6.4.0-build.1",
+   "genreId": "BUSINESS",
+   "genre": "Bisnis",
    "updatedAt": "2026-11-30",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/mbgs3g9aJM5ewKcmEY4e4rTasCiH6e9rSJQvi2zQZuyN6TriMhm764bHetjkiXYdqjE8AohH23nNZy7ZnXRA",
    "url": "https://play.google.com/store/apps/details?id=com.innovecto.etalastic&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 3,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 92,
-    "avgScore": 3.93,
-    "negativeShare": 0.25,
+    "spanDays": 93,
+    "avgScore": 3.89,
+    "negativeShare": 0.26,
     "distribution": {
-     "1": 20,
+     "1": 21,
      "2": 5,
      "3": 5,
      "4": 2,
-     "5": 68
+     "5": 67
     },
     "devReplyRate": 0.99,
     "themes": {
      "Transactions & balance": 14,
      "Login & verification": 5,
-     "Reliability & speed": 11,
+     "Reliability & speed": 12,
      "Customer support": 33,
      "Fees & pricing": 10,
-     "Fraud & security": 7
+     "Fraud & security": 6
     },
     "negativeThemes": {
      "Transactions & balance": 7,
      "Login & verification": 1,
-     "Reliability & speed": 7,
+     "Reliability & speed": 8,
      "Customer support": 3,
      "Fees & pricing": 3,
      "Fraud & security": 4
     },
+    "positiveShare": 0.69,
     "latestVersionSeen": "6.3.0-build.1",
     "negativeExamples": [
      {
@@ -884,67 +1137,88 @@
    "group": "Competitor",
    "segment": "Crypto & investing",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Pintu Trading Crypto & Futures",
    "developer": "Pintu Crypto",
-   "rating": 4.5829005,
-   "ratingCount": 101905,
-   "reviewCount": 44109,
+   "rating": 4.582152,
+   "ratingCount": 101910,
+   "reviewCount": 44112,
    "installs": "5.000.000+",
    "minInstalls": 6756722,
    "histogram": [
-    7184,
-    1139,
-    2187,
-    5964,
-    85425
+    7202,
+    1138,
+    2197,
+    5960,
+    85409
    ],
    "version": "3.110.0",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-27",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/PdIxi2pgbCMt0Ocs_ww6JYAw7AKUvX-8Un7_dDQcXjcCSTagAwlZ2t8mLa8iBwD4iKU9SgHMOpPPX1Vwuua11g",
    "url": "https://play.google.com/store/apps/details?id=com.valar.pintu&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 35,
+    "reliabilityReports": 2,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 29,
-    "avgScore": 3.86,
-    "negativeShare": 0.26,
+    "spanDays": 28,
+    "avgScore": 3.8,
+    "negativeShare": 0.27,
     "distribution": {
-     "1": 24,
+     "1": 25,
      "2": 2,
-     "3": 5,
+     "3": 6,
      "4": 2,
-     "5": 67
+     "5": 65
     },
-    "devReplyRate": 0.95,
+    "devReplyRate": 0.92,
     "themes": {
-     "Transactions & balance": 19,
-     "Login & verification": 16,
+     "Transactions & balance": 20,
+     "Login & verification": 18,
      "Reliability & speed": 9,
-     "Customer support": 6,
-     "Fees & pricing": 15,
-     "Fraud & security": 14
+     "Customer support": 7,
+     "Fees & pricing": 14,
+     "Fraud & security": 13
     },
     "negativeThemes": {
-     "Transactions & balance": 7,
-     "Login & verification": 9,
+     "Transactions & balance": 8,
+     "Login & verification": 10,
      "Reliability & speed": 4,
-     "Customer support": 3,
+     "Customer support": 4,
      "Fees & pricing": 6,
-     "Fraud & security": 5
+     "Fraud & security": 4
     },
+    "positiveShare": 0.67,
     "latestVersionSeen": "3.110.0",
     "negativeExamples": [
      {
       "score": 1,
       "date": "2026-12-03",
-      "excerpt": "sangat merugikan sekali apk penipuan"
+      "excerpt": "sy tf via bca tp ga masuk konfirmasi ke support ga respon gmn nih????"
      },
      {
       "score": 1,
-      "date": "2026-12-02",
-      "excerpt": "saldo gua hbs deposit gk masuk dh chat cs gk ad d respon"
+      "date": "2026-12-03",
+      "excerpt": "deposit lama masuknya"
      }
     ]
    },
@@ -956,67 +1230,88 @@
    "group": "Competitor",
    "segment": "Crypto & investing",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Indodax Kripto Mudah Aman Cuan",
    "developer": "Indodax",
-   "rating": 4.659584,
-   "ratingCount": 203817,
-   "reviewCount": 130138,
+   "rating": 4.65914,
+   "ratingCount": 203819,
+   "reviewCount": 130140,
    "installs": "10.000.000+",
    "minInstalls": 10967882,
    "histogram": [
-    13374,
+    13393,
     1590,
-    2779,
-    5549,
-    180521
+    2788,
+    5548,
+    180496
    ],
    "version": "5.10.7",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-30",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/07bZfSd34tgxTMlBSxr3zif932FDZUfJnw593T_DjpFon8ufROZpFcYUQxACbHLAo_wSEgXTPhp-iOxL5bdZ7g",
    "url": "https://play.google.com/store/apps/details?id=id.co.bitcoin&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 3,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 6,
-    "avgScore": 4.43,
-    "negativeShare": 0.12,
+    "avgScore": 4.37,
+    "negativeShare": 0.13,
     "distribution": {
-     "1": 12,
+     "1": 13,
      "2": 0,
-     "3": 4,
+     "3": 5,
      "4": 1,
-     "5": 83
+     "5": 81
     },
     "devReplyRate": 1.0,
     "themes": {
-     "Transactions & balance": 37,
-     "Login & verification": 14,
+     "Transactions & balance": 36,
+     "Login & verification": 13,
      "Reliability & speed": 8,
      "Customer support": 7,
      "Fees & pricing": 9,
-     "Fraud & security": 39
+     "Fraud & security": 38
     },
     "negativeThemes": {
      "Transactions & balance": 6,
      "Login & verification": 7,
      "Reliability & speed": 3,
      "Customer support": 3,
-     "Fees & pricing": 0,
+     "Fees & pricing": 1,
      "Fraud & security": 3
     },
+    "positiveShare": 0.82,
     "latestVersionSeen": "5.10.6",
     "negativeExamples": [
      {
       "score": 1,
-      "date": "2026-12-02",
-      "excerpt": "ok"
+      "date": "2026-12-03",
+      "excerpt": "harga nya gak jelas , kek di setting"
      },
      {
       "score": 1,
       "date": "2026-12-02",
-      "excerpt": "deposit sudah 1 Minggu lebih GK masuk\" setiap tanya ke cs jawabannya sedang dalam penanganan tim terkait,tapi GK juga masuk\" deposit IDR scam indodax dah 3 x hilang duit sama indodax,semua bukti trans…"
+      "excerpt": "ok"
      }
     ]
    },
@@ -1028,27 +1323,47 @@
    "group": "Competitor",
    "segment": "Crypto & investing",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Tokocrypto-Beli Bitcoin Crypto",
    "developer": "Tokocrypto",
-   "rating": 4.6939216,
-   "ratingCount": 116717,
-   "reviewCount": 57883,
+   "rating": 4.6939483,
+   "ratingCount": 116718,
+   "reviewCount": 57888,
    "installs": "5.000.000+",
    "minInstalls": 5785542,
    "histogram": [
-    5484,
-    1052,
+    5483,
+    1051,
     1871,
     6880,
-    101425
+    101427
    ],
    "version": "2.42.0",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-03",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/zzM8qNagHbjXwbnvjq1EAH_DVA-36MIRJBn88K9ERmXWqWHvQMQbnkw2bVXvRt2T3OGmGWOGtHHECP8ZpE5B8Q",
    "url": "https://play.google.com/store/apps/details?id=com.binance.cloud.tokocrypto&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "no_reports_in_sample",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 100,
+    "reliabilityReports": 0,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 6,
@@ -1063,12 +1378,12 @@
     },
     "devReplyRate": 0.14,
     "themes": {
-     "Transactions & balance": 25,
-     "Login & verification": 28,
-     "Reliability & speed": 5,
+     "Transactions & balance": 26,
+     "Login & verification": 29,
+     "Reliability & speed": 6,
      "Customer support": 9,
-     "Fees & pricing": 17,
-     "Fraud & security": 23
+     "Fees & pricing": 16,
+     "Fraud & security": 22
     },
     "negativeThemes": {
      "Transactions & balance": 7,
@@ -1078,6 +1393,7 @@
      "Fees & pricing": 1,
      "Fraud & security": 2
     },
+    "positiveShare": 0.77,
     "latestVersionSeen": "2.42.0",
     "negativeExamples": [
      {
@@ -1100,30 +1416,50 @@
    "group": "Competitor",
    "segment": "Crypto & investing",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Reku-Trading Crypto & Saham AS",
    "developer": "PT Rekeningku Dotcom Indonesia",
-   "rating": 4.6134205,
-   "ratingCount": 44958,
+   "rating": 4.6133695,
+   "ratingCount": 44960,
    "reviewCount": 12826,
    "installs": "1.000.000+",
    "minInstalls": 1156617,
    "histogram": [
-    2396,
-    578,
+    2395,
+    577,
     1289,
-    3473,
-    37217
+    3482,
+    37212
    ],
    "version": "4.6.00",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-11-23",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/OXoqBZ-q2cmiv1ZXKds9ziXJB21AQfpksEC99HYUDCS82QggcKdMri1-lcw0epnmLxdH85pM_c381hwSPl9W",
    "url": "https://play.google.com/store/apps/details?id=com.rekeningku&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 3,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
-    "spanDays": 62,
+    "spanDays": 61,
     "avgScore": 3.28,
     "negativeShare": 0.4,
     "distribution": {
@@ -1150,6 +1486,7 @@
      "Fees & pricing": 3,
      "Fraud & security": 4
     },
+    "positiveShare": 0.54,
     "latestVersionSeen": "4.5.16",
     "negativeExamples": [
      {
@@ -1172,45 +1509,65 @@
    "group": "Competitor",
    "segment": "Crypto & investing",
    "platform": "android",
-   "retrievedAt": "2026-12-04T03:05:18.057045+00:00",
+   "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+   "lastAttemptAt": "2026-12-04T05:46:55.371789+00:00",
    "title": "Pluang: Trading Saham & Crypto",
    "developer": "pluang",
-   "rating": 4.6736755,
-   "ratingCount": 126668,
-   "reviewCount": 37414,
+   "rating": 4.673271,
+   "ratingCount": 126672,
+   "reviewCount": 37415,
    "installs": "5.000.000+",
    "minInstalls": 7678242,
    "histogram": [
-    6658,
-    1229,
-    2094,
-    6821,
-    109863
+    6665,
+    1238,
+    2093,
+    6818,
+    109854
    ],
    "version": "7.8.3",
+   "genreId": "FINANCE",
+   "genre": "Keuangan",
    "updatedAt": "2026-12-03",
    "recentChanges": null,
    "icon": "https://play-lh.googleusercontent.com/0l_mZqNNK73G6MJ7TsTwUlLYderIK5n4b1TFTrwT1HFsrEGEwehfn4hlA462eskgcV4EG6ury-LB-oovQX-p-gs",
    "url": "https://play.google.com/store/apps/details?id=com.EmasDigi&hl=id&gl=ID",
+   "storeListing": {
+    "status": "available",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "scope": "Public Indonesian Google Play listing; not a transaction or uptime test."
+   },
+   "operationalSignal": {
+    "status": "review_reports",
+    "observedAt": "2026-12-04T05:46:55.371789+00:00",
+    "officialStatus": "unavailable",
+    "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
+    "recentSampleSize": 36,
+    "reliabilityReports": 1,
+    "windowDays": 7
+   },
    "sample": {
+    "status": "retrieved",
+    "retrievedAt": "2026-12-04T05:46:55.371789+00:00",
+    "error": null,
     "n": 100,
     "order": "newest",
     "spanDays": 16,
-    "avgScore": 3.59,
-    "negativeShare": 0.32,
+    "avgScore": 3.56,
+    "negativeShare": 0.33,
     "distribution": {
      "1": 29,
-     "2": 3,
+     "2": 4,
      "3": 5,
      "4": 6,
-     "5": 57
+     "5": 56
     },
     "devReplyRate": 1.0,
     "themes": {
      "Transactions & balance": 14,
      "Login & verification": 18,
      "Reliability & speed": 10,
-     "Customer support": 4,
+     "Customer support": 5,
      "Fees & pricing": 10,
      "Fraud & security": 7
     },
@@ -1218,21 +1575,22 @@
      "Transactions & balance": 10,
      "Login & verification": 11,
      "Reliability & speed": 3,
-     "Customer support": 3,
+     "Customer support": 4,
      "Fees & pricing": 7,
      "Fraud & security": 2
     },
-    "latestVersionSeen": "7.8.3",
+    "positiveShare": 0.62,
+    "latestVersionSeen": "7.8.2",
     "negativeExamples": [
      {
       "score": 1,
-      "date": "2026-12-02",
-      "excerpt": "makin kesini makin ribet makin gak jelas aplikasi ini, mau narik uang aja harus nunggu 3 hari kerja, gak kayak dulu, gak sampai semenit langsung masuk. padahal cuma 1 juta😂"
+      "date": "2026-12-03",
+      "excerpt": "sudah sekitar 2 bulan pendaftaran akun RDN aset indonesia tidak selesai2, alasan waktu konsultasi terakhir karena verifikasi rdn ditolak, tapi di email ada notif bca sudah disetujui , inj yg benar yg …"
      },
      {
       "score": 2,
-      "date": "2026-12-02",
-      "excerpt": "saya salah ngisi pasword 10x saya mau wd malah tidak bisa masuk ke account bahkan lupa pin saya klik tulisanya user blocked apakah akun saya terblokir permanen??"
+      "date": "2026-12-03",
+      "excerpt": "setiap ngirim crypto ribet banget harus nunggu 24 jam ,pake pin lama dibilang pergantian pin,apalah gak jelas , customer servicenya juga gak gercep"
      }
     ]
    },
@@ -1275,8 +1633,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.5768538,
-    "ratingCount": 273218,
+    "rating": 4.5768695,
+    "ratingCount": 273219,
     "version": "5.78.1",
     "sampleAvg": 3.44,
     "negativeShare": 0.35
@@ -1359,8 +1717,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.8344893,
-    "ratingCount": 53806,
+    "rating": 4.8345203,
+    "ratingCount": 53807,
     "version": "5.1.5",
     "sampleAvg": 4.8,
     "negativeShare": 0.03
@@ -1401,8 +1759,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.7674284,
-    "ratingCount": 333578,
+    "rating": 4.767479,
+    "ratingCount": 333597,
     "version": "2.82.0",
     "sampleAvg": 4.36,
     "negativeShare": 0.15
@@ -1443,8 +1801,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6074657,
-    "ratingCount": 96118,
+    "rating": 4.6075478,
+    "ratingCount": 96120,
     "version": "Varies with device",
     "sampleAvg": 3.77,
     "negativeShare": 0.31
@@ -1485,11 +1843,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 3.1783714,
-    "ratingCount": 94688,
+    "rating": 3.1770117,
+    "ratingCount": 94690,
     "version": "3.93.1",
-    "sampleAvg": 2.7,
-    "negativeShare": 0.55
+    "sampleAvg": 2.74,
+    "negativeShare": 0.54
    }
   ],
   "id.dana": [
@@ -1527,10 +1885,10 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6318917,
-    "ratingCount": 11142507,
+    "rating": 4.63139,
+    "ratingCount": 11143367,
     "version": "2.154.0",
-    "sampleAvg": 3.71,
+    "sampleAvg": 3.8,
     "negativeShare": 0.28
    }
   ],
@@ -1569,11 +1927,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 3.3748229,
-    "ratingCount": 1205526,
+    "rating": 3.374827,
+    "ratingCount": 1205530,
     "version": "3.174.0",
-    "sampleAvg": 2.18,
-    "negativeShare": 0.69
+    "sampleAvg": 2.14,
+    "negativeShare": 0.7
    }
   ],
   "com.gojek.gopay": [
@@ -1611,11 +1969,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6921177,
-    "ratingCount": 2207933,
+    "rating": 4.6919885,
+    "ratingCount": 2208175,
     "version": "2.24.1",
-    "sampleAvg": 3.92,
-    "negativeShare": 0.24
+    "sampleAvg": 3.85,
+    "negativeShare": 0.26
    }
   ],
   "com.shopeepay.id": [
@@ -1653,11 +2011,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.758663,
-    "ratingCount": 1683291,
+    "rating": 4.758411,
+    "ratingCount": 1683617,
     "version": "1.67.06",
-    "sampleAvg": 4.44,
-    "negativeShare": 0.11
+    "sampleAvg": 4.51,
+    "negativeShare": 0.09
    }
   ],
   "id.flip": [
@@ -1695,11 +2053,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6470532,
-    "ratingCount": 737328,
+    "rating": 4.647021,
+    "ratingCount": 737344,
     "version": "4.31.0",
-    "sampleAvg": 2.24,
-    "negativeShare": 0.67
+    "sampleAvg": 2.2,
+    "negativeShare": 0.68
    }
   ],
   "com.innovecto.etalastic": [
@@ -1737,11 +2095,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 3.958818,
-    "ratingCount": 31989,
+    "rating": 3.9573133,
+    "ratingCount": 31988,
     "version": "6.4.0-build.1",
-    "sampleAvg": 3.93,
-    "negativeShare": 0.25
+    "sampleAvg": 3.89,
+    "negativeShare": 0.26
    }
   ],
   "com.valar.pintu": [
@@ -1779,11 +2137,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.5829005,
-    "ratingCount": 101905,
+    "rating": 4.582152,
+    "ratingCount": 101910,
     "version": "3.110.0",
-    "sampleAvg": 3.86,
-    "negativeShare": 0.26
+    "sampleAvg": 3.8,
+    "negativeShare": 0.27
    }
   ],
   "id.co.bitcoin": [
@@ -1821,11 +2179,11 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.659584,
-    "ratingCount": 203817,
+    "rating": 4.65914,
+    "ratingCount": 203819,
     "version": "5.10.7",
-    "sampleAvg": 4.43,
-    "negativeShare": 0.12
+    "sampleAvg": 4.37,
+    "negativeShare": 0.13
    }
   ],
   "com.binance.cloud.tokocrypto": [
@@ -1863,8 +2221,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6939216,
-    "ratingCount": 116717,
+    "rating": 4.6939483,
+    "ratingCount": 116718,
     "version": "2.42.0",
     "sampleAvg": 4.16,
     "negativeShare": 0.2
@@ -1905,8 +2263,8 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6134205,
-    "ratingCount": 44958,
+    "rating": 4.6133695,
+    "ratingCount": 44960,
     "version": "4.6.00",
     "sampleAvg": 3.28,
     "negativeShare": 0.4
@@ -1947,12 +2305,202 @@
    },
    {
     "date": "2026-12-04",
-    "rating": 4.6736755,
-    "ratingCount": 126668,
+    "rating": 4.673271,
+    "ratingCount": 126672,
     "version": "7.8.3",
-    "sampleAvg": 3.59,
-    "negativeShare": 0.32
+    "sampleAvg": 3.56,
+    "negativeShare": 0.33
    }
   ]
- }
+ },
+ "hourlyHistory": {
+  "com.payfazz.android": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.5768695,
+    "ratingCount": 273219,
+    "version": "5.78.1",
+    "updatedAt": "2026-11-12",
+    "negativeShare": 0.35,
+    "sampleSize": 100
+   }
+  ],
+  "com.fazz.fazza_android": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.415686,
+    "ratingCount": 2511,
+    "version": "1.4.2",
+    "updatedAt": "2026-10-08",
+    "negativeShare": 0.15,
+    "sampleSize": 100
+   }
+  ],
+  "org.owline.kasirpintar": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.8345203,
+    "ratingCount": 53807,
+    "version": "5.1.5",
+    "updatedAt": "2026-11-17",
+    "negativeShare": 0.03,
+    "sampleSize": 100
+   }
+  ],
+  "com.bukalapak.mitra": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.767479,
+    "ratingCount": 333597,
+    "version": "2.82.0",
+    "updatedAt": "2026-11-25",
+    "negativeShare": 0.15,
+    "sampleSize": 100
+   }
+  ],
+  "com.shopee.mitra.id": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.6075478,
+    "ratingCount": 96120,
+    "version": "Varies with device",
+    "updatedAt": null,
+    "negativeShare": 0.31,
+    "sampleSize": 100
+   }
+  ],
+  "com.bukuwarung": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 3.1770117,
+    "ratingCount": 94690,
+    "version": "3.93.1",
+    "updatedAt": "2026-11-16",
+    "negativeShare": 0.54,
+    "sampleSize": 100
+   }
+  ],
+  "id.dana": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.63139,
+    "ratingCount": 11143367,
+    "version": "2.154.0",
+    "updatedAt": "2026-12-04",
+    "negativeShare": 0.28,
+    "sampleSize": 100
+   }
+  ],
+  "ovo.id": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 3.374827,
+    "ratingCount": 1205530,
+    "version": "3.174.0",
+    "updatedAt": "2026-11-26",
+    "negativeShare": 0.7,
+    "sampleSize": 100
+   }
+  ],
+  "com.gojek.gopay": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.6919885,
+    "ratingCount": 2208175,
+    "version": "2.24.1",
+    "updatedAt": "2026-11-25",
+    "negativeShare": 0.26,
+    "sampleSize": 100
+   }
+  ],
+  "com.shopeepay.id": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.758411,
+    "ratingCount": 1683617,
+    "version": "1.67.06",
+    "updatedAt": "2026-12-01",
+    "negativeShare": 0.09,
+    "sampleSize": 100
+   }
+  ],
+  "id.flip": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.647021,
+    "ratingCount": 737344,
+    "version": "4.31.0",
+    "updatedAt": "2026-11-20",
+    "negativeShare": 0.68,
+    "sampleSize": 100
+   }
+  ],
+  "com.innovecto.etalastic": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 3.9573133,
+    "ratingCount": 31988,
+    "version": "6.4.0-build.1",
+    "updatedAt": "2026-11-30",
+    "negativeShare": 0.26,
+    "sampleSize": 100
+   }
+  ],
+  "com.valar.pintu": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.582152,
+    "ratingCount": 101910,
+    "version": "3.110.0",
+    "updatedAt": "2026-11-27",
+    "negativeShare": 0.27,
+    "sampleSize": 100
+   }
+  ],
+  "id.co.bitcoin": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.65914,
+    "ratingCount": 203819,
+    "version": "5.10.7",
+    "updatedAt": "2026-11-30",
+    "negativeShare": 0.13,
+    "sampleSize": 100
+   }
+  ],
+  "com.binance.cloud.tokocrypto": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.6939483,
+    "ratingCount": 116718,
+    "version": "2.42.0",
+    "updatedAt": "2026-11-03",
+    "negativeShare": 0.2,
+    "sampleSize": 100
+   }
+  ],
+  "com.rekeningku": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.6133695,
+    "ratingCount": 44960,
+    "version": "4.6.00",
+    "updatedAt": "2026-11-23",
+    "negativeShare": 0.4,
+    "sampleSize": 100
+   }
+  ],
+  "com.EmasDigi": [
+   {
+    "at": "2026-12-04T05:46:55.371789+00:00",
+    "rating": 4.673271,
+    "ratingCount": 126672,
+    "version": "7.8.3",
+    "updatedAt": "2026-12-03",
+    "negativeShare": 0.33,
+    "sampleSize": 100
+   }
+  ]
+ },
+ "changes": []
 }

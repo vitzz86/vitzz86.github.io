@@ -11,11 +11,11 @@ for collector in ['market','news']:
  try:
   mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
  except Exception as err:print('Collector',collector,'failed; keeping prior dated data and continuing other collectors:',type(err).__name__)
-# Public store samples have a separate six-hour cadence; they are not tick feeds.
+# Public storefronts are checked hourly; Google controls when metrics change.
 review_data=load('reviews',{'apps':[]});stamps=[r.get('retrievedAt','') for r in review_data['apps']]
 try:review_age=max((dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds() for t in stamps)
 except Exception:review_age=999999
-if review_age>=21600:
+if review_age>=3300:
  try:
   if not importlib.util.find_spec('google_play_scraper'):subprocess.run([sys.executable,'-m','pip','install','--disable-pip-version-check','--quiet','google-play-scraper==1.2.7'],check=True)
   runpy.run_path(str(ROOT/'collectors/reviews.py'))['main']()
@@ -34,16 +34,19 @@ def run_collector(name,needs_play=False,needs=()):
  except Exception as err:print('Collector',name,'unavailable; prior dated data retained:',type(err).__name__)
 run_collector('status')                                   # every run (~15 min, subject to scheduler delays)
 if age_seconds('regulations-index','updatedAt')>=3300:run_collector('regs',needs=[('pypdf','pypdf==6.17.0')]+([('anthropic','anthropic')] if os.environ.get('ANTHROPIC_API_KEY') else []))  # hourly; AI summaries only with a key
-if age_seconds('apps','collectedAt')>=21600:run_collector('apps',needs_play=True)    # every 6 hours
-if age_seconds('voice','collectedAt')>=21600:run_collector('voice',needs_play=True)  # 2026 customer voice, every 6 hours
+if age_seconds('apps','collectedAt')>=3300:run_collector('apps',needs_play=True)
+if age_seconds('rankings','collectedAt')>=3300:
+ try:subprocess.run(['node',str(ROOT/'collectors/rankings.mjs')],check=True,timeout=180)
+ except Exception as err:print('Rankings collector failed; prior dated chart retained:',type(err).__name__)
+if age_seconds('voice','collectedAt')>=3300:run_collector('voice',needs_play=True)
 if age_seconds('research','linksCheckedAt')>=86400:run_collector('research_check')         # daily link check
 # Daily AI analyst note (needs the ANTHROPIC_API_KEY secret). Also runs once in Actions after a local run, to prove the secret works in production.
-if os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
+if os.environ.get('FRONTIER_ENABLE_AI')=='true' and os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
 # Strategy IC Q&A (needs the ANTHROPIC_API_KEY secret): re-drafted when the strategy changes, or weekly.
 try:
  _sh=hashlib.sha256(json.dumps(json.loads((ROOT/'tower/data/strategy.json').read_text())['ideas'],sort_keys=True).encode()).hexdigest()[:16]
 except Exception:_sh=None
-if os.environ.get('ANTHROPIC_API_KEY') and _sh and (load('strategy-qa',{}).get('contentHash')!=_sh or age_seconds('strategy-qa','generatedAt')>=604800 or (load('strategy-qa',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('strategy_qa',needs=[('anthropic','anthropic')])
+if os.environ.get('FRONTIER_ENABLE_AI')=='true' and os.environ.get('ANTHROPIC_API_KEY') and _sh and (load('strategy-qa',{}).get('contentHash')!=_sh or age_seconds('strategy-qa','generatedAt')>=604800 or (load('strategy-qa',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('strategy_qa',needs=[('anthropic','anthropic')])
 news=load('news',{'items':[],'feeds':[]});baseline=not prior['news']['runs'];new=[r for r in news['items'] if r['sourceUrl'] not in known]
 updates=prior['news']['updates'][:]
 if not baseline:
@@ -73,3 +76,5 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 out={'updatedAt':NOW,'news':{'items':news['items'],'updates':updates[:200],'runs':[run,*prior['news']['runs']][:30]},'regulations':{'checks':list(checks.values()),'updates':changes[:100]},'scope':'Public evidence only. Human review notes are stored in each visitor browser. A fingerprint difference is not a legal conclusion.'}
 (DATA/'public-monitor.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'runAt':NOW,'newsFeeds':len(news['feeds']),'retrieved':sum(x['status']=='retrieved' for x in news['feeds']),'newHeadlines':run['detail']['newHeadlines'],'regulatoryChecks':len(checks)}))
+# A durable receipt covers the full hourly scope, including partial provider failures.
+runpy.run_path(str(ROOT/'collectors/monitoring.py'))['main']()

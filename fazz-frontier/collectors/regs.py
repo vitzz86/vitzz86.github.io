@@ -193,7 +193,7 @@ def ai_summaries(items, notes, budget=10):
     """Optional: English summaries for new instruments with Claude, only if ANTHROPIC_API_KEY is set.
     Labelled as AI-generated from the official documents; reviewed notes always take precedence."""
     import os
-    if not os.environ.get('ANTHROPIC_API_KEY'):
+    if os.environ.get('FRONTIER_ENABLE_AI') != 'true' or not os.environ.get('ANTHROPIC_API_KEY'):
         return 0
     try:
         import anthropic
@@ -283,7 +283,7 @@ def main():
     notes_doc = json.loads(NOTES.read_text()) if NOTES.exists() else {'items': {}}
     notes = notes_doc.setdefault('items', {})
     generated = ai_summaries(items, notes)
-    ai_state = {'enabled': bool(__import__('os').environ.get('ANTHROPIC_API_KEY')), 'generatedLastRun': generated, 'at': STAMP}
+    ai_state = {'enabled': __import__('os').environ.get('FRONTIER_ENABLE_AI') == 'true' and bool(__import__('os').environ.get('ANTHROPIC_API_KEY')), 'generatedLastRun': generated, 'at': STAMP}
     if generated:
         notes_doc['updatedAt'] = STAMP
         NOTES.write_text(json.dumps(notes_doc, ensure_ascii=False, indent=1))

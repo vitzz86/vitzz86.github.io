@@ -1,4 +1,4 @@
-import { DISCLAIMER, reportingCalendar, programmeAlerts, addDays, formatWib, formatPlanDate, programmeProgress, isUrgentReview } from './programme.js?v=f33b9b2fea52';
+import { DISCLAIMER, reportingCalendar, programmeAlerts, addDays, formatWib, formatPlanDate, programmeProgress, isUrgentReview } from './programme.js?v=1c99655e73b5';
 
 export function registerReports(C) {
   const {S,V,esc,card,copy,toast,openModal}=C;
@@ -9,6 +9,8 @@ export function registerReports(C) {
     const risks=new Map(),permissions=new Map();
     for(const i of items){for(const r of i.playbook?.risks || []){const key=r.ref || i.id+':'+r.title; if(!risks.has(key)) risks.set(key,{...r,status:api.riskStatus(r),idea:i.id});}for(const p of i.playbook?.permissions || [])if(!permissions.has(p.ref || p.activity))permissions.set(p.ref || p.activity,{...p,status:api.permStatus(p)});}
     const decisions=S.P.decisionsNeeded || [], alerts=programmeAlerts(api,tickets,decisions,day());
+    for(const c of S.apps?.changes || [])if(c.observedAt?.slice(0,10)>=addDays(day(),-7))alerts.push({type:'App version',title:c.name+': '+c.from+' to '+c.to,owner:'Product / Engineering review',date:c.observedAt.slice(0,10),href:'#/apps/'+c.appId});
+    for(const r of S.monitoring?.datasets || [])if(r.status!=='retrieved')alerts.push({type:'Collection coverage',title:r.label+': '+r.status+' ('+r.retrieved+'/'+r.total+')',owner:'Data operations review',date:S.monitoring.checkedAt?.slice(0,10),href:'#/datahealth'});
     return {items,tasks,tickets,risks:[...risks.values()],permissions:[...permissions.values()],decisions,alerts};
   };
   function text(kind='steering',pilot){
@@ -49,7 +51,7 @@ export function registerReports(C) {
       <div class="no-print" style="margin-top:20px">${card('Reporting calendar',`<p class="small muted">Proposed cadence: Monday status, first-of-month steering, Day-90 IC and programme gates. Dates follow the editable Day 0; no meeting invitations have been sent.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Due</th><th>Report / decision</th><th>Proposed owner</th></tr></thead><tbody>${calendar.map(e=>`<tr><td>${esc(e.date)}</td><td><a href="#/reporting?for=${e.report}">${esc(e.title)}</a></td><td class="small">${esc(e.owner)}</td></tr>`).join('')}</tbody></table></div><button class="btn sm" data-report="calendar">Download calendar (.ics)</button>`)}</div>`;
   };
   V.report=q=>V.reporting(new URLSearchParams({for:({team:'weekly'})[q.get('for')] || q.get('for') || 'steering'}));
-  V.notifications=()=>{const d=snapshot(); return `<div class="page-head"><div><p class="eyebrow">PMO action inbox</p><h1>Notifications</h1><p class="lede">${d.alerts.length} conditions currently need review. Open the underlying record to assign, unblock or resolve it.</p></div><a class="btn" href="#/reporting">Reporting</a></div>${card('Delivery status','<p class="small">In-app monitoring is active while this workspace is open. Email / Slack delivery is not configured. No external messages have been sent. A shared workspace and an authorised delivery destination are required for unattended team notifications.</p>')}${card('Action queue',d.alerts.map(a=>`<div class="decision"><span class="pill amber">${esc(a.type)}</span><h3><a href="${esc(a.href)}">${esc(a.title)}</a></h3><p class="small">${esc(a.owner)} · ${esc(a.date || 'Date unavailable')}</p></div>`).join('') || '<p>No matching conditions recorded.</p>')}`;};
+  V.notifications=()=>{const d=snapshot(); return `<div class="page-head"><div><p class="eyebrow">PMO action inbox</p><h1>Notifications</h1><p class="lede">${d.alerts.length} conditions currently need review. Open the underlying record to assign, unblock or resolve it.</p></div><a class="btn" href="#/reporting">Reporting</a></div>${card('Delivery status','<p class="small">Public collection runs unattended on GitHub. In-app conditions are recalculated from the published evidence when this workspace opens or refreshes. The daily email format is awaiting review; automatic email sending is not enabled. No external alerts are sent by these collectors.</p>')}${card('Action queue',d.alerts.map(a=>`<div class="decision"><span class="pill amber">${esc(a.type)}</span><h3><a href="${esc(a.href)}">${esc(a.title)}</a></h3><p class="small">${esc(a.owner)} · ${esc(a.date || 'Date unavailable')}</p></div>`).join('') || '<p>No matching conditions recorded.</p>')}`;};
   document.addEventListener('click',e=>{const t=e.target.closest('[data-report]');if(!t)return;e.preventDefault();const action=t.dataset.report,kind=t.dataset.kind || 'steering',body=text(kind,t.dataset.pilot);
     if(action==='copy')copy(body);
     if(action==='markdown')download('frontier-'+kind+'-'+day()+'.md',body,'text/markdown;charset=utf-8');
