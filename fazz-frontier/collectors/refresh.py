@@ -81,5 +81,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 out={'updatedAt':NOW,'news':{'items':news['items'],'updates':updates[:200],'runs':[run,*prior['news']['runs']][:30]},'regulations':{'checks':list(checks.values()),'updates':changes[:100]},'scope':'Public evidence only. Human review notes are stored in each visitor browser. A fingerprint difference is not a legal conclusion.'}
 (DATA/'public-monitor.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'runAt':NOW,'newsFeeds':len(news['feeds']),'retrieved':sum(x['status']=='retrieved' for x in news['feeds']),'newHeadlines':run['detail']['newHeadlines'],'regulatoryChecks':len(checks)}))
+# Import only the owner-approved public research feed; preserve prior notes on failure.
+if (ROOT/'collectors/sync_cloud_notes.py').exists():run_collector('sync_cloud_notes')
 # A durable receipt covers the full hourly scope, including partial provider failures.
 runpy.run_path(str(ROOT/'collectors/monitoring.py'))['main']()
