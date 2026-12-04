@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-04T16:35:33.837355+00:00",
+ "collectedAt": "2026-12-04T17:05:24.439606+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -12,6 +12,24 @@
    "componentCount": 210,
    "degraded": [
     {
+     "name": "Disbursement - BCA",
+     "group": "Indonesia - Payouts",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - BNI",
+     "group": "Indonesia - Payouts",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - BSI",
+     "group": "Indonesia - Payouts",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
      "name": "Disbursement - Mandiri",
      "group": "Indonesia - Payouts",
      "status": "degraded_performance",
@@ -21,6 +39,12 @@
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
      "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - Other Indonesia banks and E-Wallets",
+     "group": "Indonesia - Payouts",
+     "status": "degraded_performance",
      "environment": "production"
     },
     {
@@ -60,8 +84,8 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 8,
-   "degradedProduction": 8,
+   "degradedCount": 12,
+   "degradedProduction": 12,
    "active": [
     {
      "id": "tlpmqfcqtdys",
@@ -70,19 +94,32 @@
      "impact": "minor",
      "createdAt": "2026-12-04T23:30:15.082+07:00",
      "resolvedAt": null,
-     "durationHours": 0.09,
+     "durationHours": 0.59,
      "components": [
+      "Disbursement - BCA",
+      "Disbursement - BNI",
+      "Disbursement - BSI",
       "Disbursement - Mandiri",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. MANDIRI: 1-250000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BCA: 1-4999 BNI: 1-250000000 MANDIRI: 1-250000000 Other banks and Ewallets: 1-250000000",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-04T23:30:15.296+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. MANDIRI: 1-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-04T23:40:15.390+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-4999 MANDIRI: 1-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-05T00:00:29.774+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BCA: 1-4999 BNI: 1-250000000 MANDIRI: 1-250000000 Other banks and Ewallets: 1-250000000"
       }
      ],
      "url": "https://stspg.io/6ds2rcrkt5xh"
@@ -94,7 +131,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 659.88,
+     "durationHours": 660.38,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -116,7 +153,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 901.51,
+     "durationHours": 902.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -149,7 +186,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 940.96,
+     "durationHours": 941.46,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -171,7 +208,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1427.05,
+     "durationHours": 1427.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -205,7 +242,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1423.67,
+     "durationHours": 1424.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -238,16 +275,6 @@
       "Disbursement - BRI"
      ],
      "url": "https://stspg.io/3w12jcvv0mcg"
-    },
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "in_progress",
-     "scheduledFor": "2026-12-04T22:55:00.859+07:00",
-     "scheduledUntil": "2026-12-05T00:05:00.859+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/9j6k2fbj6bsx"
     }
    ],
    "incidents": [
@@ -258,19 +285,32 @@
      "impact": "minor",
      "createdAt": "2026-12-04T23:30:15.082+07:00",
      "resolvedAt": null,
-     "durationHours": 0.09,
+     "durationHours": 0.59,
      "components": [
+      "Disbursement - BCA",
+      "Disbursement - BNI",
+      "Disbursement - BSI",
       "Disbursement - Mandiri",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. MANDIRI: 1-250000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BCA: 1-4999 BNI: 1-250000000 MANDIRI: 1-250000000 Other banks and Ewallets: 1-250000000",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-04T23:30:15.296+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. MANDIRI: 1-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-04T23:40:15.390+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-4999 MANDIRI: 1-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-05T00:00:29.774+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BCA: 1-4999 BNI: 1-250000000 MANDIRI: 1-250000000 Other banks and Ewallets: 1-250000000"
       }
      ],
      "url": "https://stspg.io/6ds2rcrkt5xh"
@@ -1657,7 +1697,7 @@
     "productionHours90d": 300.7,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 300.8,
+    "incidentHours90d": 301.3,
     "capped": true
    },
    "monthlyProduction": {
@@ -1665,7 +1705,7 @@
     "2026-12": 48
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "airwallex",
@@ -2114,7 +2154,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "stripe",
@@ -3062,26 +3102,19 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "wise",
    "name": "Wise",
    "role": "Cross-border benchmark",
    "url": "https://status.wise.com",
-   "indicator": "minor",
-   "description": "Minor Service Outage",
+   "indicator": "none",
+   "description": "All Systems Operational",
    "componentCount": 7,
-   "degraded": [
-    {
-     "name": "💸 Payments",
-     "group": null,
-     "status": "partial_outage",
-     "environment": "production"
-    }
-   ],
-   "degradedCount": 1,
-   "degradedProduction": 1,
+   "degraded": [],
+   "degradedCount": 0,
+   "degradedProduction": 0,
    "active": [
     {
      "id": "gsmzzn480xgv",
@@ -3090,7 +3123,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 53.25,
+     "durationHours": 53.75,
      "components": [
       "💸 Payments"
      ],
@@ -3104,20 +3137,23 @@
       }
      ],
      "url": "https://stspg.io/wjxsgfj9q9tt"
-    },
+    }
+   ],
+   "maintenance": [],
+   "incidents": [
     {
      "id": "66557h3p9g8z",
      "name": "Delayed transfers to COP",
-     "status": "identified",
+     "status": "resolved",
      "impact": "major",
      "createdAt": "2026-11-19T18:07:27.000+00:00",
-     "resolvedAt": null,
-     "durationHours": 358.47,
+     "resolvedAt": "2026-12-04T17:04:42.964+00:00",
+     "durationHours": 358.95,
      "components": [
       "💸 Payments"
      ],
      "environment": "production",
-     "latestUpdate": "Some payments to COP are still delayed due to an ongoing technical issue with one of our banking partners. We’re working closely with our partner to resolve this. Payments up to 9,500,000 COP made to personal recipients with a Bancolombia account continue to work as normal. We’re sorry for the disruption and will share further updates as we have them.",
+     "latestUpdate": "This incident has been resolved.",
      "updates": [
       {
        "status": "identified",
@@ -3133,13 +3169,15 @@
        "status": "identified",
        "at": "2026-11-27T16:26:59.830+00:00",
        "body": "Some payments to COP are still delayed due to an ongoing technical issue with one of our banking partners. We’re working closely with our partner to resolve this. Payments up to 9,500,000 COP made to personal recipients with a Bancolombia account continue to work as normal. We’re sorry for the disruption and will share further updates as we have them."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-04T17:04:42.964+00:00",
+       "body": "This incident has been resolved."
       }
      ],
      "url": "https://stspg.io/2k7qjwf7gp7t"
-    }
-   ],
-   "maintenance": [],
-   "incidents": [
+    },
     {
      "id": "gsmzzn480xgv",
      "name": "Temporary suspension of GHS transfers",
@@ -3147,7 +3185,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 53.25,
+     "durationHours": 53.75,
      "components": [
       "💸 Payments"
      ],
@@ -3189,38 +3227,6 @@
       }
      ],
      "url": "https://stspg.io/rcnc7y4lpkt3"
-    },
-    {
-     "id": "66557h3p9g8z",
-     "name": "Delayed transfers to COP",
-     "status": "identified",
-     "impact": "major",
-     "createdAt": "2026-11-19T18:07:27.000+00:00",
-     "resolvedAt": null,
-     "durationHours": 358.47,
-     "components": [
-      "💸 Payments"
-     ],
-     "environment": "production",
-     "latestUpdate": "Some payments to COP are still delayed due to an ongoing technical issue with one of our banking partners. We’re working closely with our partner to resolve this. Payments up to 9,500,000 COP made to personal recipients with a Bancolombia account continue to work as normal. We’re sorry for the disruption and will share further updates as we have them.",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-11-19T18:07:27.180+00:00",
-       "body": "Some payments to COP are currently delayed due to an ongoing issue. Our team is working hard to fix this. We’ll update this page as soon as transfers are back to normal."
-      },
-      {
-       "status": "identified",
-       "at": "2026-11-24T17:13:09.324+00:00",
-       "body": "Some payments to COP are still delayed due to an ongoing issue. Payments up to 9,500,000 COP made to personal recipients with a Bancocolombia account are working as normal. Our team is working to resolve the issue and we’ll update this page as soon as transfers are back to normal."
-      },
-      {
-       "status": "identified",
-       "at": "2026-11-27T16:26:59.830+00:00",
-       "body": "Some payments to COP are still delayed due to an ongoing technical issue with one of our banking partners. We’re working closely with our partner to resolve this. Payments up to 9,500,000 COP made to personal recipients with a Bancolombia account continue to work as normal. We’re sorry for the disruption and will share further updates as we have them."
-      }
-     ],
-     "url": "https://stspg.io/2k7qjwf7gp7t"
     },
     {
      "id": "h26lwjqjzjwq",
@@ -3337,10 +3343,10 @@
     "production90d": 6,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 3,
-    "productionHours90d": 5.7,
-    "unresolved": 2,
+    "productionHours90d": 364.6,
+    "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 417.4,
+    "incidentHours90d": 418.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3349,7 +3355,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "circle",
@@ -3401,7 +3407,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 186.64,
+     "durationHours": 187.14,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -3423,7 +3429,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2040.54,
+     "durationHours": 2041.04,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3447,7 +3453,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1875.47,
+     "durationHours": 1875.97,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3477,7 +3483,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24436.59,
+     "durationHours": 24437.08,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3545,7 +3551,7 @@
      "impact": "major",
      "createdAt": "2026-11-26T21:56:59.851Z",
      "resolvedAt": null,
-     "durationHours": 186.64,
+     "durationHours": 187.14,
      "components": [
       "Circle Mint - Sandbox"
      ],
@@ -4690,7 +4696,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1875.47,
+     "durationHours": 1875.97,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4745,7 +4751,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2040.54,
+     "durationHours": 2041.04,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -4772,7 +4778,7 @@
     "productionHours90d": 350.3,
     "unresolved": 3,
     "majorOrCritical90d": 40,
-    "incidentHours90d": 4819.5,
+    "incidentHours90d": 4821.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -4782,7 +4788,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "paxos",
@@ -5329,7 +5335,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "coinbase",
@@ -5350,7 +5356,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 605.46,
+     "durationHours": 605.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -5962,7 +5968,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 605.46,
+     "durationHours": 605.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6972,7 +6978,7 @@
     "productionHours90d": 2289.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2894.7,
+    "incidentHours90d": 2895.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -6981,7 +6987,7 @@
     "2026-11": 24
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "fireblocks",
@@ -7005,16 +7011,16 @@
     {
      "id": "qgzh5gtl7l3d",
      "name": "FB568U: Elliptic transaction failing without screening response",
-     "status": "identified",
+     "status": "monitoring",
      "impact": "major",
      "createdAt": "2026-12-04T16:07:27.103Z",
      "resolvedAt": null,
-     "durationHours": 0.47,
+     "durationHours": 0.97,
      "components": [
       "Elliptic AML"
      ],
      "environment": "production",
-     "latestUpdate": "If needed, update your screening policy in Fireblocks to allow bypass on failure to allow any impacted transactions to process",
+     "latestUpdate": "A fix has been implemented and we are monitoring the results.",
      "updates": [
       {
        "status": "investigating",
@@ -7030,6 +7036,11 @@
        "status": "identified",
        "at": "2026-12-04T16:21:21.202Z",
        "body": "If needed, update your screening policy in Fireblocks to allow bypass on failure to allow any impacted transactions to process"
+      },
+      {
+       "status": "monitoring",
+       "at": "2026-12-04T16:40:50.895Z",
+       "body": "A fix has been implemented and we are monitoring the results."
       }
      ],
      "url": "https://stspg.io/j9j015l4xycb"
@@ -7049,16 +7060,16 @@
     {
      "id": "qgzh5gtl7l3d",
      "name": "FB568U: Elliptic transaction failing without screening response",
-     "status": "identified",
+     "status": "monitoring",
      "impact": "major",
      "createdAt": "2026-12-04T16:07:27.103Z",
      "resolvedAt": null,
-     "durationHours": 0.47,
+     "durationHours": 0.97,
      "components": [
       "Elliptic AML"
      ],
      "environment": "production",
-     "latestUpdate": "If needed, update your screening policy in Fireblocks to allow bypass on failure to allow any impacted transactions to process",
+     "latestUpdate": "A fix has been implemented and we are monitoring the results.",
      "updates": [
       {
        "status": "investigating",
@@ -7074,6 +7085,11 @@
        "status": "identified",
        "at": "2026-12-04T16:21:21.202Z",
        "body": "If needed, update your screening policy in Fireblocks to allow bypass on failure to allow any impacted transactions to process"
+      },
+      {
+       "status": "monitoring",
+       "at": "2026-12-04T16:40:50.895Z",
+       "body": "A fix has been implemented and we are monitoring the results."
       }
      ],
      "url": "https://stspg.io/j9j015l4xycb"
@@ -7535,7 +7551,7 @@
     "productionHours90d": 12.8,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 13.3,
+    "incidentHours90d": 13.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -7545,7 +7561,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   },
   {
    "id": "chainalysis",
@@ -7573,7 +7589,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 768.75,
+     "durationHours": 769.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7865,7 +7881,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 768.75,
+     "durationHours": 769.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8313,7 +8329,7 @@
     "productionHours90d": 306.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1075.4,
+    "incidentHours90d": 1075.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -8322,7 +8338,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-04T16:35:33.837355+00:00"
+   "retrievedAt": "2026-12-04T17:05:24.439606+00:00"
   }
  ]
 }
