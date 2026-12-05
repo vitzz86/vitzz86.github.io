@@ -1,25 +1,17 @@
 {
-  "reviewedAt": "2026-12-05T19:12:05.796Z",
-  "headline": "No material Fazz change; two Xendit Philippines payouts incidents resolved",
+  "reviewedAt": "2026-12-05T20:08:30.349Z",
+  "headline": "No material Fazz change; resolved incidents stable and storefront rank remains volatile",
   "items": [
     {
-      "title": "Xendit Philippines payouts production incident resolved",
+      "title": "Carry-forward — two Xendit Philippines payouts production incidents resolved",
       "date": "2026-12-06",
-      "fact": "Xendit's official status feed marked the minor production disruption first identified at 00:20 WIB on 6 Dec resolved at 00:50 WIB after about 30 minutes. It affected selected Philippine payout routes, was attributed to a partner and did not establish any Fazz impact.",
-      "implication": "Close the immediate watch while retaining the route and timeline for recurrence tracking; escalate only if verified Fazz dependency or customer exposure emerges.",
+      "fact": "Carry-forward: Xendit's official status feed continues to show the partner-related Philippines payout disruptions from 00:20–00:50 WIB and 01:00–01:10 WIB on 6 Dec as resolved. The feed did not establish any Fazz impact.",
+      "implication": "Keep the recurrence cluster closed while retaining the route and timelines; escalate only if verified Fazz dependency, customer exposure or another recurrence appears.",
       "sources": [
         {
-          "label": "Xendit official Philippines incident status",
+          "label": "Xendit official first Philippines incident status",
           "url": "https://stspg.io/3vm3wqstsy7m"
-        }
-      ]
-    },
-    {
-      "title": "Xendit second Philippines payouts production incident resolved",
-      "date": "2026-12-06",
-      "fact": "Xendit's official status feed recorded a second minor partner-related Philippines payouts disruption from 01:00 to 01:10 WIB on 6 Dec, affecting SEC payouts above PHP 50,001. The incident was marked resolved and did not establish any Fazz impact.",
-      "implication": "Track the two incidents as a short recurrence cluster and confirm whether any monitored regional dependency uses the affected route before further action.",
-      "sources": [
+        },
         {
           "label": "Xendit official second Philippines incident status",
           "url": "https://stspg.io/8596q7dk66db"
@@ -27,10 +19,10 @@
       ]
     },
     {
-      "title": "Carry-forward — Fazza Android v1.4.3 and bounded chart signal",
+      "title": "Carry-forward — Fazza Android v1.4.3 with volatile bounded chart signal",
       "date": "2026-12-04",
-      "fact": "Carry-forward from 4 Dec: the fresh Indonesian Google Play collection still showed Fazza v1.4.3, an aggregate rating of about 4.37 and rank 164 within the observed Top 200 free Finance chart at 02:05 WIB on 6 Dec. The newest 100-review sample remained 16% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
-      "implication": "Continue tracking persistence of rating and chart movement alongside release notes and verification/login themes; treat the chart position as a bounded observation, not product performance.",
+      "fact": "Carry-forward from 4 Dec: the Indonesian Google Play collection still showed Fazza v1.4.3 and an aggregate rating of about 4.37. Its observed Top 200 free Finance rank moved from 164 at 02:05 WIB to 181 at 03:05 WIB on 6 Dec; the newest 100-review sample remained 16% one- or two-star. Reviews and bounded rankings are not uptime, adoption or download evidence.",
+      "implication": "Watch whether the rank movement persists across later collections before treating it as meaningful; continue tracking release notes and verification/login themes separately.",
       "sources": [
         {
           "label": "Fazza official Google Play listing",
@@ -39,5 +31,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 6 Dec 2026 ~02:11 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 02:03–02:05 WIB; none exceeded 90 minutes. No material Fazz-relevant change was confirmed. News retrieval was partial: CoinDesk, Kontan Investasi and Detik Finance were retained after retrieval errors. The prior 01:08 WIB feed was verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates are retained, sampled reviews are not outages or downloads, and no Fazz internal results, owners or approvals are implied."
+  "coverageNote": "Review snapshot 6 Dec 2026 ~03:10 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 03:04–03:05 WIB; none exceeded 90 minutes. No material Fazz-relevant change was confirmed. News retrieval was partial: CoinDesk and Kontan Investasi were retained after HTTP errors. The prior 02:12 WIB feed was verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates are retained, sampled reviews are not outages or downloads, bounded ranking volatility is not product performance, and no Fazz internal results, owners or approvals are implied."
 }
