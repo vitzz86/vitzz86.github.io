@@ -846,7 +846,8 @@
       "sourceIds": [
         "dbs-token",
         "review-dbs-kinexys-live",
-        "review-dbs-franklin-ripple-mou"
+        "review-dbs-franklin-ripple-mou",
+        "review-dbs-circle-institutional"
       ],
       "aliases": [
         "DBS Bank"
@@ -900,6 +901,14 @@
           "sourceIds": [
             "review-dbs-kinexys-live"
           ]
+        },
+        {
+          "name": "Bank-mediated institutional USDC access",
+          "summary": "Eligible institutions can mint and redeem through the announced DBS–Circle arrangement.",
+          "deliveryCheck": "Confirm onboarding, local entity, account access and settlement exceptions.",
+          "sourceIds": [
+            "review-dbs-circle-institutional"
+          ]
         }
       ],
       "researchUpdates": [
@@ -914,6 +923,16 @@
           "reviewedAt": "2026-12-06",
           "date": "2026-11-16",
           "next": "Compare permitted participants, settlement models and product eligibility."
+        },
+        {
+          "id": "dbs-review-dbs-circle-institutional",
+          "summary": "DBS announced direct institutional USDC access with Circle on 18 November 2026.",
+          "implication": "Compare eligible bank-mediated mint/redemption with the separate Kinexys deposit-account route.",
+          "sourceIds": [
+            "review-dbs-circle-institutional"
+          ],
+          "date": "2026-11-18",
+          "reviewedAt": "2026-12-06"
         }
       ]
     },
@@ -4633,7 +4652,8 @@
       "sourceIds": [
         "existing-circle",
         "review-nium-circle-cpn",
-        "review-usdc-terms"
+        "review-usdc-terms",
+        "review-dbs-circle-institutional"
       ],
       "aliases": [],
       "type": "Company",
@@ -4731,6 +4751,16 @@
           "reviewedAt": "2026-12-06",
           "date": "2026-05-27",
           "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement."
+        },
+        {
+          "id": "circle-review-dbs-circle-institutional",
+          "summary": "DBS is a named institutional USDC access partner in Asia.",
+          "implication": "Bank-mediated access and Nium’s CPN last-mile payout role address different parts of the payment journey.",
+          "sourceIds": [
+            "review-dbs-circle-institutional"
+          ],
+          "date": "2026-11-18",
+          "reviewedAt": "2026-12-06"
         }
       ]
     },
@@ -17389,6 +17419,34 @@
       ],
       "reviewedAt": "2026-12-06",
       "domain": "Stablecoins"
+    },
+    {
+      "id": "dbs-circle-usdc-access",
+      "from": "dbs",
+      "to": "circle",
+      "label": "Eligible institutional USDC mint / redeem arrangement",
+      "type": "stablecoin-access",
+      "domain": "Stablecoins",
+      "status": "Company-announced institutional access",
+      "sourceIds": [
+        "review-dbs-circle-institutional"
+      ],
+      "date": "2026-11-18",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "dbs-usdc-access",
+      "from": "dbs",
+      "to": "usdc",
+      "label": "Institutional mint / redeem access; eligibility applies",
+      "type": "stablecoin-access",
+      "domain": "Stablecoins",
+      "status": "Company-announced institutional access",
+      "sourceIds": [
+        "review-dbs-circle-institutional"
+      ],
+      "date": "2026-11-18",
+      "reviewedAt": "2026-12-06"
     }
   ],
   "sources": [
@@ -23016,6 +23074,15 @@
       "reviewedAt": "2026-12-06",
       "sourceType": "Public professional / institutional source",
       "date": "2025-12-18"
+    },
+    {
+      "id": "review-dbs-circle-institutional",
+      "title": "DBS — direct institutional USDC access",
+      "url": "https://www.dbs.com/newsroom/DBS_and_Circle_expand_institutional_access_to_USDC_in_Asia",
+      "fact": "DBS and Circle announced direct USDC minting and redemption through DBS for eligible institutions, with round-the-clock USD–USDC settlement. This is separate from the Kinexys deposit-account service.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-18"
     }
   ],
   "coverageDirectories": [

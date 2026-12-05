@@ -1,4 +1,4 @@
-import {safeUrl,relatedSignals,evidenceFor,validRelationships} from './ecosystem-model.js?v=632107cfa199';
+import {safeUrl,relatedSignals,evidenceFor,validRelationships} from './ecosystem-model.js?v=f7d6e1aac412';
 
 export const linkedInProfile = value => {
   try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&/(^|\.)linkedin\.com$/.test(u.hostname)&&/^\/in\/[a-z0-9_%.-]+(?:\/[a-z]{2})?\/?$/i.test(u.pathname)?u.origin+u.pathname:'';} catch{return '';}
@@ -26,13 +26,14 @@ export function signalAngle(signal) {
   if(/\b(outage|incident|breach|hack|exploit|fraud|gangguan|penipuan)\w*/i.test(t))return {label:'Resilience / customer-risk lead',question:'Check the original incident notice, affected environment and resolution; confirm any actual dependency before escalating.'};
   if(/\b(tokeniz|tokenis|stablecoin|blockchain|digital.asset|onchain|on-chain|xsgd|xusd)\w*/i.test(t))return {label:'Digital-asset infrastructure lead',question:'Verify pilot versus production, legal rights, eligible markets and the fiat settlement path before treating this as an available capability.'};
   if(/\b(partner|collaborat|integrat|mou|acquir|merger|kemitraan|kerja sama|kolaborasi)\w*/i.test(t))return {label:'Partner / distribution lead',question:'Identify the exact entities, incumbent role and uncovered customer need before proposing a Fazz partnership.'};
+  if(/\b(funding|fundrais|raises?|raised|series [a-f]|capital raise|invests?|investment|pendanaan|suntikan)\b/i.test(t))return {label:'Commercial / funding lead',question:'Verify the financing parties, commitment stage and intended use of funds before using the announcement in a commercial comparison.'};
   if(/\b(launch|introduc|product|new service|luncur|fitur|rilis)\w*/i.test(t))return {label:'Product / workflow lead',question:'Compare the actual customer journey, integrations, operating responsibilities and restrictions with the relevant Fazz product.'};
   return {label:'Institutional update to review',question:'Open the original source, confirm what changed and decide whether it affects a product, control, partner or delivery milestone.'};
 }
 export function prioritySignals(signals,{company=null,group=null,limit=3,now=Date.now(),days=30}={}) {
   const scoped=company?relatedSignals(signals,company):(signals||[]);
-  const recent=scoped.filter(s=>!s.noise&&safeUrl(s.sourceUrl)&&(!group||group==='all'||s.group===group)&&! /\b(price prediction|price today|technical analysis|trading signal|harga hari ini|giveaway|welcome rewards?|cashback|trading competition|zero fees?|fee discount|airdrop|save \d+.*usdt|first p2p buy|football sponsor)\b/i.test(s.title||'')).filter(s=>{const age=(now-Date.parse(s.date))/86400000;return Number.isFinite(age)&&age>=-1&&age<=days;});
-  const ranked=recent.map(s=>({s,score:(s.tierKey==='official'?8:0)+(signalAngle(s).label==='Institutional update to review'?0:4)+(company?4:0)-Math.max(0,(now-Date.parse(s.date))/86400000)/3})).sort((a,b)=>b.score-a.score||(b.s.date||'').localeCompare(a.s.date||''));
+  const recent=scoped.filter(s=>!s.noise&&safeUrl(s.sourceUrl)&&(!group||group==='all'||s.group===group)&&! /\b(price prediction|price today|technical analysis|trading signal|harga hari ini|giveaway|welcome rewards?|cashback|trading competition|zero fees?|fee discount|airdrop|save \d+.*usdt|first p2p buy|football sponsor|stock pulse|stock picks?|target price|share price forecast)\b/i.test(s.title||'')).filter(s=>{const age=(now-Date.parse(s.date))/86400000;return Number.isFinite(age)&&age>=-1&&age<=days;});
+  const ranked=recent.filter(s=>signalAngle(s).label!=='Institutional update to review').map(s=>({s,score:(s.tierKey==='official'?8:0)+(signalAngle(s).label==='Institutional update to review'?0:4)+(company?4:0)-Math.max(0,(now-Date.parse(s.date))/86400000)/3})).sort((a,b)=>b.score-a.score||(b.s.date||'').localeCompare(a.s.date||''));
   const urls=new Set(),titles=new Set(),companies=new Set(),out=[];
   for(const {s}of ranked){const title=String(s.title||'').toLowerCase().replace(/\s+-\s+[^-]+$/,'').replace(/[^a-z0-9]+/g,' ').trim();const key=new URL(s.sourceUrl).origin+new URL(s.sourceUrl).pathname;
     if(urls.has(key)||titles.has(title)||(!company&&companies.has(s.entityClean)))continue;
