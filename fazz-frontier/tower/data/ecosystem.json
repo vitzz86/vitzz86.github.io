@@ -85,7 +85,9 @@
           "reviewedAt": "2026-12-05",
           "summary": "Banking leadership spanning retail, lending and business banking. Earlier roles include BTPN business banking and DBS Indonesia.",
           "experience": [
-            "Earlier role: Head of Business Banking, BTPN; prior DBS Indonesia management."
+            {
+              "role": "Earlier role: Head of Business Banking, BTPN; prior DBS Indonesia management."
+            }
           ],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Potential executive sponsor for strategic priorities. Identify the business owner and delegated approval route before proposing a partnership."
@@ -308,8 +310,8 @@
         "label": "Analyst hypothesis",
         "fit": "Investigate",
         "solution": "Fazz Payments / StraitsX",
-        "rationale": "Assess corridor overlap, last-mile capabilities and possible complementary integration.",
-        "next": "Compare documented corridor coverage and operational responsibilities.",
+        "rationale": "Benchmark the combined stablecoin and local-payout model against a defined Fazz cross-border corridor.",
+        "next": "Compare custody, FX, liquidity, beneficiary delivery and exception handling with the existing payment journey.",
         "unknowns": [
           "Pricing and service commitments",
           "Partnership availability",
@@ -377,7 +379,9 @@
       "logo": "assets/ecosystem/nium.svg",
       "logoVariant": "dark",
       "sourceIds": [
-        "nium-maybank"
+        "nium-maybank",
+        "review-nium-circle-cpn",
+        "review-nium-coinbase-live"
       ],
       "aliases": [],
       "type": "Company",
@@ -414,6 +418,20 @@
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
         }
+      ],
+      "researchUpdates": [
+        {
+          "id": "nium-review-nium-coinbase-live",
+          "title": "Reviewed product / relationship development",
+          "summary": "Nium describes its Coinbase integration as live for clients.",
+          "implication": "Validate who owns wallets, custody, liquidity, cash-out and operational exceptions in the target corridor.",
+          "sourceIds": [
+            "review-nium-coinbase-live"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-04-21",
+          "next": "Compare documented corridor coverage and operational responsibilities."
+        }
       ]
     },
     {
@@ -428,7 +446,8 @@
       "description": "Bank participating in a tokenised-deposit interoperability proof of concept with StraitsX and Standard Chartered.",
       "capabilities": [
         "Tokenised deposits",
-        "Institutional settlement"
+        "Institutional settlement",
+        "WhaleRTP treasury integration"
       ],
       "adoption": "Tokenised-deposit POC",
       "reviewedAt": "2026-12-05",
@@ -436,8 +455,8 @@
         "label": "Analyst hypothesis",
         "fit": "Investigate",
         "solution": "StraitsX",
-        "rationale": "Existing public collaboration provides a concrete research starting point for interoperability requirements.",
-        "next": "Identify participant approvals and operational conditions required to move beyond the POC.",
+        "rationale": "Compare Ant’s named SG–Malaysia tokenised-deposit treasury use with the separate StraitsX interoperability POC.",
+        "next": "Validate account access and local entity scope before assessing a StraitsX customer proposition.",
         "unknowns": [
           "Commercial deployment status",
           "Settlement finality arrangements",
@@ -504,7 +523,8 @@
       "logo": "assets/ecosystem/ocbc.png",
       "logoVariant": "light",
       "sourceIds": [
-        "stx-bank-poc"
+        "stx-bank-poc",
+        "review-ocbc-ant-launch"
       ],
       "aliases": [],
       "type": "Company",
@@ -540,6 +560,28 @@
             "stx-bank-poc"
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
+        },
+        {
+          "name": "WhaleRTP treasury integration",
+          "summary": "Announced Ant intra-group SG/MY treasury workflow.",
+          "deliveryCheck": "Validate participating accounts, currencies and exceptions.",
+          "sourceIds": [
+            "review-ocbc-ant-launch"
+          ]
+        }
+      ],
+      "researchUpdates": [
+        {
+          "id": "ocbc-review-ocbc-ant-launch",
+          "title": "Reviewed product / relationship development",
+          "summary": "OCBC’s October launch names Ant’s SG–Malaysia treasury flow.",
+          "implication": "Compare treasury access and reconciliation with StraitsX’s separate bank interoperability POC.",
+          "sourceIds": [
+            "review-ocbc-ant-launch"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-10-07",
+          "next": "Identify participant approvals and operational conditions required to move beyond the POC."
         }
       ]
     },
@@ -555,7 +597,8 @@
       "description": "International bank participating in the StraitsX and OCBC tokenised-deposit interoperability POC.",
       "capabilities": [
         "Tokenised deposits",
-        "Institutional settlement"
+        "Institutional settlement",
+        "Ant tokenised treasury balances"
       ],
       "adoption": "Tokenised-deposit POC",
       "reviewedAt": "2026-12-05",
@@ -563,8 +606,8 @@
         "label": "Analyst hypothesis",
         "fit": "Investigate",
         "solution": "StraitsX",
-        "rationale": "Assess broader interoperability needs beyond the documented pilot.",
-        "next": "Clarify participating legal entities, permitted corridors and commercial readiness.",
+        "rationale": "Compare documented tokenised treasury-account services with the bank’s separate interoperability research.",
+        "next": "Identify the eligible treasury entity and the control points between bank ledgers and the proposed payment flow.",
         "unknowns": [
           "Bank entity and approval scope",
           "Commercial deployment status",
@@ -601,12 +644,35 @@
           ],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to payment corridors, corporate cash management, treasury integration and settlement design; validate the exact product mandate."
+        },
+        {
+          "id": "standard-chartered-mahesh-kini",
+          "name": "Mahesh Kini",
+          "role": "Global Head of Cash Management",
+          "function": "Transaction banking & treasury",
+          "scope": "Global cash management; dated announcement",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2025-12-18",
+          "sourceUrl": "https://www.sc.com/en/press-release/standard-chartered-launches-blockchain-based-tokenised-deposits-solution-in-sgd-and-usd/",
+          "sourceIds": [
+            "person-standard-chartered-mahesh-kini",
+            "review-sc-ant-launch"
+          ],
+          "linkedin": null,
+          "linkedinMatch": "Not established",
+          "linkedinCheckedAt": null,
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to payment corridors, corporate cash management, treasury integration and settlement design; validate the exact product mandate."
         }
       ],
       "logo": "assets/ecosystem/standard-chartered.png",
       "logoVariant": "light",
       "sourceIds": [
-        "stx-bank-poc"
+        "stx-bank-poc",
+        "review-sc-ant-launch"
       ],
       "aliases": [],
       "type": "Company",
@@ -642,6 +708,28 @@
             "stx-bank-poc"
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
+        },
+        {
+          "name": "Ant tokenised treasury balances",
+          "summary": "Announced SGD/USD account-balance tokenisation.",
+          "deliveryCheck": "Confirm entity scope and bank-account operating rules.",
+          "sourceIds": [
+            "review-sc-ant-launch"
+          ]
+        }
+      ],
+      "researchUpdates": [
+        {
+          "id": "standard-chartered-review-sc-ant-launch",
+          "title": "Reviewed product / relationship development",
+          "summary": "Standard Chartered announced Ant’s tokenised treasury balances after a pilot.",
+          "implication": "Commercial account use and an interoperability proof of concept represent different delivery milestones.",
+          "sourceIds": [
+            "review-sc-ant-launch"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2025-12-18",
+          "next": "Clarify participating legal entities, permitted corridors and commercial readiness."
         }
       ]
     },
@@ -658,7 +746,8 @@
       "capabilities": [
         "Tokenised deposits",
         "Programmable payments",
-        "Tokenised securities"
+        "Tokenised securities",
+        "Cross-bank tokenised-deposit interoperability"
       ],
       "adoption": "Token services product",
       "reviewedAt": "2026-12-05",
@@ -666,8 +755,8 @@
         "label": "Analyst hypothesis",
         "fit": "Investigate",
         "solution": "StraitsX / Earn / Swap",
-        "rationale": "Benchmark institutional controls and assess whether external settlement interoperability could solve a distinct need.",
-        "next": "Compare permitted participants, settlement models and product eligibility.",
+        "rationale": "Benchmark bank-token settlement against stablecoin rails for an eligible corporate treasury workflow.",
+        "next": "Establish who can access the accounts, how fiat enters and exits, and which customer problem remains unresolved.",
         "unknowns": [
           "External integration access",
           "Commercial terms",
@@ -727,12 +816,37 @@
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to tokenised-money design, interoperability, digital-asset infrastructure and pilot validation; confirm commercial ownership separately."
+        },
+        {
+          "id": "dbs-rachel-chew",
+          "name": "Rachel Chew",
+          "role": "Chief Operating Officer and Co-Head of Digital Assets, Global Transaction Services",
+          "function": "Transaction banking & treasury",
+          "scope": "DBS Global Transaction Services",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-11-16",
+          "sourceUrl": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+          "sourceIds": [
+            "person-dbs-rachel-chew",
+            "linkedin-dbs-rachel-chew",
+            "review-dbs-kinexys-live"
+          ],
+          "linkedin": "https://sg.linkedin.com/in/rachel-chew-dbs",
+          "linkedinMatch": "Public name and employer match",
+          "linkedinCheckedAt": "2026-12-06",
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to payment corridors, corporate cash management, treasury integration and settlement design; validate the exact product mandate."
         }
       ],
       "logo": "assets/ecosystem/dbs.svg",
       "logoVariant": "light",
       "sourceIds": [
-        "dbs-token"
+        "dbs-token",
+        "review-dbs-kinexys-live",
+        "review-dbs-franklin-ripple-mou"
       ],
       "aliases": [
         "DBS Bank"
@@ -778,6 +892,28 @@
             "dbs-token"
           ],
           "deliveryCheck": "Verify ownership rights, issuer, distributor, eligibility, custody, redemption and local distribution permission."
+        },
+        {
+          "name": "Cross-bank tokenised-deposit interoperability",
+          "summary": "Announced USD transfers between DBS and Kinexys accounts.",
+          "deliveryCheck": "Confirm account eligibility, fiat interfaces and operating windows.",
+          "sourceIds": [
+            "review-dbs-kinexys-live"
+          ]
+        }
+      ],
+      "researchUpdates": [
+        {
+          "id": "dbs-review-dbs-kinexys-live",
+          "title": "Reviewed product / relationship development",
+          "summary": "DBS announced its Kinexys interoperability service in November 2026, with Ant as the initial client.",
+          "implication": "Benchmark access, fiat entry/exit and exception controls; this is separate from the earlier RLUSD/fund MoU.",
+          "sourceIds": [
+            "review-dbs-kinexys-live"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-11-16",
+          "next": "Compare permitted participants, settlement models and product eligibility."
         }
       ]
     },
@@ -2407,7 +2543,8 @@
       },
       "sourceIds": [
         "benji-product",
-        "benji-prospectus"
+        "benji-prospectus",
+        "review-dbs-franklin-ripple-mou"
       ],
       "aliases": [],
       "type": "Company",
@@ -2457,6 +2594,20 @@
             "benji-prospectus"
           ],
           "deliveryCheck": "Verify ownership rights, issuer, distributor, eligibility, custody, redemption and local distribution permission."
+        }
+      ],
+      "researchUpdates": [
+        {
+          "id": "franklin-templeton-review-dbs-franklin-ripple-mou",
+          "title": "Reviewed product / relationship development",
+          "summary": "The DBS programme concerns a specific tokenised-fund arrangement.",
+          "implication": "Do not transfer sgBENJI product eligibility to every Benji fund or jurisdiction.",
+          "sourceIds": [
+            "review-dbs-franklin-ripple-mou"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2025-09-18",
+          "next": "Validate eligible jurisdictions, commercial model, integration scope and operational responsibilities before approaching a pilot."
         }
       ]
     },
@@ -3408,7 +3559,9 @@
       "scopeNote": "Bank interoperability work is a proof of concept. A broader commercial implementation is subject to approvals and operational arrangements.",
       "sourceIds": [
         "straitsx-products-current",
-        "stx-bank-poc"
+        "stx-bank-poc",
+        "review-straitsx-okx-card",
+        "review-straitsx-token-terms"
       ],
       "aliases": [],
       "type": "Company",
@@ -3432,7 +3585,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Co-founder of StraitsX and Xfers; public company interview describes the transition from automated payments to blockchain payment infrastructure.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Potential executive sponsor for strategic priorities. Identify the business owner and delegated approval route before proposing a partnership."
@@ -3499,7 +3652,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Public LinkedIn biography describes an earlier COO and co-founder role at Xfers; current company page lists Head of Commercial.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to partner discovery, distribution and commercial-model validation; interest and budget require direct confirmation."
@@ -3544,7 +3697,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Public profile lists product leadership at StraitsX and previously Lead Product Manager at OVO.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to API feasibility, custody interfaces, security, product scope and delivery dependencies; confirm the technical owner for the use case."
@@ -3567,7 +3720,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Public profile describes merchant services, payment strategy and transaction-banking experience.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to payment corridors, corporate cash management, treasury integration and settlement design; validate the exact product mandate."
@@ -3653,7 +3806,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Public profile describes strategic-finance leadership at StraitsX; a public post discusses an AI-assisted due-diligence workflow.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to the business case, treasury economics, funding, controls and programme governance; confirm decision and budget ownership."
@@ -3676,7 +3829,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "His professional site describes stablecoin ecosystem growth and counterparty coverage across financial institutions, exchanges, fintechs and DeFi.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to partner discovery, distribution and commercial-model validation; interest and budget require direct confirmation.",
@@ -3742,7 +3895,7 @@
           "linkedinMatch": "Public name and employer match",
           "linkedinCheckedAt": "2026-12-05",
           "reviewedAt": "2026-12-05",
-          "summary": null,
+          "summary": "Public profile describes payments strategy and operations experience, with a professional focus on scaling businesses.",
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to partner discovery, distribution and commercial-model validation; interest and budget require direct confirmation."
@@ -3833,6 +3986,20 @@
           ],
           "deliveryCheck": "Compare offline continuity, payment matching, refunds, outlet controls and integration with merchant reporting."
         }
+      ],
+      "researchUpdates": [
+        {
+          "id": "straitsx-review-straitsx-okx-card",
+          "title": "Reviewed product / relationship development",
+          "summary": "StraitsX documents its Singapore OKX card issuing and sponsorship responsibilities.",
+          "implication": "Use an issuer–platform–network responsibility matrix when evaluating a Fazz card flow.",
+          "sourceIds": [
+            "review-straitsx-okx-card"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-06-02",
+          "next": "Confirm current local scope before proposing a use case."
+        }
       ]
     },
     {
@@ -3854,15 +4021,17 @@
         "label": "Analyst hypothesis",
         "fit": "Benchmark / investigate",
         "solution": "StraitsX settlement",
-        "rationale": "Map issuer, custody, liquidity, redemption and payout responsibilities separately across the service lifecycle.",
-        "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement.",
+        "rationale": "Compare RLUSD settlement, Ripple payment services and the exploratory tokenised-fund programme as separate capabilities.",
+        "next": "Confirm legal issuer, direct-redemption eligibility, product scope and production evidence for the selected use case.",
         "unknowns": [
           "RLUSD is not XRP. A product page does not establish a Fazz integration, a corridor permission or executable liquidity.",
           "No Fazz partnership, customer appetite or financial exposure is established."
         ]
       },
       "sourceIds": [
-        "ripple-current"
+        "ripple-current",
+        "review-dbs-franklin-ripple-mou",
+        "review-rlusd-terms"
       ],
       "aliases": [],
       "type": "Company",
@@ -3975,6 +4144,20 @@
           ],
           "deliveryCheck": "Check the issuer, reserve disclosures, mint/redeem rights, supported chains, eligible entities and fiat settlement."
         }
+      ],
+      "researchUpdates": [
+        {
+          "id": "ripple-review-dbs-franklin-ripple-mou",
+          "title": "Reviewed product / relationship development",
+          "summary": "The DBS–Franklin–Ripple announcement is a signed MoU, including exploratory collateral credit.",
+          "implication": "Keep planned lending separate from an available customer product.",
+          "sourceIds": [
+            "review-dbs-franklin-ripple-mou"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2025-09-18",
+          "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement."
+        }
       ]
     },
     {
@@ -3988,7 +4171,8 @@
       "capabilities": [
         "Collateralised lending",
         "Onchain liquidity",
-        "Governance and risk parameters"
+        "Governance and risk parameters",
+        "Horizon RWA lending market"
       ],
       "reviewedAt": "2026-12-05",
       "scopeNote": "A lending protocol is not a payment rail or a guaranteed savings product. No Fazz allocation, protocol yield or deposit protection is assumed.",
@@ -3996,15 +4180,17 @@
         "label": "Analyst hypothesis",
         "fit": "Benchmark / investigate",
         "solution": "StraitsX settlement",
-        "rationale": "Treat any stablecoin liquidity or yield assessment as a separate governed workstream: withdrawal stress, collateral, oracle, caps and incident response.",
-        "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement.",
+        "rationale": "Evaluate Horizon as an institutional collateral-and-liquidity benchmark, with explicit issuer allowlisting and liquidation controls.",
+        "next": "Confirm eligible collateral, customer permissions, oracle safeguards and applicable legal perimeter before any pilot.",
         "unknowns": [
           "A lending protocol is not a payment rail or a guaranteed savings product. No Fazz allocation, protocol yield or deposit protection is assumed.",
           "No Fazz partnership, customer appetite or financial exposure is established."
         ]
       },
       "sourceIds": [
-        "aave-current"
+        "aave-current",
+        "review-aave-horizon-docs",
+        "review-aave-horizon-launch"
       ],
       "aliases": [],
       "type": "Company",
@@ -4076,6 +4262,28 @@
             "aave-current"
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
+        },
+        {
+          "name": "Horizon RWA lending market",
+          "summary": "Qualified, allowlisted collateral borrowers access stablecoin pools.",
+          "deliveryCheck": "Review issuer permissioning, NAV pricing and liquidation controls.",
+          "sourceIds": [
+            "review-aave-horizon-docs"
+          ]
+        }
+      ],
+      "researchUpdates": [
+        {
+          "id": "aave-review-aave-horizon-docs",
+          "title": "Reviewed product / relationship development",
+          "summary": "Horizon separates issuer-approved RWA collateral access from stablecoin liquidity.",
+          "implication": "Review allowlisting, NAV-oracle controls and liquidation before considering an institutional workflow.",
+          "sourceIds": [
+            "review-aave-horizon-docs"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": null,
+          "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement."
         }
       ]
     },
@@ -4423,7 +4631,9 @@
         ]
       },
       "sourceIds": [
-        "existing-circle"
+        "existing-circle",
+        "review-nium-circle-cpn",
+        "review-usdc-terms"
       ],
       "aliases": [],
       "type": "Company",
@@ -4449,6 +4659,28 @@
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Potential executive sponsor for strategic priorities. Identify the business owner and delegated approval route before proposing a partnership."
+        },
+        {
+          "id": "circle-kash-razzaghi",
+          "name": "Kash Razzaghi",
+          "role": "Chief Commercial Officer",
+          "function": "Commercial & partnerships",
+          "scope": "Circle commercial function; dated announcement",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-05-27",
+          "sourceUrl": "https://www.circle.com/pressroom/nium-and-circle-to-connect-usdc-settlement-with-global-payouts",
+          "sourceIds": [
+            "person-circle-kash-razzaghi",
+            "review-nium-circle-cpn"
+          ],
+          "linkedin": null,
+          "linkedinMatch": "Not established",
+          "linkedinCheckedAt": null,
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to partner discovery, distribution and commercial-model validation; interest and budget require direct confirmation."
         }
       ],
       "logo": "assets/circle.svg",
@@ -4486,6 +4718,20 @@
           ],
           "deliveryCheck": "Inspect the dated methodology, scope, exceptions and independent assurance before relying on the claim."
         }
+      ],
+      "researchUpdates": [
+        {
+          "id": "circle-review-nium-circle-cpn",
+          "title": "Reviewed product / relationship development",
+          "summary": "Nium is a named payout partner in CPN.",
+          "implication": "Separate the settlement network from last-mile permissions and customer onboarding.",
+          "sourceIds": [
+            "review-nium-circle-cpn"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-05-27",
+          "next": "Validate geography, legal entity, availability, integration effort and a specific unmet requirement."
+        }
       ]
     },
     {
@@ -4497,11 +4743,13 @@
       "markets": [],
       "aliases": [],
       "sourceIds": [
-        "profile-stripe"
+        "profile-stripe",
+        "review-stripe-card-program"
       ],
       "capabilities": [
         "Online payments",
-        "Financial-services infrastructure"
+        "Financial-services infrastructure",
+        "Managed stablecoin card programme"
       ],
       "description": "Stripe provides payments and financial infrastructure for businesses.",
       "newsGroup": "Regional & global payments",
@@ -4563,19 +4811,41 @@
             "profile-stripe"
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
+        },
+        {
+          "name": "Managed stablecoin card programme",
+          "summary": "Company-announced programme to support branded cards.",
+          "deliveryCheck": "Establish issuing entities, country availability and operational ownership.",
+          "sourceIds": [
+            "review-stripe-card-program"
+          ]
         }
       ],
       "opportunity": {
         "solution": "Payments & workflow benchmarking",
         "fit": "Discovery required",
-        "rationale": "Use Stripe as a benchmark for online payments, financial-services infrastructure. Focus the Fazz comparison on customer onboarding, payment completion, reconciliation and exception handling rather than headline scale.",
-        "next": "Run a journey review for one customer segment and payment flow; identify an observed gap, accountable owner and measurable outcome before treating this as a partnership or automation opportunity.",
+        "rationale": "Benchmark the managed stablecoin card model against a Fazz or StraitsX issuing workflow.",
+        "next": "Compare programme roles, local eligibility, onboarding, settlement, disputes and commercial terms using provider evidence.",
         "unknowns": [
           "Customer need and interest have not been established",
           "Contracting entity, licensing and eligible markets require confirmation",
           "Pricing, volumes, integration effort and service commitments are unavailable"
         ]
-      }
+      },
+      "researchUpdates": [
+        {
+          "id": "stripe-review-stripe-card-program",
+          "title": "Reviewed product / relationship development",
+          "summary": "Stripe’s December announcement adds a managed stablecoin card benchmark.",
+          "implication": "Compare delivery responsibilities and eligibility before adopting its commercial model.",
+          "sourceIds": [
+            "review-stripe-card-program"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-12-02",
+          "next": "Run a journey review for one customer segment and payment flow; identify an observed gap, accountable owner and measurable outcome before treating this as a partnership or automation opportunity."
+        }
+      ]
     },
     {
       "id": "fireblocks",
@@ -5027,7 +5297,8 @@
         ]
       },
       "sourceIds": [
-        "existing-paxos"
+        "existing-paxos",
+        "review-paxos-stablecoin-terms"
       ],
       "aliases": [],
       "type": "Company",
@@ -8011,8 +8282,8 @@
         "label": "Analyst hypothesis",
         "fit": "Plausible hypothesis",
         "solution": "Fazz Payments / StraitsX / Swap research",
-        "rationale": "Assess customer funding, settlement, custody or distribution needs against verified product scope; classify competitor and partner roles separately.",
-        "next": "Validate unmet use case, legal entity, jurisdiction, integration needs and commercial terms before qualifying an opportunity.",
+        "rationale": "Assess the fiat funding and cash-out journey around its documented xStocks listings, including the token issuer’s restrictions.",
+        "next": "Map IDR onboarding, conversion, custody and redemption responsibilities for one eligible customer flow.",
         "unknowns": [
           "No Fazz partnership or customer interest established",
           "Current product and country eligibility require product-level verification"
@@ -8931,8 +9202,8 @@
         "label": "Analyst hypothesis",
         "fit": "Plausible hypothesis",
         "solution": "Fazz Payments / StraitsX / Swap research",
-        "rationale": "Assess customer funding, settlement, custody or distribution needs against verified product scope; classify competitor and partner roles separately.",
-        "next": "Validate unmet use case, legal entity, jurisdiction, integration needs and commercial terms before qualifying an opportunity.",
+        "rationale": "Compare the funding, custody and customer-disclosure requirements of Ajaib’s tokenised stocks and separate perpetual contracts with a possible Fazza investment journey.",
+        "next": "Identify the exact product and issuer, user eligibility, funding rail and settlement responsibility before assessing a distribution concept.",
         "unknowns": [
           "No Fazz partnership or customer interest established",
           "Current product and country eligibility require product-level verification"
@@ -10110,7 +10381,10 @@
       "markets": [],
       "aliases": [],
       "sourceIds": [
-        "profile-ant-international"
+        "profile-ant-international",
+        "review-dbs-kinexys-live",
+        "review-sc-ant-launch",
+        "review-ocbc-ant-launch"
       ],
       "capabilities": [
         "Alipay+ wallet connectivity",
@@ -10163,6 +10437,28 @@
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Potential executive sponsor for strategic priorities. Identify the business owner and delegated approval route before proposing a partnership."
+        },
+        {
+          "id": "ant-international-kelvin-li",
+          "name": "Kelvin Li",
+          "role": "General Manager of Platform Tech and Senior Vice President",
+          "function": "Technology & product",
+          "scope": "Ant International platform technology",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-11-16",
+          "sourceUrl": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+          "sourceIds": [
+            "person-ant-international-kelvin-li",
+            "review-dbs-kinexys-live"
+          ],
+          "linkedin": null,
+          "linkedinMatch": "Not established",
+          "linkedinCheckedAt": null,
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to API feasibility, custody interfaces, security, product scope and delivery dependencies; confirm the technical owner for the use case."
         }
       ],
       "entityLevel": "Brand / multi-entity service; confirm contracting entity",
@@ -10213,8 +10509,8 @@
       "opportunity": {
         "solution": "Payments & workflow benchmarking",
         "fit": "Discovery required",
-        "rationale": "Use Ant International as a benchmark for alipay+ wallet connectivity, antom merchant payments. Focus the Fazz comparison on customer onboarding, payment completion, reconciliation and exception handling rather than headline scale.",
-        "next": "Run a journey review for one customer segment and payment flow; identify an observed gap, accountable owner and measurable outcome before treating this as a partnership or automation opportunity.",
+        "rationale": "Compare treasury-platform orchestration across the named bank arrangements and an eligible StraitsX treasury flow.",
+        "next": "Separate bank balances, tokenised-deposit interfaces, FX and reconciliation ownership.",
         "unknowns": [
           "Customer need and interest have not been established",
           "Contracting entity, licensing and eligible markets require confirmation",
@@ -10222,7 +10518,21 @@
         ]
       },
       "logo": "assets/ecosystem/ant-international-official-a67d4ecd.svg",
-      "logoVariant": "dark"
+      "logoVariant": "dark",
+      "researchUpdates": [
+        {
+          "id": "ant-international-review-ocbc-ant-launch",
+          "title": "Reviewed product / relationship development",
+          "summary": "Ant is a named treasury user across several bank programmes.",
+          "implication": "Compare each bank and currency scope; do not infer identical capabilities across the arrangements.",
+          "sourceIds": [
+            "review-ocbc-ant-launch"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-10-07",
+          "next": "Run a journey review for one customer segment and payment flow; identify an observed gap, accountable owner and measurable outcome before treating this as a partnership or automation opportunity."
+        }
+      ]
     },
     {
       "id": "grab-financial",
@@ -10727,7 +11037,8 @@
       "markets": [],
       "aliases": [],
       "sourceIds": [
-        "profile-paypal"
+        "profile-paypal",
+        "review-paxos-stablecoin-terms"
       ],
       "capabilities": [
         "Business payments",
@@ -10791,8 +11102,8 @@
       "opportunity": {
         "solution": "Payments & workflow benchmarking",
         "fit": "Discovery required",
-        "rationale": "Use PayPal as a benchmark for business payments, commerce payment acceptance. Focus the Fazz comparison on customer onboarding, payment completion, reconciliation and exception handling rather than headline scale.",
-        "next": "Run a journey review for one customer segment and payment flow; identify an observed gap, accountable owner and measurable outcome before treating this as a partnership or automation opportunity.",
+        "rationale": "Benchmark a branded stablecoin distribution model whose issuer and direct redemption provider are Paxos.",
+        "next": "Separate wallet distribution, issuer responsibilities and local customer access before assessing transferability to Fazz.",
         "unknowns": [
           "Customer need and interest have not been established",
           "Contracting entity, licensing and eligible markets require confirmation",
@@ -11448,6 +11759,28 @@
           "experience": [],
           "authority": "Opportunity-specific authority not established",
           "relevance": "Relevant to API feasibility, custody interfaces, security, product scope and delivery dependencies; confirm the technical owner for the use case."
+        },
+        {
+          "id": "coinbase-alec-lovett",
+          "name": "Alec Lovett",
+          "role": "Head of Infrastructure Products",
+          "function": "Technology & product",
+          "scope": "Coinbase infrastructure products; dated announcement",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-04-21",
+          "sourceUrl": "https://www.nium.com/newsroom/nium-coinbase-usdc-global-payments",
+          "sourceIds": [
+            "person-coinbase-alec-lovett",
+            "review-nium-coinbase-live"
+          ],
+          "linkedin": null,
+          "linkedinMatch": "Not established",
+          "linkedinCheckedAt": null,
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to API feasibility, custody interfaces, security, product scope and delivery dependencies; confirm the technical owner for the use case."
         }
       ],
       "unknowns": [
@@ -11470,7 +11803,8 @@
         "Blockchain infrastructure"
       ],
       "sourceIds": [
-        "coinbase-platform"
+        "coinbase-platform",
+        "review-nium-coinbase-live"
       ],
       "aliases": [],
       "type": "Company",
@@ -11524,6 +11858,20 @@
           ],
           "deliveryCheck": "Check the issuer, reserve disclosures, mint/redeem rights, supported chains, eligible entities and fiat settlement."
         }
+      ],
+      "researchUpdates": [
+        {
+          "id": "coinbase-review-nium-coinbase-live",
+          "title": "Reviewed product / relationship development",
+          "summary": "The Nium announcement identifies Coinbase infrastructure and custody roles.",
+          "implication": "Evaluate the exact API and legal entity, rather than assuming a generic exchange integration.",
+          "sourceIds": [
+            "review-nium-coinbase-live"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-04-21",
+          "next": "Validate unmet use case, legal entity, jurisdiction, integration needs and commercial terms before qualifying an opportunity."
+        }
       ]
     },
     {
@@ -11535,7 +11883,8 @@
       "markets": [],
       "aliases": [],
       "sourceIds": [
-        "profile-okx"
+        "profile-okx",
+        "review-straitsx-okx-card"
       ],
       "capabilities": [
         "Spot trading",
@@ -11634,12 +11983,14 @@
       "markets": [],
       "aliases": [],
       "sourceIds": [
-        "profile-bybit"
+        "profile-bybit",
+        "review-bybit-xstocks"
       ],
       "capabilities": [
         "Trading platform",
         "TradFi catalogue",
-        "Finance tools"
+        "Finance tools",
+        "xStocks spot distribution"
       ],
       "description": "Bybit markets trading and finance services, with distinct crypto and TradFi sections. Product structure and local availability require separate review.",
       "newsGroup": "Crypto exchanges",
@@ -11702,19 +12053,41 @@
             "profile-bybit"
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
+        },
+        {
+          "name": "xStocks spot distribution",
+          "summary": "Tokenised-equity exposure with product-specific rights and restrictions.",
+          "deliveryCheck": "Confirm token issuer, eligible jurisdiction and ownership limitations.",
+          "sourceIds": [
+            "review-bybit-xstocks"
+          ]
         }
       ],
       "opportunity": {
         "solution": "Payments & workflow benchmarking",
         "fit": "Discovery required",
-        "rationale": "Assess whether Bybit has a permitted institutional liquidity, fiat on/off-ramp or stablecoin-distribution need that Fazz / StraitsX could address. The reviewed product catalogue does not establish partner demand.",
-        "next": "Validate one permitted corridor and the contracting entity: fiat bank leg, supported asset/network, mint/redeem access, compliance checks, reconciliation and exception ownership.",
+        "rationale": "Compare the distribution and settlement requirements of spot xStocks with the separate leveraged and structured-product journeys.",
+        "next": "Verify issuer rights, country restrictions, customer funding and withdrawal mechanics for the exact product.",
         "unknowns": [
           "Customer need and interest have not been established",
           "Contracting entity, licensing and eligible markets require confirmation",
           "Pricing, volumes, integration effort and service commitments are unavailable"
         ]
-      }
+      },
+      "researchUpdates": [
+        {
+          "id": "bybit-review-bybit-xstocks",
+          "title": "Reviewed product / relationship development",
+          "summary": "Bybit’s xStocks documentation differentiates tokens from underlying share ownership.",
+          "implication": "Compare spot token exposure separately from leveraged or structured products.",
+          "sourceIds": [
+            "review-bybit-xstocks"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": null,
+          "next": "Validate one permitted corridor and the contracting entity: fiat bank leg, supported asset/network, mint/redeem access, compliance checks, reconciliation and exception ownership."
+        }
+      ]
     },
     {
       "id": "kraken",
@@ -15420,7 +15793,7 @@
           "role": "Founder and Chief Executive Officer",
           "sourceUrl": "https://floq.co.id/en/about-us",
           "linkedin": "https://id.linkedin.com/in/yudhono-rawis-2854013b",
-          "note": "Official role verified; buying authority and LinkedIn unavailable.",
+          "note": "Public professional profile matched; delegated approval authority remains unconfirmed.",
           "id": "floq-yudhono-rawis",
           "function": "Executive leadership",
           "scope": "FLOQ",
@@ -15521,8 +15894,8 @@
         "label": "Analyst hypothesis",
         "fit": "Investigate",
         "solution": "Fazz Payments / StraitsX / Swap research",
-        "rationale": "Existing fiat-to-crypto and tokenised-asset journeys make funding, settlement, reconciliation and distribution requirements worth assessing.",
-        "next": "Map unmet fiat funding and settlement needs; verify operating permissions, issuer agreements and responsibilities before qualifying a pilot.",
+        "rationale": "Compare the operating requirements of its xStocks and Ondo listings, keeping the earlier MoU separate from subsequent listings.",
+        "next": "Verify the current operator permissions, token terms and IDR funding path before proposing any arrangement.",
         "unknowns": [
           "Existing payment partners and exclusivity",
           "Unmet demand and commercial terms",
@@ -15605,6 +15978,172 @@
           ],
           "deliveryCheck": "Identify the exact customer workflow, operating owner, eligibility and evidence needed for a measurable comparison."
         }
+      ]
+    },
+    {
+      "id": "kinexys",
+      "name": "Kinexys by J.P. Morgan",
+      "type": "Company",
+      "country": "United States",
+      "markets": [
+        "United States"
+      ],
+      "category": "Banking infrastructure",
+      "website": "https://www.jpmorgan.com/kinexys/index",
+      "description": "J.P. Morgan business serving blockchain-based institutional money movement; its announced DBS link connects permissioned tokenised-deposit systems.",
+      "capabilities": [
+        "Blockchain Deposit Accounts",
+        "Institutional tokenised-deposit transfers"
+      ],
+      "sourceIds": [
+        "review-dbs-kinexys-live"
+      ],
+      "reviewedAt": "2026-12-06",
+      "entityLevel": "Business unit; not a standalone bank",
+      "scopeNote": "The profile identifies a business scope; contracting entity, permissions and eligibility require transaction-specific confirmation.",
+      "people": [
+        {
+          "id": "kinexys-zack-chestnut",
+          "name": "Zack Chestnut",
+          "role": "Global Head of Commercial, Kinexys by J.P. Morgan",
+          "function": "Commercial & partnerships",
+          "scope": "Kinexys commercial role within J.P. Morgan; not group CEO",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-11-16",
+          "sourceUrl": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+          "sourceIds": [
+            "person-kinexys-zack-chestnut",
+            "linkedin-kinexys-zack-chestnut",
+            "review-dbs-kinexys-live"
+          ],
+          "linkedin": "https://www.linkedin.com/in/zack-chestnut",
+          "linkedinMatch": "Public name and employer match",
+          "linkedinCheckedAt": "2026-12-06",
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Relevant to partner discovery, distribution and commercial-model validation; interest and budget require direct confirmation."
+        }
+      ],
+      "opportunity": {
+        "label": "Analyst hypothesis",
+        "fit": "Investigate",
+        "solution": "StraitsX",
+        "rationale": "Compare the documented settlement and operating model with a defined Fazz customer flow.",
+        "next": "Establish eligible entities, settlement-account access and the unresolved customer requirement.",
+        "unknowns": [
+          "Commercial interest",
+          "Jurisdiction and permissions",
+          "Integration and operating economics"
+        ],
+        "qualified": false
+      },
+      "researchUpdates": [
+        {
+          "id": "kinexys-review-dbs-kinexys-live",
+          "title": "Reviewed product / relationship development",
+          "summary": "The DBS service connects permissioned deposit-account systems across the US and Singapore.",
+          "implication": "Account access and bank money differ from an openly transferable stablecoin.",
+          "sourceIds": [
+            "review-dbs-kinexys-live"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-11-16",
+          "next": "Establish eligible entities, settlement-account access and the unresolved customer requirement."
+        }
+      ],
+      "aliases": [
+        "Kinexys"
+      ]
+    },
+    {
+      "id": "okx-singapore",
+      "name": "OKX Singapore",
+      "type": "Company",
+      "country": "Singapore",
+      "markets": [
+        "Singapore"
+      ],
+      "category": "Crypto exchanges",
+      "website": "https://www.okx.com/en-sg",
+      "description": "Singapore-market OKX operation with a documented StraitsX-issued card programme. The group brand and local contracting scope remain distinct.",
+      "capabilities": [
+        "Singapore digital-asset platform",
+        "OKX Card distribution",
+        "StraitsX-issued OKX Card"
+      ],
+      "sourceIds": [
+        "review-straitsx-okx-card",
+        "review-okx-card-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "entityLevel": "Singapore-market operation; legal entity to confirm",
+      "scopeNote": "The profile identifies a business scope; contracting entity, permissions and eligibility require transaction-specific confirmation.",
+      "people": [
+        {
+          "id": "okx-singapore-gracie-lin",
+          "name": "Gracie Lin",
+          "role": "Chief Executive Officer, OKX Singapore",
+          "function": "Executive leadership",
+          "scope": "Singapore operation; not OKX global CEO",
+          "roleStatus": "Named in dated institutional announcement · confirm current remit",
+          "roleEvidenceDate": "2026-06-02",
+          "sourceUrl": "https://www.straitsx.com/blog-post/how-straitsx-powers-okx-card-in-singapore",
+          "sourceIds": [
+            "person-okx-singapore-gracie-lin",
+            "linkedin-okx-singapore-gracie-lin",
+            "review-straitsx-okx-card"
+          ],
+          "linkedin": "https://sg.linkedin.com/in/gracie-lin-a8866361",
+          "linkedinMatch": "Public name and employer match",
+          "linkedinCheckedAt": "2026-12-06",
+          "reviewedAt": "2026-12-06",
+          "summary": null,
+          "experience": [],
+          "authority": "Opportunity-specific authority not established",
+          "relevance": "Potential executive sponsor for strategic priorities. Identify the business owner and delegated approval route before proposing a partnership."
+        }
+      ],
+      "opportunity": {
+        "label": "Analyst hypothesis",
+        "fit": "Investigate",
+        "solution": "StraitsX",
+        "rationale": "Compare the documented settlement and operating model with a defined Fazz customer flow.",
+        "next": "Establish eligible entities, settlement-account access and the unresolved customer requirement.",
+        "unknowns": [
+          "Commercial interest",
+          "Jurisdiction and permissions",
+          "Integration and operating economics"
+        ],
+        "qualified": false
+      },
+      "researchUpdates": [
+        {
+          "id": "okx-singapore-review-straitsx-okx-card",
+          "title": "Reviewed product / relationship development",
+          "summary": "The Singapore OKX programme has a documented StraitsX issuing arrangement.",
+          "implication": "Confirm the contracting parties and conversion responsibilities against current agreements.",
+          "sourceIds": [
+            "review-straitsx-okx-card"
+          ],
+          "reviewedAt": "2026-12-06",
+          "date": "2026-06-02",
+          "next": "Establish eligible entities, settlement-account access and the unresolved customer requirement."
+        }
+      ],
+      "products": [
+        {
+          "name": "StraitsX-issued OKX Card",
+          "summary": "Documented Singapore-market card distribution.",
+          "deliveryCheck": "Reconcile current issuer and platform agreements before an integration.",
+          "sourceIds": [
+            "review-straitsx-okx-card"
+          ]
+        }
+      ],
+      "aliases": [
+        "OKX SG"
       ]
     }
   ],
@@ -15922,6 +16461,149 @@
       "price": null,
       "yield": null,
       "availability": "Documented platform offering. Current account eligibility and per-instrument availability require confirmation."
+    },
+    {
+      "id": "xsgd",
+      "name": "StraitsX Singapore Dollar",
+      "symbol": "XSGD",
+      "type": "Asset",
+      "category": "Stablecoins",
+      "organisationId": "straitsx",
+      "issuer": "StraitsX SGD Issuance Pte Ltd",
+      "rights": "SGD-pegged digital payment token.",
+      "eligibility": "Onboarding and regulatory checks apply.",
+      "redemption": "Contractual 1:1 fiat redemption, subject to terms and legal constraints.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-straitsx-token-terms"
+      ]
+    },
+    {
+      "id": "xusd",
+      "name": "StraitsX US Dollar",
+      "symbol": "XUSD",
+      "type": "Asset",
+      "category": "Stablecoins",
+      "organisationId": "straitsx",
+      "issuer": "StraitsX USD Issuance Pte Ltd",
+      "rights": "USD-pegged digital payment token.",
+      "eligibility": "Onboarding and regulatory checks apply.",
+      "redemption": "Contractual 1:1 fiat redemption, subject to terms and legal constraints.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-straitsx-token-terms"
+      ]
+    },
+    {
+      "id": "usdc",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "type": "Asset",
+      "category": "Stablecoins",
+      "organisationId": "circle",
+      "issuer": "Circle Internet Financial, LLC outside EEA; Europe issuer and local service terms differ",
+      "rights": "USD-referenced token with issuer terms governing holder rights.",
+      "eligibility": "Direct redemption depends on an eligible Circle Mint relationship.",
+      "redemption": "Conditional USD redemption; legal, account and regulatory constraints apply.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-usdc-terms"
+      ]
+    },
+    {
+      "id": "rlusd",
+      "name": "Ripple USD",
+      "symbol": "RLUSD",
+      "type": "Asset",
+      "category": "Stablecoins",
+      "organisationId": "ripple",
+      "issuer": "Ripple Custody & Trust Co., as named in November 2026 terms",
+      "rights": "Payment token; holding it is distinct from customer redemption status.",
+      "eligibility": "Direct redemption requires customer status under the separate customer agreement.",
+      "redemption": "Customer redemption at USD par is subject to applicable conditions and limitations.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [
+        "Ethereum",
+        "XRP Ledger"
+      ],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-rlusd-terms"
+      ]
+    },
+    {
+      "id": "pyusd",
+      "name": "PayPal USD",
+      "symbol": "PYUSD",
+      "type": "Asset",
+      "category": "Stablecoins",
+      "organisationId": "paxos",
+      "issuer": "Paxos Trust Company, NA, as named in current terms",
+      "rights": "USD-backed payment token under Paxos’s stablecoin agreement.",
+      "eligibility": "Paxos direct redemption requires verified-customer status.",
+      "redemption": "Redemption conditions and minimums apply; distributor arrangements may differ.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-paxos-stablecoin-terms"
+      ]
+    },
+    {
+      "id": "aave-horizon",
+      "name": "Aave Horizon",
+      "symbol": "Horizon",
+      "type": "Asset",
+      "category": "Institutional lending markets",
+      "organisationId": "aave",
+      "issuer": "Market developed by Aave Labs; collateral issuers are separate",
+      "rights": "Institutional RWA lending market, not a security issued by Aave Labs.",
+      "eligibility": "RWA suppliers must be approved by the collateral issuer; lender permissions differ.",
+      "redemption": "Repayment, withdrawal and liquidation follow market and collateral rules.",
+      "availability": "Subject to current terms, jurisdiction and onboarding.",
+      "unknowns": [
+        "Fazz distribution and commercial exposure are not established."
+      ],
+      "networks": [
+        "Ethereum"
+      ],
+      "reviewedAt": "2026-12-06",
+      "price": null,
+      "yield": null,
+      "sourceIds": [
+        "review-aave-horizon-docs"
+      ]
     }
   ],
   "relationships": [
@@ -16437,6 +17119,276 @@
         "floq-ondo-listing"
       ],
       "domain": "Tokenised assets"
+    },
+    {
+      "id": "dbs-kinexys-service",
+      "from": "dbs",
+      "to": "kinexys",
+      "type": "documented-commercial-role",
+      "label": "USD tokenised-deposit interoperability",
+      "status": "Company-announced service",
+      "sourceIds": [
+        "review-dbs-kinexys-live"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-11-16",
+      "domain": "Tokenised deposits"
+    },
+    {
+      "id": "dbs-ant-treasury",
+      "from": "dbs",
+      "to": "ant-international",
+      "type": "documented-commercial-role",
+      "label": "First client of the announced cross-bank USD service",
+      "status": "Company-announced client use",
+      "sourceIds": [
+        "review-dbs-kinexys-live"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-11-16",
+      "domain": "Tokenised deposits"
+    },
+    {
+      "id": "ocbc-ant-whalertp",
+      "from": "ocbc",
+      "to": "ant-international",
+      "type": "documented-commercial-role",
+      "label": "SGD/USD treasury transfers between Singapore and Malaysia",
+      "status": "Company-announced launch",
+      "sourceIds": [
+        "review-ocbc-ant-launch"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-10-07",
+      "domain": "Tokenised deposits"
+    },
+    {
+      "id": "sc-ant-whale",
+      "from": "standard-chartered",
+      "to": "ant-international",
+      "type": "documented-commercial-role",
+      "label": "SGD/USD tokenised treasury-account solution",
+      "status": "Company-announced launch",
+      "sourceIds": [
+        "review-sc-ant-launch"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2025-12-18",
+      "domain": "Tokenised deposits"
+    },
+    {
+      "id": "nium-circle-cpn",
+      "from": "nium",
+      "to": "circle",
+      "type": "documented-commercial-role",
+      "label": "CPN last-mile payout partner; USDC settlement",
+      "status": "Announced network partnership",
+      "sourceIds": [
+        "review-nium-circle-cpn"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-05-27",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "nium-coinbase-usdc",
+      "from": "nium",
+      "to": "coinbase",
+      "type": "documented-commercial-role",
+      "label": "Stablecoin infrastructure, custody and local-currency payouts",
+      "status": "Company-announced live integration",
+      "sourceIds": [
+        "review-nium-coinbase-live"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-04-21",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "stx-okx-sg-card",
+      "from": "straitsx",
+      "to": "okx-singapore",
+      "type": "documented-commercial-role",
+      "label": "Card issuer / BIN sponsor and Singapore-market distributor",
+      "status": "Company-announced card programme",
+      "sourceIds": [
+        "review-straitsx-okx-card"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-06-02",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "stx-visa-issuing",
+      "from": "straitsx",
+      "to": "visa",
+      "type": "documented-commercial-role",
+      "label": "Visa issuing membership supporting the OKX programme",
+      "status": "Company-documented scheme role",
+      "sourceIds": [
+        "review-straitsx-okx-card"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2026-06-02",
+      "domain": "Fiat payments"
+    },
+    {
+      "id": "dbs-ripple-mou",
+      "from": "dbs",
+      "to": "ripple",
+      "type": "documented-commercial-role",
+      "label": "RLUSD and tokenised-fund trading / lending memorandum",
+      "status": "MoU; lending use case exploratory",
+      "sourceIds": [
+        "review-dbs-franklin-ripple-mou"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2025-09-18",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "dbs-franklin-mou",
+      "from": "dbs",
+      "to": "franklin-templeton",
+      "type": "documented-commercial-role",
+      "label": "Tokenised money-market fund trading / lending memorandum",
+      "status": "MoU; collateral-credit use case exploratory",
+      "sourceIds": [
+        "review-dbs-franklin-ripple-mou"
+      ],
+      "reviewedAt": "2026-12-06",
+      "date": "2025-09-18",
+      "domain": "Tokenised assets"
+    },
+    {
+      "id": "bybit-xstocks-listing",
+      "from": "bybit",
+      "to": "backed",
+      "type": "documented-commercial-role",
+      "label": "xStocks platform distribution; underlying shareholder rights differ",
+      "status": "Documented platform product",
+      "sourceIds": [
+        "review-bybit-xstocks"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Tokenised assets"
+    },
+    {
+      "id": "role-straitsx-xsgd",
+      "from": "straitsx",
+      "to": "xsgd",
+      "type": "documented-commercial-role",
+      "label": "XSGD issuer group; issuance entity in token terms",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-straitsx-token-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-straitsx-xusd",
+      "from": "straitsx",
+      "to": "xusd",
+      "type": "documented-commercial-role",
+      "label": "XUSD issuer group; issuance entity in token terms",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-straitsx-token-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-circle-usdc",
+      "from": "circle",
+      "to": "usdc",
+      "type": "documented-commercial-role",
+      "label": "Issuer group; jurisdiction-specific entities apply",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-usdc-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-ripple-rlusd",
+      "from": "ripple",
+      "to": "rlusd",
+      "type": "documented-commercial-role",
+      "label": "Issuer subsidiary named in current user terms",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-rlusd-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-paxos-pyusd",
+      "from": "paxos",
+      "to": "pyusd",
+      "type": "documented-commercial-role",
+      "label": "Issuer named in current stablecoin terms",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-paxos-stablecoin-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-paypal-pyusd",
+      "from": "paypal",
+      "to": "pyusd",
+      "type": "documented-commercial-role",
+      "label": "Branded distribution; Paxos is issuer",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-paxos-stablecoin-terms"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-aave-aave-horizon",
+      "from": "aave",
+      "to": "aave-horizon",
+      "type": "documented-commercial-role",
+      "label": "Market developer; collateral issuers remain separate",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-aave-horizon-docs"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Tokenised assets"
+    },
+    {
+      "id": "role-aave-horizon-usdc",
+      "from": "aave-horizon",
+      "to": "usdc",
+      "type": "documented-commercial-role",
+      "label": "Documented stablecoin pool",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-aave-horizon-docs"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
+    },
+    {
+      "id": "role-aave-horizon-rlusd",
+      "from": "aave-horizon",
+      "to": "rlusd",
+      "type": "documented-commercial-role",
+      "label": "Documented stablecoin pool",
+      "status": "Documented product role",
+      "sourceIds": [
+        "review-aave-horizon-docs"
+      ],
+      "reviewedAt": "2026-12-06",
+      "domain": "Stablecoins"
     }
   ],
   "sources": [
@@ -21836,6 +22788,234 @@
       "fact": "Public name and employer match; not a LinkedIn identity-verification badge or confirmation of buying authority.",
       "reviewedAt": "2026-12-06",
       "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "review-dbs-kinexys-live",
+      "title": "DBS — tokenised-deposit interoperability launch",
+      "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+      "fact": "DBS announced a US–Singapore USD interoperability service with Kinexys; Ant International is its first client. The release identifies Rachel Chew, Zack Chestnut and Kelvin Li in their respective business roles.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "review-sc-ant-launch",
+      "title": "Standard Chartered — Ant treasury deposit service",
+      "url": "https://www.sc.com/en/press-release/standard-chartered-launches-blockchain-based-tokenised-deposits-solution-in-sgd-and-usd/",
+      "fact": "Standard Chartered announced SGD and USD tokenised-account balances for Ant International’s Whale platform, following a pilot. The release identifies Mahesh Kini and Ankur Kanwar in cash-management and transaction-banking roles.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2025-12-18"
+    },
+    {
+      "id": "review-ocbc-ant-launch",
+      "title": "OCBC — Singapore–Malaysia tokenised deposits",
+      "url": "https://www.ocbc.com/group/media/release/2026/ocbc-tokenised-deposit-ant-international-treasury.page",
+      "fact": "OCBC announced tokenised SGD/USD deposit transfers for Ant International’s intra-group treasury between Singapore and Malaysia through WhaleRTP.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-10-07"
+    },
+    {
+      "id": "review-nium-circle-cpn",
+      "title": "Circle — Nium joins CPN payout network",
+      "url": "https://www.circle.com/pressroom/nium-and-circle-to-connect-usdc-settlement-with-global-payouts",
+      "fact": "Circle names Nium a global payout partner in CPN, combining USDC settlement with local-currency delivery. The announcement identifies Kash Razzaghi as Circle Chief Commercial Officer.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "review-nium-coinbase-live",
+      "title": "Nium — live Coinbase stablecoin integration",
+      "url": "https://www.nium.com/newsroom/nium-coinbase-usdc-global-payments",
+      "fact": "Nium says its Coinbase integration is live for clients: Coinbase supplies stablecoin infrastructure, liquidity, wallets and custody, while Nium supplies payout services. Alec Lovett is identified as Head of Infrastructure Products at Coinbase.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "review-straitsx-okx-card",
+      "title": "StraitsX — Singapore OKX card delivery roles",
+      "url": "https://www.straitsx.com/blog-post/how-straitsx-powers-okx-card-in-singapore",
+      "fact": "StraitsX describes its card-issuer, BIN-sponsor and infrastructure roles in the Singapore OKX card, using Visa membership. It names Gracie Lin as CEO of OKX Singapore.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "review-okx-card-terms",
+      "title": "OKX — cardholder structure and fiat settlement",
+      "url": "https://www.okx.com/en-sg/help/okx-cardholder-agreement-straitsx",
+      "fact": "The agreement names an Xfers/StraitsX issuer and separates the OKX platform from card issuance. Cards hold fiat-denominated value, not crypto. Reconcile current legal-entity names and the agreement’s party wording before relying on it.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-03-13"
+    },
+    {
+      "id": "review-dbs-franklin-ripple-mou",
+      "title": "Ripple — DBS and Franklin Templeton memorandum",
+      "url": "https://ripple.com/ripple-press/dbs-franklin-templeton-to-launch-trading-and-lending-solutions-tokenised-mmf-ripple-stablecoin-rlusd/",
+      "fact": "A September 2025 MoU covers tokenised-fund trading with RLUSD; collateral-backed credit is exploratory. Named participants include DBS, Franklin Templeton and Ripple.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2025-09-18"
+    },
+    {
+      "id": "review-aave-horizon-docs",
+      "title": "Aave — Horizon permissions and lending structure",
+      "url": "https://aave.com/docs/aave-v3/horizon",
+      "fact": "Horizon is a separate Aave Labs RWA lending market. Issuer-allowlisted participants post collateral; borrowing and stablecoin supply have different permissions. NAV/oracle and liquidation design are integration questions.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "review-aave-horizon-launch",
+      "title": "Aave — Horizon launch",
+      "url": "https://aave.com/blog/horizon-launch",
+      "fact": "Aave Labs announced Horizon’s Ethereum launch for borrowing stablecoins against eligible tokenised real-world collateral.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2025-08-26"
+    },
+    {
+      "id": "review-straitsx-token-terms",
+      "title": "StraitsX — token rights and issuer terms",
+      "url": "https://www.straitsx.com/legal/token",
+      "fact": "The terms distinguish XSGD and XUSD issuance entities from the payment-services distributor; onboarding and legal constraints apply to redemption.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-07-18"
+    },
+    {
+      "id": "review-usdc-terms",
+      "title": "Circle — USDC holder and redemption terms",
+      "url": "https://www.circle.com/legal/usdc-terms",
+      "fact": "USDC issuer and service-provider scope varies by jurisdiction. Direct redemption requires the applicable Circle Mint relationship and compliance with account, legal and regulatory conditions.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "review-rlusd-terms",
+      "title": "Ripple — current RLUSD user terms",
+      "url": "https://ripple.com/legal/stablecoin/",
+      "fact": "The November 2026 terms name Ripple Custody & Trust Co. as issuer. Direct redemption requires customer status and the separate customer agreement.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "review-paxos-stablecoin-terms",
+      "title": "Paxos — stablecoin redemption agreement",
+      "url": "https://www.paxos.com/terms-and-conditions/stablecoin-terms-conditions",
+      "fact": "The current agreement names Paxos Trust Company, NA for PYUSD; verified-customer and redemption conditions apply.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-06-30"
+    },
+    {
+      "id": "review-bybit-xstocks",
+      "title": "Bybit — xStocks structure and restrictions",
+      "url": "https://www.bybit.com/en/help-center/article/FAQ-xStocks-on-Bybit",
+      "fact": "The platform distinguishes xStocks trading from shares in the underlying issuer, including ownership and eligibility limitations.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "review-stripe-card-program",
+      "title": "Stripe — managed stablecoin card programme",
+      "url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program",
+      "fact": "Stripe announced a managed stablecoin card programme; a Fazz comparison should establish issuer, service providers, market eligibility and operating responsibilities before comparing economics.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "person-kinexys-zack-chestnut",
+      "title": "Zack Chestnut — role and professional background",
+      "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+      "fact": "Global Head of Commercial, Kinexys by J.P. Morgan",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "linkedin-kinexys-zack-chestnut",
+      "title": "Zack Chestnut — public LinkedIn profile",
+      "url": "https://www.linkedin.com/in/zack-chestnut",
+      "fact": "Public name and employer match; not a LinkedIn identity-verification badge or confirmation of buying authority.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "person-okx-singapore-gracie-lin",
+      "title": "Gracie Lin — role and professional background",
+      "url": "https://www.straitsx.com/blog-post/how-straitsx-powers-okx-card-in-singapore",
+      "fact": "Chief Executive Officer, OKX Singapore",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "linkedin-okx-singapore-gracie-lin",
+      "title": "Gracie Lin — public LinkedIn profile",
+      "url": "https://sg.linkedin.com/in/gracie-lin-a8866361",
+      "fact": "Public name and employer match; not a LinkedIn identity-verification badge or confirmation of buying authority.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "person-dbs-rachel-chew",
+      "title": "Rachel Chew — role and professional background",
+      "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+      "fact": "Chief Operating Officer and Co-Head of Digital Assets, Global Transaction Services",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "linkedin-dbs-rachel-chew",
+      "title": "Rachel Chew — public LinkedIn profile",
+      "url": "https://sg.linkedin.com/in/rachel-chew-dbs",
+      "fact": "Public name and employer match; not a LinkedIn identity-verification badge or confirmation of buying authority.",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source"
+    },
+    {
+      "id": "person-ant-international-kelvin-li",
+      "title": "Kelvin Li — role and professional background",
+      "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+      "fact": "General Manager of Platform Tech and Senior Vice President",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "person-coinbase-alec-lovett",
+      "title": "Alec Lovett — role and professional background",
+      "url": "https://www.nium.com/newsroom/nium-coinbase-usdc-global-payments",
+      "fact": "Head of Infrastructure Products",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "person-circle-kash-razzaghi",
+      "title": "Kash Razzaghi — role and professional background",
+      "url": "https://www.circle.com/pressroom/nium-and-circle-to-connect-usdc-settlement-with-global-payouts",
+      "fact": "Chief Commercial Officer",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "person-standard-chartered-mahesh-kini",
+      "title": "Mahesh Kini — role and professional background",
+      "url": "https://www.sc.com/en/press-release/standard-chartered-launches-blockchain-based-tokenised-deposits-solution-in-sgd-and-usd/",
+      "fact": "Global Head of Cash Management",
+      "reviewedAt": "2026-12-06",
+      "sourceType": "Public professional / institutional source",
+      "date": "2025-12-18"
     }
   ],
   "coverageDirectories": [
@@ -21852,6 +23032,6 @@
       "status": "Reference for coverage expansion; complete directory not yet ingested"
     }
   ],
-  "profileStandard": "Product baselines, specialist leadership research and source-linked developments have independent coverage states. No single source makes a profile fully researched.",
+  "profileStandard": "Product, legal-entity, relationship-lifecycle, leadership and monitoring evidence have independent review dates. Public documentation does not establish commercial interest or Fazz approval.",
   "leadershipReviewedAt": "2026-12-05"
 }

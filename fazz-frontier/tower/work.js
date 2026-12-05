@@ -1,4 +1,4 @@
-import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=52af0a1d7c37';
+import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=632107cfa199';
 // PMO workspace: Ideas bank and Review tickets.
 //   Ideas bank   — ideas from signals, analysis and benchmarking, scored (RICE + strategic fit + regulatory complexity),
 //                  backed by evidence and case studies, editable by the team, promotable to an initiative.

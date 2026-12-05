@@ -46,7 +46,7 @@ export function relationshipStyle(edge,data) {
   const text=[edge.label,edge.type,edge.note].join(' '),status=edge.status || '';
   const target=(data?.assets || []).some(a=>a.id===edge.from||a.id===edge.to);
   const domain=edge.domain || (/group.affiliation|founder|backer|family affiliation/i.test(text)?'Corporate affiliation':target||/xstocks|tokenised sukuk|tokeni[sz]ed securit/i.test(text)?'Tokenised assets':/tokenised.deposit|tokenized.deposit/i.test(text)?'Tokenised deposits':/stablecoin|\bPHX\b/i.test(text)?'Stablecoins':/layer.2|ethereum|network|incubat|blockchain/i.test(text)?'Blockchain infrastructure':'Fiat payments');
-  const pattern=/historical|unverified|reconfirm/i.test(status)?'historical':/pilot|poc|conditional|plan|propos|research|sandbox/i.test(status)?'pilot':'documented';
+  const pattern=/historical|unverified|reconfirm/i.test(status)?'historical':/pilot|poc|conditional|plan|propos|research|sandbox|\bmou\b|memorandum|explorat/i.test(status)?'pilot':'documented';
   return {domain,pattern};
 }
 export function relationshipComponents(data) {

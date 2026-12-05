@@ -1,38 +1,63 @@
-import {relationshipStyle,evidenceDate} from './ecosystem-model.js?v=52af0a1d7c37';
+import {relationshipStyle,evidenceDate} from './ecosystem-model.js?v=632107cfa199';
 
 const COLORS={'Stablecoins':'var(--blue)','Tokenised assets':'var(--violet)','Tokenised deposits':'var(--amber)','Fiat payments':'var(--accent)','Blockchain infrastructure':'var(--green)','Corporate affiliation':'var(--muted)'};
 const shortCountry=c=>c==='United Kingdom'?'UK':c==='United States'?'US':c;
 const country=n=>n.type==='Asset'?'Instruments':n.country || 'Unreviewed';
-function wrap(text,limit=18){const words=String(text || '').split(/\s+/),lines=[''];for(const w of words){if((lines.at(-1)+' '+w).trim().length>limit&&lines.at(-1))lines.push(w);else lines[lines.length-1]=(lines.at(-1)+' '+w).trim();}return lines.slice(0,4);}
-export function graphMarkup({nodes,edges,focus,width,esc,data,selectedEdge}) {
-  const groups=[...new Set(nodes.map(country))],W=Math.max(320,Math.round(width),groups.length*156);
-  const focal=nodes.find(n=>n.id===focus);groups.sort((a,b)=>Number(b===country(focal || {}))-Number(a===country(focal || {}))||a.localeCompare(b));
-  const maxRows=Math.max(1,...groups.map(g=>nodes.filter(n=>country(n)===g).length)),lane=W/groups.length,H=Math.max(370,maxRows*168+100);
-  const nodeW=Math.min(178,Math.max(94,lane-26)),nodeH=112,positions=new Map();
-  for(const g of groups){const group=nodes.filter(n=>country(n)===g),col=groups.indexOf(g);group.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||a.name.localeCompare(b.name));group.forEach((n,i)=>positions.set(n.id,{x:lane*col+lane/2,y:76+(H-98)*(i+.5)/group.length}));}
-  const paths=edges.map((edge,i)=>{
-    const a=positions.get(edge.from),b=positions.get(edge.to),style=relationshipStyle(edge,data),color=COLORS[style.domain];
-    let ax,ay,bx,by,d;
-    if(Math.abs(a.x-b.x)<1){const down=b.y>a.y;ax=a.x;ay=a.y+(down?nodeH/2:-nodeH/2);bx=b.x;by=b.y+(down?-nodeH/2:nodeH/2);d=`M${ax},${ay} C${ax+45},${ay+(by-ay)*.3} ${bx+45},${by-(by-ay)*.3} ${bx},${by}`;}
-    else{const right=b.x>a.x;ax=a.x+(right?nodeW/2:-nodeW/2);ay=a.y;bx=b.x+(right?-nodeW/2:nodeW/2);by=b.y;const mx=(ax+bx)/2;d=`M${ax},${ay} C${mx},${ay} ${mx},${by} ${bx},${by}`;}
-    const dash=style.pattern==='pilot'?'8 5':style.pattern==='historical'?'2 5':'';
-    const label=style.domain==='Tokenised deposits'?'Deposit POC':style.domain==='Corporate affiliation'?'Group affiliation':style.domain==='Tokenised assets'?'Asset / distribution':style.domain==='Stablecoins'?'Stablecoin rails':style.domain==='Blockchain infrastructure'?'Network infrastructure':'Payment rails';
-    const lx=(ax+bx)/2+(Math.abs(a.x-b.x)<1?30:0),ly=(ay+by)/2-12+(i%2)*24;
-    return `<defs><marker id="ei-arrow-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker></defs><path d="${d}" fill="none" stroke="${color}" stroke-width="${edge.id===selectedEdge?3.5:2.5}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#ei-arrow-${i})"/><path class="ei-graph-edge-hit" d="${d}" fill="none" stroke="transparent" stroke-width="18" data-eco="graph-edge" data-id="${esc(edge.id)}"><title>${esc(edge.label+' · '+edge.status)}</title></path><g data-eco="graph-edge" data-id="${esc(edge.id)}" class="ei-graph-edge-label" transform="translate(${lx},${ly})"><rect x="-66" y="-12" width="132" height="25" rx="6"/><text text-anchor="middle" y="5" fill="${color}">${i+1} · ${label}</text></g>`;
+function wrap(text,limit=20){
+  const words=String(text||'').split(/\s+/).flatMap(w=>w.length>limit?w.match(new RegExp('.{1,'+limit+'}','g')):[w]),lines=[''];
+  for(const w of words){if((lines.at(-1)+' '+w).trim().length>limit&&lines.at(-1))lines.push(w);else lines[lines.length-1]=(lines.at(-1)+' '+w).trim();}return lines;
+}
+function roundedPath(points,radius=10){
+  let d=`M${points[0].x},${points[0].y}`;
+  for(let i=1;i<points.length-1;i++){
+    const a=points[i-1],b=points[i],c=points[i+1],ab=Math.hypot(b.x-a.x,b.y-a.y),bc=Math.hypot(c.x-b.x,c.y-b.y),r=Math.min(radius,ab/2,bc/2);
+    if(!ab||!bc){d+=` L${b.x},${b.y}`;continue;}
+    d+=` L${b.x-(b.x-a.x)*r/ab},${b.y-(b.y-a.y)*r/ab} Q${b.x},${b.y} ${b.x+(c.x-b.x)*r/bc},${b.y+(c.y-b.y)*r/bc}`;
+  }
+  return d+` L${points.at(-1).x},${points.at(-1).y}`;
+}
+export function countryGraphLayout({nodes,edges,focus,width}){
+  const focal=nodes.find(n=>n.id===focus),groups=[...new Set(nodes.map(country))];
+  groups.sort((a,b)=>Number(b===country(focal||{}))-Number(a===country(focal||{}))||a.localeCompare(b));
+  const W=Math.max(320,Math.round(width)||320,groups.length*260),lane=W/Math.max(1,groups.length),nodeW=180;
+  const names=new Map(nodes.map(n=>[n.id,wrap(n.type==='Asset'?(n.symbol&&n.name.includes(n.symbol)?n.name:n.symbol?n.symbol+' · '+n.name:n.name):n.name)]));
+  const nodeH=Math.max(132,...nodes.map(n=>(n.logo?64:42)+names.get(n.id).length*16+22)),rowGap=40;
+  const top=70+edges.length*30,maxRows=Math.max(1,...groups.map(g=>nodes.filter(n=>country(n)===g).length)),body=maxRows*(nodeH+rowGap),H=top+body+26,positions=new Map();
+  for(const [col,g]of groups.entries()){
+    const group=nodes.filter(n=>country(n)===g).sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||a.name.localeCompare(b.name));
+    group.forEach((n,i)=>positions.set(n.id,{id:n.id,x:lane*(col+.5),y:top+body*(i+.5)/group.length,w:nodeW,h:nodeH,lines:names.get(n.id)}));
+  }
+  const routes=edges.map((edge,i)=>{
+    const a=positions.get(edge.from),b=positions.get(edge.to),same=a.x===b.x,right=b.x>=a.x,dir=right?1:-1;
+    const port=(id)=>{const attached=edges.filter(e=>e.from===id||e.to===id),index=attached.findIndex(e=>e.id===edge.id);return (index-(attached.length-1)/2)*Math.min(14,70/Math.max(1,attached.length-1));};
+    const ax=a.x+dir*nodeW/2,ay=a.y+port(a.id),bx=b.x-dir*nodeW/2,by=b.y+port(b.id),trackY=65+i*30,offset=14+(i%3)*3;
+    const points=same?[{x:ax,y:ay},{x:ax+offset,y:ay},{x:ax+offset,y:by},{x:b.x+nodeW/2,y:by}]:[{x:ax,y:ay},{x:ax+dir*offset,y:ay},{x:ax+dir*offset,y:trackY},{x:bx-dir*offset,y:trackY},{x:bx-dir*offset,y:by},{x:bx,y:by}];
+    return {edge,number:i+1,points,path:roundedPath(points),badge:{x:same?ax+offset:(ax+bx)/2,y:same?(ay+by)/2:trackY,r:12}};
+  });
+  return {width:W,height:H,lane,groups,nodes:[...positions.values()],routes};
+}
+export function graphMarkup({nodes,edges,focus,width,esc,data,selectedEdge}){
+  const layout=countryGraphLayout({nodes,edges,focus,width}),focal=nodes.find(n=>n.id===focus),positions=new Map(layout.nodes.map(n=>[n.id,n]));
+  const paths=layout.routes.map(({edge,number,points,path,badge},i)=>{
+    const style=relationshipStyle(edge,data),color=COLORS[style.domain],dash=style.pattern==='pilot'?'8 5':style.pattern==='historical'?'2 5':'';
+    return `<defs><marker id="ei-arrow-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker></defs><path d="${path}" fill="none" stroke="${color}" stroke-width="${edge.id===selectedEdge?3.5:2.5}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#ei-arrow-${i})"/><path class="ei-graph-edge-hit" d="${path}" fill="none" stroke="transparent" stroke-width="18" data-eco="graph-edge" data-id="${esc(edge.id)}"><title>${number}. ${esc(edge.label+' · '+edge.status)}</title></path>`;
   }).join('');
-  const nodeMarkup=nodes.map(n=>{const p=positions.get(n.id),lines=wrap(n.type==='Asset'?(n.symbol || n.name):n.name,nodeW<120?13:20),tx=p.x-nodeW/2,ty=p.y-nodeH/2;
-    const logo=n.logo?`<rect x="${nodeW/2-36}" y="9" width="72" height="29" rx="5" fill="${n.logoVariant==='dark'?'#102827':'#fff'}"/><image href="../${esc(n.logo)}" x="${nodeW/2-32}" y="12" width="64" height="23" preserveAspectRatio="xMidYMid meet"/>`:'';
-    const top=n.logo?55:27;return `<g class="ei-country-graph-node ${n.id===focus?'focused':''}" transform="translate(${tx},${ty})"><rect width="${nodeW}" height="${nodeH}" rx="10"/><a href="#/${n.type==='Asset'?'asset':'company'}/${encodeURIComponent(n.name)}" aria-label="Open ${esc(n.name)} profile">${logo}<text x="${nodeW/2}" y="${top}" text-anchor="middle">${lines.map((l,i)=>`<tspan x="${nodeW/2}" dy="${i?16:0}">${esc(l)}</tspan>`).join('')}</text><title>${esc(n.name+' · '+(n.type==='Asset'?n.category:country(n)))}</title></a><text class="ei-country-graph-meta" x="${nodeW/2}" y="${nodeH-10}" text-anchor="middle">${esc(n.type==='Asset'?'Instrument / product':n.id===focus?'Selected organisation':'Open profile')}</text></g>`;
+  const nodeMarkup=nodes.map(n=>{
+    const p=positions.get(n.id),tx=p.x-p.w/2,ty=p.y-p.h/2,logo=n.logo?`<rect x="${p.w/2-36}" y="10" width="72" height="29" rx="5" fill="${n.logoVariant==='dark'?'#102827':'#fff'}"/><image href="../${esc(n.logo)}" x="${p.w/2-32}" y="13" width="64" height="23" preserveAspectRatio="xMidYMid meet"/>`:'',top=n.logo?58:32;
+    return `<g class="ei-country-graph-node ${n.id===focus?'focused':''}" transform="translate(${tx},${ty})"><rect width="${p.w}" height="${p.h}" rx="10"/><a href="#/${n.type==='Asset'?'asset':'company'}/${encodeURIComponent(n.name)}" aria-label="Open ${esc(n.name)} profile">${logo}<text x="${p.w/2}" y="${top}" text-anchor="middle">${p.lines.map((l,i)=>`<tspan x="${p.w/2}" dy="${i?16:0}">${esc(l)}</tspan>`).join('')}</text><title>${esc(n.name+' · '+(n.type==='Asset'?n.category:country(n)))}</title></a><text class="ei-country-graph-meta" x="${p.w/2}" y="${p.h-13}" text-anchor="middle">${esc(n.type==='Asset'?'Instrument / product':n.id===focus?'Selected organisation':'Open profile')}</text></g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ei-country-graph" role="img" aria-label="Country-grouped documented relationships for ${esc(focal?.name || 'the ecosystem')}"><title>Connected relationships by country</title><desc>Colour identifies the relationship type. Solid means documented, dashed means plan or pilot, dotted means historical. Select an arrow or numbered label to inspect source evidence. Nodes open full profiles. The equivalent relationship table is also available.</desc>${groups.map((g,i)=>`<rect class="ei-country-lane ${i%2?'alternate':''}" x="${i*lane+3}" y="3" width="${lane-6}" height="${H-6}" rx="10"/><text class="ei-country-lane-title" x="${i*lane+lane/2}" y="31" text-anchor="middle">${esc(shortCountry(g))}</text>`).join('')}${paths}${nodeMarkup}</svg>`;
+  const badges=layout.routes.map(({edge,number,badge})=>{const color=COLORS[relationshipStyle(edge,data).domain];return `<g data-eco="graph-edge" data-id="${esc(edge.id)}" role="button" tabindex="0" aria-label="Relationship ${number}: ${esc(edge.label)}" class="ei-graph-edge-label" transform="translate(${badge.x},${badge.y})"><circle r="12" stroke="${color}"/><text text-anchor="middle" y="4" fill="${color}">${number}</text></g>`;}).join('');
+  return `<svg viewBox="0 0 ${layout.width} ${layout.height}" width="${layout.width}" height="${layout.height}" class="ei-country-graph" role="img" aria-label="Country-grouped documented relationships for ${esc(focal?.name||'the ecosystem')}"><desc>Numbered arrows correspond to the relationship key beneath the map. Colour identifies relationship type; dashed means plan or pilot and dotted means historical. Each institution and instrument opens a full profile.</desc>${layout.groups.map((g,i)=>`<rect class="ei-country-lane ${i%2?'alternate':''}" x="${i*layout.lane+3}" y="3" width="${layout.lane-6}" height="${layout.height-6}" rx="10"/><text class="ei-country-lane-title" x="${i*layout.lane+layout.lane/2}" y="30" text-anchor="middle">${esc(shortCountry(g))}</text>`).join('')}${paths}${nodeMarkup}${badges}</svg>`;
 }
 
+const graphObservers=new WeakMap();
 export function mountCountryGraphs(C) {
   for(const host of document.querySelectorAll('[data-country-graph]')){
     const {focus,edge}=host.dataset,d=C.S.ecosystem;if(!d)continue;
     const edges=d.relationships.filter(e=>e.from===focus||e.to===focus),ids=new Set(edges.flatMap(e=>[e.from,e.to]));ids.add(focus);
     const nodes=[...d.companies,...d.assets].filter(n=>ids.has(n.id));
+    graphObservers.get(host)?.disconnect();
     const paint=()=>{host.innerHTML=graphMarkup({nodes,edges,focus,width:host.clientWidth,esc:C.esc,data:d,selectedEdge:edge});};paint();
-    const observer=new ResizeObserver(()=>{if(host.isConnected)paint();else observer.disconnect();});observer.observe(host);
+    const observer=new ResizeObserver(()=>{if(host.isConnected)paint();else observer.disconnect();});observer.observe(host);graphObservers.set(host,observer);
   }
 }
