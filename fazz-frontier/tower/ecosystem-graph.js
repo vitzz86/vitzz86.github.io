@@ -1,4 +1,4 @@
-import {relationshipStyle,evidenceDate} from './ecosystem-model.js?v=ce095d052c03';
+import {relationshipStyle,evidenceDate} from './ecosystem-model.js?v=b6119d1c10b9';
 
 const COLORS={'Stablecoins':'var(--blue)','Tokenised assets':'var(--violet)','Tokenised deposits':'var(--amber)','Fiat payments':'var(--accent)','Blockchain infrastructure':'var(--green)','Corporate affiliation':'var(--muted)'};
 const shortCountry=c=>c==='United Kingdom'?'UK':c==='United States'?'US':c;

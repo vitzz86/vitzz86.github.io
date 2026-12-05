@@ -1,7 +1,9 @@
-import {renderAppMonitor} from './app-monitor.js?v=ce095d052c03';
-import {renderAiNotes} from './ai-notes.js?v=ce095d052c03';
-import {providerObservationAvailable} from './evidence.js?v=ce095d052c03';
-import {formatWib} from './programme.js?v=ce095d052c03';
+import {renderExecutiveRead} from './executive-brief.js?v=b6119d1c10b9';
+import {prioritySignals} from './ecosystem-insights.js?v=b6119d1c10b9';
+import {renderAppMonitor} from './app-monitor.js?v=b6119d1c10b9';
+import {renderAiNotes} from './ai-notes.js?v=b6119d1c10b9';
+import {providerObservationAvailable} from './evidence.js?v=b6119d1c10b9';
+import {formatWib} from './programme.js?v=b6119d1c10b9';
 // Live intelligence views. Design rule for every page:
 //   1. "What this means": 3-5 plain sentences generated from the live data (the takeaway).
 //   2. "Start here": the few items worth attention, with one line on why.
@@ -201,26 +203,27 @@ export function registerIntel(C) {
     const lc = C.lastCollection();
     const tk = [
       `${b('Regulators:')} ${newRegs.length} OJK/BI instruments added to the library in the last 30 days${newRel.length ? `, ${newRel.length} touching payments, digital assets, consumer protection or data — e.g. <a href="#/library/${esc(newRel[0].id)}">${esc(newRel[0].code || '')} ${esc(firstSentence(newRel[0].title, 70))}</a>` : ', none directly about payments or digital assets'}.`,
-      fz && cp ? `${b('Customers:')} in 2026 Google Play reviews, ${pct(fz.negativeShare)} of Fazz-app reviews are 1–2★ vs ${pct(cp.negativeShare)} for competitors. Unhappy customers mention ${list(topTerms(fz, 'neg', 3))}; happy ones mention ${list(topTerms(fz, 'pos', 3))}. <a href="#/apps">See customer voice →</a>` : null,
-      `${b('Partners & competitors:')} ${prodIssues.length ? `${prodIssues.length} of ${SVC().length} providers report an open production issue in the collected snapshot — ${list(prodIssues.slice(0, 3).map((s) => `${esc(s.name)} (${esc(firstSentence(prodActive(s)[0].name, 60))})`))}.` : `no open production incidents are listed in the available snapshots; check provider timestamps and notices before relying on them.`} <a href="#/status">Details →</a>`,
+      fz && cp ? `${b('Customers:')} in the collected Google Play sample (${fz.n} Fazz reviews; ${cp.n} competitor reviews), ${pct(fz.negativeShare)} of Fazz-app reviews are 1–2★ vs ${pct(cp.negativeShare)} for competitors. Low-rated reviews mention ${list(topTerms(fz, 'neg', 3))}; high-rated reviews mention ${list(topTerms(fz, 'pos', 3))}. <a href="#/apps">See customer voice →</a>` : null,
+      `${b('Monitored providers:')} ${prodIssues.length ? `${prodIssues.length} of ${SVC().length} providers report an open production issue in the collected snapshot — ${list(prodIssues.slice(0, 3).map((s) => `${esc(s.name)} (${esc(firstSentence(prodActive(s)[0].name, 60))})`))}.` : `no open production incidents are listed in the available snapshots; check provider timestamps and notices before relying on them.`} <a href="#/status">Details →</a>`,
       `${b('Market:')} ${news7.length} headlines this week; most covered: ${list(topCos.map(([e, n]) => `${esc(e)} (${n})`))}. <a href="#/ecosystem">Ecosystem news →</a>`,
       (() => { const sp = C.market.spikes(); return sp.length ? `${b('Unusually busy this week:')} ${list(sp.slice(0, 3).map((x) => `<a href="#/company/${encodeURIComponent(x.name)}">${esc(x.name)}</a> (${x.ratio.toFixed(1)}× its usual coverage)`))}. <a href="#/digest">Weekly digest →</a>` : ''; })(),
       reports[0] ? `${b('Read next:')} <a href="#/research/${esc(reports[0].id)}">${esc(reports[0].title)}</a> (${esc(reports[0].publisher)}) — ${esc(firstSentence(reports[0].keyFindings?.[0] || reports[0].summary, 150))}` : null,
     ];
-    const linked = news7.filter((s) => s.links.length || s.regs.length).sort((a, c) => c.score - a.score).slice(0, 5);
-    return `<div class="page-head"><div><p class="eyebrow">Live intelligence · ${esc(fmtD(new Date().toISOString().slice(0, 10)))}</p><h1>This week in 60 seconds</h1><p class="lede">What changed outside the company, from live public sources. Review the key developments, then open the source or workstream that needs attention.</p></div><div class="row no-print"><a class="btn" href="#/report?for=ceo">CEO one-pager</a></div></div>
-    ${takeaways(tk)}
-    ${aiNote()}
+    const linked = prioritySignals(news7.filter((s) => s.links.length || s.regs.length), {days:7, limit:5});
+    return `<div class="page-head"><div><p class="eyebrow">Live intelligence · ${esc(fmtD(new Date().toISOString().slice(0, 10)))}</p><h1>Executive briefing</h1><p class="lede">Start with three source-linked signals and their next actions. Use the supporting evidence when a decision needs a closer look.</p></div><div class="row no-print"><a class="btn" href="#/report?for=ceo">CEO one-pager</a></div></div>
+    ${renderExecutiveRead(S,{esc,formatWib,sourceUrl:id=>(S.news?.items||[]).find(item=>item.id===id)?.sourceUrl||''})}
+    <details class="card ei-brief-support"><summary>Operational scan · customers, regulations and provider status</summary>${takeaways(tk)}</details>
+    <details class="ei-brief-support"><summary>Full research notes & evidence</summary>${aiNote()}</details>
     <div class="split hub">${card('Topic landscape', landscape(news30, selTopic, 'topic'), selTopic ? chip(esc(selTopic), 'topic=all') : 'last 30 days · click a topic')}${card('Evidence mix', evidenceMix(news30), 'where the headlines come from')}</div>
     <div id="topic-results" class="anchor">${selTopic ? section(`Headlines about ${esc(selTopic)}`, `${topicItems.length} in the last 30 days · ${chip(esc(selTopic), 'topic=all')}`, `<div class="card flush">${topicItems.slice(0, 20).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines.</div>'}${topicItems.length > 20 ? `<div class="empty">Showing 20 of ${topicItems.length}. <a href="#/signals?win=30&tri=all&q=${encodeURIComponent(selTopic.split(' ')[0].toLowerCase())}">Open the full list →</a></div>` : ''}</div>`) : ''}</div>
     <div class="grid g3" style="margin-top:16px">
       ${card('Customers: share of 1–2★ reviews in 2026', hbars(APPS().filter((a) => a.group === 'Fazz').map((a) => { const v = voiceOf(a.id); const peer = segAvg(a.segment, 'negativeShare'); return { label: esc(a.name), value: (v?.negativeShare || 0) * 100, display: pct(v?.negativeShare), mark: peer != null ? peer * 100 : null, cls: v && peer != null && v.negativeShare > peer ? 'bad' : 'good', href: '#/apps/' + a.id, note: 'peers ' + pct(peer) }; }), { max: 60 }) + '<p class="tiny muted" style="margin:6px 0 0">Bar = Fazz app · tick = average of competitors in the same segment. Lower is better.</p>', '<a href="#/apps">Customer voice →</a>')}
-      ${card('Partners: production incidents, 90 days', hbars([...SVC()].sort((a, c) => (c.stats?.production90d || 0) - (a.stats?.production90d || 0)).map((s) => ({ label: esc(s.name), value: s.stats?.production90d || 0, display: (s.stats?.production90d ?? '—') + (s.stats?.capped ? '+' : ''), cls: prodActive(s).length ? 'bad' : '', href: '#/status/' + s.id, note: prodActive(s).length ? 'issue now' : '' }))) + '<p class="tiny muted" style="margin:6px 0 0">Red = a production problem is open right now.</p>', '<a href="#/status">Status →</a>')}
+      ${card('Providers: production incidents, 90 days', hbars([...SVC()].sort((a, c) => (c.stats?.production90d || 0) - (a.stats?.production90d || 0)).map((s) => ({ label: esc(s.name), value: s.stats?.production90d || 0, display: (s.stats?.production90d ?? '—') + (s.stats?.capped ? '+' : ''), cls: prodActive(s).length ? 'bad' : '', href: '#/status/' + s.id, note: prodActive(s).length ? 'issue now' : '' }))) + '<p class="tiny muted" style="margin:6px 0 0">Red = an open production issue in the collected snapshot. Check its observation time; no Fazz dependency is assumed.</p>', '<a href="#/status">Status →</a>')}
       ${card('Regulations added to the library, 30 days', hbars(['OJK', 'BI'].map((g) => ({ label: g, value: newRegs.filter((r) => r.regulator === g).length, note: newRegs.filter((r) => r.regulator === g && r.relevance !== 'other').length + ' relevant' }))) + `<ul class="plain small" style="margin-top:10px">${(newRel.length ? newRel : newRegs).slice(0, 3).map((r) => `<li><a href="#/library/${esc(r.id)}"><b>${esc(r.regulator)} ${esc(r.code || '')}</b></a> ${esc(firstSentence(r.titleEn || regPlain(r) || r.title, 90))}</li>`).join('')}</ul>`, '<a href="#/library">Library →</a>')}
     </div>
     ${section('News volume, last 30 days', selDay ? chip('headlines on ' + esc(fmtD(selDay)), 'day=all', 'day-results') : 'Headlines per day by company group · click a day to see its headlines', card('', newsColumns(30, { qKey: 'day', scroll: 'day-results', sel: selDay })))}
     <div id="day-results" class="anchor">${selDay ? section(`Headlines on ${esc(fmtD(selDay))}`, `${dayItems.length} headlines · ${chip(esc(fmtShort(selDay)), 'day=all')}`, `<div class="card flush">${dayItems.slice(0, 30).map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No headlines that day.</div>'}</div>`) : ''}</div>
-    ${section('Headlines linked to regulators and initiatives', `${lc.ok}/${lc.total} feeds · updated ${esc(ago(lc.at))}`, `<div class="card flush">${linked.map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No linked headlines this week.</div>'}</div>`)}`;
+    ${section('Evidence to review against programme priorities', `${lc.ok}/${lc.total} feeds · updated ${esc(ago(lc.at))}`, `<div class="card flush">${linked.map((s) => sigRow(s, { compact: true })).join('') || '<div class="empty">No linked headlines this week.</div>'}</div>`)}`;
   };
 
   // ---------- AI analyst note (generated daily by the pipeline, citations validated) ----------
@@ -323,7 +326,7 @@ export function registerIntel(C) {
     const tk = [
       `${b(newRegs.length + ' instruments')} were added to this library from OJK and Bank Indonesia in the last 30 days; their publication dates may be earlier; ${b(relNew.length)} relate to payments, digital assets, consumer protection, AML or data.`,
       effSoon.length ? `${b(effSoon.length + ' take effect in the next 4 months')} — the first is <a href="#/library/${esc(effSoon[0].id)}">${esc(effSoon[0].code || '')} ${esc(firstSentence(effSoon[0].title, 70))}</a> on ${esc(fmtD(effSoon[0].effectiveAt))}.` : null,
-      `For Singapore, the open question is still the ${b('MAS stablecoin framework')}: the consultation has closed but the law is not yet in force. <a href="#/library/sg-scs-2026">Read the explanation →</a>`,
+      `For Singapore, verify the current ${b('MAS stablecoin framework')}, instrument status, effective dates and entity-specific permission before making an implementation decision. <a href="#/library/sg-scs-2026">Read the explanation →</a>`,
       `Every rule has a plain-English summary, its official documents and related news. Press ${b('Ask AI to explain')} for a deeper walkthrough from the official text.`,
     ];
     return `<div class="tabs" role="tablist"><a role="tab" href="#/library" aria-selected="true">Rules: what they say</a><a role="tab" href="#/regulators" aria-selected="false">What's changing</a></div>

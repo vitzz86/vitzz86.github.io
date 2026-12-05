@@ -2,18 +2,18 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=ce095d052c03';
-import { registerMarket } from './market.js?v=ce095d052c03';
-import { registerWork } from './work.js?v=ce095d052c03';
-import { registerStrategy } from './strategy.js?v=ce095d052c03';
-import { registerTeam } from './team.js?v=ce095d052c03';
-import { registerDocuments } from './documents.js?v=ce095d052c03';
-import { registerGates } from './gates.js?v=ce095d052c03';
-import { registerReports } from './reports.js?v=ce095d052c03';
-import { registerEcosystem } from './ecosystem.js?v=ce095d052c03';
-import { registerPrompts } from './ai-prompts.js?v=ce095d052c03';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=ce095d052c03';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=ce095d052c03';
+import { registerIntel } from './intel.js?v=b6119d1c10b9';
+import { registerMarket } from './market.js?v=b6119d1c10b9';
+import { registerWork } from './work.js?v=b6119d1c10b9';
+import { registerStrategy } from './strategy.js?v=b6119d1c10b9';
+import { registerTeam } from './team.js?v=b6119d1c10b9';
+import { registerDocuments } from './documents.js?v=b6119d1c10b9';
+import { registerGates } from './gates.js?v=b6119d1c10b9';
+import { registerReports } from './reports.js?v=b6119d1c10b9';
+import { registerEcosystem } from './ecosystem.js?v=b6119d1c10b9';
+import { registerPrompts } from './ai-prompts.js?v=b6119d1c10b9';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=b6119d1c10b9';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=b6119d1c10b9';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
