@@ -1,4 +1,4 @@
-import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=60c0b11d2e7a';
+import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=ce095d052c03';
 
 const PURPOSE={
   ecosystem:'Prepare a commercial intelligence brief: verified activity, competing infrastructure, plausible Fazz / StraitsX fit, explicit unknowns, decision makers supported by sources, and three specific discovery questions. Distinguish group, subsidiary and branch evidence. Do not infer partnerships from co-mentions or interest from a description.',
@@ -89,7 +89,7 @@ export function registerPrompts(C){
     addIcons();
   }
   function addIcons(){
-    for(const button of document.querySelectorAll('#main [data-ai]')){
+    for(const button of document.querySelectorAll('[data-ai]')){
       if(button.querySelector('.ei-ai-brand-duo'))continue;
       const duo=document.createElement('span');duo.className='ei-ai-brand-duo';duo.setAttribute('aria-hidden','true');
       for(const id of ['chatgpt','claude']){const logo=providerLogo(id);if(!logo)continue;const image=document.createElement('img');image.src='../'+logo.path;image.alt='';image.width=18;image.height=18;image.style.colorScheme='light';duo.append(image);}
@@ -109,5 +109,5 @@ export function registerPrompts(C){
     open(target.dataset.ai,target.dataset.aiId,prepared);
   });
   document.addEventListener('input',event=>{if(event.target.id!=='ai-tailored-prompt')return;for(const provider of ['chatgpt','claude'])document.querySelector('#ai-provider-'+provider).href=providerLink(provider,event.target.value).url;});
-  return {decorate};
+  return {decorate,decorateIcons:addIcons};
 }
