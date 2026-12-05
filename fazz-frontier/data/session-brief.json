@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-05T18:08:40.546Z",
-  "headline": "New Xendit Philippines payouts disruption identified; no verified Fazz exposure",
+  "reviewedAt": "2026-12-05T19:12:05.796Z",
+  "headline": "No material Fazz change; two Xendit Philippines payouts incidents resolved",
   "items": [
     {
-      "title": "Xendit Philippines payouts production disruption identified",
+      "title": "Xendit Philippines payouts production incident resolved",
       "date": "2026-12-06",
-      "fact": "Xendit's official status feed identified a minor production disruption at 00:20 WIB on 6 Dec, with delays across selected BPI, GCash, PayMaya, UBP and other Philippine bank/e-wallet payout routes; the 00:30 WIB update attributed the issue to a partner. The feed did not establish any Fazz impact.",
-      "implication": "Keep a time-bounded operational watch on affected Philippine payout routes and verify any Fazz dependency or customer exposure before escalating.",
+      "fact": "Xendit's official status feed marked the minor production disruption first identified at 00:20 WIB on 6 Dec resolved at 00:50 WIB after about 30 minutes. It affected selected Philippine payout routes, was attributed to a partner and did not establish any Fazz impact.",
+      "implication": "Close the immediate watch while retaining the route and timeline for recurrence tracking; escalate only if verified Fazz dependency or customer exposure emerges.",
       "sources": [
         {
           "label": "Xendit official Philippines incident status",
@@ -15,22 +15,22 @@
       ]
     },
     {
-      "title": "Xendit Mandiri virtual-account production disruption resolved",
-      "date": "2026-12-05",
-      "fact": "Xendit's official incident feed recorded a minor Mandiri virtual-account disruption in Indonesia from 22:59 to 23:01 WIB on 5 Dec, then marked it resolved. The feed attributed the issue to a partner and did not establish any Fazz impact.",
-      "implication": "Retain the short incident timeline for pattern tracking; reopen only if a recurrence or verified Fazz exposure appears.",
+      "title": "Xendit second Philippines payouts production incident resolved",
+      "date": "2026-12-06",
+      "fact": "Xendit's official status feed recorded a second minor partner-related Philippines payouts disruption from 01:00 to 01:10 WIB on 6 Dec, affecting SEC payouts above PHP 50,001. The incident was marked resolved and did not establish any Fazz impact.",
+      "implication": "Track the two incidents as a short recurrence cluster and confirm whether any monitored regional dependency uses the affected route before further action.",
       "sources": [
         {
-          "label": "Xendit official Mandiri incident status",
-          "url": "https://stspg.io/2pyrcnmj6pkj"
+          "label": "Xendit official second Philippines incident status",
+          "url": "https://stspg.io/8596q7dk66db"
         }
       ]
     },
     {
       "title": "Carry-forward — Fazza Android v1.4.3 and bounded chart signal",
       "date": "2026-12-04",
-      "fact": "Carry-forward from 4 Dec: the fresh Indonesian Google Play collection still showed Fazza v1.4.3, an aggregate rating of about 4.37 and rank 167 within the observed Top 200 free Finance chart at 01:05 WIB on 6 Dec. The newest 100-review sample remained 16% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
-      "implication": "Continue tracking whether rating and chart movement persist alongside release notes and verification/login themes; treat the chart position as a bounded observation, not product performance.",
+      "fact": "Carry-forward from 4 Dec: the fresh Indonesian Google Play collection still showed Fazza v1.4.3, an aggregate rating of about 4.37 and rank 164 within the observed Top 200 free Finance chart at 02:05 WIB on 6 Dec. The newest 100-review sample remained 16% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
+      "implication": "Continue tracking persistence of rating and chart movement alongside release notes and verification/login themes; treat the chart position as a bounded observation, not product performance.",
       "sources": [
         {
           "label": "Fazza official Google Play listing",
@@ -39,5 +39,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 6 Dec 2026 ~01:10 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 00:05–01:05 WIB; none exceeded 90 minutes. News retrieval was partial: CoinDesk and Kontan Investasi were retained after HTTP errors, while Katadata failed on timeout. The prior 21:07 WIB feed was verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates are retained, sampled reviews are not outages or downloads, and no Fazz internal results, owners or approvals are implied."
+  "coverageNote": "Review snapshot 6 Dec 2026 ~02:11 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 02:03–02:05 WIB; none exceeded 90 minutes. No material Fazz-relevant change was confirmed. News retrieval was partial: CoinDesk, Kontan Investasi and Detik Finance were retained after retrieval errors. The prior 01:08 WIB feed was verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates are retained, sampled reviews are not outages or downloads, and no Fazz internal results, owners or approvals are implied."
 }
