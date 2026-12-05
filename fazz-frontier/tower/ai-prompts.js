@@ -1,4 +1,4 @@
-import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe} from './ecosystem-model.js?v=58a7414e21f1';
+import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=60c0b11d2e7a';
 
 const PURPOSE={
   ecosystem:'Prepare a commercial intelligence brief: verified activity, competing infrastructure, plausible Fazz / StraitsX fit, explicit unknowns, decision makers supported by sources, and three specific discovery questions. Distinguish group, subsidiary and branch evidence. Do not infer partnerships from co-mentions or interest from a description.',
@@ -44,6 +44,7 @@ export function promptContext(S,r,kind,id) {
   }else if(view==='ecosystem'){
     context.coverage={directoryRecords:d.companies.length,sourceReviewed:d.companies.filter(c=>c.sourceIds?.length).length,assets:d.assets.length,sourceBackedRelationships:validRelationships(d).length,reviewedAt:d.reviewedAt};
     context.scope=d.scope;context.headlines=(S.signals || []).filter(s=>!s.noise).slice(0,4).map(publicSignal);
+    context.selectedProfiles=filteredCompanies(d,q,[],S.signals).slice(0,6).map(c=>keep(c,['name','legalName','country','entityLevel','activityCategory','secondaryActivities','activityStatus','stockProducts','reviewedAt']));
     if(q.get('focus')){const focus=companyFor(d,q.get('focus')) || d.assets.find(a=>a.id===q.get('focus'));if(focus){context.focus=keep(focus,['name','legalName','entityLevel','activityCategory','activityStatus','description','rights']);context.sources=evidenceFor(d,focus);}}
   }else if(['datahealth','aiops'].includes(view)){
     context.monitoring=keep(S.monitoring,['checkedAt','status','criticalFailures','automaticClaude']);context.publicSourceExceptions=(S.news?.feeds || []).filter(f=>f.status!=='retrieved').slice(0,6).map(f=>keep(f,['label','status','retrievedAt','attemptedAt','error']));

@@ -1,7 +1,7 @@
-import {renderAppMonitor} from './app-monitor.js?v=58a7414e21f1';
-import {renderAiNotes} from './ai-notes.js?v=58a7414e21f1';
-import {providerObservationAvailable} from './evidence.js?v=58a7414e21f1';
-import {formatWib} from './programme.js?v=58a7414e21f1';
+import {renderAppMonitor} from './app-monitor.js?v=60c0b11d2e7a';
+import {renderAiNotes} from './ai-notes.js?v=60c0b11d2e7a';
+import {providerObservationAvailable} from './evidence.js?v=60c0b11d2e7a';
+import {formatWib} from './programme.js?v=60c0b11d2e7a';
 // Live intelligence views. Design rule for every page:
 //   1. "What this means": 3-5 plain sentences generated from the live data (the takeaway).
 //   2. "Start here": the few items worth attention, with one line on why.

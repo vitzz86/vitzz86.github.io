@@ -22,7 +22,7 @@ export function filteredCompanies(data, q, followed = [], signals = []) {
   return (data?.companies || []).filter(c => {
     const hay = [c.name,c.description,c.category,c.country,...(c.markets || []),...(c.aliases || []),...(c.capabilities || [])].join(' ').toLowerCase();
     return terms.every(t=>hay.includes(t)) && (!q.get('category') || q.get('category') === c.category)
-      && (!q.get('country') || [c.country,...(c.markets || [])].includes(q.get('country')))
+      && (!q.get('country') || c.country===q.get('country'))
       && (!q.get('review') || (q.get('review') === 'reviewed' ? !!c.sourceIds?.length : !c.sourceIds?.length))
       && (!q.get('solution') || c.opportunity?.solution === q.get('solution'))
       && (!q.get('activity') || (q.get('activity')==='documented' ? hasDigitalAssetActivity(c) : c.activityCategory===q.get('activity') || (c.secondaryActivities || []).includes(q.get('activity'))))
