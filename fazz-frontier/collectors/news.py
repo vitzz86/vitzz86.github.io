@@ -56,7 +56,10 @@ def events(title): return [n for n, r in EVENTS_RE if r.search(bare(title))]
 def credit(title):
     """Watchlist companies a headline names (first = primary)."""
     t = bare(title)
-    return [c['name'] for c in COMPANIES if c['_m'].search(t) and not (c['_not'] and c['_not'].search(t))]
+    matches=[c for c in COMPANIES if c['_m'].search(t) and not (c['_not'] and c['_not'].search(t))]
+    # A named subsidiary takes precedence over a broad family-brand regex.
+    specific_families={c.get('familyId') for c in matches if c.get('familyId') and c.get('entityLevel') not in ['Group / listed bank','Group / listed company']}
+    return [c['name'] for c in matches if not(c.get('familyId') in specific_families and c.get('entityLevel') in ['Group / listed bank','Group / listed company'])]
 
 
 def fid(url): return hashlib.sha1(url.encode()).hexdigest()[:10]  # short, stable feed id stored on each headline
@@ -112,6 +115,7 @@ def fetch(f):
 def accept(f, title, link=''):
     """Today's relevance rules for a headline from feed f; returns the credited entity or None."""
     if title and re.search(r'live charts.{0,30}market\s*cap|\bprice,\s*[A-Z0-9]+\s+price|^wrapped .{0,100} to .{0,50}\([A-Z]{3}\)|^.+\([A-Z0-9]{2,12}\) to .{0,50}\([A-Z]{3}\)', title, re.I): return None
+    if re.search(r'\bprice today\b|live .{0,35}price.{0,15}chart|price.{0,12}market data',title or '',re.I):return None
     if not title or len(title) < 15 or JUNK.search(title) or (bare(title) == bare(title).lower() and len(bare(title).split()) > 3) or not link.startswith('https://'): return None
     t = bare(title) if f['sourceType'] == 'discovery' else title
     if f.get('must') and not re.search(f['must'], t, re.I): return None

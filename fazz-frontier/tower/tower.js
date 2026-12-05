@@ -2,16 +2,18 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=df43447fb3c0';
-import { registerMarket } from './market.js?v=df43447fb3c0';
-import { registerWork } from './work.js?v=df43447fb3c0';
-import { registerStrategy } from './strategy.js?v=df43447fb3c0';
-import { registerTeam } from './team.js?v=df43447fb3c0';
-import { registerDocuments } from './documents.js?v=df43447fb3c0';
-import { registerGates } from './gates.js?v=df43447fb3c0';
-import { registerReports } from './reports.js?v=df43447fb3c0';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=df43447fb3c0';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=df43447fb3c0';
+import { registerIntel } from './intel.js?v=58a7414e21f1';
+import { registerMarket } from './market.js?v=58a7414e21f1';
+import { registerWork } from './work.js?v=58a7414e21f1';
+import { registerStrategy } from './strategy.js?v=58a7414e21f1';
+import { registerTeam } from './team.js?v=58a7414e21f1';
+import { registerDocuments } from './documents.js?v=58a7414e21f1';
+import { registerGates } from './gates.js?v=58a7414e21f1';
+import { registerReports } from './reports.js?v=58a7414e21f1';
+import { registerEcosystem } from './ecosystem.js?v=58a7414e21f1';
+import { registerPrompts } from './ai-prompts.js?v=58a7414e21f1';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=58a7414e21f1';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=58a7414e21f1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,7 +57,7 @@ const NAV = [
   { grp: 'Intelligence · live data' },
   { id: 'briefing', label: 'Executive briefing', href: '#/' },
   { id: 'digest', label: 'Weekly digest', href: '#/digest' },
-  { id: 'ecosystem', label: 'Ecosystem news', href: '#/ecosystem' },
+  { id: 'ecosystem', label: 'Ecosystem intelligence', href: '#/ecosystem' },
   { id: 'signals', label: 'All headlines', href: '#/signals', badge: 'newSignals' },
   { id: 'library', label: 'Regulations', href: '#/library', badge: 'newRegs' },
   { id: 'apps', label: 'Customer voice', href: '#/apps' },
@@ -79,7 +81,7 @@ const NAV = [
   { id: 'admin', label: 'Members & audit', href: '#/admin' },
   { id: 'notifications', label: 'Notifications', href: '#/notifications' },
 ];
-const INTEL_VIEWS = new Set(['tickets', 'digest', 'company', 'aiops', 'briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
+const INTEL_VIEWS = new Set(['tickets', 'digest', 'company', 'asset', 'aiops', 'briefing', 'ecosystem', 'signals', 'library', 'regulators', 'apps', 'status', 'research']);
 
 // ---------- data ----------
 const S = { P: null, news: { items: [], feeds: [] }, monitor: null, regs: { items: [] }, market: null, signals: [], loadErr: [] };
@@ -97,7 +99,7 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents, rankings, monitoring, sessionBrief] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents, rankings, monitoring, sessionBrief, ecosystem, ecosystemChecks, aiProviderLogos] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
@@ -117,7 +119,12 @@ async function load() {
     getJSON('../data/rankings.json', true),
     getJSON('../data/monitoring.json', true),
     getJSON('../data/session-brief.json', true),
+    getJSON('data/ecosystem.json', true),
+    getJSON('../data/ecosystem-checks.json', true),
+    getJSON('../data/ai-provider-logos.json', true),
   ]);
+  S.aiProviderLogos=aiProviderLogos;
+  S.ecosystem=ecosystem; S.ecosystemChecks=ecosystemChecks;
   S.rankings=rankings; S.monitoring=monitoring; S.sessionBrief=sessionBrief;
   S.strategyQa = strategyQa; S.documents=documents;
   S.ideasSeed = ideasSeed; S.issues = issues; S.strategy = strategy;
@@ -231,7 +238,7 @@ function sigRow(s, opts = {}) {
     <div class="d">${esc(fmtShort(s.date))}</div>
     <div>
       <a class="t" href="${esc(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
-      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}${S.coSet?.has(s.entityClean) ? `<a class="co-link" href="#/company/${encodeURIComponent(s.entityClean)}" title="Open company profile">${esc(s.entityClean)}</a>` : `<span>${esc(s.entityClean)}</span>`}<span class="pill ${s.tier.cls}">${s.tier.label}</span>${(s.events || []).slice(0, 2).map((e) => `<span class="pill ev" title="Business event (keyword-tagged)">${esc(e)}</span>`).join('')}${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
+      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}${S.coSet?.has(s.entityClean) ? `<a class="co-link" href="#/company/${encodeURIComponent(s.entityClean)}" title="Open company profile">${esc(s.entityClean)}</a>` : `<span>${esc(s.entityClean)}</span>`}<span class="pill ${s.tier.cls}">${s.tier.label}</span>${(s.events || []).slice(0, 2).map((e) => `<span class="pill ev" title="Business event (keyword-tagged)">${esc(e)}</span>`).join('')}<button class="btn sm" data-ai="news" data-ai-id="${esc(s.id)}" aria-label="Ask AI about this headline">Ask AI</button>${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
     </div>
     <div class="act">${opts.compact ? `<span class="score ${scoreCls(s.score)}" title="Relevance score">${s.score}</span>` : `<span class="score ${scoreCls(s.score)}" title="Relevance: source tier + initiative links + regulator + recency">${s.score}</span>
       <div class="row no-print"><button class="btn sm" data-tri="${esc(s.id)}" data-v="reviewed" aria-pressed="${t === 'reviewed'}">Reviewed</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="raid" aria-pressed="${t === 'raid'}">→ RAID</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="dismissed" aria-pressed="${t === 'dismissed'}">Dismiss</button></div>`}</div>
@@ -370,7 +377,7 @@ V.signals = (q) => {
   const W = 560, H = 120, bw = W / weeks - 10;
   const chart = `<svg class="spark" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Headlines per week by topic">${buckets.map((b, i) => { let y = H; return b.by.map((v, ci) => { const h = (v / max) * (H - 10); y -= h; return v ? `<rect x="${i * (W / weeks) + 5}" y="${y}" width="${bw}" height="${h}" fill="${colors[ci]}"><title>${cats[ci]}: ${v}</title></rect>` : ''; }).join('') + `<text x="${i * (W / weeks) + 5 + bw / 2}" y="${H + 14}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${new Date(b.start).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</text>`; }).join('')}</svg><div class="legend">${cats.map((c, i) => `<span><i style="background:${colors[i]}"></i>${c}</span>`).join('')}</div>`;
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<div class="page-head"><div><p class="eyebrow">${ent ? '<a href="#/ecosystem">Ecosystem news</a> · ' + esc(ent) : 'Monitor · signals'}</p><h1>${ent ? 'News about ' + esc(ent) : 'All headlines'}</h1><p class="lede">Public headlines from ${lc.total} company newsrooms, crypto-exchange announcement feeds, industry media and Google News searches, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
+  return `<div class="page-head"><div><p class="eyebrow">${ent ? '<a href="#/ecosystem">Ecosystem intelligence</a> · ' + esc(ent) : 'Monitor · signals'}</p><h1>${ent ? 'News about ' + esc(ent) : 'All headlines'}</h1><p class="lede">Public headlines from ${lc.total} company newsrooms, crypto-exchange announcement feeds, industry media and Google News searches, scored for relevance and auto-linked to initiatives and regulators. Triage turns a signal into a reviewed item or a RAID entry; a headline is a lead, not a confirmed event.</p></div></div>
   <div class="kpis">
     <div class="kpi"><div class="v">${base.filter((s) => !s.noise).length}</div><div class="l">Headlines, last ${win} days</div></div>
     <div class="kpi ${S.signals.some((s) => s.isNew) ? 'warn' : ''}"><div class="v">${S.signals.filter((s) => s.isNew && !s.noise).length}</div><div class="l">New in latest collection</div></div>
@@ -575,7 +582,7 @@ function setQuery(patch) {
 
 function renderChrome(r) {
   const badges = { newSignals: S.signals.filter((s) => s.isNew && !s.noise && (s.links.length || s.regs.length)).length, regChanges: regChangesPending().length, newRegs: (S.regIndex?.items || []).filter((x) => x.origin === 'collected' && x.relevance !== 'other' && (Date.now() - new Date(x.firstSeenAt)) / 864e5 <= 7).length };
-  const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : r.view === 'company' ? 'ecosystem' : r.view;
+  const active = r.view === 'initiative' ? 'portfolio' : r.view === 'regulators' ? 'library' : ['company','asset'].includes(r.view) ? 'ecosystem' : r.view;
   const wsLabel = S.workspaceSource === 'team' || S.workspaceSource === 'team-empty' ? 'Workspace · shared' : 'Workspace · candidate programme';
   $('#nav').innerHTML = NAV.map((n) => n.grp ? `<div class="grp">${n.ws ? wsLabel : n.grp}</div>` : `<a href="${n.href}" ${active === n.id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[n.id] || I.report}</svg>${n.label}${n.badge && badges[n.badge] ? `<span class="badge">${badges[n.badge]}</span>` : ''}</a>`).join('');
   const m = S.P.meta;
@@ -590,9 +597,10 @@ function renderChrome(r) {
     : team && S.workspaceSource === 'team'
       ? `<b>Shared workspace</b><span class="long">Records created by your team, signed in as ${esc(S.team.me.email)} (${esc(S.team.me.role)}). Every change is audited.</span><span class="short">Shared workspace · ${esc(S.team.me.email)}</span>`
       : `<b>Candidate programme</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Candidate plan · awaiting validation</span>`;
+  if (['ecosystem','company','asset'].includes(r.view)) sc.innerHTML='<b>Public research & monitoring</b><span class="long">Profiles retain their source-review dates. News is collected automatically; changes require review before updating a commercial or regulatory conclusion.</span><span class="short">Source-reviewed profiles · monitored news</span>';
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { strategy: 'Open Capital Network', documents: 'Strategy documents', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem news', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
-  $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'company' && r.arg ? `<a href="#/ecosystem">Ecosystem news</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
+  const names = { strategy: 'Open Capital Network', documents: 'Strategy documents', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', asset: 'Asset profile', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem intelligence', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : ['company','asset'].includes(r.view) && r.arg ? `<a href="#/ecosystem">Ecosystem intelligence</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
   $('#top-r').innerHTML = `${S.loadErr.length?`<a class="pill amber" href="#/datahealth">${S.loadErr.length} datasets unavailable</a>`:''}${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Evidence </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
 }
@@ -622,6 +630,7 @@ function render(keepScroll) {
   renderChrome(r);
   const y = scrollY;
   $('#main').innerHTML = V[r.view](r.q, r.arg);
+  C.prompts?.decorate(r);
   document.title = ($('#crumbs').textContent || 'Overview') + ' · Frontier Control Tower';
   if (keepScroll) scrollTo(0, y); else { scrollTo(0, 0); }
   $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded','false'); $('#menu').setAttribute('aria-label','Open navigation');
@@ -640,7 +649,7 @@ function openModal(title, text) {
   d.innerHTML = `<div class="mh"><h2>${esc(title)}</h2><button class="btn sm" data-act="close">Close</button></div><div class="mb"><textarea readonly>${esc(text)}</textarea><div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn primary" data-act="copymodal">Copy</button></div></div>`;
   d.showModal();
 }
-async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); } catch { toast('Copy failed — select the text manually'); } }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied to clipboard'); return true; } catch { toast('Copy failed — select the text manually'); return false; } }
 
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-q],[data-tri],[data-act],[data-rev],tr[data-href]');
@@ -712,6 +721,8 @@ C.programmePortfolio = () => programmePortfolio(S.strategy, C.strategy, S.exampl
 C.reports = registerReports(C);
 C.gates = registerGates(C);
 registerDocuments(C);
+C.ecosystem=registerEcosystem(C);
+C.prompts=registerPrompts(C);
 
 (async () => {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
@@ -727,6 +738,7 @@ registerDocuments(C);
       if(refreshing) return; refreshing=true;
       try {
         await Promise.all(EVIDENCE.map(async ([key,file])=>{const d=await getJSON('../data/'+file+'.json',true);if(d)S[key]=d;}));
+        const eco=await getJSON('data/ecosystem.json',true);if(eco)S.ecosystem=eco;
         if(S.team?.mode==='team') await C.teamApi.refresh();
         S.signals=buildSignals(); S.coSet=new Set((S.news.coverage || []).map(c=>c.name)); S.lastBrowserRefresh=new Date().toISOString(); render(true); return {failures:[...S.loadErr]};
       } finally {refreshing=false;}

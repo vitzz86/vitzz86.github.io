@@ -222,5 +222,5 @@ export function registerMarket(C, H) {
     ${details('Preview the plain-text version', `<pre class="digest-pre">${esc(lastDigest)}</pre>`)}`;
   };
 
-  return { movesBoard, spikesCard, spikes, follows, followBtn, EVENTS, EV_SHORT };
+  return { movesBoard, spikesCard, spikes, follows, followBtn, EVENTS, EV_SHORT, battlecard, appsFor, svcFor };
 }

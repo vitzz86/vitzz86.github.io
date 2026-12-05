@@ -1,4 +1,4 @@
-import {collectionHealth} from './evidence.js?v=df43447fb3c0';
+import {collectionHealth} from './evidence.js?v=58a7414e21f1';
 
 export function rankText(row) {
   if(!row || row.status==='unavailable')return 'Unavailable';

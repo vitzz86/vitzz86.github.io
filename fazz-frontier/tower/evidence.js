@@ -11,6 +11,7 @@ export const EVIDENCE = [
   ['rankings','rankings','Public app charts','collectedAt',90],
   ['monitoring','monitoring','Hourly coverage receipt','checkedAt',60],
   ['sessionBrief','session-brief','AI Notes review','reviewedAt',120],
+  ['ecosystemChecks','ecosystem-checks','Ecosystem source checks','checkedAt',2880],
   ['research','research','Research links','linksCheckedAt',2880],
   ['aiBrief','ai-brief','Claude analyst note','generatedAt',Infinity],
   ['strategyQa','strategy-qa','Claude IC Q&A','generatedAt',Infinity],

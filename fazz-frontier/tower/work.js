@@ -1,4 +1,4 @@
-import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=df43447fb3c0';
+import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=58a7414e21f1';
 // PMO workspace: Ideas bank and Review tickets.
 //   Ideas bank   — ideas from signals, analysis and benchmarking, scored (RICE + strategic fit + regulatory complexity),
 //                  backed by evidence and case studies, editable by the team, promotable to an initiative.
@@ -55,16 +55,17 @@ export function registerWork(C, H) {
   const regDiv = (r) => 1 + (r - 1) * 0.15; // 1→1.0 … 5→1.6
   function enrich(i) {
     const m = i.metrics || {};
+    const scored = ['reach','impact','confidence','effort','fit','regRisk'].every(k=>Number.isFinite(m[k])&&m[k]>0);
     const rice = (m.reach * m.impact * m.confidence) / Math.max(0.5, m.effort || 1);
-    const score = rice * fitMul(m.fit || 3) / regDiv(m.regRisk || 1);
-    const value = (m.reach * m.impact * fitMul(m.fit || 3)) / (25 * 1.4) * 100; // 0–100
+    const score = scored ? rice * fitMul(m.fit || 3) / regDiv(m.regRisk || 1) : null;
+    const value = scored ? (m.reach * m.impact * fitMul(m.fit || 3)) / (25 * 1.4) * 100 : null; // 0–100
     let re = null; try { re = (i.signals || '').trim().length > 2 ? new RegExp(i.signals, 'i') : null; } catch { re = null; }
     const hits = re ? S.signals.filter((s) => !s.noise && s.age <= 90 && re.test(s.title)) : [];
     const n30 = hits.filter((s) => s.age <= 30).length, prev = hits.filter((s) => s.age > 30).length / 2;
-    const quad = value >= 45 ? (m.effort <= 5 ? 'Quick win' : 'Big bet') : (m.effort <= 5 ? 'Fill-in' : 'Reconsider');
+    const quad = !scored ? 'Unscored' : value >= 45 ? (m.effort <= 5 ? 'Quick win' : 'Big bet') : (m.effort <= 5 ? 'Fill-in' : 'Reconsider');
     return { ...i, score, value, hits, n30, n90: hits.length, trend: (n30 + 1) / (prev + 1), quad };
   }
-  const scoreFmt = (x) => (x >= 10 ? x.toFixed(0) : x.toFixed(1));
+  const scoreFmt = (x) => (x == null || !Number.isFinite(x) ? 'Unscored' : x >= 10 ? x.toFixed(0) : x.toFixed(1));
   const trendTxt = (i) => (i.trend >= 1.5 ? `<span class="up" title="Signals in the last 30 days vs the 30-day average before">▲ rising</span>` : i.trend <= 0.6 ? '<span class="down">▼ fading</span>' : '<span class="muted">steady</span>');
   const nextId = () => { const nums = ideas().map((i) => +(String(i.id).match(/^I-(\d+)/)?.[1] || 0)); return 'I-' + String(Math.max(0, ...nums) + 1).padStart(2, '0'); };
   const initName = (id) => S.init?.[id] ? `${S.init[id].code} · ${S.init[id].name}` : id;
@@ -82,7 +83,7 @@ export function registerWork(C, H) {
   // ---------- form (create / edit) ----------
   const opts = (arr, cur) => arr.map((v) => `<option ${String(v) === String(cur) ? 'selected' : ''}>${esc(v)}</option>`).join('');
   function ideaForm(i = {}) {
-    const m = i.metrics || { reach: 3, impact: 3, confidence: 0.7, effort: 4, fit: 3, regRisk: 2 };
+    const m = i.metrics || {};
     const d = document.querySelector('#modal');
     d.innerHTML = `<div class="mh"><h2>${i.id && !i._new ? 'Edit idea ' + esc(i.id) : 'New idea'}</h2><button class="btn sm" data-act="close">Close</button></div>
     <form class="mb idea-form" data-idea-form="${esc(i.id || '')}" data-new="${i._new || !i.id ? '1' : ''}">
@@ -92,13 +93,13 @@ export function registerWork(C, H) {
       <label class="fld wide"><span>Proposal</span><textarea name="proposal" rows="3">${esc(i.proposal || '')}</textarea></label>
       <div class="frow"><label class="fld"><span>Who benefits</span><input name="beneficiaries" value="${esc(i.beneficiaries || '')}"></label><label class="fld"><span>Next step</span><input name="next" value="${esc(i.next || '')}"></label></div>
       <div class="frow"><label class="fld"><span>Success metrics (one per line)</span><textarea name="kpis" rows="3">${esc((i.kpis || []).join('\n'))}</textarea></label><label class="fld"><span>Risks (one per line)</span><textarea name="risks" rows="3">${esc((i.risks || []).join('\n'))}</textarea></label></div>
-      <fieldset class="scores"><legend>Priority metrics</legend>
-        <label class="fld"><span>Reach (1–5)</span><select name="reach">${opts([1, 2, 3, 4, 5], m.reach)}</select></label>
-        <label class="fld"><span>Impact (1–5)</span><select name="impact">${opts([1, 2, 3, 4, 5], m.impact)}</select></label>
-        <label class="fld"><span>Confidence</span><select name="confidence">${opts([0.5, 0.6, 0.7, 0.8, 0.9, 1], m.confidence)}</select></label>
-        <label class="fld"><span>Effort (person-months)</span><input name="effort" type="number" min="0.5" max="36" step="0.5" value="${esc(m.effort)}"></label>
-        <label class="fld"><span>Strategic fit (1–5)</span><select name="fit">${opts([1, 2, 3, 4, 5], m.fit)}</select></label>
-        <label class="fld"><span>Regulatory complexity (1–5)</span><select name="regRisk">${opts([1, 2, 3, 4, 5], m.regRisk)}</select></label>
+      <fieldset class="scores"><legend>Priority estimates · optional, enter your own assessment</legend>
+        <label class="fld"><span>Reach (1–5)</span><select name="reach">${opts(['', 1, 2, 3, 4, 5], m.reach)}</select></label>
+        <label class="fld"><span>Impact (1–5)</span><select name="impact">${opts(['', 1, 2, 3, 4, 5], m.impact)}</select></label>
+        <label class="fld"><span>Confidence</span><select name="confidence">${opts(['', 0.5, 0.6, 0.7, 0.8, 0.9, 1], m.confidence)}</select></label>
+        <label class="fld"><span>Effort (person-months)</span><input name="effort" type="number" min="0.5" max="36" step="0.5" value="${esc(m.effort ?? '')}"></label>
+        <label class="fld"><span>Strategic fit (1–5)</span><select name="fit">${opts(['', 1, 2, 3, 4, 5], m.fit)}</select></label>
+        <label class="fld"><span>Regulatory complexity (1–5)</span><select name="regRisk">${opts(['', 1, 2, 3, 4, 5], m.regRisk)}</select></label>
       </fieldset>
       <label class="fld wide"><span>Signal keywords — headlines matching these count as live evidence (separate with |)</span><input name="signals" value="${esc(i.signals || '')}" placeholder="e.g. qris|cross-border|remittance"></label>
       <fieldset class="scores"><legend>Related initiatives</legend>${(S.P?.initiatives || []).map((x) => `<label class="chk"><input type="checkbox" name="related" value="${esc(x.id)}" ${(i.related || []).includes(x.id) ? 'checked' : ''}> ${esc(x.code)} ${esc(x.name)}</label>`).join('')}</fieldset>
@@ -115,7 +116,7 @@ export function registerWork(C, H) {
     const id = isNew ? nextId() : f.dataset.ideaForm;
     const base = isNew ? { id, created: today(), evidence: [], cases: [], log: [] } : (ideas().find((x) => x.id === id) || { id });
     const lines = (k) => String(fd.get(k) || '').split('\n').map((s) => s.trim()).filter(Boolean);
-    const num = (k) => +fd.get(k);
+    const num = (k) => String(fd.get(k) || '').trim() ? +fd.get(k) : null;
     const obj = { ...strip(base), title: fd.get('title'), theme: fd.get('theme'), status: fd.get('status'), owner: fd.get('owner'), origin: fd.get('origin'), problem: fd.get('problem'), proposal: fd.get('proposal'), beneficiaries: fd.get('beneficiaries'), next: fd.get('next'), kpis: lines('kpis'), risks: lines('risks'), signals: fd.get('signals'), related: fd.getAll('related'),
       metrics: { reach: num('reach'), impact: num('impact'), confidence: num('confidence'), effort: num('effort'), fit: num('fit'), regRisk: num('regRisk') } };
     if (fd.get('_evidence')) obj.evidence = [...(obj.evidence || []), ...JSON.parse(fd.get('_evidence'))];
@@ -189,7 +190,7 @@ export function registerWork(C, H) {
     const th = q.get('theme') || 'all', st = q.get('st') || 'all', sel = q.get('sel') || '', src = q.get('src') || 'all';
     const srcOk = (i) => src === 'all' || (src === 'strategy' ? !!i.playbook : !i.playbook);
     const shown = all.filter((i) => srcOk(i) && (th === 'all' || i.theme === th) && (st === 'all' || i.status === st)).sort((a, c) => c.score - a.score);
-    const ranked = [...all].filter((i) => i.status !== 'Parked').sort((a, c) => c.score - a.score);
+    const ranked = [...all].filter((i) => i.status !== 'Parked' && i.score != null).sort((a, c) => c.score - a.score);
     const quick = ranked.filter((i) => i.quad === 'Quick win'), rising = all.filter((i) => i.trend >= 1.5 && i.n30 >= 5);
     const sug = suggestions(all);
     const selI = sel && all.find((i) => i.id === sel);
@@ -212,7 +213,7 @@ export function registerWork(C, H) {
     ${details('How the priority score works', `<p class="small">${esc(S.ideasSeed?.scoring || '')}</p><ul class="small"><li><b>Reach</b> 1–5: how many customers, merchants or partners it touches.</li><li><b>Impact</b> 1–5: how much it moves revenue, cost, risk or experience for each of them.</li><li><b>Confidence</b> 0.5–1.0: strength of the evidence (headlines, reviews, incidents, research, case studies).</li><li><b>Effort</b>: person-months to a first live version.</li><li><b>Strategic fit</b> 1–5: alignment with Fazz's stablecoin-rails and AI strategy (×0.6 to ×1.4).</li><li><b>Regulatory complexity</b> 1–5: licences and approvals needed (÷1.0 to ÷1.6).</li></ul><p class="small"><b>Quadrants:</b> value = Reach × Impact × Fit (0–100). Quick win = value ≥ 45 and effort ≤ 5; Big bet = value ≥ 45 and effort &gt; 5; Fill-in = lower value, low effort; Reconsider = lower value, high effort.</p><p class="small"><b>Live signals:</b> each idea has keywords; headlines that match them in the last 90 days count as evidence, and the trend compares the last 30 days with the 60 days before.</p>`)}`;
   };
   function matrix(all, sel) {
-    const pts = all.map((i) => ({ x: Math.min(14, i.metrics.effort), y: Math.min(100, i.value), r: 6 + Math.min(16, Math.sqrt(i.n90) * 1.6), label: i.id, name: i.title, on: sel === i.id, cls: 'st-' + i.status, q: 'sel=' + (sel === i.id ? 'all' : i.id), scroll: 'idea-results', title: `${i.id} ${i.title} — priority ${scoreFmt(i.score)}, ${i.quad}` }));
+    const pts = all.filter(i=>i.score != null).map((i) => ({ x: Math.min(14, i.metrics.effort), y: Math.min(100, i.value), r: 6 + Math.min(16, Math.sqrt(i.n90) * 1.6), label: i.id, name: i.title, on: sel === i.id, cls: 'st-' + i.status, q: 'sel=' + (sel === i.id ? 'all' : i.id), scroll: 'idea-results', title: `${i.id} ${i.title} — priority ${scoreFmt(i.score)}, ${i.quad}` }));
     return H.scatter(pts, { xLabel: 'Effort (person-months)', yLabel: 'Value (reach × impact × fit)', xMin: 0, xMax: 14, yMin: 0, yMax: 100, xFmt: (v) => v.toFixed(0), yFmt: (v) => Math.round(v), quads: [{ x: 'l', y: 't', t: '↖ Quick wins' }, { x: 'r', y: 't', t: 'Big bets ↗' }] });
   }
   function ideaSummary(i) {
@@ -232,15 +233,15 @@ export function registerWork(C, H) {
 `;
     const P_KPIS = `    <div class="kpis">
       <div class="kpi"><div class="v">${scoreFmt(i.score)}</div><div class="l">Priority score</div></div>
-      <div class="kpi ${i.quad === 'Quick win' ? 'good' : ''}"><div class="v" style="font-size:20px">${esc(i.quad)}</div><div class="l">Value ${Math.round(i.value)} · effort ${m.effort} pm</div></div>
-      <div class="kpi"><div class="v">${m.confidence}</div><div class="l">Confidence</div></div>
+      <div class="kpi ${i.quad === 'Quick win' ? 'good' : ''}"><div class="v" style="font-size:20px">${esc(i.quad)}</div><div class="l">${i.value==null?'Enter priority estimates':`Value ${Math.round(i.value)} · effort ${m.effort} pm`}</div></div>
+      <div class="kpi"><div class="v">${m.confidence ?? '—'}</div><div class="l">Confidence</div></div>
       <div class="kpi ${i.trend >= 1.5 ? 'warn' : ''}"><div class="v">${i.n30}</div><div class="l">Matching headlines, 30d<br>${trendTxt(i)}</div></div>
       <div class="kpi"><div class="v">${(i.evidence || []).length + (i.cases || []).length}</div><div class="l">Evidence + case studies</div></div>
     </div>
 `;
     const P_GRID1 = `    <div class="grid g2">
       ${card('The idea', `<p class="small"><b>Problem / opportunity.</b> ${esc(i.problem || '—')}</p><p class="small"><b>Proposal.</b> ${esc(i.proposal || '—')}</p><p class="small"><b>Who benefits.</b> ${esc(i.beneficiaries || '—')}</p><p class="small"><b>Next step.</b> ${esc(i.next || '—')}</p>${i.related?.length ? `<p class="small"><b>Related initiatives.</b> ${i.related.map((r) => `<a class="pill accent" href="#/initiative/${esc(r)}">${esc(initName(r))}</a>`).join(' ')}</p>` : ''}`)}
-      ${card('Adjust priority', `<div class="adjust">${slider('reach', 'Reach', 1, 5, 1)}${slider('impact', 'Impact', 1, 5, 1)}${slider('confidence', 'Confidence', 0.5, 1, 0.1)}${slider('effort', 'Effort (person-months)', 0.5, 24, 0.5)}${slider('fit', 'Strategic fit', 1, 5, 1)}${slider('regRisk', 'Regulatory complexity', 1, 5, 1)}</div><p class="tiny muted" style="margin:6px 0 0">Changes save when you release the slider and are logged below. Score = Reach × Impact × Confidence ÷ Effort × fit ÷ regulatory.</p>`)}
+      ${card('Adjust priority', i.score==null ? '<p>Priority is unscored. Use Edit to enter your own estimates; no default commercial assumptions have been supplied.</p>' : `<div class="adjust">${slider('reach', 'Reach', 1, 5, 1)}${slider('impact', 'Impact', 1, 5, 1)}${slider('confidence', 'Confidence', 0.5, 1, 0.1)}${slider('effort', 'Effort (person-months)', 0.5, 24, 0.5)}${slider('fit', 'Strategic fit', 1, 5, 1)}${slider('regRisk', 'Regulatory complexity', 1, 5, 1)}</div><p class="tiny muted" style="margin:6px 0 0">Changes save when you release the slider and are logged below. Score = Reach × Impact × Confidence ÷ Effort × fit ÷ regulatory.</p>`)}
     </div>
 `;
     const P_GRID2 = `    <div class="grid g2">${card('Success metrics', `<ul class="small">${(i.kpis || []).map((k) => `<li>${esc(k)}</li>`).join('') || '<li class="muted">Add success metrics via Edit.</li>'}</ul>`)}${card('Risks', `<ul class="small">${(i.risks || []).map((k) => `<li>${esc(k)}</li>`).join('') || '<li class="muted">None recorded.</li>'}</ul>`)}</div>
@@ -253,7 +254,7 @@ export function registerWork(C, H) {
 `;
     const P_HIST = `    ${section('History', 'Who changed what', `<div class="card"><ul class="plain small">${[...(i.log || [])].reverse().map((l) => `<li>${esc(fmtShort(l.at))} · <b>${esc(l.by)}</b> ${esc(l.what)}</li>`).join('') || `<li class="muted">Seeded on ${esc(fmtShort(i.created))} from the market signals and research in this platform.</li>`}</ul></div>`)}
 `;
-    const P_ADJ = `${card('Adjust priority', `<div class="adjust">${slider('reach', 'Reach', 1, 5, 1)}${slider('impact', 'Impact', 1, 5, 1)}${slider('confidence', 'Confidence', 0.5, 1, 0.1)}${slider('effort', 'Effort (person-months)', 0.5, 24, 0.5)}${slider('fit', 'Strategic fit', 1, 5, 1)}${slider('regRisk', 'Regulatory complexity', 1, 5, 1)}</div><p class="tiny muted" style="margin:6px 0 0">Changes save when you release the slider and are logged below. Score = Reach × Impact × Confidence ÷ Effort × fit ÷ regulatory.</p>`)}`;
+    const P_ADJ = `${card('Adjust priority', i.score==null ? '<p>Priority is unscored. Use Edit to enter your own estimates; no default commercial assumptions have been supplied.</p>' : `<div class="adjust">${slider('reach', 'Reach', 1, 5, 1)}${slider('impact', 'Impact', 1, 5, 1)}${slider('confidence', 'Confidence', 0.5, 1, 0.1)}${slider('effort', 'Effort (person-months)', 0.5, 24, 0.5)}${slider('fit', 'Strategic fit', 1, 5, 1)}${slider('regRisk', 'Regulatory complexity', 1, 5, 1)}</div><p class="tiny muted" style="margin:6px 0 0">Changes save when you release the slider and are logged below. Score = Reach × Impact × Confidence ÷ Effort × fit ÷ regulatory.</p>`)}`;
     const notes = C.teamApi?.notesFor ? C.teamApi.notesFor('idea:' + i.id) : '';
     if (i.playbook && C.strategy) {
       const tab = q.get('tab') || 'overview';

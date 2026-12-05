@@ -45,6 +45,7 @@ if new_hour(load('rankings',{}).get('collectedAt')):
  except Exception as err:print('Rankings collector failed; prior dated chart retained:',type(err).__name__)
 if new_hour(load('voice',{}).get('collectedAt')):run_collector('voice',needs_play=True)
 if age_seconds('research','linksCheckedAt')>=86400:run_collector('research_check')         # daily link check
+if (ROOT/'collectors/ecosystem.py').exists() and age_seconds('ecosystem-checks','checkedAt')>=86400:run_collector('ecosystem')
 # Daily AI analyst note (needs the ANTHROPIC_API_KEY secret). Also runs once in Actions after a local run, to prove the secret works in production.
 if os.environ.get('FRONTIER_ENABLE_AI')=='true' and os.environ.get('ANTHROPIC_API_KEY') and (age_seconds('ai-brief','generatedAt')>=72000 or (load('ai-brief',{}).get('lastRun') or {}).get('runner')!='github-actions'):run_collector('ai_brief',needs=[('anthropic','anthropic')])
 # Strategy IC Q&A (needs the ANTHROPIC_API_KEY secret): re-drafted when the strategy changes, or weekly.

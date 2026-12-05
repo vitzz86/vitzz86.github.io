@@ -1,4 +1,4 @@
-import {collectionHealth} from './evidence.js?v=df43447fb3c0';
+import {collectionHealth} from './evidence.js?v=58a7414e21f1';
 
 const timestamp = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const array = value => Array.isArray(value) ? value : [];
