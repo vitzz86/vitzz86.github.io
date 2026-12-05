@@ -1,4 +1,4 @@
-import {safeUrl,relatedSignals,evidenceFor,validRelationships} from './ecosystem-model.js?v=b6119d1c10b9';
+import {safeUrl,relatedSignals,evidenceFor,validRelationships} from './ecosystem-model.js?v=52af0a1d7c37';
 
 export const linkedInProfile = value => {
   try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&/(^|\.)linkedin\.com$/.test(u.hostname)&&/^\/in\/[a-z0-9_%.-]+(?:\/[a-z]{2})?\/?$/i.test(u.pathname)?u.origin+u.pathname:'';} catch{return '';}

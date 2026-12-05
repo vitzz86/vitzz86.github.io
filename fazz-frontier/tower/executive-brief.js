@@ -1,19 +1,27 @@
-import {combineAiNotes} from './ai-notes.js?v=b6119d1c10b9';
-import {prioritySignals} from './ecosystem-insights.js?v=b6119d1c10b9';
-import {safeUrl,evidenceDate} from './ecosystem-model.js?v=b6119d1c10b9';
+import {combineAiNotes} from './ai-notes.js?v=52af0a1d7c37';
+import {prioritySignals} from './ecosystem-insights.js?v=52af0a1d7c37';
+import {safeUrl,evidenceDate} from './ecosystem-model.js?v=52af0a1d7c37';
 const sentence=value=>String(value||'').trim().split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
-const words=(value,n)=>{const a=String(value||'').trim().split(/\s+/);return a.length>n?a.slice(0,n).join(' ')+'…':a.join(' ');};
+const cleanTitle=value=>String(value||'').replace(/^carry-forward(?:\s+from\s+\d{1,2}\s+[A-Za-z]+)?\s*[:—–-]\s*/i,'').replace(/:\s*carry-forward$/i,'').trim();
+const institutionKey=(S,title)=>{
+  const text=String(title||'').toLowerCase();
+  return [...(S.ecosystem?.companies||[])].sort((a,b)=>b.name.length-a.name.length).find(c=>{
+    const name=c.name.toLowerCase(),at=text.indexOf(name);
+    return at>=0&&!/[a-z0-9]/.test(text[at-1]||'')&&!/[a-z0-9]/.test(text[at+name.length]||'');
+  })?.id||'';
+};
 export function executiveRead(S,{now=Date.now(),sourceUrl=()=>''}={}) {
   const combined=combineAiNotes(S.sessionBrief,S.aiBrief,sourceUrl),review=combined?.current;
   const reviewAge=review?(now-Date.parse(review.at))/36e5:Infinity;
-  const rows=[];
+  const rows=[],institutions=new Set();
   if(reviewAge>=-1&&reviewAge<=36){
-    for(const item of review.items||[]){const source=(item.sources||[]).map(s=>typeof s==='string'?{url:sourceUrl(s)}:s).find(s=>safeUrl(s?.url));if(!source)continue;
-      rows.push({title:words(String(item.title||'Reviewed research signal').replace(/^carry-forward:\s*/i,'').replace(/:\s*carry-forward$/i,''),8),finding:sentence(item.text),action:item.implication||'Confirm the source and decide whether a programme action is required.',url:safeUrl(source.url),date:item.date||review.at,classification:'Reviewed note',fullFinding:item.text,fullAction:item.implication||''});if(rows.length===3)break;
+    for(const item of review.items||[]){const source=(item.sources||[]).map(s=>typeof s==='string'?{url:sourceUrl(s)}:s).find(s=>safeUrl(s?.url)),institution=institutionKey(S,item.title);if(!source||(institution&&institutions.has(institution)))continue;
+      if(institution)institutions.add(institution);
+      rows.push({title:cleanTitle(item.title||'Reviewed research signal'),finding:sentence(cleanTitle(item.text)),action:item.implication||'Confirm the source and decide whether a programme action is required.',url:safeUrl(source.url),date:item.date||review.at,classification:'Reviewed note',fullFinding:item.text,fullAction:item.implication||''});if(rows.length===3)break;
     }
   }
   const used=new Set(rows.map(x=>x.url));
-  for(const lead of prioritySignals(S.signals,{now,days:7,limit:8})){if(rows.length===3)break;if(used.has(lead.sourceUrl))continue;used.add(lead.sourceUrl);rows.push({title:words(lead.entityClean||lead.entity||'Institutional update',8),finding:lead.title,action:lead.angle.question,url:safeUrl(lead.sourceUrl),date:lead.date,classification:lead.tierKey==='official'?'Institution announcement · review':'Discovery lead · verify',fullFinding:lead.title,fullAction:lead.angle.question});}
+  for(const lead of prioritySignals(S.signals,{now,days:7,limit:8})){if(rows.length===3)break;const institution=institutionKey(S,lead.entityClean||lead.entity);if(used.has(lead.sourceUrl)||(institution&&institutions.has(institution)))continue;used.add(lead.sourceUrl);if(institution)institutions.add(institution);rows.push({title:lead.entityClean||lead.entity||'Institutional update',finding:lead.title,action:lead.angle.question,url:safeUrl(lead.sourceUrl),date:lead.date,classification:lead.tierKey==='official'?'Institution announcement · review':'Discovery lead · verify',fullFinding:lead.title,fullAction:lead.angle.question});}
   return {rows,reviewedAt:review?.at||null,reviewDelayed:reviewAge>36,newsAt:S.news?.retrievedAt||S.news?.collectedAt||null,method:'Prioritised public evidence; no inferred Fazz exposure, approval or market availability.'};
 }
 export function renderExecutiveRead(S,{esc,formatWib,sourceUrl,now=Date.now()}) {
