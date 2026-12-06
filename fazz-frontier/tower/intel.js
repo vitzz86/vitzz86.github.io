@@ -1,9 +1,9 @@
-import {renderExecutiveRead} from './executive-brief.js?v=5089436e8b11';
-import {prioritySignals} from './ecosystem-insights.js?v=5089436e8b11';
-import {renderAppMonitor} from './app-monitor.js?v=5089436e8b11';
-import {renderAiNotes} from './ai-notes.js?v=5089436e8b11';
-import {providerObservationAvailable} from './evidence.js?v=5089436e8b11';
-import {formatWib} from './programme.js?v=5089436e8b11';
+import {renderExecutiveRead} from './executive-brief.js?v=958034b2aaca';
+import {prioritySignals} from './ecosystem-insights.js?v=958034b2aaca';
+import {renderAppMonitor} from './app-monitor.js?v=958034b2aaca';
+import {renderAiNotes} from './ai-notes.js?v=958034b2aaca';
+import {providerObservationAvailable} from './evidence.js?v=958034b2aaca';
+import {formatWib} from './programme.js?v=958034b2aaca';
 // Live intelligence views. Design rule for every page:
 //   1. "What this means": 3-5 plain sentences generated from the live data (the takeaway).
 //   2. "Start here": the few items worth attention, with one line on why.

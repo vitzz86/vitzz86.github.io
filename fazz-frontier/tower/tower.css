@@ -43,7 +43,7 @@ svg{display:block}
 .brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:#fff;padding:0 8px 22px}
 .brand b{display:block;font-size:17px;letter-spacing:-.3px;font-weight:600}
 .brand small{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--side-ink)}
-.mark svg{width:32px;height:32px}.mark rect{fill:#127971}.mark path{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
+.mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}.mark img{display:block;width:31px;height:31px;object-fit:contain}
 nav .grp{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#6f8f8c;margin:14px 10px 4px}
 nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--side-ink);text-decoration:none;font-size:13.5px;margin:1px 0}
 nav a:hover{background:rgba(255,255,255,.06);color:#fff}
