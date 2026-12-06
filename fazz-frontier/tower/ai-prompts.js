@@ -1,4 +1,5 @@
-import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=7bab2e50370b';
+import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=5089436e8b11';
+import {buildActivity,isLeadershipSignal} from './insight.js?v=5089436e8b11';
 
 const PURPOSE={
   ecosystem:'Prepare a commercial intelligence brief: verified activity, competing infrastructure, plausible Fazz / StraitsX fit, explicit unknowns, decision makers supported by sources, and three specific discovery questions. Distinguish group, subsidiary and branch evidence. Do not infer partnerships from co-mentions or interest from a description.',
@@ -12,6 +13,9 @@ const PURPOSE={
   briefing:'Prepare an executive brief with what changed, why it matters, confidence/limitations, decisions required and the next action. Prioritise verified primary sources and distinguish forecasts, hypotheses and missing data.',
   portfolio:'Help structure a practical programme review: objectives, stage requirements, owners to confirm, milestones, dependencies, evidence gates, regulatory questions, success measures and stop conditions. Candidate plans are not approved Fazz programmes or internal operating results.',
   raid:'Review the risk, assumption, issue and dependency workflow. Propose specific triggers, mitigation, evidence owners and escalation conditions; distinguish a proposed control from a completed control. Do not invent internal incidents or approvals.',
+  changelog:'Review the recorded changes: group them by what matters for Fazz / StraitsX (market, regulation, customers, providers, ecosystem and leadership, strategy), separate detected source differences from confirmed events, flag anything needing a decision or follow-up, and name the owner and verification step. A detected change is a lead, not a verified conclusion.',
+  activity:'Interpret ecosystem momentum: which organisations are rising or quiet, which leadership moves matter, what they may signal for partnerships or competition, and what to verify next. Headline counts are not market share; leadership headlines are leads until confirmed.',
+  documents:'Use the selected strategy document as the brief: summarise its argument, test assumptions against the current public evidence, list what has changed since it was written, and propose questions for the next review. Candidate targets and economics are assumptions, not Fazz results.',
   aiops:'Assess the AI operating workflow, evidence freshness, source failures, human review, tool permissions, auditability and cost controls. Recommend practical improvements without assuming an API call or scheduled execution has succeeded.',
 };
 const PUBLIC_FIELDS=['name','id','rating','ratingCount','version','updated','updatedAt','collectedAt','retrievedAt','url','country','category','installs','minInstalls','sample','status'];
@@ -26,7 +30,7 @@ export function promptContext(S,r,kind,id) {
   }else if(view==='relationship'){
     const edge=validRelationships(d).find(e=>e.id===arg);if(edge){context.relationship=keep(edge,['from','to','label','status','date','note']);context.sources=evidenceFor(d,edge);}
   }else if(view==='company'){
-    const c=companyFor(d,arg);if(c){context.publicStakeholders=(c.people||[]).slice(0,6).map(p=>({...keep(p,['name','role','scope','roleStatus','summary','sourceUrl','reviewedAt']),linkedin:linkedInProfile(p.linkedin)||null}));context.organisation=keep(c,['id','name','legalName','entityLevel','familyId','country','markets','description','capabilities','activityCategory','activityStatus','activityCheckedAt','opportunity','scopeNote','reviewedAt']);context.sources=evidenceFor(d,c);context.relationships=validRelationships(d).filter(e=>e.from===c.id||e.to===c.id).map(e=>({...keep(e,['label','status','date']),from:d.companies.find(c=>c.id===e.from)?.name || e.from,to:[...d.companies,...d.assets].find(c=>c.id===e.to)?.name || e.to,sourceUrls:evidenceFor(d,e).map(s=>s.url)}));context.headlines=relatedSignals(S.signals,c).slice(0,4).map(publicSignal);context.apps=(S.apps?.apps || []).filter(a=>a.name===c.name || c.id==='fazz'&&a.group==='Fazz').map(publicApp);}
+    const c=companyFor(d,arg);if(c){context.publicStakeholders=(c.people||[]).slice(0,6).map(p=>({...keep(p,['name','role','scope','roleStatus','summary','sourceUrl','reviewedAt']),linkedin:linkedInProfile(p.linkedin)||null}));context.organisation=keep(c,['id','name','legalName','entityLevel','familyId','country','markets','description','capabilities','activityCategory','activityStatus','activityCheckedAt','opportunity','scopeNote','reviewedAt']);context.sources=evidenceFor(d,c);context.relationships=validRelationships(d).filter(e=>e.from===c.id||e.to===c.id).map(e=>({...keep(e,['label','status','date']),from:d.companies.find(c=>c.id===e.from)?.name || e.from,to:[...d.companies,...d.assets].find(c=>c.id===e.to)?.name || e.to,sourceUrls:evidenceFor(d,e).map(s=>s.url)}));context.headlines=relatedSignals(S.signals,c).slice(0,4).map(publicSignal);context.apps=(S.apps?.apps || []).filter(a=>a.name===c.name || c.id==='fazz'&&a.group==='Fazz').map(publicApp);const st=activity(S).stats.find(r=>r.company.id===c.id);if(st)context.coverageTrend={last7d:st.n7,last30d:st.n30,prior30d:st.prev30,last90d:st.n90,leadershipHeadlines:st.leadership.slice(0,3).map(publicSignal)};context.recentChanges=recentChanges(S,{days:30,limit:6,match:e=>String(e.title).includes(c.name)});}
   }else if(view==='asset'){
     const a=d.assets.find(a=>[a.id,a.name,a.symbol].includes(arg));if(a){context.instrument=keep(a,['id','name','symbol','category','issuer','rights','eligibility','redemption','availability','unknowns','reviewedAt']);context.sources=evidenceFor(d,a);}
   }else if(view==='signals'||view==='news'){
@@ -46,23 +50,46 @@ export function promptContext(S,r,kind,id) {
   }else if(view==='ecosystem'){
     context.coverage={directoryRecords:d.companies.length,sourceReviewed:d.companies.filter(c=>c.sourceIds?.length).length,assets:d.assets.length,sourceBackedRelationships:validRelationships(d).length,reviewedAt:d.reviewedAt};
     if(q.get('view')==='leadership')context.stakeholders=leadershipRows(d,q).slice(0,6).map(({company:c,person:p})=>({company:c.name,...keep(p,['name','role','function','scope','summary','sourceUrl','roleStatus','reviewedAt']),linkedin:linkedInProfile(p.linkedin)||null}));
-    context.scope=d.scope;context.headlines=(S.signals || []).filter(s=>!s.noise).slice(0,4).map(publicSignal);
-    context.selectedProfiles=filteredCompanies(d,q,[],S.signals).slice(0,6).map(c=>keep(c,['name','legalName','country','entityLevel','activityCategory','secondaryActivities','activityStatus','stockProducts','reviewedAt']));
+    context.scope=d.scope;context.headlines=topSignals(S,7,4);
+    if(q.get('view')==='activity'){const a=activity(S),rows=a.stats.filter(r=>(!q.get('country')||r.company.country===q.get('country'))&&(!q.get('category')||r.company.category===q.get('category')));context.momentum={mostCovered30d:rows.filter(r=>r.n30).sort((x,y)=>y.n30-x.n30).slice(0,6).map(r=>({name:r.company.name,last7d:r.n7,last30d:r.n30,prior30d:r.prev30})),rising:rows.filter(r=>r.n30>=4&&r.n30>=2*Math.max(1,r.prev30)).slice(0,6).map(r=>({name:r.company.name,last30d:r.n30,prior30d:r.prev30})),quiet90d:rows.filter(r=>!r.n90).map(r=>r.company.name).slice(0,15)};context.leadershipMoves=a.moves.slice(0,4).map(publicMove);context.registryChanges=recentChanges(S,{days:30,limit:5,match:e=>['ecosystem','people'].includes(e.domain)});}
+    if(q.get('view')!=='activity')context.selectedProfiles=filteredCompanies(d,q,[],S.signals).slice(0,6).map(c=>keep(c,['name','legalName','country','entityLevel','activityCategory','secondaryActivities','activityStatus','stockProducts','reviewedAt']));
     if(q.get('focus')){const focus=companyFor(d,q.get('focus')) || d.assets.find(a=>a.id===q.get('focus'));if(focus){context.focus=keep(focus,['name','legalName','entityLevel','activityCategory','activityStatus','description','rights']);context.sources=evidenceFor(d,focus);}}
+  }else if(view==='changelog'){
+    const period=q.get('period')||'30',domain=q.get('domain')||'',days=period==='all'?36500:Number(period)||30;
+    const all=(S.changes?.entries||[]).filter(e=>e.domain!=='system'&&Date.now()-Date.parse(e.at)<=days*DAYMS&&(!domain||e.domain===domain));
+    const counts={};all.forEach(e=>{counts[e.domain]=(counts[e.domain]||0)+1;});
+    context.changeSummary={period:period==='all'?'all recorded':period+' days',byType:counts,lastComparisonRun:S.changes?.runs?.[0]||null,method:S.changes?.method};
+    context.changes=all.filter(e=>!e.backfilled).concat(all.filter(e=>e.backfilled)).slice(0,15).map(publicChange);
+    if(q.get('tab')==='releases')context.productReleases=(S.releases?.releases||[]).slice(0,10).map(r=>({at:r.at,subject:r.subject,areas:r.areas}));
+  }else if(view==='documents'){
+    const docs=S.documents?.documents||[],sel=docs.find(x=>x.id===q.get('doc'))||docs[0];
+    context.documents=docs.map(x=>keep(x,['id','title','pages','addedAt']));if(sel)context.selectedDocument=keep(sel,['title','pages','source','addedAt']);
+    context.checks=(S.documents?.checks||[]).slice(0,6).map(c=>keep(c,['area','result','status']));context.recentChanges=recentChanges(S,{days:14,limit:8,match:e=>['strategy','regulation','leadership','ecosystem'].includes(e.domain)});
   }else if(['datahealth','aiops'].includes(view)){
     context.monitoring=keep(S.monitoring,['checkedAt','status','criticalFailures','automaticClaude']);context.publicSourceExceptions=(S.news?.feeds || []).filter(f=>f.status!=='retrieved').slice(0,6).map(f=>keep(f,['label','status','retrievedAt','attemptedAt','error']));
   }else if(['briefing','digest'].includes(view)){
-    context.headlines=(S.signals || []).filter(s=>!s.noise).slice(0,5).map(publicSignal);context.reviewedNotes=keep(S.sessionBrief,['reviewedAt','headline','coverageNote']);
+    context.headlines=topSignals(S,7,5);context.recentChanges=recentChanges(S,{days:2,limit:6});context.strategyWatch=strategyWatch(S).slice(0,3).map(w=>({...w,topHeadline:{title:w.topHeadline.title,date:w.topHeadline.date,sourceUrl:w.topHeadline.sourceUrl}}));context.leadershipMoves=activity(S).moves.filter(m=>m.s.age==null||m.s.age<=14).slice(0,4).map(publicMove);context.reviewedNotes=keep(S.sessionBrief,['reviewedAt','headline','coverageNote']);
   }else{
     // Team record payloads are never silently embedded in an external URL.
     context.publicProgramme={scope:'Candidate work sample, not approved internal Fazz operating data',role:S.exampleProgram?.meta?.role || 'PMO Manager — Digital Assets and AI'};
     context.workflow=view;context.selection='Current '+view+' view';
   }
+  context.asOf={promptBuiltAt:new Date().toISOString(),newsCollectedAt:S.news?.retrievedAt||null,lastChangeCheck:S.changes?.runs?.[0]?.at||null,registryReviewedAt:d.reviewedAt||null,note:'Evidence reflects the last published collection; newer events may exist.'};
   return context;
 }
+const DAYMS=86400000;
+const publicChange=e=>({at:e.at,type:e.domain,kind:e.kind,title:limitText(e.title,220),detail:limitText(e.detail,220)||undefined,link:/^https:/.test(e.link||'')?e.link:undefined});
+function recentChanges(S,{days=7,limit=10,match=null}={}){
+  return (S.changes?.entries||[]).filter(e=>!e.backfilled&&e.domain!=='system'&&Date.now()-Date.parse(e.at)<=days*DAYMS&&(!match||match(e))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,limit).map(publicChange);
+}
+let actCache={key:'',value:null};
+function activity(S){const cs=S.ecosystem?.companies||[],key=(S.signals||[]).length+':'+(S.signals?.[0]?.id||'')+':'+cs.length;if(actCache.key!==key)actCache={key,value:buildActivity(S.signals||[],cs)};return actCache.value;}
+const publicMove=m=>({...publicSignal(m.s),people:m.people.slice(0,3).map(p=>({name:p.person.name,role:p.person.role,organisation:p.company.name,linkedin:linkedInProfile(p.person.linkedin)||null}))});
+function strategyWatch(S){const week=(S.signals||[]).filter(s=>!s.noise&&s.age<=7&&!isLeadershipSignal(s));return (S.strategy?.ideas||[]).filter(i=>i.signals).map(i=>{let re;try{re=new RegExp(i.signals,'i');}catch{return null;}const m=week.filter(s=>re.test(s.title)).sort((a,b)=>b.score-a.score);return m.length?{item:(i.code||i.id)+' · '+i.title,headlinesThisWeek:m.length,topHeadline:publicSignal(m[0]),nextStep:limitText(i.next,200)}:null;}).filter(Boolean).sort((a,b)=>b.headlinesThisWeek-a.headlinesThisWeek).slice(0,4);}
+const topSignals=(S,days,n)=>(S.signals||[]).filter(s=>!s.noise&&(s.age==null||s.age<=days)).sort((a,b)=>(b.score||0)-(a.score||0)||String(b.date).localeCompare(String(a.date))).slice(0,n).map(publicSignal);
 function publicSignal(s){return {title:s.title,date:s.date,entity:s.entityClean || s.entity,sourceUrl:safeUrl(s.sourceUrl),sourceType:s.tierKey || s.sourceType,evidence:s.evidence || 'Discovery lead; verify original source'};}
 export function buildAiPrompt(S,r,kind,id,question='') {
-  const view=kind || r.view,task=PURPOSE[view==='news'?'signals':view] || PURPOSE[['ideas','initiative','overview','strategy','plan','deps','reporting','documents','tickets','portfolio'].includes(view)?'portfolio':'briefing'];
+  const view=kind || r.view,sub=!kind&&view==='ecosystem'&&r.q?.get('view')==='activity'?'activity':view,task=PURPOSE[sub==='news'?'signals':sub] || PURPOSE[['ideas','initiative','overview','strategy','plan','deps','reporting','tickets','portfolio'].includes(view)?'portfolio':'briefing'];
   const context=promptContext(S,r,kind,id);
   let payload=JSON.stringify(context,null,2);
   if(payload.length>18000){const compact={...context,headlines:context.headlines?.slice(0,3),sources:context.sources?.map(s=>keep(s,['title','url','date','fact','reviewedAt'])),relationships:context.relationships?.slice(0,4)};payload=JSON.stringify(compact,null,2);}
@@ -114,4 +141,4 @@ export function registerPrompts(C){
   document.addEventListener('input',event=>{if(event.target.id!=='ai-tailored-prompt')return;for(const provider of ['chatgpt','claude'])document.querySelector('#ai-provider-'+provider).href=providerLink(provider,event.target.value).url;});
   return {decorate,decorateIcons:addIcons};
 }
-import {leadershipRows,linkedInProfile} from './ecosystem-insights.js?v=7bab2e50370b';
+import {leadershipRows,linkedInProfile} from './ecosystem-insights.js?v=5089436e8b11';

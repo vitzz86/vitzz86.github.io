@@ -2,19 +2,19 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=7bab2e50370b';
-import { registerMarket } from './market.js?v=7bab2e50370b';
-import { registerWork } from './work.js?v=7bab2e50370b';
-import { registerStrategy } from './strategy.js?v=7bab2e50370b';
-import { registerTeam } from './team.js?v=7bab2e50370b';
-import { registerDocuments } from './documents.js?v=7bab2e50370b';
-import { registerGates } from './gates.js?v=7bab2e50370b';
-import { registerReports } from './reports.js?v=7bab2e50370b';
-import { registerEcosystem } from './ecosystem.js?v=7bab2e50370b';
-import { registerPrompts } from './ai-prompts.js?v=7bab2e50370b';
-import { registerInsight } from './insight.js?v=7bab2e50370b';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=7bab2e50370b';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=7bab2e50370b';
+import { registerIntel } from './intel.js?v=5089436e8b11';
+import { registerMarket } from './market.js?v=5089436e8b11';
+import { registerWork } from './work.js?v=5089436e8b11';
+import { registerStrategy } from './strategy.js?v=5089436e8b11';
+import { registerTeam } from './team.js?v=5089436e8b11';
+import { registerDocuments } from './documents.js?v=5089436e8b11';
+import { registerGates } from './gates.js?v=5089436e8b11';
+import { registerReports } from './reports.js?v=5089436e8b11';
+import { registerEcosystem } from './ecosystem.js?v=5089436e8b11';
+import { registerPrompts } from './ai-prompts.js?v=5089436e8b11';
+import { registerInsight } from './insight.js?v=5089436e8b11';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=5089436e8b11';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=5089436e8b11';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -237,13 +237,21 @@ const statusPill = (s) => {
 };
 const card = (title, body, sub = '', cls = '') => `<section class="card ${cls}"><div class="card-h"><h2>${title}</h2>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${body}</section>`;
 
+// Small organisation logo beside a headline's entity, when the ecosystem registry has one.
+const logoCache = new Map();
+function entityLogo(name) {
+  if (!C.ecosystem || !name) return '';
+  const key = (S.ecosystem?.reviewedAt || '') + '|' + name;
+  if (!logoCache.has(key)) { const c = C.ecosystem.companyFor(name); logoCache.set(key, c?.logo && /^assets\/[a-z0-9._/-]+$/i.test(c.logo) ? `<span class="sig-logo ${c.logoVariant === 'dark' ? 'dark' : ''}"><img src="../${esc(c.logo)}" alt="" loading="lazy"></span>` : ''); }
+  return logoCache.get(key);
+}
 function sigRow(s, opts = {}) {
   const t = triage()[s.id];
   return `<div class="sig ${t === 'dismissed' || s.noise ? 'dim' : ''}">
     <div class="d">${esc(fmtShort(s.date))}</div>
     <div>
       <a class="t" href="${esc(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
-      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}${S.coSet?.has(s.entityClean) ? `<a class="co-link" href="#/company/${encodeURIComponent(s.entityClean)}" title="Open company profile">${esc(s.entityClean)}</a>` : `<span>${esc(s.entityClean)}</span>`}<span class="pill ${s.tier.cls}">${s.tier.label}</span>${(s.events || []).slice(0, 2).map((e) => `<span class="pill ev" title="Business event (keyword-tagged)">${esc(e)}</span>`).join('')}<button class="btn sm" data-ai="news" data-ai-id="${esc(s.id)}" aria-label="Ask AI about this headline">Ask AI</button>${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
+      <div class="m">${s.isNew ? '<span class="new-tag">NEW</span>' : ''}${entityLogo(s.entityClean)}${S.coSet?.has(s.entityClean) ? `<a class="co-link" href="#/company/${encodeURIComponent(s.entityClean)}" title="Open company profile">${esc(s.entityClean)}</a>` : `<span>${esc(s.entityClean)}</span>`}<span class="pill ${s.tier.cls}">${s.tier.label}</span>${(s.events || []).slice(0, 2).map((e) => `<span class="pill ev" title="Business event (keyword-tagged)">${esc(e)}</span>`).join('')}<button class="btn sm" data-ai="news" data-ai-id="${esc(s.id)}" aria-label="Ask AI about this headline">Ask AI</button>${s.regs.map(regChip).join('')}${s.links.map(initChip).join('')}${s.noise ? '<span class="pill red">filtered: low quality</span>' : ''}${t ? `<button type="button" class="pill accent undo" data-tri="${esc(s.id)}" data-v="${esc(t)}" title="Undo">${t === 'raid' ? 'sent to RAID' : esc(t)} ✕</button>` : ''}</div>
     </div>
     <div class="act">${opts.compact ? `<span class="score ${scoreCls(s.score)}" title="Relevance score">${s.score}</span>` : `<span class="score ${scoreCls(s.score)}" title="Relevance: source tier + initiative links + regulator + recency">${s.score}</span>
       <div class="row no-print"><button class="btn sm" data-tri="${esc(s.id)}" data-v="reviewed" aria-pressed="${t === 'reviewed'}">Reviewed</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="raid" aria-pressed="${t === 'raid'}">→ RAID</button><button class="btn sm" data-tri="${esc(s.id)}" data-v="dismissed" aria-pressed="${t === 'dismissed'}">Dismiss</button></div>`}</div>

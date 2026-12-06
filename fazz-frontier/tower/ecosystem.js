@@ -1,6 +1,6 @@
-import {leadershipRows,linkedInProfile,sectionBrief,profileCoverage,prioritySignals} from './ecosystem-insights.js?v=7bab2e50370b';
-import {mountCountryGraphs} from './ecosystem-graph.js?v=7bab2e50370b';
-import {companyFor,decodeSafe,evidenceFor,filteredCompanies,validRelationships,coverageCounts,graphSubset,relatedSignals,opportunityDraft,safeUrl,normalizeName,hasDigitalAssetActivity,familyMembers,evidenceDate,relationshipStyle,relationshipComponents} from './ecosystem-model.js?v=7bab2e50370b';
+import {leadershipRows,linkedInProfile,sectionBrief,profileCoverage,prioritySignals} from './ecosystem-insights.js?v=5089436e8b11';
+import {mountCountryGraphs} from './ecosystem-graph.js?v=5089436e8b11';
+import {companyFor,decodeSafe,evidenceFor,filteredCompanies,validRelationships,coverageCounts,graphSubset,relatedSignals,opportunityDraft,safeUrl,normalizeName,hasDigitalAssetActivity,familyMembers,evidenceDate,relationshipStyle,relationshipComponents} from './ecosystem-model.js?v=5089436e8b11';
 
 export function registerEcosystem(C) {
   const {V,S,esc,card,store,toast,render,fmtShort}=C;
@@ -13,7 +13,8 @@ export function registerEcosystem(C) {
   const empty=text=>`<div class="empty">${esc(text)}</div>`;
   const ext=(url,label,cls='')=>safeUrl(url)?`<a class="${cls}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:esc(label+' · unavailable');
   const followed=()=>C.market.follows();
-  function logo(c,size='') { return c.logo && /^assets\/[a-z0-9._/-]+$/i.test(c.logo)?`<span class="ei-logo ${c.logoVariant==='dark'?'dark':''} ${size}"><img src="../${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" width="80" height="36"></span>`:`<span class="ei-no-logo muted">${esc(c.type || 'Company')}</span>`; }
+  function logo(c,size='') { return c.logo && /^assets\/[a-z0-9._/-]+$/i.test(c.logo)?`<span class="ei-logo ${c.logoVariant==='dark'?'dark':''} ${size}"><img src="../${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy" width="80" height="36"></span>`:monogram(c,size); }
+  function monogram(c,size=''){const words=String(c.name||'?').replace(/\([^)]*\)/g,' ').replace(/\b(PT|Tbk|Ltd|Limited|Inc|Group|Holdings?|of|the|by|and)\b\.?/gi,' ').trim().split(/[\s./-]+/).filter(Boolean);const ini=(words.length>1?words[0][0]+words[1][0]:(words[0]||'?').slice(0,3)).toUpperCase();let h=0;for(const ch of String(c.id||c.name))h=(h*31+ch.charCodeAt(0))%360;return `<span class="ei-logo ei-mono ${size}" style="--mono-h:${h}" role="img" aria-label="${esc(c.name)} (no published logo on file)" title="No logo on file yet"><b>${esc(ini)}</b></span>`;}
   const select=(key,label,values,current)=>`<label class="fld"><span>${esc(label)}</span><select data-qk="${key}" aria-label="${esc(label)}"><option value="all">All</option>${values.map(x=>`<option value="${esc(x)}" ${current===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
   const list=arr=>`<ul class="ei-list">${(arr || []).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   function sourcePanel(record) {
@@ -202,5 +203,5 @@ export function registerEcosystem(C) {
       if(a==='export'){const publicData=JSON.stringify(data(),null,2),blob=new Blob([publicData],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='frontier-ecosystem-public-research.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
     }catch(error){toast('Could not complete action: '+error.message);}
   });
-  return {companyFor:value=>companyFor(data(),value),mountGraphs:()=>mountCountryGraphs(C)};
+  return {companyFor:value=>companyFor(data(),value),mountGraphs:()=>mountCountryGraphs(C),logo};
 }

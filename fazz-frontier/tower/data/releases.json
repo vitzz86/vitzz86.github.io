@@ -1,6 +1,35 @@
 {
  "releases": [
   {
+   "sha": "97b530e",
+   "at": "2026-12-06T05:21:43+00:00",
+   "subject": "Fill and fix organisation logos, add logos across features, make AI prompts change-aware",
+   "body": "- Logos: 31 organisations gained or replaced logos (Wikidata/Commons files verified by\n  official website, official homepage header files, official publisher app icons), each\n  with source, page and SHA-256 provenance. Blank, tiny or wrong marks fixed (Fireblocks,\n  CIMB Niaga, Xendit, OKX, Chainlink, Visa, BukuWarung, Superstate, Bitkub). Light/dark\n  tiles chosen by measured visibility. Remaining gaps show an initials tile, not text.\n- Logos now appear beside headlines, in the Activity table, rising list and leadership moves.\n- Ask AI prompts: add data-as-of timestamps; briefing/digest use t",
+   "files": 44,
+   "areas": [
+    [
+     "Public site",
+     34
+    ],
+    [
+     "Control Tower app",
+     7
+    ],
+    [
+     "Published data",
+     1
+    ],
+    [
+     "Ecosystem registry",
+     1
+    ],
+    [
+     "Tests",
+     1
+    ]
+   ]
+  },
+  {
    "sha": "1f52cd6",
    "at": "2026-12-06T04:37:18+00:00",
    "subject": "Make ecosystem section briefs readable in light mode and turn the leadership summary into filter tiles",
