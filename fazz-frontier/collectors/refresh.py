@@ -12,6 +12,11 @@ def new_hour(stamp):
  except (AttributeError,ValueError,TypeError):return True
 prior=load('public-monitor',{'news':{'items':[],'updates':[],'runs':[]},'regulations':{'checks':[],'updates':[]}})
 known={r['sourceUrl'] for r in load('news',{'items':[]})['items']}
+# Rebuild the news watchlist when the curated ecosystem registry changed (new organisations, aliases, leadership feeds), or weekly.
+try:
+ _rh=hashlib.sha256(json.dumps(json.loads((ROOT/'tower/data/ecosystem.json').read_text())['companies'],sort_keys=True).encode()).hexdigest()[:16]
+ if (ROOT/'collectors/build_sources.py').exists() and (load('news-sources',{}).get('registryHash')!=_rh or (lambda t:(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds() if t else 999999)(load('news-sources',{}).get('updatedAt',''))>=604800):runpy.run_path(str(ROOT/'collectors/build_sources.py'))['main']()
+except Exception as err:print('Watchlist rebuild unavailable; prior sources retained:',type(err).__name__)
 for collector in ['market','news']:
  try:
   mod=runpy.run_path(str(ROOT/'collectors'/(collector+'.py')));mod['main']()
@@ -84,5 +89,7 @@ out={'updatedAt':NOW,'news':{'items':news['items'],'updates':updates[:200],'runs
 print(json.dumps({'runAt':NOW,'newsFeeds':len(news['feeds']),'retrieved':sum(x['status']=='retrieved' for x in news['feeds']),'newHeadlines':run['detail']['newHeadlines'],'regulatoryChecks':len(checks)}))
 # Import only the owner-approved public research feed; preserve prior notes on failure.
 if (ROOT/'collectors/sync_cloud_notes.py').exists():run_collector('sync_cloud_notes')
+# Change log: what changed since the previous run (news, regulations, apps, incidents, registry, leadership, strategy).
+if (ROOT/'collectors/changes.py').exists():run_collector('changes')
 # A durable receipt covers the full hourly scope, including partial provider failures.
 runpy.run_path(str(ROOT/'collectors/monitoring.py'))['main']()

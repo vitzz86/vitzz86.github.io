@@ -1,162 +1,185 @@
 {
-  "documents": [
-    {
-      "id": "deck",
-      "file": "strategy-deck.pdf",
-      "title": "Full strategy deck",
-      "pages": 25,
-      "bytes": 5696230,
-      "sha256": "7c94224b26cbe7a2feb09d0b536dc50f1923feb679098330e3fde458f06493e8",
-      "thumbnail": "deck-cover.png",
-      "source": "User-supplied candidate proposal, November 2026",
-      "addedAt": "2026-12-01T07:25:49.458494+00:00"
-    },
-    {
-      "id": "summary",
-      "file": "one-page-summary.pdf",
-      "title": "One-page strategy summary",
-      "pages": 1,
-      "bytes": 1001887,
-      "sha256": "ef84a29eec3e19ab2eefc5f964aaf46f986ad6bdbc190ee9bead0421ffaf1ce5",
-      "thumbnail": "one-page.png",
-      "source": "User-supplied candidate proposal, November 2026",
-      "addedAt": "2026-12-01T07:25:49.461813+00:00"
-    }
-  ],
-  "checks": [
-    {
-      "area": "Document structure",
-      "result": "25-page deck and one-page summary opened and extracted; originals preserved byte-for-byte.",
-      "status": "Checked",
-      "page": 1
-    },
-    {
-      "area": "Three jobs and four pilot families",
-      "result": "Lend, Earn and Swap; trade finance, business treasury, merchant cash advance and Fazza swap/invest appear in both documents and the programme.",
-      "status": "Checked",
-      "page": 14
-    },
-    {
-      "area": "Launch timing versus gates",
-      "result": "Deck: trade finance Month 4, treasury and merchant advance Month 5, Fazza Month 6. The summary highlights Month-6 review gates; these are different events, not conflicting dates.",
-      "status": "Checked",
-      "page": 14
-    },
-    {
-      "area": "Projected financial values",
-      "result": "The current model\u2019s 2027\u20132031 revenue, cost, profit and cumulative values are present on deck page 15. Numeric presence and model arithmetic checked; assumptions and historical support have not been independently validated.",
-      "status": "Checked",
-      "page": 15
-    },
-    {
-      "area": "Source and approval boundary",
-      "result": "The documents are candidate proposals. Named partners have not agreed to the proposed roles. A PDF reference does not constitute launch approval, a legal opinion or proof of the underlying public claim.",
-      "status": "Review required",
-      "page": 25
-    }
-  ],
-  "chapters": [
-    {
-      "page": 1,
-      "label": "S T R AT E G Y 2 0 2 7 \u2013 2 0 2 9 Fazz Open Capital Network Lend global money. Grow idle cash. Swap rupiah into assets. Fazz will turn the payment rails it alrea"
-    },
-    {
-      "page": 2,
-      "label": "01 SUMMARY Fazz can turn the payment rails it already runs into an open capital network: partners bring the money and hold the risk, Fazz earns a fee on lending"
-    },
-    {
-      "page": 3,
-      "label": "02 THE OPPORTUNITY \u00b7 MARKET OPPORTUNITY Indonesia\u2019s MSME credit gap is large, but the bankable slice is what Fazz\u2019s own payment flows can verify EXHIBIT 3a \u00b7 Ba"
-    },
-    {
-      "page": 4,
-      "label": "02 THE OPPORTUNITY \u00b7 BUILT AND PILOTED SO FAR Each solution extends something Fazz or StraitsX already runs or has piloted with banks and platforms; the strateg"
-    },
-    {
-      "page": 5,
-      "label": "03 HOW IT WORKS \u00b7 NETWORK FRAMEWORK Three jobs, 16 ideas: where the money comes from, and where it goes Legend 2027 pilot pilot starting in 2027 (shaded card); "
-    },
-    {
-      "page": 6,
-      "label": "03 HOW IT WORKS \u00b7 CASE STUDIES Each job already works elsewhere: Aave, Maple and Figure for lending; tokenised funds for earning; GCash, Pluang and StraitsX for"
-    },
-    {
-      "page": 7,
-      "label": "03 HOW IT WORKS \u00b7 HOW ON-CHAIN LENDING WORKS On-chain lending automates parts of origination, servicing and payout with a pool, a smart contract and collateral;"
-    },
-    {
-      "page": 8,
-      "label": "03 HOW IT WORKS \u00b7 STRUCTURE OF AN INDONESIAN CREDIT POOL A proposed three-layer structure: the asset stays onshore in rupiah, the claim sits offshore, and capit"
-    },
-    {
-      "page": 9,
-      "label": "03 HOW IT WORKS \u00b7 LEND \u00b7 APP FLOW Lend in the app: a merchant sees an offer built on its own takings, gets the cash in minutes and repays automatically from set"
-    },
-    {
-      "page": 10,
-      "label": "03 HOW IT WORKS \u00b7 EARN \u00b7 APP FLOW Earn in the app: idle business balances on StraitsX sweep into a licensed money- market fund and stay ready to pay suppliers 1"
-    },
-    {
-      "page": 11,
-      "label": "03 HOW IT WORKS \u00b7 CONSUMER OPPORTUNITY Tokenised assets already exist in Indonesia, but each sits in its own app; no everyday rupiah wallet brings them together"
-    },
-    {
-      "page": 12,
-      "label": "03 HOW IT WORKS \u00b7 FAZZA: SWAP AND INVEST Fazza becomes the rupiah wallet for tokenised assets: swap in one tap, invest from Rp10,000, and keep rewards as assets"
-    },
-    {
-      "page": 13,
-      "label": "03 HOW IT WORKS \u00b7 SWAP \u00b7 APP FLOW Swap and invest in the app: Fazza users move rupiah into gold, dollars or a share of a hotel in one tap, and swap back any tim"
-    },
-    {
-      "page": 14,
-      "label": "04 MAKING IT HAPPEN \u00b7 2027 PILOTS Four small pilots in 2027, one for each job, all funded by partners; trade finance starts first because the evidence is strong"
-    },
-    {
-      "page": 15,
-      "label": "04 MAKING IT HAPPEN \u00b7 REVENUE AND COST, 5 YEARS Two investment years (\u2248US$4.6m) pay back in 2029; revenue then grows \u224857% a year to \u2248US$42m in 2031, with cumula"
-    },
-    {
-      "page": 16,
-      "label": "04 MAKING IT HAPPEN \u00b7 IMPLEMENTATION PLAN 2027 How to make it happen: five workstreams, each with an owner, and four decision points in the first 12 months EXHI"
-    },
-    {
-      "page": 17,
-      "label": "04 MAKING IT HAPPEN \u00b7 RISK REGISTER Nine risks could stop the network; the two that matter most are addressed by the baseline check and legal sign-off EXHIBIT 1"
-    },
-    {
-      "page": 18,
-      "label": "05 DECISION \u00b7 DECISIONS FOR TODAY Approve a baseline check and four pilots; everything else waits for evidence One budget, one team, five decisions, and a 90-da"
-    },
-    {
-      "page": 19,
-      "label": "06 APPENDIX \u00b7 COMPETITIVE LANDSCAPE Compete where Fazz owns the flow; partner where others own the capital or the infrastructure Six functions in the value chai"
-    },
-    {
-      "page": 20,
-      "label": "06 APPENDIX \u00b7 COLLATERAL TAILORED TO INDONESIA Indonesia\u2019s collateral is already registered and enforceable: the network digitises the record, not the title A t"
-    },
-    {
-      "page": 21,
-      "label": "06 APPENDIX \u00b7 BASELINE AND SIZING The 2029 plan needs small shares of flows Fazz already touches, but the real baseline must come from management data EXHIBIT 2"
-    },
-    {
-      "page": 22,
-      "label": "06 APPENDIX \u00b7 ALL-IN BORROWER COST Priced to compete: borrowers pay less than alternative lenders, and Fazz\u2019s fees fit inside that price Fees were cut after thi"
-    },
-    {
-      "page": 23,
-      "label": "06 APPENDIX \u00b7 REGULATION \u00b7 INDONESIA Indonesia: every activity must map to a permission held by a partner or a named Fazz entity, confirmed before launch EXHIBI"
-    },
-    {
-      "page": 24,
-      "label": "06 APPENDIX \u00b7 REGULATION \u00b7 SINGAPORE AND GLOBAL Singapore: the proposed design is aligned with MAS\u2019s direction, but stablecoin, distribution and arranging permi"
-    },
-    {
-      "page": 25,
-      "label": "06 APPENDIX \u00b7 APPENDIX Source register: 102 public sources; click any entry to open the original Fazz and StraitsX Market, trade and Indonesian assets Global be"
-    }
-  ],
-  "checkedAt": "2026-12-01T07:25:49.465850+00:00",
-  "method": "Local PDF extraction, selected-page visual review and a limited consistency comparison against the editable programme; no external claims certified."
+ "documents": [
+  {
+   "id": "overview",
+   "file": "product-overview.pdf",
+   "title": "Frontier Control Tower — product overview",
+   "pages": 3,
+   "bytes": 5460505,
+   "sha256": "491226b059146921ad5b87c17171b185d2a03e965ec0f75e1e6163ce9808edea",
+   "thumbnail": "overview.png",
+   "source": "Product overview and mockups of this platform, December 2026",
+   "addedAt": "2026-12-06T00:00:00+00:00",
+   "pagePrefix": "overview-",
+   "web": "../product-overview/",
+   "orientation": "portrait",
+   "label": "Product overview"
+  },
+  {
+   "id": "deck",
+   "file": "strategy-deck.pdf",
+   "title": "Full strategy deck",
+   "pages": 25,
+   "bytes": 5696230,
+   "sha256": "7c94224b26cbe7a2feb09d0b536dc50f1923feb679098330e3fde458f06493e8",
+   "thumbnail": "deck-cover.png",
+   "source": "User-supplied candidate proposal, November 2026",
+   "addedAt": "2026-12-01T07:25:49.458494+00:00",
+   "pagePrefix": "deck-",
+   "web": "../strategy-deck/",
+   "orientation": "landscape",
+   "label": "Strategy deck"
+  },
+  {
+   "id": "summary",
+   "file": "one-page-summary.pdf",
+   "title": "One-page strategy summary",
+   "pages": 1,
+   "bytes": 1001887,
+   "sha256": "ef84a29eec3e19ab2eefc5f964aaf46f986ad6bdbc190ee9bead0421ffaf1ce5",
+   "thumbnail": "one-page.png",
+   "source": "User-supplied candidate proposal, November 2026",
+   "addedAt": "2026-12-01T07:25:49.461813+00:00",
+   "pagePrefix": "summary-",
+   "web": "../one-pager/",
+   "orientation": "portrait",
+   "label": "One-pager"
+  }
+ ],
+ "checks": [
+  {
+   "area": "Document structure",
+   "result": "25-page deck and one-page summary opened and extracted; originals preserved byte-for-byte.",
+   "status": "Checked",
+   "page": 1
+  },
+  {
+   "area": "Three jobs and four pilot families",
+   "result": "Lend, Earn and Swap; trade finance, business treasury, merchant cash advance and Fazza swap/invest appear in both documents and the programme.",
+   "status": "Checked",
+   "page": 14
+  },
+  {
+   "area": "Launch timing versus gates",
+   "result": "Deck: trade finance Month 4, treasury and merchant advance Month 5, Fazza Month 6. The summary highlights Month-6 review gates; these are different events, not conflicting dates.",
+   "status": "Checked",
+   "page": 14
+  },
+  {
+   "area": "Projected financial values",
+   "result": "The current model’s 2027–2031 revenue, cost, profit and cumulative values are present on deck page 15. Numeric presence and model arithmetic checked; assumptions and historical support have not been independently validated.",
+   "status": "Checked",
+   "page": 15
+  },
+  {
+   "area": "Source and approval boundary",
+   "result": "The documents are candidate proposals. Named partners have not agreed to the proposed roles. A PDF reference does not constitute launch approval, a legal opinion or proof of the underlying public claim.",
+   "status": "Review required",
+   "page": 25
+  }
+ ],
+ "chapters": [
+  {
+   "page": 1,
+   "label": "S T R AT E G Y 2 0 2 7 – 2 0 2 9 Fazz Open Capital Network Lend global money. Grow idle cash. Swap rupiah into assets. Fazz will turn the payment rails it alrea"
+  },
+  {
+   "page": 2,
+   "label": "01 SUMMARY Fazz can turn the payment rails it already runs into an open capital network: partners bring the money and hold the risk, Fazz earns a fee on lending"
+  },
+  {
+   "page": 3,
+   "label": "02 THE OPPORTUNITY · MARKET OPPORTUNITY Indonesia’s MSME credit gap is large, but the bankable slice is what Fazz’s own payment flows can verify EXHIBIT 3a · Ba"
+  },
+  {
+   "page": 4,
+   "label": "02 THE OPPORTUNITY · BUILT AND PILOTED SO FAR Each solution extends something Fazz or StraitsX already runs or has piloted with banks and platforms; the strateg"
+  },
+  {
+   "page": 5,
+   "label": "03 HOW IT WORKS · NETWORK FRAMEWORK Three jobs, 16 ideas: where the money comes from, and where it goes Legend 2027 pilot pilot starting in 2027 (shaded card); "
+  },
+  {
+   "page": 6,
+   "label": "03 HOW IT WORKS · CASE STUDIES Each job already works elsewhere: Aave, Maple and Figure for lending; tokenised funds for earning; GCash, Pluang and StraitsX for"
+  },
+  {
+   "page": 7,
+   "label": "03 HOW IT WORKS · HOW ON-CHAIN LENDING WORKS On-chain lending automates parts of origination, servicing and payout with a pool, a smart contract and collateral;"
+  },
+  {
+   "page": 8,
+   "label": "03 HOW IT WORKS · STRUCTURE OF AN INDONESIAN CREDIT POOL A proposed three-layer structure: the asset stays onshore in rupiah, the claim sits offshore, and capit"
+  },
+  {
+   "page": 9,
+   "label": "03 HOW IT WORKS · LEND · APP FLOW Lend in the app: a merchant sees an offer built on its own takings, gets the cash in minutes and repays automatically from set"
+  },
+  {
+   "page": 10,
+   "label": "03 HOW IT WORKS · EARN · APP FLOW Earn in the app: idle business balances on StraitsX sweep into a licensed money- market fund and stay ready to pay suppliers 1"
+  },
+  {
+   "page": 11,
+   "label": "03 HOW IT WORKS · CONSUMER OPPORTUNITY Tokenised assets already exist in Indonesia, but each sits in its own app; no everyday rupiah wallet brings them together"
+  },
+  {
+   "page": 12,
+   "label": "03 HOW IT WORKS · FAZZA: SWAP AND INVEST Fazza becomes the rupiah wallet for tokenised assets: swap in one tap, invest from Rp10,000, and keep rewards as assets"
+  },
+  {
+   "page": 13,
+   "label": "03 HOW IT WORKS · SWAP · APP FLOW Swap and invest in the app: Fazza users move rupiah into gold, dollars or a share of a hotel in one tap, and swap back any tim"
+  },
+  {
+   "page": 14,
+   "label": "04 MAKING IT HAPPEN · 2027 PILOTS Four small pilots in 2027, one for each job, all funded by partners; trade finance starts first because the evidence is strong"
+  },
+  {
+   "page": 15,
+   "label": "04 MAKING IT HAPPEN · REVENUE AND COST, 5 YEARS Two investment years (≈US$4.6m) pay back in 2029; revenue then grows ≈57% a year to ≈US$42m in 2031, with cumula"
+  },
+  {
+   "page": 16,
+   "label": "04 MAKING IT HAPPEN · IMPLEMENTATION PLAN 2027 How to make it happen: five workstreams, each with an owner, and four decision points in the first 12 months EXHI"
+  },
+  {
+   "page": 17,
+   "label": "04 MAKING IT HAPPEN · RISK REGISTER Nine risks could stop the network; the two that matter most are addressed by the baseline check and legal sign-off EXHIBIT 1"
+  },
+  {
+   "page": 18,
+   "label": "05 DECISION · DECISIONS FOR TODAY Approve a baseline check and four pilots; everything else waits for evidence One budget, one team, five decisions, and a 90-da"
+  },
+  {
+   "page": 19,
+   "label": "06 APPENDIX · COMPETITIVE LANDSCAPE Compete where Fazz owns the flow; partner where others own the capital or the infrastructure Six functions in the value chai"
+  },
+  {
+   "page": 20,
+   "label": "06 APPENDIX · COLLATERAL TAILORED TO INDONESIA Indonesia’s collateral is already registered and enforceable: the network digitises the record, not the title A t"
+  },
+  {
+   "page": 21,
+   "label": "06 APPENDIX · BASELINE AND SIZING The 2029 plan needs small shares of flows Fazz already touches, but the real baseline must come from management data EXHIBIT 2"
+  },
+  {
+   "page": 22,
+   "label": "06 APPENDIX · ALL-IN BORROWER COST Priced to compete: borrowers pay less than alternative lenders, and Fazz’s fees fit inside that price Fees were cut after thi"
+  },
+  {
+   "page": 23,
+   "label": "06 APPENDIX · REGULATION · INDONESIA Indonesia: every activity must map to a permission held by a partner or a named Fazz entity, confirmed before launch EXHIBI"
+  },
+  {
+   "page": 24,
+   "label": "06 APPENDIX · REGULATION · SINGAPORE AND GLOBAL Singapore: the proposed design is aligned with MAS’s direction, but stablecoin, distribution and arranging permi"
+  },
+  {
+   "page": 25,
+   "label": "06 APPENDIX · APPENDIX Source register: 102 public sources; click any entry to open the original Fazz and StraitsX Market, trade and Indonesian assets Global be"
+  }
+ ],
+ "checkedAt": "2026-12-01T07:25:49.465850+00:00",
+ "method": "Local PDF extraction, selected-page visual review and a limited consistency comparison against the editable programme; no external claims certified."
 }

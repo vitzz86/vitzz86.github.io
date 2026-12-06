@@ -2,18 +2,19 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=f7d6e1aac412';
-import { registerMarket } from './market.js?v=f7d6e1aac412';
-import { registerWork } from './work.js?v=f7d6e1aac412';
-import { registerStrategy } from './strategy.js?v=f7d6e1aac412';
-import { registerTeam } from './team.js?v=f7d6e1aac412';
-import { registerDocuments } from './documents.js?v=f7d6e1aac412';
-import { registerGates } from './gates.js?v=f7d6e1aac412';
-import { registerReports } from './reports.js?v=f7d6e1aac412';
-import { registerEcosystem } from './ecosystem.js?v=f7d6e1aac412';
-import { registerPrompts } from './ai-prompts.js?v=f7d6e1aac412';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=f7d6e1aac412';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=f7d6e1aac412';
+import { registerIntel } from './intel.js?v=0e739c85f3a7';
+import { registerMarket } from './market.js?v=0e739c85f3a7';
+import { registerWork } from './work.js?v=0e739c85f3a7';
+import { registerStrategy } from './strategy.js?v=0e739c85f3a7';
+import { registerTeam } from './team.js?v=0e739c85f3a7';
+import { registerDocuments } from './documents.js?v=0e739c85f3a7';
+import { registerGates } from './gates.js?v=0e739c85f3a7';
+import { registerReports } from './reports.js?v=0e739c85f3a7';
+import { registerEcosystem } from './ecosystem.js?v=0e739c85f3a7';
+import { registerPrompts } from './ai-prompts.js?v=0e739c85f3a7';
+import { registerInsight } from './insight.js?v=0e739c85f3a7';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=0e739c85f3a7';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=0e739c85f3a7';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,6 +52,7 @@ const I = {
   strategy: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="10" cy="2.8" r="1.2"/><circle cx="16" cy="11" r="1.6"/>',
   ideas: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   tickets: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12" stroke-dasharray="2 2"/>',
+  changelog: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M3.5 12H2M4 7 2.8 6"/>',
   plan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 };
 const NAV = [
@@ -76,6 +78,7 @@ const NAV = [
   { id: 'plan', label: 'PMO offer & 90 days', href: '#/plan' },
   { grp: 'Platform' },
   { id: 'aiops', label: 'AI operations', href: '#/aiops' },
+  { id: 'changelog', label: 'Change log', href: '#/changelog' },
   { id: 'datahealth', label: 'Data health', href: '#/datahealth' },
   { id: 'connect', label: 'Connect AI (MCP)', href: '#/connect' },
   { id: 'admin', label: 'Members & audit', href: '#/admin' },
@@ -99,7 +102,7 @@ async function getJSON(url, optional) {
 }
 
 async function load() {
-  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents, rankings, monitoring, sessionBrief, ecosystem, ecosystemChecks, aiProviderLogos] = await Promise.all([
+  const [P, news, monitor, regs, market, regIndex, apps, status, research, voice, aiBrief, ideasSeed, issues, strategy, strategyQa, documents, rankings, monitoring, sessionBrief, ecosystem, ecosystemChecks, aiProviderLogos, changes, releases] = await Promise.all([
     getJSON('data/program.json'),
     getJSON('../data/news.json', true),
     getJSON('../data/public-monitor.json', true),
@@ -122,8 +125,10 @@ async function load() {
     getJSON('data/ecosystem.json', true),
     getJSON('../data/ecosystem-checks.json', true),
     getJSON('../data/ai-provider-logos.json', true),
+    getJSON('../data/changes.json', true),
+    getJSON('data/releases.json', true),
   ]);
-  S.aiProviderLogos=aiProviderLogos;
+  S.aiProviderLogos=aiProviderLogos; S.changes=changes; S.releases=releases;
   S.ecosystem=ecosystem; S.ecosystemChecks=ecosystemChecks;
   S.rankings=rankings; S.monitoring=monitoring; S.sessionBrief=sessionBrief;
   S.strategyQa = strategyQa; S.documents=documents;
@@ -599,7 +604,7 @@ function renderChrome(r) {
       : `<b>Candidate programme</b><span class="long">${esc(m.disclaimer)} In the team edition these pages hold your team's own records.</span><span class="short">Candidate plan · awaiting validation</span>`;
   if (['ecosystem','company','asset'].includes(r.view)) sc.innerHTML='<b>Public research & monitoring</b><span class="long">Profiles retain their source-review dates. News is collected automatically; changes require review before updating a commercial or regulatory conclusion.</span><span class="short">Source-reviewed profiles · monitored news</span>';
   $('#side-foot').innerHTML = `Candidate work sample for <b style="color:#e6f2f0">${esc(m.role)}</b><br>${esc(m.candidate)}${m.researchUrl ? `<br><a href="${esc(m.researchUrl)}">Research workspace →</a>` : ''}`;
-  const names = { strategy: 'Open Capital Network', documents: 'Strategy documents', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', asset: 'Asset profile', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem intelligence', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
+  const names = { strategy: 'Open Capital Network', documents: 'Strategy documents', ideas: 'Ideas bank', tickets: 'Review tickets', digest: 'Weekly digest', asset: 'Asset profile', company: 'Company profile', aiops: 'AI operations', ecosystem: 'Ecosystem intelligence', briefing: 'Executive briefing', library: 'Regulations', apps: 'Customer voice', status: 'Service status', research: 'Research library', connect: 'Connect AI (MCP)', admin: 'Members & audit', overview: 'Portfolio overview', portfolio: 'Portfolio', signals: 'Signals', regulators: 'Regulations › What\'s changing', raid: 'RAID & gates', report: 'Reporting', reporting: 'Reporting', notifications: 'Notifications', datahealth: 'Data health', changelog: 'Change log', plan: 'PMO offer & 90 days', deps: 'Dependencies' };
   $('#crumbs').innerHTML = r.view === 'ideas' && r.arg ? `<a href="#/ideas">Ideas bank</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'tickets' && r.arg ? `<a href="#/tickets">Review tickets</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : ['company','asset'].includes(r.view) && r.arg ? `<a href="#/ecosystem">Ecosystem intelligence</a> / <b>${esc(decodeURIComponent(r.arg))}</b>` : r.view === 'library' && r.arg ? `<a href="#/library">Regulation library</a> / <b>${esc(S.regIndex?.items?.find((x) => x.id === r.arg)?.code || 'Regulation')}</b>` : r.view === 'apps' && r.arg ? `<a href="#/apps">Customer voice</a> / <b>${esc(S.apps?.apps?.find((x) => x.id === r.arg)?.name || 'App')}</b>` : r.view === 'research' && r.arg ? `<a href="#/research">Research library</a> / <b>Report</b>` : r.view === 'status' && r.arg ? `<a href="#/status">Service status</a> / <b>${esc(S.status?.services?.find((x) => x.id === r.arg)?.name || '')}</b>` : r.view === 'initiative' && S.init[r.arg] ? `<a href="#/portfolio">Portfolio</a> / <b>${esc(S.init[r.arg].code)} ${esc(S.init[r.arg].name)}</b>` : `<b>${names[r.view]}</b>`;
   const lc = lastCollection();
   $('#top-r').innerHTML = `${S.loadErr.length?`<a class="pill amber" href="#/datahealth">${S.loadErr.length} datasets unavailable</a>`:''}${team ? `<span class="pill accent" title="Signed in">${esc(S.team.me.email)} · ${esc(S.team.me.role)}</span>` : '<a class="pill out" href="#/connect" title="Public, read-only edition">Public edition</a>'}<span class="live" title="Public evidence collection">● <span>Evidence </span>${esc(ago(lc.at))}</span><button class="btn sm" id="theme" aria-label="Toggle colour theme">◐</button>`;
@@ -724,6 +729,7 @@ C.gates = registerGates(C);
 registerDocuments(C);
 C.ecosystem=registerEcosystem(C);
 C.prompts=registerPrompts(C);
+C.insight=registerInsight(C, intelApi);
 
 (async () => {
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
@@ -739,7 +745,7 @@ C.prompts=registerPrompts(C);
       if(refreshing) return; refreshing=true;
       try {
         await Promise.all(EVIDENCE.map(async ([key,file])=>{const d=await getJSON('../data/'+file+'.json',true);if(d)S[key]=d;}));
-        const eco=await getJSON('data/ecosystem.json',true);if(eco)S.ecosystem=eco;
+        const eco=await getJSON('data/ecosystem.json',true);if(eco)S.ecosystem=eco;const chg=await getJSON('../data/changes.json',true);if(chg)S.changes=chg;
         if(S.team?.mode==='team') await C.teamApi.refresh();
         S.signals=buildSignals(); S.coSet=new Set((S.news.coverage || []).map(c=>c.name)); S.lastBrowserRefresh=new Date().toISOString(); render(true); return {failures:[...S.loadErr]};
       } finally {refreshing=false;}

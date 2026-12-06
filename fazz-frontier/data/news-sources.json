@@ -1,5 +1,6 @@
 {
- "updatedAt": "2026-12-05T18:56:05.114383+00:00",
+ "updatedAt": "2026-12-06T04:32:00.331970+00:00",
+ "registryHash": "7850c88d1a27dd58",
  "companies": [
   {
    "name": "Fazz",
@@ -972,8 +973,8 @@
   {
    "name": "UnionBank of the Philippines",
    "group": "Regional & global payments",
-   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank",
-   "media": "UnionBank\\ of\\ the\\ Philippines|UnionBank",
+   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank|UnionBank\\ of\\ the",
+   "media": "UnionBank\\ of\\ the\\ Philippines|UnionBank|UnionBank\\ of\\ the",
    "not": null,
    "entityId": "unionbank",
    "familyId": null,
@@ -992,8 +993,8 @@
   {
    "name": "Backed Assets (JE) Limited",
    "group": "Stablecoins & digital assets",
-   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited",
-   "media": "Backed\\ Assets\\ \\(JE\\)\\ Limited",
+   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited|Backed\\ Assets",
+   "media": "Backed\\ Assets\\ \\(JE\\)\\ Limited|Backed\\ Assets",
    "not": null,
    "entityId": "backed",
    "familyId": null,
@@ -1102,8 +1103,8 @@
   {
    "name": "CIMB Islamic Bank Malaysia",
    "group": "Regional & global payments",
-   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia",
-   "media": "CIMB\\ Islamic\\ Bank\\ Malaysia",
+   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia|CIMB\\ Islamic\\ Bank",
+   "media": "CIMB\\ Islamic\\ Bank\\ Malaysia|CIMB\\ Islamic\\ Bank",
    "not": null,
    "entityId": "cimb-islamic-malaysia",
    "familyId": "cimb",
@@ -1112,8 +1113,8 @@
   {
    "name": "CIMB Niaga Indonesia",
    "group": "Regional & global payments",
-   "must": "CIMB\\ Niaga\\ Indonesia",
-   "media": "CIMB\\ Niaga\\ Indonesia",
+   "must": "CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga",
+   "media": "CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga",
    "not": null,
    "entityId": "cimb-niaga",
    "familyId": "cimb",
@@ -1152,8 +1153,8 @@
   {
    "name": "Bank Rakyat Indonesia",
    "group": "Regional & global payments",
-   "must": "Bank\\ Rakyat\\ Indonesia",
-   "media": "Bank\\ Rakyat\\ Indonesia",
+   "must": "Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat",
+   "media": "Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat",
    "not": null,
    "entityId": "bri",
    "familyId": "bri",
@@ -1222,8 +1223,8 @@
   {
    "name": "Maybank Singapore Limited",
    "group": "Regional & global payments",
-   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited",
-   "media": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited",
+   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited|Maybank\\ Singapore",
+   "media": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited|Maybank\\ Singapore",
    "not": null,
    "entityId": "maybank-singapore",
    "familyId": "maybank",
@@ -2946,6 +2947,17 @@
   },
   {
    "entity": "Maybank Indonesia",
+   "label": "Maybank Indonesia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Indonesia%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Maybank\\ Indonesia))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Maybank Indonesia",
    "label": "Maybank Indonesia · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Maybank+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -2975,6 +2987,28 @@
    "must": "Maybank\\ Indonesia"
   },
   {
+   "entity": "Nium",
+   "label": "Nium · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Nium%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bnium\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "OCBC",
+   "label": "OCBC · leadership",
+   "url": "https://news.google.com/rss/search?q=%22OCBC%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(OCBC))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
    "entity": "OCBC",
    "label": "OCBC · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22OCBC%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
@@ -2993,6 +3027,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "OCBC"
+  },
+  {
+   "entity": "Standard Chartered",
+   "label": "Standard Chartered · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Standard+Chartered%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Standard\\ Chartered))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Standard Chartered",
@@ -3016,6 +3061,17 @@
   },
   {
    "entity": "DBS",
+   "label": "DBS · leadership",
+   "url": "https://news.google.com/rss/search?q=%22DBS%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(DBS|DBS\\ Bank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "DBS",
    "label": "DBS · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22DBS%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3033,6 +3089,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "DBS|DBS\\ Bank"
+  },
+  {
+   "entity": "Siam Commercial Bank",
+   "label": "Siam Commercial Bank · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Siam+Commercial+Bank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Siam\\ Commercial\\ Bank|Siam\\ Commercial\\ Bank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Siam Commercial Bank",
@@ -3056,6 +3123,17 @@
   },
   {
    "entity": "Lightnet",
+   "label": "Lightnet · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Lightnet%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Lightnet))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Lightnet",
    "label": "Lightnet · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Lightnet%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3073,6 +3151,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "Lightnet"
+  },
+  {
+   "entity": "CIMB Group",
+   "label": "CIMB Group · leadership",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Group%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(CIMB\\ Group|CIMB|CIMB\\ Group))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "CIMB Group",
@@ -3096,6 +3185,17 @@
   },
   {
    "entity": "Bank of the Philippine Islands",
+   "label": "Bank of the Philippine Islands · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+of+the+Philippine+Islands%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Bank\\ of\\ the\\ Philippine\\ Islands))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bank of the Philippine Islands",
    "label": "Bank of the Philippine Islands · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Bank+of+the+Philippine+Islands%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3113,6 +3213,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "Bank\\ of\\ the\\ Philippine\\ Islands"
+  },
+  {
+   "entity": "UOB",
+   "label": "UOB · leadership",
+   "url": "https://news.google.com/rss/search?q=%22UOB%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(UOB))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "UOB",
@@ -3136,23 +3247,45 @@
   },
   {
    "entity": "UnionBank of the Philippines",
-   "label": "UnionBank of the Philippines · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22UnionBank+of+the+Philippines%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "label": "UnionBank of the Philippines · leadership",
+   "url": "https://news.google.com/rss/search?q=%22UnionBank+of+the%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank"
+   "must": "(?=.*(UnionBank\\ of\\ the\\ Philippines|UnionBank|UnionBank\\ of\\ the))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "UnionBank of the Philippines",
+   "label": "UnionBank of the Philippines · ecosystem EN",
+   "url": "https://news.google.com/rss/search?q=%22UnionBank+of+the%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank|UnionBank\\ of\\ the"
   },
   {
    "entity": "UnionBank of the Philippines",
    "label": "UnionBank of the Philippines · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Awww.unionbankph.com+%22UnionBank+of+the+Philippines%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Awww.unionbankph.com+%22UnionBank+of+the%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank"
+   "must": "UnionBank\\ of\\ the\\ Philippines|UnionBank|UnionBank\\ of\\ the"
+  },
+  {
+   "entity": "Ondo Finance",
+   "label": "Ondo Finance · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Ondo+Finance%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Ondo\\ Finance|Ondo|Ondo\\ Finance))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Ondo Finance",
@@ -3176,23 +3309,45 @@
   },
   {
    "entity": "Backed Assets (JE) Limited",
-   "label": "Backed Assets (JE) Limited · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22Backed+Assets+%28JE%29+Limited%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "label": "Backed Assets (JE) Limited · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Backed+Assets%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Stablecoins & digital assets",
    "language": "en",
-   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited"
+   "must": "(?=.*(Backed\\ Assets\\ \\(JE\\)\\ Limited|Backed\\ Assets))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Backed Assets (JE) Limited",
+   "label": "Backed Assets (JE) Limited · ecosystem EN",
+   "url": "https://news.google.com/rss/search?q=%22Backed+Assets%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited|Backed\\ Assets"
   },
   {
    "entity": "Backed Assets (JE) Limited",
    "label": "Backed Assets (JE) Limited · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Aassets.backed.fi+%22Backed+Assets+%28JE%29+Limited%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Aassets.backed.fi+%22Backed+Assets%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Stablecoins & digital assets",
    "language": "en",
-   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited"
+   "must": "Backed\\ Assets\\ \\(JE\\)\\ Limited|Backed\\ Assets"
+  },
+  {
+   "entity": "Securitize",
+   "label": "Securitize · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Securitize%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Securitize))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Securitize",
@@ -3216,6 +3371,17 @@
   },
   {
    "entity": "BlackRock",
+   "label": "BlackRock · leadership",
+   "url": "https://news.google.com/rss/search?q=%22BlackRock%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(BlackRock))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "BlackRock",
    "label": "BlackRock · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22BlackRock%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3233,6 +3399,17 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "BlackRock"
+  },
+  {
+   "entity": "Franklin Templeton",
+   "label": "Franklin Templeton · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Franklin+Templeton%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Franklin\\ Templeton))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Franklin Templeton",
@@ -3256,6 +3433,17 @@
   },
   {
    "entity": "Superstate",
+   "label": "Superstate · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Superstate%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Superstate))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Superstate",
    "label": "Superstate · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Superstate%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3273,6 +3461,17 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "Superstate"
+  },
+  {
+   "entity": "Invesco",
+   "label": "Invesco · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Invesco%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Invesco))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Invesco",
@@ -3296,6 +3495,17 @@
   },
   {
    "entity": "ADDX",
+   "label": "ADDX · leadership",
+   "url": "https://news.google.com/rss/search?q=%22ADDX%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(ADDX))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "ADDX",
    "label": "ADDX · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22ADDX%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3313,6 +3523,17 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "ADDX"
+  },
+  {
+   "entity": "Marketnode",
+   "label": "Marketnode · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Marketnode%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Marketnode))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
   },
   {
    "entity": "Marketnode",
@@ -3336,6 +3557,17 @@
   },
   {
    "entity": "SGX Group",
+   "label": "SGX Group · leadership",
+   "url": "https://news.google.com/rss/search?q=%22SGX+Group%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(SGX\\ Group))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "SGX Group",
    "label": "SGX Group · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22SGX+Group%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3353,6 +3585,951 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "SGX\\ Group"
+  },
+  {
+   "entity": "Fazz",
+   "label": "Fazz · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Fazz%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(payfazz|\\bfazz\\b|fazza.{0,40}(aplikasi|app|tabungan|nabung|pinjam|wallet|dompet|keuangan)|(aplikasi|app|tabungan|wallet|dompet).{0,40}fazza))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership",
+   "not": "dubai|sheikh|hamdan|crown prince|para.?cycling|championship|uae|emirat|voli|volley|timnas|apotek|farma|amdk|air minum|asian games|rama fazza"
+  },
+  {
+   "entity": "StraitsX",
+   "label": "StraitsX · leadership",
+   "url": "https://news.google.com/rss/search?q=%22StraitsX%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(straitsx|xsgd|xusd|xidr))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Ripple",
+   "label": "Ripple · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Ripple%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(ripple|rlusd))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Aave",
+   "label": "Aave · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Aave%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\baave\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Airwallex",
+   "label": "Airwallex · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Airwallex%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(airwallex))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Aspire",
+   "label": "Aspire · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Aspire%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\baspire\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Xendit",
+   "label": "Xendit · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Xendit%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(xendit))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Circle",
+   "label": "Circle · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Circle%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bcircle\\b|usdc))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Stripe",
+   "label": "Stripe · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Stripe%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bstripe\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Fireblocks",
+   "label": "Fireblocks · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Fireblocks%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(fireblocks))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Modern Treasury",
+   "label": "Modern Treasury · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Modern+Treasury%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(modern treasury))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Fin / Intercom",
+   "label": "Fin / Intercom · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Fin+%2F+Intercom%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(intercom|\\bfin\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Paxos",
+   "label": "Paxos · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Paxos%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(paxos|usdg))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Uniswap",
+   "label": "Uniswap · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Uniswap%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(uniswap))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Morpho",
+   "label": "Morpho · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Morpho%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(morpho))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Chainlink",
+   "label": "Chainlink · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Chainlink%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(chainlink|ccip))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Visa",
+   "label": "Visa · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Visa%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bvisa\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership",
+   "not": "visa (application|free|policy|on arrival|waiver)|golden visa|student visa|work visa"
+  },
+  {
+   "entity": "Kasir Pintar",
+   "label": "Kasir Pintar · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Kasir+Pintar%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(kasir pintar))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "DANA",
+   "label": "DANA · leadership",
+   "url": "https://news.google.com/rss/search?q=%22DANA%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bdana\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "dana white|ufc|dana pensiun|dana desa|dana hibah|dana bos|dana bansos|penyaluran dana|dana publik"
+  },
+  {
+   "entity": "OVO",
+   "label": "OVO · leadership",
+   "url": "https://news.google.com/rss/search?q=%22OVO%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bovo\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "ovo cooker|ovovegetarian"
+  },
+  {
+   "entity": "GoPay",
+   "label": "GoPay · leadership",
+   "url": "https://news.google.com/rss/search?q=%22GoPay%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(gopay|goto financial))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "ShopeePay",
+   "label": "ShopeePay · leadership",
+   "url": "https://news.google.com/rss/search?q=%22ShopeePay%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(shopeepay|seamoney|\\bmonee\\b|spaylater))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "LinkAja",
+   "label": "LinkAja · leadership",
+   "url": "https://news.google.com/rss/search?q=%22LinkAja%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(linkaja))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Flip",
+   "label": "Flip · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Flip%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bflip\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "backflip|flip phone|galaxy z flip|flip-flop|flipkart"
+  },
+  {
+   "entity": "Kredivo",
+   "label": "Kredivo · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Kredivo%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(kredivo))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Akulaku",
+   "label": "Akulaku · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Akulaku%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(akulaku))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "DOKU",
+   "label": "DOKU · leadership",
+   "url": "https://news.google.com/rss/search?q=%22DOKU%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bdoku\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Midtrans",
+   "label": "Midtrans · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Midtrans%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(midtrans))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "iPaymu",
+   "label": "iPaymu · leadership",
+   "url": "https://news.google.com/rss/search?q=%22iPaymu%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(ipaymu))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Durianpay",
+   "label": "Durianpay · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Durianpay%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(durianpay))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Mitra Bukalapak",
+   "label": "Mitra Bukalapak · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Mitra+Bukalapak%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bukalapak))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Mitra Shopee",
+   "label": "Mitra Shopee · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Mitra+Shopee%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(mitra shopee))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "BukuWarung",
+   "label": "BukuWarung · leadership",
+   "url": "https://news.google.com/rss/search?q=%22BukuWarung%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bukuwarung))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "majoo",
+   "label": "majoo · leadership",
+   "url": "https://news.google.com/rss/search?q=%22majoo%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bmajoo\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Qasir",
+   "label": "Qasir · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Qasir%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bqasir\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Moka POS",
+   "label": "Moka POS · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Moka+POS%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(moka pos|\\bmoka\\b.{0,20}(kasir|pos|goto)))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Pintu",
+   "label": "Pintu · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Pintu%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bpintu\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "pintu masuk|pintu tol|pintu air|pintu rumah|buka pintu|pintu gerbang|depan pintu"
+  },
+  {
+   "entity": "Indodax",
+   "label": "Indodax · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Indodax%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(indodax))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Tokocrypto",
+   "label": "Tokocrypto · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Tokocrypto%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(tokocrypto))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Reku",
+   "label": "Reku · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Reku%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\breku\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Pluang",
+   "label": "Pluang · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Pluang%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(pluang))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bibit",
+   "label": "Bibit · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bibit%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bbibit\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "bibit (padi|tanaman|unggul|ikan|sawit|pohon|jagung)|benih"
+  },
+  {
+   "entity": "Ajaib",
+   "label": "Ajaib · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Ajaib%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bajaib\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Nanovest",
+   "label": "Nanovest · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Nanovest%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(nanovest))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "BCA digital",
+   "label": "BCA digital · leadership",
+   "url": "https://news.google.com/rss/search?q=%22BCA+digital%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(blu by bca|blu bca|bca digital|mybca))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bank Jago",
+   "label": "Bank Jago · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Jago%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(bank jago))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "SeaBank",
+   "label": "SeaBank · leadership",
+   "url": "https://news.google.com/rss/search?q=%22SeaBank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(seabank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Wise",
+   "label": "Wise · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Wise%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bwise\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "otherwise|wise men|penny.?wise|street.?wise|wise words"
+  },
+  {
+   "entity": "Thunes",
+   "label": "Thunes · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Thunes%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(thunes))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Rapyd",
+   "label": "Rapyd · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Rapyd%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(rapyd))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Payoneer",
+   "label": "Payoneer · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Payoneer%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(payoneer))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Ant International",
+   "label": "Ant International · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Ant+International%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(ant international|alipay))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Grab Financial",
+   "label": "Grab Financial · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Grab+Financial%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(grabpay|grab financial|\\bgxs\\b|grab.{0,30}(payment|fintech|stablecoin|wallet|bank)))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Coins.ph",
+   "label": "Coins.ph · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Coins.ph%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(coins\\.ph))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "2C2P",
+   "label": "2C2P · leadership",
+   "url": "https://news.google.com/rss/search?q=%222C2P%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(2c2p))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Mastercard",
+   "label": "Mastercard · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Mastercard%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(mastercard))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "PayPal",
+   "label": "PayPal · leadership",
+   "url": "https://news.google.com/rss/search?q=%22PayPal%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(paypal|pyusd))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Tether",
+   "label": "Tether · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Tether%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(tether|usdt))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "First Digital",
+   "label": "First Digital · leadership",
+   "url": "https://news.google.com/rss/search?q=%22First+Digital%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(fdusd|first digital))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Agora",
+   "label": "Agora · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Agora%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bausd\\b|agora.{0,20}stablecoin))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Solana",
+   "label": "Solana · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Solana%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(solana))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Binance",
+   "label": "Binance · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Binance%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(binance))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Coinbase",
+   "label": "Coinbase · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Coinbase%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(coinbase))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "OKX",
+   "label": "OKX · leadership",
+   "url": "https://news.google.com/rss/search?q=%22OKX%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bokx\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bybit",
+   "label": "Bybit · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bybit%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bybit))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Kraken",
+   "label": "Kraken · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Kraken%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(kraken))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bitget",
+   "label": "Bitget · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bitget%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bitget))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "KuCoin",
+   "label": "KuCoin · leadership",
+   "url": "https://news.google.com/rss/search?q=%22KuCoin%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(kucoin))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Crypto.com",
+   "label": "Crypto.com · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Crypto.com%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(crypto\\.com))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Gate",
+   "label": "Gate · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Gate%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(gate\\.io|gate exchange|\\bgate\\b.{0,20}(crypto|exchange)))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Upbit",
+   "label": "Upbit · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Upbit%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(upbit|dunamu))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "HTX",
+   "label": "HTX · leadership",
+   "url": "https://news.google.com/rss/search?q=%22HTX%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bhtx\\b|huobi))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Gemini",
+   "label": "Gemini · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Gemini%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(gemini.{0,40}(exchange|crypto|stablecoin|winklevoss|gusd|ipo)|winklevoss))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bitkub",
+   "label": "Bitkub · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bitkub%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bitkub))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Coinhako",
+   "label": "Coinhako · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Coinhako%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(coinhako))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Chainalysis",
+   "label": "Chainalysis · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Chainalysis%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(chainalysis))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Elliptic",
+   "label": "Elliptic · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Elliptic%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(elliptic))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "BitGo",
+   "label": "BitGo · leadership",
+   "url": "https://news.google.com/rss/search?q=%22BitGo%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bitgo))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Anchorage",
+   "label": "Anchorage · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Anchorage%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(anchorage digital))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bank Indonesia",
+   "label": "Bank Indonesia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Indonesia%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(bank indonesia|\\bbi\\b|qris|rupiah|bi-fast))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership",
+   "not": "volley|spikers|football|sepak bola|liga|kurs .{0,12} hari ini"
+  },
+  {
+   "entity": "OJK",
+   "label": "OJK · leadership",
+   "url": "https://news.google.com/rss/search?q=%22OJK%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bojk\\b|otoritas jasa keuangan|financial services authority))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "MAS",
+   "label": "MAS · leadership",
+   "url": "https://news.google.com/rss/search?q=%22MAS%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(monetary authority of singapore|\\bmas\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership",
+   "not": "christmas|xmas|\\bmas\\b (selamat|ganteng)"
+  },
+  {
+   "entity": "FATF",
+   "label": "FATF · leadership",
+   "url": "https://news.google.com/rss/search?q=%22FATF%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bfatf\\b))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "BIS",
+   "label": "BIS · leadership",
+   "url": "https://news.google.com/rss/search?q=%22BIS%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(\\bbis\\b|bank for international settlements))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "KASIKORNBANK",
+   "label": "KASIKORNBANK · leadership",
+   "url": "https://news.google.com/rss/search?q=%22KASIKORNBANK%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(KASIKORNBANK))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "KASIKORNBANK",
@@ -3376,6 +4553,17 @@
   },
   {
    "entity": "Orbix Custodian",
+   "label": "Orbix Custodian · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Orbix+Custodian%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Orbix\\ Custodian))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Orbix Custodian",
    "label": "Orbix Custodian · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Orbix+Custodian%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3396,53 +4584,86 @@
   },
   {
    "entity": "CIMB Islamic Bank Malaysia",
-   "label": "CIMB Islamic Bank Malaysia · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22CIMB+Islamic+Bank+Malaysia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "label": "CIMB Islamic Bank Malaysia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Islamic+Bank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia"
+   "must": "(?=.*(CIMB\\ Islamic\\ Bank\\ Malaysia|CIMB\\ Islamic\\ Bank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "CIMB Islamic Bank Malaysia",
+   "label": "CIMB Islamic Bank Malaysia · ecosystem EN",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Islamic+Bank%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia|CIMB\\ Islamic\\ Bank"
   },
   {
    "entity": "CIMB Islamic Bank Malaysia",
    "label": "CIMB Islamic Bank Malaysia · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Awww.cimbislamic.com+%22CIMB+Islamic+Bank+Malaysia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Awww.cimbislamic.com+%22CIMB+Islamic+Bank%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia"
+   "must": "CIMB\\ Islamic\\ Bank\\ Malaysia|CIMB\\ Islamic\\ Bank"
+  },
+  {
+   "entity": "CIMB Niaga Indonesia",
+   "label": "CIMB Niaga Indonesia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Niaga%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "CIMB Niaga Indonesia",
    "label": "CIMB Niaga Indonesia · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22CIMB+Niaga+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Niaga%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "CIMB\\ Niaga\\ Indonesia"
+   "must": "CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga"
   },
   {
    "entity": "CIMB Niaga Indonesia",
    "label": "CIMB Niaga Indonesia · ecosystem ID",
-   "url": "https://news.google.com/rss/search?q=%22CIMB+Niaga+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "url": "https://news.google.com/rss/search?q=%22CIMB+Niaga%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "id",
-   "must": "CIMB\\ Niaga\\ Indonesia"
+   "must": "CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga"
   },
   {
    "entity": "CIMB Niaga Indonesia",
    "label": "CIMB Niaga Indonesia · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Awww.cimbniaga.co.id+%22CIMB+Niaga+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Awww.cimbniaga.co.id+%22CIMB+Niaga%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "CIMB\\ Niaga\\ Indonesia"
+   "must": "CIMB\\ Niaga\\ Indonesia|CIMB\\ Niaga"
+  },
+  {
+   "entity": "Bank Central Asia",
+   "label": "Bank Central Asia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Central+Asia%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Bank\\ Central\\ Asia))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Bank Central Asia",
@@ -3476,6 +4697,17 @@
   },
   {
    "entity": "Bank Negara Indonesia",
+   "label": "Bank Negara Indonesia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Negara+Indonesia%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Bank\\ Negara\\ Indonesia))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bank Negara Indonesia",
    "label": "Bank Negara Indonesia · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Bank+Negara+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3503,6 +4735,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "Bank\\ Negara\\ Indonesia"
+  },
+  {
+   "entity": "Bank Mandiri",
+   "label": "Bank Mandiri · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Mandiri%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Bank\\ Mandiri))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Bank Mandiri",
@@ -3536,33 +4779,55 @@
   },
   {
    "entity": "Bank Rakyat Indonesia",
-   "label": "Bank Rakyat Indonesia · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22Bank+Rakyat+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "label": "Bank Rakyat Indonesia · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Rakyat%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "Bank\\ Rakyat\\ Indonesia"
+   "must": "(?=.*(Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bank Rakyat Indonesia",
+   "label": "Bank Rakyat Indonesia · ecosystem EN",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Rakyat%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat"
   },
   {
    "entity": "Bank Rakyat Indonesia",
    "label": "Bank Rakyat Indonesia · ecosystem ID",
-   "url": "https://news.google.com/rss/search?q=%22Bank+Rakyat+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
+   "url": "https://news.google.com/rss/search?q=%22Bank+Rakyat%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=id&gl=ID&ceid=ID%3Aid",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "id",
-   "must": "Bank\\ Rakyat\\ Indonesia"
+   "must": "Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat"
   },
   {
    "entity": "Bank Rakyat Indonesia",
    "label": "Bank Rakyat Indonesia · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Abri.co.id+%22Bank+Rakyat+Indonesia%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Abri.co.id+%22Bank+Rakyat%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "Bank\\ Rakyat\\ Indonesia"
+   "must": "Bank\\ Rakyat\\ Indonesia|Bank\\ Rakyat"
+  },
+  {
+   "entity": "Krungthai Bank",
+   "label": "Krungthai Bank · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Krungthai+Bank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Krungthai\\ Bank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Krungthai Bank",
@@ -3586,6 +4851,17 @@
   },
   {
    "entity": "Bangkok Bank",
+   "label": "Bangkok Bank · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Bangkok+Bank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Bangkok\\ Bank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Bangkok Bank",
    "label": "Bangkok Bank · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Bangkok+Bank%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3603,6 +4879,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "Bangkok\\ Bank"
+  },
+  {
+   "entity": "Vietcombank",
+   "label": "Vietcombank · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Vietcombank%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Vietcombank))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Vietcombank",
@@ -3626,6 +4913,17 @@
   },
   {
    "entity": "Ethereum",
+   "label": "Ethereum · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Ethereum%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Ethereum))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Ethereum",
    "label": "Ethereum · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Ethereum%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3643,6 +4941,17 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "Ethereum"
+  },
+  {
+   "entity": "Base",
+   "label": "Base · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Base%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Base))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))(?=.*(fintech|payment|bank|crypto|exchange|stablecoin|money|transfer|remittance|wallet|card|financ|token|blockchain|digital asset|treasury|invest|capital|fund|ledger|\\bpay\\b))",
+   "purpose": "leadership"
   },
   {
    "entity": "Base",
@@ -3666,8 +4975,19 @@
   },
   {
    "entity": "Maybank Group (Malaysia)",
+   "label": "Maybank Group (Malaysia) · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Group%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Maybank\\ Group\\ \\(Malaysia\\)|Maybank|Maybank\\ Group|Malayan\\ Banking\\ Berhad))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Maybank Group (Malaysia)",
    "label": "Maybank Group (Malaysia) · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22Maybank+Group+%28Malaysia%29%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Group%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
@@ -3678,7 +4998,7 @@
   {
    "entity": "Maybank Group (Malaysia)",
    "label": "Maybank Group (Malaysia) · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Awww.maybank2u.com.my+%22Maybank+Group+%28Malaysia%29%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Awww.maybank2u.com.my+%22Maybank+Group%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
@@ -3688,23 +5008,45 @@
   },
   {
    "entity": "Maybank Singapore Limited",
-   "label": "Maybank Singapore Limited · ecosystem EN",
-   "url": "https://news.google.com/rss/search?q=%22Maybank+Singapore+Limited%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "label": "Maybank Singapore Limited · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Singapore%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited"
+   "must": "(?=.*(Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited|Maybank\\ Singapore))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Maybank Singapore Limited",
+   "label": "Maybank Singapore Limited · ecosystem EN",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Singapore%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited|Maybank\\ Singapore"
   },
   {
    "entity": "Maybank Singapore Limited",
    "label": "Maybank Singapore Limited · official-site discovery",
-   "url": "https://news.google.com/rss/search?q=site%3Awww.maybank2u.com.sg+%22Maybank+Singapore+Limited%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "url": "https://news.google.com/rss/search?q=site%3Awww.maybank2u.com.sg+%22Maybank+Singapore%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
    "format": "rss",
    "group": "Regional & global payments",
    "language": "en",
-   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited"
+   "must": "Maybank\\ Singapore\\ Limited|Maybank\\ Singapore\\ Limited|Maybank\\ Singapore"
+  },
+  {
+   "entity": "Maybank Singapore Branch",
+   "label": "Maybank Singapore Branch · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Maybank+Singapore+Branch%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Regional & global payments",
+   "language": "en",
+   "must": "(?=.*(Maybank\\ Singapore\\ Branch|Maybank\\ Singapore\\ Branch))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "Maybank Singapore Branch",
@@ -3725,6 +5067,17 @@
    "group": "Regional & global payments",
    "language": "en",
    "must": "Maybank\\ Singapore\\ Branch|Maybank\\ Singapore\\ Branch"
+  },
+  {
+   "entity": "FLOQ",
+   "label": "FLOQ · leadership",
+   "url": "https://news.google.com/rss/search?q=%22FLOQ%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(FLOQ))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "FLOQ",
@@ -3758,6 +5111,17 @@
   },
   {
    "entity": "Kinexys by J.P. Morgan",
+   "label": "Kinexys by J.P. Morgan · leadership",
+   "url": "https://news.google.com/rss/search?q=%22Kinexys+by+J.P.+Morgan%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(Kinexys\\ by\\ J\\.P\\.\\ Morgan|Kinexys))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
+  },
+  {
+   "entity": "Kinexys by J.P. Morgan",
    "label": "Kinexys by J.P. Morgan · ecosystem EN",
    "url": "https://news.google.com/rss/search?q=%22Kinexys+by+J.P.+Morgan%22+%28stablecoin+OR+tokenization+OR+tokenisation+OR+%22cross+border%22+OR+payments+OR+treasury+OR+blockchain+OR+custody+OR+%22digital+assets%22+OR+securities%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
    "sourceType": "discovery",
@@ -3775,6 +5139,17 @@
    "group": "Stablecoins & digital assets",
    "language": "en",
    "must": "Kinexys\\ by\\ J\\.P\\.\\ Morgan|Kinexys"
+  },
+  {
+   "entity": "OKX Singapore",
+   "label": "OKX Singapore · leadership",
+   "url": "https://news.google.com/rss/search?q=%22OKX+Singapore%22+%28appoints+OR+appointed+OR+%22new+CEO%22+OR+resigns+OR+%22steps+down%22+OR+hires+OR+names%29+when%3A90d&hl=en-ID&gl=ID&ceid=ID%3Aen",
+   "sourceType": "discovery",
+   "format": "rss",
+   "group": "Stablecoins & digital assets",
+   "language": "en",
+   "must": "(?=.*(OKX\\ Singapore|OKX\\ SG))(?=.*(appoint|names?\\b.{0,40}\\b(ceo|chief|president|head|director|chair)|new (ceo|chief|president|head|chair)|resign|steps? down|step down|joins? as|hires?\\b|promoted|promotes|successor|succeed|depart|to lead|mengangkat|menunjuk|direktur utama baru|mundur|reshuffle))",
+   "purpose": "leadership"
   },
   {
    "entity": "OKX Singapore",
