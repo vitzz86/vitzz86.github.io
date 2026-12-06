@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-06T14:34:58.679822+00:00",
+ "collectedAt": "2026-12-06T15:05:32.200437+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -11,6 +11,12 @@
    "description": "Partial System Outage",
    "componentCount": 210,
    "degraded": [
+    {
+     "name": "E-Wallets - Dana",
+     "group": "Indonesia - Payments",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
     {
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
@@ -54,9 +60,31 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 7,
-   "degradedProduction": 7,
+   "degradedCount": 8,
+   "degradedProduction": 8,
    "active": [
+    {
+     "id": "2rgqyxndh2st",
+     "name": "EWALLET DANA Indonesia Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-06T22:05:22.351+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.0,
+     "components": [
+      "E-Wallets - Dana"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.70% of requests in the last 10 minutes have been affected - First triggered at: 2026-12-06 22:03:15+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-06T22:05:22.489+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.70% of requests in the last 10 minutes have been…"
+      }
+     ],
+     "url": "https://stspg.io/4njptx7nl6ht"
+    },
     {
      "id": "lln19ky8qgmh",
      "name": "Over-The-Counter ECPAY_LOAN Philippines Disruption",
@@ -64,7 +92,7 @@
      "impact": "minor",
      "createdAt": "2026-12-06T09:02:05.962+07:00",
      "resolvedAt": null,
-     "durationHours": 12.55,
+     "durationHours": 13.06,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -86,7 +114,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 705.87,
+     "durationHours": 706.38,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -108,7 +136,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 947.5,
+     "durationHours": 948.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -141,7 +169,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 986.95,
+     "durationHours": 987.46,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -163,7 +191,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1473.04,
+     "durationHours": 1473.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -197,7 +225,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1469.66,
+     "durationHours": 1470.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -323,7 +351,7 @@
      "impact": "minor",
      "createdAt": "2026-12-06T09:02:05.962+07:00",
      "resolvedAt": null,
-     "durationHours": 12.55,
+     "durationHours": 13.06,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -1725,7 +1753,7 @@
     "productionHours90d": 263.9,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 276.4,
+    "incidentHours90d": 276.9,
     "capped": true
    },
    "monthlyProduction": {
@@ -1733,7 +1761,7 @@
     "2026-12": 49
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "airwallex",
@@ -2172,7 +2200,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "stripe",
@@ -3120,7 +3148,7 @@
     "2026-11": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "wise",
@@ -3141,7 +3169,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 99.24,
+     "durationHours": 99.75,
      "components": [
       "💸 Payments"
      ],
@@ -3203,7 +3231,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 99.24,
+     "durationHours": 99.75,
      "components": [
       "💸 Payments"
      ],
@@ -3364,7 +3392,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 463.9,
+    "incidentHours90d": 464.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3373,7 +3401,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "circle",
@@ -3425,7 +3453,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2086.53,
+     "durationHours": 2087.04,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3449,7 +3477,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1921.47,
+     "durationHours": 1921.97,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3479,7 +3507,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24482.58,
+     "durationHours": 24483.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4722,7 +4750,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1921.47,
+     "durationHours": 1921.97,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4777,7 +4805,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2086.53,
+     "durationHours": 2087.04,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -4804,7 +4832,7 @@
     "productionHours90d": 351.4,
     "unresolved": 2,
     "majorOrCritical90d": 41,
-    "incidentHours90d": 4920.0,
+    "incidentHours90d": 4921.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -4814,7 +4842,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "paxos",
@@ -5419,7 +5447,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "coinbase",
@@ -5447,7 +5475,7 @@
      "impact": "minor",
      "createdAt": "2026-12-05T09:34:08.313-08:00",
      "resolvedAt": null,
-     "durationHours": 21.01,
+     "durationHours": 21.52,
      "components": [
       "EFT (Canada)"
      ],
@@ -5469,7 +5497,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 651.45,
+     "durationHours": 651.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -5562,7 +5590,7 @@
      "impact": "minor",
      "createdAt": "2026-12-05T09:34:08.313-08:00",
      "resolvedAt": null,
-     "durationHours": 21.01,
+     "durationHours": 21.52,
      "components": [
       "EFT (Canada)"
      ],
@@ -6167,7 +6195,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 651.45,
+     "durationHours": 651.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7071,7 +7099,7 @@
     "productionHours90d": 2292.8,
     "unresolved": 2,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2965.2,
+    "incidentHours90d": 2966.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -7081,7 +7109,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "fireblocks",
@@ -7610,7 +7638,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   },
   {
    "id": "chainalysis",
@@ -7638,7 +7666,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 814.74,
+     "durationHours": 815.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7930,7 +7958,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 814.74,
+     "durationHours": 815.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8378,7 +8406,7 @@
     "productionHours90d": 306.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1121.4,
+    "incidentHours90d": 1121.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -8387,7 +8415,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-06T14:34:58.679822+00:00"
+   "retrievedAt": "2026-12-06T15:05:32.200437+00:00"
   }
  ]
 }
