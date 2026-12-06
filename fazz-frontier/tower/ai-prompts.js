@@ -1,4 +1,4 @@
-import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=0e739c85f3a7';
+import {companyFor,evidenceFor,relatedSignals,validRelationships,safeUrl,decodeSafe,filteredCompanies} from './ecosystem-model.js?v=7bab2e50370b';
 
 const PURPOSE={
   ecosystem:'Prepare a commercial intelligence brief: verified activity, competing infrastructure, plausible Fazz / StraitsX fit, explicit unknowns, decision makers supported by sources, and three specific discovery questions. Distinguish group, subsidiary and branch evidence. Do not infer partnerships from co-mentions or interest from a description.',
@@ -114,4 +114,4 @@ export function registerPrompts(C){
   document.addEventListener('input',event=>{if(event.target.id!=='ai-tailored-prompt')return;for(const provider of ['chatgpt','claude'])document.querySelector('#ai-provider-'+provider).href=providerLink(provider,event.target.value).url;});
   return {decorate,decorateIcons:addIcons};
 }
-import {leadershipRows,linkedInProfile} from './ecosystem-insights.js?v=0e739c85f3a7';
+import {leadershipRows,linkedInProfile} from './ecosystem-insights.js?v=7bab2e50370b';
