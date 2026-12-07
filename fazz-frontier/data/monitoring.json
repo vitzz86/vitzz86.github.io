@@ -1,14 +1,14 @@
 {
- "checkedAt": "2026-12-07T16:09:25.853818+00:00",
+ "checkedAt": "2026-12-07T16:27:20.166761+00:00",
  "cadenceMinutes": 60,
  "datasets": [
   {
    "id": "news",
    "label": "News and institution updates",
    "status": "partial",
-   "collectedAt": "2026-12-07T16:05:28.397300+00:00",
-   "ageMinutes": 4.0,
-   "retrieved": 368,
+   "collectedAt": "2026-12-07T16:26:16.603374+00:00",
+   "ageMinutes": 1.1,
+   "retrieved": 371,
    "total": 372,
    "cadenceMinutes": 15,
    "failures": [
@@ -16,21 +16,6 @@
      "name": "CoinDesk",
      "status": "retained",
      "error": "HTTPError"
-    },
-    {
-     "name": "Kontan Investasi",
-     "status": "retained",
-     "error": "HTTPError"
-    },
-    {
-     "name": "Detik Finance",
-     "status": "retained",
-     "error": "URLError"
-    },
-    {
-     "name": "OKX Singapore",
-     "status": "retained",
-     "error": "URLError"
     }
    ]
   },
@@ -39,7 +24,7 @@
    "label": "Ratings, versions and recent review signals",
    "status": "retrieved",
    "collectedAt": "2026-12-07T16:08:22.992268+00:00",
-   "ageMinutes": 1.0,
+   "ageMinutes": 19.0,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -50,7 +35,7 @@
    "label": "Review sentiment, themes and word clouds",
    "status": "retrieved",
    "collectedAt": "2026-12-07T16:08:26.025430+00:00",
-   "ageMinutes": 1.0,
+   "ageMinutes": 18.9,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -61,7 +46,7 @@
    "label": "Indonesia Top free chart positions",
    "status": "retrieved",
    "collectedAt": "2026-12-07T16:08:25.035Z",
-   "ageMinutes": 1.0,
+   "ageMinutes": 18.9,
    "retrieved": 3,
    "total": 3,
    "cadenceMinutes": 60,
@@ -70,19 +55,13 @@
   {
    "id": "status",
    "label": "Competitor and infrastructure service status",
-   "status": "partial",
-   "collectedAt": "2026-12-07T16:07:13.772797+00:00",
-   "ageMinutes": 2.2,
-   "retrieved": 8,
+   "status": "retrieved",
+   "collectedAt": "2026-12-07T16:26:56.637440+00:00",
+   "ageMinutes": 0.4,
+   "retrieved": 9,
    "total": 9,
    "cadenceMinutes": 15,
-   "failures": [
-    {
-     "name": "Airwallex",
-     "status": "retained",
-     "error": "TimeoutError"
-    }
-   ]
+   "failures": []
   }
  ],
  "criticalFailures": [],
@@ -688,15 +667,15 @@
     "id": "xendit",
     "name": "Xendit",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "major",
     "productionActive": 6
    },
    {
     "id": "airwallex",
     "name": "Airwallex",
-    "status": "retained",
-    "retrievedAt": "2026-12-07T15:35:34.339262+00:00",
+    "status": "retrieved",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -704,7 +683,7 @@
     "id": "stripe",
     "name": "Stripe",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -712,7 +691,7 @@
     "id": "wise",
     "name": "Wise",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "none",
     "productionActive": 1
    },
@@ -720,7 +699,7 @@
     "id": "circle",
     "name": "Circle",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "major",
     "productionActive": 2
    },
@@ -728,7 +707,7 @@
     "id": "paxos",
     "name": "Paxos",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -736,7 +715,7 @@
     "id": "coinbase",
     "name": "Coinbase",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "minor",
     "productionActive": 2
    },
@@ -744,7 +723,7 @@
     "id": "fireblocks",
     "name": "Fireblocks",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -752,7 +731,7 @@
     "id": "chainalysis",
     "name": "Chainalysis",
     "status": "retrieved",
-    "retrievedAt": "2026-12-07T16:07:13.772797+00:00",
+    "retrievedAt": "2026-12-07T16:26:56.637440+00:00",
     "indicator": "major",
     "productionActive": 1
    }
@@ -762,6 +741,11 @@
  "claudeMode": "Manual workflow opt-in only; routine collection and star/keyword sentiment require no AI tokens.",
  "method": "Successful retrieval and timestamp checks, not validation of source claims or transactional uptime. Exact download counts are unavailable; rankings are bounded public chart positions. Unknown app-specific operational status remains unavailable.",
  "runs": [
+  {
+   "at": "2026-12-07T16:27:20.166761+00:00",
+   "status": "complete",
+   "criticalFailures": []
+  },
   {
    "at": "2026-12-07T16:09:25.853818+00:00",
    "status": "complete",
@@ -1114,11 +1098,6 @@
   },
   {
    "at": "2026-12-06T07:06:54.866527+00:00",
-   "status": "complete",
-   "criticalFailures": []
-  },
-  {
-   "at": "2026-12-06T06:35:43.098836+00:00",
    "status": "complete",
    "criticalFailures": []
   }
