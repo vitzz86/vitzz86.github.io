@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-09T15:36:37.106350+00:00",
+ "collectedAt": "2026-12-09T16:07:36.719228+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -70,16 +70,10 @@
      "group": "Philippines - Payments",
      "status": "degraded_performance",
      "environment": "production"
-    },
-    {
-     "name": "QR Payments - QRPH",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
     }
    ],
-   "degradedCount": 11,
-   "degradedProduction": 11,
+   "degradedCount": 10,
+   "degradedProduction": 10,
    "active": [
     {
      "id": "rssb77xkxx03",
@@ -88,44 +82,27 @@
      "impact": "minor",
      "createdAt": "2026-12-09T22:20:22.486+07:00",
      "resolvedAt": null,
-     "durationHours": 0.27,
+     "durationHours": 0.79,
      "components": [
       "Disbursement - BCA",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-09T22:20:22.792+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-09T23:00:23.204+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000"
       }
      ],
      "url": "https://stspg.io/9gkh0778fhr1"
-    },
-    {
-     "id": "wgcm2bw623vd",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-09T22:09:30.184+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.45,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes have been affected We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-09T22:09:30.394+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes…"
-      }
-     ],
-     "url": "https://stspg.io/59g8psm4hmsm"
     },
     {
      "id": "yhp3qtynnvd8",
@@ -134,7 +111,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T17:20:21.771+07:00",
      "resolvedAt": null,
-     "durationHours": 5.27,
+     "durationHours": 5.79,
      "components": [
       "Disbursement - BPI",
       "Disbursement - Other Philippines banks and E-Wallets",
@@ -168,7 +145,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T11:12:05.519+07:00",
      "resolvedAt": null,
-     "durationHours": 11.41,
+     "durationHours": 11.93,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -190,7 +167,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 778.9,
+     "durationHours": 779.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -212,7 +189,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1020.53,
+     "durationHours": 1021.04,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -245,7 +222,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1059.98,
+     "durationHours": 1060.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -267,7 +244,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1546.07,
+     "durationHours": 1546.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -301,7 +278,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1542.69,
+     "durationHours": 1543.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -318,26 +295,6 @@
     }
    ],
    "maintenance": [
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-09T22:55:00.976+07:00",
-     "scheduledUntil": "2026-12-10T00:05:00.976+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/vmz6mkfnjd1y"
-    },
-    {
-     "name": "Ewallet TouchNGo Scheduled Maintenance",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-09T23:00:00.000+07:00",
-     "scheduledUntil": "2026-12-10T00:00:00.000+07:00",
-     "components": [
-      "E-Wallets - Touch n Go"
-     ],
-     "url": "https://stspg.io/yk7lffnrvm62"
-    },
     {
      "name": "Scheduled Maintenance for BPI Direct Debit",
      "status": "scheduled",
@@ -394,9 +351,46 @@
       "Disbursement - BRI"
      ],
      "url": "https://stspg.io/3w12jcvv0mcg"
+    },
+    {
+     "name": "Scheduled Maintenance for BPI Direct Debit",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-09T22:55:00.976+07:00",
+     "scheduledUntil": "2026-12-10T00:05:00.976+07:00",
+     "components": [
+      "Direct Debit - BPI"
+     ],
+     "url": "https://stspg.io/vmz6mkfnjd1y"
     }
    ],
    "incidents": [
+    {
+     "id": "wgcm2bw623vd",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-09T22:09:30.184+07:00",
+     "resolvedAt": "2026-12-09T22:52:01.145+07:00",
+     "durationHours": 0.71,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-09T22:09:30.394+07:00",
+       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-09T22:52:01.145+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/59g8psm4hmsm"
+    },
     {
      "id": "rssb77xkxx03",
      "name": "Payouts Disruption in Indonesia",
@@ -404,44 +398,27 @@
      "impact": "minor",
      "createdAt": "2026-12-09T22:20:22.486+07:00",
      "resolvedAt": null,
-     "durationHours": 0.27,
+     "durationHours": 0.79,
      "components": [
       "Disbursement - BCA",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-09T22:20:22.792+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-09T23:00:23.204+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000"
       }
      ],
      "url": "https://stspg.io/9gkh0778fhr1"
-    },
-    {
-     "id": "wgcm2bw623vd",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-09T22:09:30.184+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.45,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes have been affected We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-09T22:09:30.394+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes…"
-      }
-     ],
-     "url": "https://stspg.io/59g8psm4hmsm"
     },
     {
      "id": "yhp3qtynnvd8",
@@ -450,7 +427,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T17:20:21.771+07:00",
      "resolvedAt": null,
-     "durationHours": 5.27,
+     "durationHours": 5.79,
      "components": [
       "Disbursement - BPI",
       "Disbursement - Other Philippines banks and E-Wallets",
@@ -513,7 +490,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T11:12:05.519+07:00",
      "resolvedAt": null,
-     "durationHours": 11.41,
+     "durationHours": 11.93,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -1775,17 +1752,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 48.9,
-    "unresolved": 4,
+    "productionHours90d": 49.6,
+    "unresolved": 3,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 66.3,
+    "incidentHours90d": 68.1,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "airwallex",
@@ -2201,7 +2178,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "stripe",
@@ -3182,7 +3159,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "wise",
@@ -3203,7 +3180,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 172.27,
+     "durationHours": 172.78,
      "components": [
       "💸 Payments"
      ],
@@ -3281,7 +3258,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 172.27,
+     "durationHours": 172.78,
      "components": [
       "💸 Payments"
      ],
@@ -3442,7 +3419,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 536.9,
+    "incidentHours90d": 537.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3451,7 +3428,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "circle",
@@ -3503,7 +3480,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2159.56,
+     "durationHours": 2160.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3527,7 +3504,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1994.49,
+     "durationHours": 1995.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3557,7 +3534,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24555.61,
+     "durationHours": 24556.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4800,7 +4777,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1994.49,
+     "durationHours": 1995.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4847,52 +4824,28 @@
       }
      ],
      "url": "https://stspg.io/px83rbxsn70m"
-    },
-    {
-     "id": "f7nwnx750zt9",
-     "name": "Circle is discontinuing support for USDC and CCTP V1 on Noble in a phased transition",
-     "status": "monitoring",
-     "impact": "major",
-     "createdAt": "2026-09-10T16:02:55.408Z",
-     "resolvedAt": null,
-     "durationHours": 2159.56,
-     "components": [
-      "NOBLE - Cross-Chain Minting and Burning",
-      "USDC - NOBLE - Minting",
-      "USDC - NOBLE - Redeeming"
-     ],
-     "environment": "production",
-     "latestUpdate": "Beginning October 13, 2026, Circle is discontinuing support for USDC and CCTP V1 on Noble in a phased transition. For details, please see the blog: https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-and-cctp-v1-on-noble",
-     "updates": [
-      {
-       "status": "monitoring",
-       "at": "2026-09-10T16:02:55.481Z",
-       "body": "Beginning October 13, 2026, Circle is discontinuing support for USDC and CCTP V1 on Noble in a phased transition. For details, please see the blog: https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-and-cctp-v1-on-noble"
-      }
-     ],
-     "url": "https://stspg.io/xrjgxv9slr2c"
     }
    ],
    "stats": {
     "incidents30d": 8,
-    "incidents90d": 43,
-    "production90d": 36,
+    "incidents90d": 42,
+    "production90d": 35,
     "nonProduction90d": 7,
-    "productionMajorOrCritical90d": 34,
+    "productionMajorOrCritical90d": 33,
     "productionHours90d": 351.4,
-    "unresolved": 2,
-    "majorOrCritical90d": 41,
-    "incidentHours90d": 5066.1,
+    "unresolved": 1,
+    "majorOrCritical90d": 40,
+    "incidentHours90d": 2907.0,
     "capped": false
    },
    "monthlyProduction": {
-    "2026-09": 9,
+    "2026-09": 8,
     "2026-10": 16,
     "2026-11": 9,
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "paxos",
@@ -5513,7 +5466,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "coinbase",
@@ -5534,7 +5487,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 724.48,
+     "durationHours": 725.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6242,7 +6195,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 724.48,
+     "durationHours": 725.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7146,7 +7099,7 @@
     "productionHours90d": 2371.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 3095.8,
+    "incidentHours90d": 3096.3,
     "capped": true
    },
    "monthlyProduction": {
@@ -7156,7 +7109,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "fireblocks",
@@ -7648,7 +7601,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   },
   {
    "id": "chainalysis",
@@ -7676,7 +7629,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 887.77,
+     "durationHours": 888.28,
      "components": [
       "KYT API",
       "Reactor",
@@ -7968,7 +7921,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 887.77,
+     "durationHours": 888.28,
      "components": [
       "KYT API",
       "Reactor",
@@ -8355,7 +8308,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1192.2,
+    "incidentHours90d": 1192.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -8364,7 +8317,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T15:36:37.106350+00:00"
+   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
   }
  ]
 }
