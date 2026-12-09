@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-09T16:07:36.719228+00:00",
+ "collectedAt": "2026-12-09T16:40:58.559505+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -11,12 +11,6 @@
    "description": "Partial System Outage",
    "componentCount": 210,
    "degraded": [
-    {
-     "name": "Disbursement - BCA",
-     "group": "Indonesia - Payouts",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
     {
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
@@ -32,12 +26,6 @@
     {
      "name": "Payouts",
      "group": "API",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "Remittance Payouts",
-     "group": null,
      "status": "degraded_performance",
      "environment": "production"
     },
@@ -72,38 +60,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 10,
-   "degradedProduction": 10,
+   "degradedCount": 8,
+   "degradedProduction": 8,
    "active": [
-    {
-     "id": "rssb77xkxx03",
-     "name": "Payouts Disruption in Indonesia",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-09T22:20:22.486+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.79,
-     "components": [
-      "Disbursement - BCA",
-      "Disbursement - Other Indonesia banks and E-Wallets",
-      "Remittance Payouts"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-09T22:20:22.792+07:00",
-       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000"
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-09T23:00:23.204+07:00",
-       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000"
-      }
-     ],
-     "url": "https://stspg.io/9gkh0778fhr1"
-    },
     {
      "id": "yhp3qtynnvd8",
      "name": "Payouts Disruption in Philippines",
@@ -111,7 +70,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T17:20:21.771+07:00",
      "resolvedAt": null,
-     "durationHours": 5.79,
+     "durationHours": 6.34,
      "components": [
       "Disbursement - BPI",
       "Disbursement - Other Philippines banks and E-Wallets",
@@ -145,7 +104,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T11:12:05.519+07:00",
      "resolvedAt": null,
-     "durationHours": 11.93,
+     "durationHours": 12.48,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -167,7 +126,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 779.42,
+     "durationHours": 779.97,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -189,7 +148,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1021.04,
+     "durationHours": 1021.6,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -222,7 +181,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1060.5,
+     "durationHours": 1061.05,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -244,7 +203,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1546.58,
+     "durationHours": 1547.14,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -278,7 +237,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1543.2,
+     "durationHours": 1543.76,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -365,6 +324,40 @@
    ],
    "incidents": [
     {
+     "id": "rssb77xkxx03",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-09T22:20:22.486+07:00",
+     "resolvedAt": "2026-12-09T23:40:19.279+07:00",
+     "durationHours": 1.33,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "environment": "production",
+     "latestUpdate": "This incident has been resolved.",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-09T22:20:22.792+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-09T23:00:23.204+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-09T23:40:19.279+07:00",
+       "body": "This incident has been resolved."
+      }
+     ],
+     "url": "https://stspg.io/9gkh0778fhr1"
+    },
+    {
      "id": "wgcm2bw623vd",
      "name": "QR_CODE QRPH Philippines Disruption",
      "status": "resolved",
@@ -392,42 +385,13 @@
      "url": "https://stspg.io/59g8psm4hmsm"
     },
     {
-     "id": "rssb77xkxx03",
-     "name": "Payouts Disruption in Indonesia",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-09T22:20:22.486+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.79,
-     "components": [
-      "Disbursement - BCA",
-      "Disbursement - Other Indonesia banks and E-Wallets",
-      "Remittance Payouts"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-09T22:20:22.792+07:00",
-       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 250000001-1000000000"
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-09T23:00:23.204+07:00",
-       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 1-1000000000"
-      }
-     ],
-     "url": "https://stspg.io/9gkh0778fhr1"
-    },
-    {
      "id": "yhp3qtynnvd8",
      "name": "Payouts Disruption in Philippines",
      "status": "identified",
      "impact": "minor",
      "createdAt": "2026-12-09T17:20:21.771+07:00",
      "resolvedAt": null,
-     "durationHours": 5.79,
+     "durationHours": 6.34,
      "components": [
       "Disbursement - BPI",
       "Disbursement - Other Philippines banks and E-Wallets",
@@ -490,7 +454,7 @@
      "impact": "minor",
      "createdAt": "2026-12-09T11:12:05.519+07:00",
      "resolvedAt": null,
-     "durationHours": 11.93,
+     "durationHours": 12.48,
      "components": [
       "Over-The-Counter Payments - ECPay Loans"
      ],
@@ -1752,17 +1716,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 49.6,
-    "unresolved": 3,
+    "productionHours90d": 50.9,
+    "unresolved": 2,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 68.1,
+    "incidentHours90d": 69.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "airwallex",
@@ -2178,7 +2142,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "stripe",
@@ -3159,7 +3123,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "wise",
@@ -3180,7 +3144,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 172.78,
+     "durationHours": 173.34,
      "components": [
       "💸 Payments"
      ],
@@ -3258,7 +3222,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 172.78,
+     "durationHours": 173.34,
      "components": [
       "💸 Payments"
      ],
@@ -3419,7 +3383,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 537.4,
+    "incidentHours90d": 538.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -3428,7 +3392,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "circle",
@@ -3480,7 +3444,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2160.08,
+     "durationHours": 2160.63,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3504,7 +3468,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1995.01,
+     "durationHours": 1995.57,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3534,7 +3498,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24556.12,
+     "durationHours": 24556.68,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4777,7 +4741,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 1995.01,
+     "durationHours": 1995.57,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4835,7 +4799,7 @@
     "productionHours90d": 351.4,
     "unresolved": 1,
     "majorOrCritical90d": 40,
-    "incidentHours90d": 2907.0,
+    "incidentHours90d": 2907.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -4845,7 +4809,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "paxos",
@@ -5466,7 +5430,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "coinbase",
@@ -5487,7 +5451,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 725.0,
+     "durationHours": 725.55,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6195,7 +6159,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 725.0,
+     "durationHours": 725.55,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7091,7 +7055,7 @@
     }
    ],
    "stats": {
-    "incidents30d": 19,
+    "incidents30d": 18,
     "incidents90d": 50,
     "production90d": 50,
     "nonProduction90d": 0,
@@ -7099,7 +7063,7 @@
     "productionHours90d": 2371.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 3096.3,
+    "incidentHours90d": 3096.8,
     "capped": true
    },
    "monthlyProduction": {
@@ -7109,7 +7073,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "fireblocks",
@@ -7123,16 +7087,7 @@
    "degradedCount": 0,
    "degradedProduction": 0,
    "active": [],
-   "maintenance": [
-    {
-     "name": "System Maintenance on December 1st, 2026",
-     "status": "in_progress",
-     "scheduledFor": "2026-12-01T08:00:00.000Z",
-     "scheduledUntil": "2026-12-10T08:00:00.000Z",
-     "components": [],
-     "url": "https://stspg.io/g6gcfssxymm6"
-    }
-   ],
+   "maintenance": [],
    "incidents": [
     {
      "id": "gr0p379z0z6q",
@@ -7601,7 +7556,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   },
   {
    "id": "chainalysis",
@@ -7629,7 +7584,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 888.28,
+     "durationHours": 888.84,
      "components": [
       "KYT API",
       "Reactor",
@@ -7921,7 +7876,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 888.28,
+     "durationHours": 888.84,
      "components": [
       "KYT API",
       "Reactor",
@@ -8308,7 +8263,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1192.7,
+    "incidentHours90d": 1193.3,
     "capped": false
    },
    "monthlyProduction": {
@@ -8317,7 +8272,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-09T16:07:36.719228+00:00"
+   "retrievedAt": "2026-12-09T16:40:58.559505+00:00"
   }
  ]
 }
