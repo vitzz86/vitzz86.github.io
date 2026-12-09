@@ -1,4 +1,4 @@
-import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=39404d8f5d64';
+import {isRecentCriticalReview, isUrgentReview} from './programme.js?v=51ac1440a808';
 // PMO workspace: Ideas bank and Review tickets.
 //   Ideas bank   — ideas from signals, analysis and benchmarking, scored (RICE + strategic fit + regulatory complexity),
 //                  backed by evidence and case studies, editable by the team, promotable to an initiative.
@@ -53,14 +53,25 @@ export function registerWork(C, H) {
   }
   const fitMul = (f) => 0.6 + (f - 1) * 0.2; // 1→0.6 … 5→1.4
   const regDiv = (r) => 1 + (r - 1) * 0.15; // 1→1.0 … 5→1.6
+  // Matching an idea's signal pattern against every headline is the costliest step on most pages.
+  // Cache the matches per pattern until the headline set changes (S.signals is replaced on refresh).
+  let hitCache = new Map(), hitSource = null;
+  function signalHits(pattern) {
+    if (hitSource !== S.signals) { hitCache = new Map(); hitSource = S.signals; }
+    const key = String(pattern || '').trim();
+    if (hitCache.has(key)) return hitCache.get(key);
+    let re = null; try { re = key.length > 2 ? new RegExp(key, 'i') : null; } catch { re = null; }
+    const hits = re ? S.signals.filter((s) => !s.noise && s.age <= 90 && re.test(s.title)) : [];
+    hitCache.set(key, hits);
+    return hits;
+  }
   function enrich(i) {
     const m = i.metrics || {};
     const scored = ['reach','impact','confidence','effort','fit','regRisk'].every(k=>Number.isFinite(m[k])&&m[k]>0);
     const rice = (m.reach * m.impact * m.confidence) / Math.max(0.5, m.effort || 1);
     const score = scored ? rice * fitMul(m.fit || 3) / regDiv(m.regRisk || 1) : null;
     const value = scored ? (m.reach * m.impact * fitMul(m.fit || 3)) / (25 * 1.4) * 100 : null; // 0–100
-    let re = null; try { re = (i.signals || '').trim().length > 2 ? new RegExp(i.signals, 'i') : null; } catch { re = null; }
-    const hits = re ? S.signals.filter((s) => !s.noise && s.age <= 90 && re.test(s.title)) : [];
+    const hits = signalHits(i.signals);
     const n30 = hits.filter((s) => s.age <= 30).length, prev = hits.filter((s) => s.age > 30).length / 2;
     const quad = !scored ? 'Unscored' : value >= 45 ? (m.effort <= 5 ? 'Quick win' : 'Big bet') : (m.effort <= 5 ? 'Fill-in' : 'Reconsider');
     return { ...i, score, value, hits, n30, n90: hits.length, trend: (n30 + 1) / (prev + 1), quad };

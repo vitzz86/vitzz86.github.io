@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "sha": "26c8a37",
+   "at": "2026-12-09T13:03:52+00:00",
+   "subject": "Relationship map responds in place; pages render 3-10x faster",
+   "body": "- Map: clicking a badge, arrow or key row now repaints only the map,\n  highlights the selected route and badge, dims the others and updates\n  the detail card beside the key (no full page re-render). Resize repaints\n  are throttled; instrument tiles show their ticker legibly.\n- Performance: cache idea headline matches per pattern, index headlines\n  by entity name for company lookups, index leaders by surname for\n  people moves, memoise name normalisation and headline topics.",
+   "files": 7,
+   "areas": [
+    [
+     "Control Tower app",
+     7
+    ]
+   ]
+  },
+  {
    "sha": "3c92889",
    "at": "2026-12-09T10:06:39+00:00",
    "subject": "Ecosystem: 14 more leaders for the last thinly covered organisations",

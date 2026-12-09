@@ -1,5 +1,11 @@
 // Public evidence and analyst hypotheses are separate. No inferred partnership edges.
-export const normalizeName = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+const nameMemo = new Map();
+export const normalizeName = value => {
+  const key = String(value || '');
+  let out = nameMemo.get(key);
+  if (out === undefined) { out = key.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim(); if (nameMemo.size > 60000) nameMemo.clear(); nameMemo.set(key, out); }
+  return out;
+};
 export const safeUrl = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
 export function evidenceDate(value) {
   if(!value)return 'Date unavailable';
@@ -54,10 +60,28 @@ export function relationshipComponents(data) {
   while(remaining.size){const ids=new Set([remaining.values().next().value]),queue=[...ids];while(queue.length){const id=queue.shift();remaining.delete(id);for(const e of edges.filter(e=>e.from===id||e.to===id)){const next=e.from===id?e.to:e.from;if(!ids.has(next)){ids.add(next);queue.push(next);}}}const related=edges.filter(e=>ids.has(e.from)&&ids.has(e.to));const pivot=[...ids].sort((a,b)=>related.filter(e=>e.from===b||e.to===b).length-related.filter(e=>e.from===a||e.to===a).length)[0];components.push({ids:[...ids],edges:related,pivot});}
   return components.sort((a,b)=>b.edges.length-a.edges.length);
 }
+// Index headlines by normalised entity / mention name once per headline set, so each company lookup is a few map reads.
+const signalIndexes = new WeakMap();
+function signalIndex(signals) {
+  let idx = signalIndexes.get(signals);
+  if (!idx) {
+    idx = new Map();
+    signals.forEach((s, order) => {
+      if (s.noise) return;
+      for (const n of new Set([s.entityClean || s.entity, ...(s.mentions || [])].map(normalizeName))) {
+        if (!n) continue; let list = idx.get(n); if (!list) idx.set(n, list = []); list.push(order);
+      }
+    });
+    signalIndexes.set(signals, idx);
+  }
+  return idx;
+}
 export function relatedSignals(signals, company) {
   if (!company) return [];
-  const names = new Set([company.name,...(company.aliases || [])].map(normalizeName));
-  const result = (signals || []).filter(s=>!s.noise && (names.has(normalizeName(s.entityClean || s.entity)) || (s.mentions || []).some(n=>names.has(normalizeName(n)))));
+  signals = signals || [];
+  const idx = signalIndex(signals), orders = new Set();
+  for (const n of new Set([company.name,...(company.aliases || [])].map(normalizeName))) for (const o of idx.get(n) || []) orders.add(o);
+  const result = [...orders].sort((a, b) => a - b).map(o => signals[o]);
   return [...new Map(result.map(s=>[s.sourceUrl || s.id,s])).values()].sort((a,b)=>(b.date || '').localeCompare(a.date || ''));
 }
 export function coverageCounts(data) {

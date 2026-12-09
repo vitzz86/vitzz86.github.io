@@ -1,9 +1,9 @@
-import {renderExecutiveRead} from './executive-brief.js?v=39404d8f5d64';
-import {prioritySignals} from './ecosystem-insights.js?v=39404d8f5d64';
-import {renderAppMonitor} from './app-monitor.js?v=39404d8f5d64';
-import {renderAiNotes} from './ai-notes.js?v=39404d8f5d64';
-import {providerObservationAvailable} from './evidence.js?v=39404d8f5d64';
-import {formatWib} from './programme.js?v=39404d8f5d64';
+import {renderExecutiveRead} from './executive-brief.js?v=51ac1440a808';
+import {prioritySignals} from './ecosystem-insights.js?v=51ac1440a808';
+import {renderAppMonitor} from './app-monitor.js?v=51ac1440a808';
+import {renderAiNotes} from './ai-notes.js?v=51ac1440a808';
+import {providerObservationAvailable} from './evidence.js?v=51ac1440a808';
+import {formatWib} from './programme.js?v=51ac1440a808';
 // Live intelligence views. Design rule for every page:
 //   1. "What this means": 3-5 plain sentences generated from the live data (the takeaway).
 //   2. "Start here": the few items worth attention, with one line on why.
@@ -169,7 +169,8 @@ export function registerIntel(C) {
     ['Partnerships', /partner|kerja sama|kolaborasi|collaborat|teams up|joins/i], ['Funding & deals', /raise|funding|series [a-e]|acqui|akuisisi|invest(s|ment) in|valuation/i],
     ['Crypto markets', /bitcoin|\bbtc\b|ethereum|crypto|kripto|exchange|bursa kripto/i], ['Deposits & banking', /deposit|bank account|rekening|tokenised deposit|tokenized deposit/i],
   ];
-  const topicsOf = (s) => TOPIC_DICT.filter(([, re]) => re.test(s.title)).map(([n]) => n);
+  const topicMemo = new WeakMap();
+  const topicsOf = (s) => { let t = topicMemo.get(s); if (!t) { t = TOPIC_DICT.filter(([, re]) => re.test(s.title)).map(([n]) => n); topicMemo.set(s, t); } return t; };
   function landscape(items, sel, base) {
     const counts = TOPIC_DICT.map(([n]) => [n, items.filter((s) => topicsOf(s).includes(n)).length]).filter((x) => x[1]).sort((a, c) => c[1] - a[1]);
     const max = Math.max(1, ...counts.map((x) => x[1]));

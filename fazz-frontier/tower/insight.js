@@ -1,7 +1,7 @@
 // Insight layer: ecosystem activity (who is moving), the change log (what changed and when),
 // and briefing additions (since your last visit, so-what for the strategy, people moves).
-import { normalizeName } from './ecosystem-model.js?v=39404d8f5d64';
-import { formatWib } from './programme.js?v=39404d8f5d64';
+import { normalizeName } from './ecosystem-model.js?v=51ac1440a808';
+import { formatWib } from './programme.js?v=51ac1440a808';
 
 const DAY = 86400000;
 const LEGAL = /\b(tbk|pt|plc|ltd|limited|inc|corp|corporation|berhad|bhd|sdn|group|holdings?|co)\b\.?/gi;
@@ -26,9 +26,13 @@ export function derivedAliases(company) {
 export function buildActivity(signals, companies, now = Date.now()) {
   const byName = new Map();
   for (const c of companies) for (const n of derivedAliases(c)) if (!byName.has(n)) byName.set(n, c);
-  const people = [];
+  // People indexed by surname: a headline is only regex-tested against people whose surname appears in it.
+  const bySurname = new Map();
   for (const c of companies) for (const p of c.people || []) {
-    const n = normalizeName(p.name); if (n.split(' ').length >= 2 && n.length >= 7) people.push({ n, re: new RegExp('\\b' + n.replace(/ /g, '\\W+') + '\\b'), person: p, company: c });
+    const n = normalizeName(p.name); if (!(n.split(' ').length >= 2 && n.length >= 7)) continue;
+    const last = n.split(' ').slice(-1)[0];
+    if (!bySurname.has(last)) bySurname.set(last, []);
+    bySurname.get(last).push({ n, re: new RegExp('\\b' + n.replace(/ /g, '\\W+') + '\\b'), person: p, company: c });
   }
   const stats = new Map(companies.map(c => [c.id, { company: c, n7: 0, n30: 0, n90: 0, prev30: 0, events: {}, last: null, leadership: [] }]));
   const moves = [];
@@ -39,7 +43,7 @@ export function buildActivity(signals, companies, now = Date.now()) {
     const hit = new Set();
     for (const n of [s.entityClean || s.entity, ...(s.mentions || [])]) { const c = byName.get(normalizeName(n)); if (c) hit.add(c.id); }
     const title = normalizeName(s.title);
-    const named = age <= 60 ? people.filter(p => title.includes(p.n.split(' ').slice(-1)[0]) && p.re.test(title)) : [];
+    const named = age <= 60 ? [...new Set(title.split(' '))].flatMap(w => bySurname.get(w) || []).filter(p => p.re.test(title)) : [];
     named.forEach(p => hit.add(p.company.id));
     const lead = isLeadershipSignal(s);
     for (const id of hit) {

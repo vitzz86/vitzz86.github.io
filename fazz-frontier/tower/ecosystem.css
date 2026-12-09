@@ -63,3 +63,13 @@
 .ei-logo.ei-mono{background:hsl(var(--mono-h) 55% 94%);border-color:hsl(var(--mono-h) 40% 82%)}.ei-mono b{font:800 17px/1 system-ui,sans-serif;letter-spacing:.04em;color:hsl(var(--mono-h) 55% 30%)}:root[data-theme=dark] .ei-logo.ei-mono{background:hsl(var(--mono-h) 35% 18%);border-color:hsl(var(--mono-h) 30% 30%)}:root[data-theme=dark] .ei-mono b{color:hsl(var(--mono-h) 60% 80%)}
 .ei-logo.xs{width:58px;min-height:30px;padding:4px 5px;border-radius:6px}.ei-logo.xs img{height:20px}.ei-logo.xs.ei-mono b{font-size:12px}
 .ins-org{display:flex;align-items:center;gap:10px;min-width:0}.ins-org>span:last-child{min-width:0}
+/* Relationship map: in-place selection, dimming and readable instrument tiles */
+.ei-graph-route .ei-graph-line{transition:opacity .15s,stroke-width .15s}.ei-graph-route.is-dimmed .ei-graph-line{opacity:.22}.ei-graph-route.is-selected .ei-graph-line{opacity:1}
+.ei-graph-edge-label{outline:none}.ei-graph-edge-label circle{stroke-width:2;transition:r .15s}.ei-graph-edge-label.is-dimmed{opacity:.55}.ei-graph-edge-label:hover,.ei-graph-edge-label:focus-visible{opacity:1}.ei-graph-edge-label:hover circle,.ei-graph-edge-label:focus-visible circle{stroke-width:3.5}
+.ei-graph-edge-label text{font:700 12px Geist,sans-serif;pointer-events:none}
+.ei-graph-route:hover .ei-graph-line{opacity:1;stroke-width:4}
+.ei-country-graph-node text.ei-graph-mono{fill:#41565c;font-size:13px;font-weight:800}
+.ei-map-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.ei-map-split .ei-map-key{grid-template-columns:1fr;margin:0}.ei-map-split .ei-graph-detail>.card{margin:0}
+.ei-graph-detail.ei-flash>.card{animation:ei-flash .6s ease}@keyframes ei-flash{from{box-shadow:0 0 0 3px var(--accent)}to{box-shadow:0 0 0 0 transparent}}
+@media(max-width:900px){.ei-map-split{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ei-graph-detail.ei-flash>.card{animation:none}.ei-graph-route .ei-graph-line{transition:none}}
