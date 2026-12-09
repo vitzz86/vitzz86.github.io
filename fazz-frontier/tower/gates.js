@@ -1,4 +1,4 @@
-import {STAGES,STAGE_FIELDS,nextStage,stageRequirements,linkedGateRequirements,initiativeTransitionErrors,taskTransitionErrors} from './stage-policy.js?v=958034b2aaca';
+import {STAGES,STAGE_FIELDS,nextStage,stageRequirements,linkedGateRequirements,initiativeTransitionErrors,taskTransitionErrors} from './stage-policy.js?v=39404d8f5d64';
 
 export function registerGates(C){
  const {S,V,esc,card,toast,render,store}=C;

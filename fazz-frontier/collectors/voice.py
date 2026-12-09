@@ -18,6 +18,7 @@ from google_play_scraper import reviews as play_reviews, Sort
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'data/voice.json'
 APPS_FILE = ROOT / 'data/apps.json'
+HIST_FILE = ROOT / 'data/voice-history.json'   # per-day aggregates for every 2026 day (no review text)
 NOW = dt.datetime.now(dt.timezone.utc)
 STAMP = NOW.isoformat()
 SINCE = dt.datetime(2026, 1, 1)
@@ -130,9 +131,59 @@ def write_issues(apps, raw):
     print('review issues:', len(items))
 
 
-def fetch(aid):
+def day_vectors(items):
+    """Per-day aggregate: [n, sum of stars, 1-2 star count, 1★..5★ counts, 1-2★ mentions per theme, 4-5★ mentions per theme]."""
+    out = {}
+    for r in items:
+        d = r['at'].date().isoformat()
+        v = out.setdefault(d, [0] * (8 + 2 * len(THEMES)))
+        sc, text = r['score'], r.get('content') or ''
+        v[0] += 1; v[1] += sc; v[2] += sc <= 2; v[2 + sc] += 1
+        for k, (_, pat) in enumerate(THEMES):
+            if re.search(pat, text, re.I):
+                if sc <= 2: v[8 + k] += 1
+                elif sc >= 4: v[8 + len(THEMES) + k] += 1
+    return out
+
+
+def history_summary(days):
+    """Full-period figures from the per-day history: totals, shares, star mix, months and complaint themes."""
+    days = {d: v for d, v in days.items() if d >= SINCE.date().isoformat() and v[0]}
+    if not days:
+        return None
+    n = sum(v[0] for v in days.values()); stars = [sum(v[2 + k] for v in days.values()) for k in range(1, 6)]
+    months = collections.defaultdict(lambda: [0, 0, 0])
+    for d, v in days.items():
+        m = months[d[:7]]; m[0] += v[0]; m[1] += v[1]; m[2] += v[2]
+    T = len(THEMES)
+    return {'n': n, 'from': min(days), 'to': max(days), 'avg': round(sum(v[1] for v in days.values()) / n, 2),
+            'positiveShare': round((stars[3] + stars[4]) / n, 3), 'negativeShare': round((stars[0] + stars[1]) / n, 3),
+            'distribution': {str(k + 1): stars[k] for k in range(5)},
+            'monthly': [{'month': m, 'n': v[0], 'avg': round(v[1] / v[0], 2), 'negativeShare': round(v[2] / v[0], 3)} for m, v in sorted(months.items())],
+            'themes': {t: {'neg': sum(v[8 + k] for v in days.values()), 'pos': sum(v[8 + T + k] for v in days.values())} for k, (t, _) in enumerate(THEMES)}}
+
+
+def merge_history(entry, items, reached):
+    """Overwrite complete days from this window (the oldest collected day can be partial unless 1 Jan was reached)."""
+    vec = day_vectors(items)
+    days = sorted(vec)
+    complete = days if reached else days[1:]
+    store = entry.setdefault('days', {})
+    if complete and store and not reached:
+        latest = max(store)
+        gap_from = (dt.date.fromisoformat(latest) + dt.timedelta(days=1)).isoformat()
+        if complete[0] > gap_from:  # window did not reach back to the last stored day: record the gap honestly
+            entry.setdefault('gaps', []).append({'from': gap_from, 'to': (dt.date.fromisoformat(complete[0]) - dt.timedelta(days=1)).isoformat(), 'detectedAt': STAMP})
+    for d in complete:
+        store[d] = vec[d]
+    if reached:
+        entry['complete'] = True; entry['gaps'] = []; entry['backfilledAt'] = STAMP
+    entry['updatedAt'] = STAMP
+
+
+def fetch(aid, cap=CAP):
     rows, token, reached, seen = [], None, False, set()
-    while len(rows) < CAP:
+    while len(rows) < cap:
         batch, token = play_reviews(aid, lang='id', country='id', sort=Sort.NEWEST, count=PAGE, continuation_token=token)
         if not batch:
             break
@@ -192,11 +243,16 @@ def main():
     apps = json.loads(APPS_FILE.read_text())['apps']
     prior = json.loads(DEST.read_text()) if DEST.exists() else {'apps': {}, 'daily': {}}
     daily = prior.get('daily', {})
+    hist = json.loads(HIST_FILE.read_text()) if HIST_FILE.exists() else {'apps': {}}
+    hist.setdefault('apps', {})
+    import sys
+    backfill = '--backfill' in sys.argv
     out_apps, raw = {}, {}
 
     def one(a):
         try:
-            rows, reached = fetch(a['id'])
+            entry = hist['apps'].get(a['id'], {})
+            rows, reached = fetch(a['id'], cap=10**7 if backfill and not entry.get('complete') else CAP)
             return a, rows, reached, None
         except Exception as err:
             return a, [], False, type(err).__name__
@@ -207,11 +263,19 @@ def main():
         if err or not rows:
             out_apps[a['id']] = {**(prior.get('apps', {}).get(a['id']) or {}), 'name': a['name'], 'group': a['group'], 'status': 'retained' if prior.get('apps', {}).get(a['id']) else 'unavailable', 'error': err or 'No public reviews returned', 'lastAttemptAt': STAMP}
             continue
-        res = analyse(rows)
+        res = analyse(rows[:CAP])  # words, quotes and reply rate: newest window only
         if not res:
             continue
         summary, items = res
-        summary.update({'name': a['name'], 'group': a['group'], 'segment': a['segment'], 'coverage': 'full-2026' if reached else 'latest-' + str(len(rows)), 'status': 'retrieved', 'retrievedAt': STAMP})
+        entry = hist['apps'].setdefault(a['id'], {})
+        merge_history(entry, [r for r in rows if r.get('score') in range(1, 6) and r.get('at')], reached)
+        # Words, phrases, quotes and reply rate describe the recent window; totals, shares, months and themes use the full history.
+        summary['termsWindow'] = {'n': summary['n'], 'from': summary['from'], 'to': summary['to']}
+        full = history_summary(entry['days'])
+        complete = entry.get('complete') and not entry.get('gaps')
+        if full and (complete or full['n'] > summary['n']):
+            summary.update(full)
+        summary.update({'name': a['name'], 'group': a['group'], 'segment': a['segment'], 'coverage': 'full-2026' if complete else 'partial-2026', 'gaps': entry.get('gaps', [])[-5:], 'status': 'retrieved', 'retrievedAt': STAMP})
         out_apps[a['id']] = summary
         raw[a['id']] = items
         # Merge complete days into the persistent 2026 daily timeline (the oldest collected day may be partial).
@@ -224,6 +288,8 @@ def main():
         tl = daily.setdefault(a['id'], {})
         for d in complete:
             tl[d] = by_day[d]
+        for d, v in entry.get('days', {}).items():
+            tl[d] = v[:3]
         daily[a['id']] = dict(sorted(tl.items())[-400:])
     # Group views: all Fazz apps vs all competitors.
     groups = {}
@@ -232,9 +298,21 @@ def main():
         res = analyse(items) if items else None
         if res:
             groups[g] = res[0]
+            groups[g]['termsWindow'] = {'n': res[0]['n'], 'from': res[0]['from'], 'to': res[0]['to'], 'basis': f'newest {CAP:,} reviews per app'}
+            merged = {}
+            for aid, e in hist['apps'].items():
+                if out_apps.get(aid, {}).get('group') != g: continue
+                for d, v in e.get('days', {}).items():
+                    m = merged.setdefault(d, [0] * len(v))
+                    for k, x in enumerate(v): m[k] += x
+            full = history_summary(merged)
+            if full: groups[g].update(full)
     out = {'collectedAt': STAMP, 'cadenceMinutes': 60, 'coverage': {'retrievedApps': sum(a.get('status')=='retrieved' for a in out_apps.values()), 'totalApps': len(apps)}, 'since': SINCE.date().isoformat(), 'platforms': ['Google Play (Indonesia)'],
-           'method': 'Google Play public reviews, Indonesian storefront, newest first back to 1 Jan 2026 (up to ' + str(CAP) + ' per app per run; high-volume apps are covered by their most recent window and a daily timeline that accumulates across runs). Words and phrases are counted once per review; positive = 4-5 stars, negative = 1-2 stars; ranking uses a log-odds ratio with an informative prior so words common to both sides are excluded. Example quotes are short and redacted; no reviewer identity or full text is stored.',
+           'method': 'Google Play public reviews, Indonesian storefront, every review since 1 Jan 2026. A one-off backfill read each app back to 1 January; each hourly run then re-reads the newest ' + str(CAP) + ' reviews and updates per-day counts, so totals, star mix, months and complaint themes cover the whole year. Distinctive words, quotes and reply rate use the most recent window (termsWindow), because full review text is not stored. Words and phrases are counted once per review; positive = 4-5 stars, negative = 1-2 stars; ranking uses a log-odds ratio with an informative prior so words common to both sides are excluded. Example quotes are short and redacted; no reviewer identity or full text is stored.',
            'apps': out_apps, 'groups': groups, 'daily': daily}
+    out['coverage'].update({'full2026Apps': sum(v.get('coverage') == 'full-2026' for v in out_apps.values()), 'reviews2026': sum(v.get('n') or 0 for v in out_apps.values() if v.get('status') == 'retrieved')})
+    hist.update({'since': SINCE.date().isoformat(), 'updatedAt': STAMP, 'fields': 'n, star sum, 1-2 star count, 1-5 star counts, 1-2 star theme mentions, 4-5 star theme mentions', 'themes': [t for t, _ in THEMES]})
+    HIST_FILE.write_text(json.dumps(hist, separators=(',', ':')))
     DEST.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     print([(v.get('name'), v.get('n'), v.get('coverage')) for v in out_apps.values()])
     try:

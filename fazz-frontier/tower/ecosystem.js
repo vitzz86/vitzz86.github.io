@@ -1,6 +1,6 @@
-import {leadershipRows,linkedInProfile,sectionBrief,profileCoverage,prioritySignals} from './ecosystem-insights.js?v=958034b2aaca';
-import {mountCountryGraphs} from './ecosystem-graph.js?v=958034b2aaca';
-import {companyFor,decodeSafe,evidenceFor,filteredCompanies,validRelationships,coverageCounts,graphSubset,relatedSignals,opportunityDraft,safeUrl,normalizeName,hasDigitalAssetActivity,familyMembers,evidenceDate,relationshipStyle,relationshipComponents} from './ecosystem-model.js?v=958034b2aaca';
+import {leadershipRows,linkedInProfile,sectionBrief,profileCoverage,prioritySignals} from './ecosystem-insights.js?v=39404d8f5d64';
+import {mountCountryGraphs} from './ecosystem-graph.js?v=39404d8f5d64';
+import {companyFor,decodeSafe,evidenceFor,filteredCompanies,validRelationships,coverageCounts,graphSubset,relatedSignals,opportunityDraft,safeUrl,normalizeName,hasDigitalAssetActivity,familyMembers,evidenceDate,relationshipStyle,relationshipComponents} from './ecosystem-model.js?v=39404d8f5d64';
 
 export function registerEcosystem(C) {
   const {V,S,esc,card,store,toast,render,fmtShort}=C;

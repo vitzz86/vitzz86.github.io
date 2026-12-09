@@ -1,7 +1,7 @@
 // Insight layer: ecosystem activity (who is moving), the change log (what changed and when),
 // and briefing additions (since your last visit, so-what for the strategy, people moves).
-import { normalizeName } from './ecosystem-model.js?v=958034b2aaca';
-import { formatWib } from './programme.js?v=958034b2aaca';
+import { normalizeName } from './ecosystem-model.js?v=39404d8f5d64';
+import { formatWib } from './programme.js?v=39404d8f5d64';
 
 const DAY = 86400000;
 const LEGAL = /\b(tbk|pt|plc|ltd|limited|inc|corp|corporation|berhad|bhd|sdn|group|holdings?|co)\b\.?/gi;

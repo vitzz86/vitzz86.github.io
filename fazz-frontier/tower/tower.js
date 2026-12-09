@@ -2,19 +2,19 @@
 // Curated portfolio: ./data/program.json. Live public evidence: ../data/*.json
 // (refreshed by the existing GitHub Actions collector on Pages).
 
-import { registerIntel } from './intel.js?v=958034b2aaca';
-import { registerMarket } from './market.js?v=958034b2aaca';
-import { registerWork } from './work.js?v=958034b2aaca';
-import { registerStrategy } from './strategy.js?v=958034b2aaca';
-import { registerTeam } from './team.js?v=958034b2aaca';
-import { registerDocuments } from './documents.js?v=958034b2aaca';
-import { registerGates } from './gates.js?v=958034b2aaca';
-import { registerReports } from './reports.js?v=958034b2aaca';
-import { registerEcosystem } from './ecosystem.js?v=958034b2aaca';
-import { registerPrompts } from './ai-prompts.js?v=958034b2aaca';
-import { registerInsight } from './insight.js?v=958034b2aaca';
-import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=958034b2aaca';
-import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=958034b2aaca';
+import { registerIntel } from './intel.js?v=39404d8f5d64';
+import { registerMarket } from './market.js?v=39404d8f5d64';
+import { registerWork } from './work.js?v=39404d8f5d64';
+import { registerStrategy } from './strategy.js?v=39404d8f5d64';
+import { registerTeam } from './team.js?v=39404d8f5d64';
+import { registerDocuments } from './documents.js?v=39404d8f5d64';
+import { registerGates } from './gates.js?v=39404d8f5d64';
+import { registerReports } from './reports.js?v=39404d8f5d64';
+import { registerEcosystem } from './ecosystem.js?v=39404d8f5d64';
+import { registerPrompts } from './ai-prompts.js?v=39404d8f5d64';
+import { registerInsight } from './insight.js?v=39404d8f5d64';
+import { EVIDENCE, collectionHealth, relativeTime, providerExceptions } from './evidence.js?v=39404d8f5d64';
+import { programmePortfolio, isUrgentReview, programmeProgress, formatWib } from './programme.js?v=39404d8f5d64';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
