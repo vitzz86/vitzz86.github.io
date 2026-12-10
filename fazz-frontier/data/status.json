@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-10T12:35:29.481944+00:00",
+ "collectedAt": "2026-12-10T13:05:46.270316+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -12,21 +12,9 @@
    "componentCount": 211,
    "degraded": [
     {
-     "name": "Direct Debit - BPI",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
      "status": "under_maintenance",
-     "environment": "production"
-    },
-    {
-     "name": "Direct Debit - BPI Recurring",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
      "environment": "production"
     },
     {
@@ -54,24 +42,6 @@
      "environment": "production"
     },
     {
-     "name": "Direct Debit - UnionBank eADA",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "Virtual Account - BRI",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "Credit/Debit Cards",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -84,53 +54,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 12,
-   "degradedProduction": 12,
+   "degradedCount": 7,
+   "degradedProduction": 7,
    "active": [
-    {
-     "id": "wzmlv44w074d",
-     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T19:33:29.406+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.03,
-     "components": [
-      "Direct Debit - UnionBank eADA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T19:33:29.576+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
-      }
-     ],
-     "url": "https://stspg.io/f2ngzpct1xhn"
-    },
-    {
-     "id": "xfh91w2g9xn5",
-     "name": "CREDIT_CARDS Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T19:31:22.834+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.07,
-     "components": [
-      "Credit/Debit Cards"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected a disruption in CREDIT_CARDS payments due to disruption on our partner. Impact: You will experience an intermittent disruption and potentially won't be able to perform 3DS authentication transactions during this period. We are inquiring about more information from our partner and will keep this page updated as we hear news from our partner. Sorry for the inconvenience caused. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T19:31:22.970+07:00",
-       "body": "Dear Valued Customers, We have detected a disruption in CREDIT_CARDS payments due to disruption on our partner. Impact: You will experience an intermittent disruption and potentially won't be able to perform 3DS authentication transactions during this period. We are inquiring about more information from our partner and will keep this page updated as we hear news from our partner. Sorry for the…"
-      }
-     ],
-     "url": "https://stspg.io/l32ftpd7tp6j"
-    },
     {
      "id": "vh7ph2klsmhs",
      "name": "QR_CODE XENDIT Indonesia Disruption",
@@ -138,7 +64,7 @@
      "impact": "minor",
      "createdAt": "2026-12-10T18:45:59.165+07:00",
      "resolvedAt": null,
-     "durationHours": 0.83,
+     "durationHours": 1.33,
      "components": [
       "QR Payments - Xendit"
      ],
@@ -154,58 +80,13 @@
      "url": "https://stspg.io/43z6zp4p9x4s"
     },
     {
-     "id": "5p19hm465208",
-     "name": "VIRTUAL_ACCOUNT BRI Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T18:38:55.280+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.94,
-     "components": [
-      "Virtual Account - BRI"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT BRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other payment channels Sorry for the inconvenience caused. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:38:55.401+07:00",
-       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT BRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to…"
-      }
-     ],
-     "url": "https://stspg.io/nsz4l9tx3wgb"
-    },
-    {
-     "id": "gkwth1kjp718",
-     "name": "BPI_DIRECT_DEBIT and BPI_RECURRING Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T16:50:07.834+07:00",
-     "resolvedAt": null,
-     "durationHours": 2.76,
-     "components": [
-      "Direct Debit - BPI",
-      "Direct Debit - BPI Recurring"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with BPI_DIRECT_DEBIT and BPI_RECURRING payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T16:50:07.984+07:00",
-       "body": "Dear Valued Customers, We have detected issues with BPI_DIRECT_DEBIT and BPI_RECURRING payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption…"
-      }
-     ],
-     "url": "https://stspg.io/3mdch64x7nc4"
-    },
-    {
      "id": "wlvt9l3yndfm",
      "name": "Over-The-Counter PALAWAN Philippines Disruption",
      "status": "identified",
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 799.88,
+     "durationHours": 800.39,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -227,7 +108,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1041.51,
+     "durationHours": 1042.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -260,7 +141,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1080.96,
+     "durationHours": 1081.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -282,7 +163,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1567.05,
+     "durationHours": 1567.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -316,7 +197,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1563.67,
+     "durationHours": 1564.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -410,48 +291,113 @@
    ],
    "incidents": [
     {
-     "id": "wzmlv44w074d",
-     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
-     "status": "identified",
+     "id": "gkwth1kjp718",
+     "name": "BPI_DIRECT_DEBIT and BPI_RECURRING Philippines Disruption",
+     "status": "resolved",
      "impact": "minor",
-     "createdAt": "2026-12-10T19:33:29.406+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.03,
+     "createdAt": "2026-12-10T16:50:07.834+07:00",
+     "resolvedAt": "2026-12-10T19:53:34.563+07:00",
+     "durationHours": 3.06,
      "components": [
-      "Direct Debit - UnionBank eADA"
+      "Direct Debit - BPI",
+      "Direct Debit - BPI Recurring"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
+     "latestUpdate": "This incident has been resolved.",
      "updates": [
       {
        "status": "identified",
-       "at": "2026-12-10T19:33:29.576+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
+       "at": "2026-12-10T16:50:07.984+07:00",
+       "body": "Dear Valued Customers, We have detected issues with BPI_DIRECT_DEBIT and BPI_RECURRING payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-10T19:53:34.563+07:00",
+       "body": "This incident has been resolved."
       }
      ],
-     "url": "https://stspg.io/f2ngzpct1xhn"
+     "url": "https://stspg.io/3mdch64x7nc4"
     },
     {
      "id": "xfh91w2g9xn5",
      "name": "CREDIT_CARDS Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-10T19:31:22.834+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.07,
+     "resolvedAt": "2026-12-10T19:44:53.210+07:00",
+     "durationHours": 0.23,
      "components": [
       "Credit/Debit Cards"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected a disruption in CREDIT_CARDS payments due to disruption on our partner. Impact: You will experience an intermittent disruption and potentially won't be able to perform 3DS authentication transactions during this period. We are inquiring about more information from our partner and will keep this page updated as we hear news from our partner. Sorry for the inconvenience caused. Sincerely, Xendit customer service",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-10T19:31:22.970+07:00",
        "body": "Dear Valued Customers, We have detected a disruption in CREDIT_CARDS payments due to disruption on our partner. Impact: You will experience an intermittent disruption and potentially won't be able to perform 3DS authentication transactions during this period. We are inquiring about more information from our partner and will keep this page updated as we hear news from our partner. Sorry for the…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-10T19:44:53.210+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/l32ftpd7tp6j"
+    },
+    {
+     "id": "wzmlv44w074d",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-10T19:33:29.406+07:00",
+     "resolvedAt": "2026-12-10T19:40:28.570+07:00",
+     "durationHours": 0.12,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-10T19:33:29.576+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-10T19:40:28.570+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/f2ngzpct1xhn"
+    },
+    {
+     "id": "5p19hm465208",
+     "name": "VIRTUAL_ACCOUNT BRI Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-10T18:38:55.280+07:00",
+     "resolvedAt": "2026-12-10T19:37:55.512+07:00",
+     "durationHours": 0.98,
+     "components": [
+      "Virtual Account - BRI"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-10T18:38:55.401+07:00",
+       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT BRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-10T19:37:55.512+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/nsz4l9tx3wgb"
     },
     {
      "id": "vh7ph2klsmhs",
@@ -460,7 +406,7 @@
      "impact": "minor",
      "createdAt": "2026-12-10T18:45:59.165+07:00",
      "resolvedAt": null,
-     "durationHours": 0.83,
+     "durationHours": 1.33,
      "components": [
       "QR Payments - Xendit"
      ],
@@ -474,51 +420,6 @@
       }
      ],
      "url": "https://stspg.io/43z6zp4p9x4s"
-    },
-    {
-     "id": "5p19hm465208",
-     "name": "VIRTUAL_ACCOUNT BRI Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T18:38:55.280+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.94,
-     "components": [
-      "Virtual Account - BRI"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT BRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other payment channels Sorry for the inconvenience caused. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:38:55.401+07:00",
-       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT BRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to…"
-      }
-     ],
-     "url": "https://stspg.io/nsz4l9tx3wgb"
-    },
-    {
-     "id": "gkwth1kjp718",
-     "name": "BPI_DIRECT_DEBIT and BPI_RECURRING Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-10T16:50:07.834+07:00",
-     "resolvedAt": null,
-     "durationHours": 2.76,
-     "components": [
-      "Direct Debit - BPI",
-      "Direct Debit - BPI Recurring"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with BPI_DIRECT_DEBIT and BPI_RECURRING payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T16:50:07.984+07:00",
-       "body": "Dear Valued Customers, We have detected issues with BPI_DIRECT_DEBIT and BPI_RECURRING payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption…"
-      }
-     ],
-     "url": "https://stspg.io/3mdch64x7nc4"
     },
     {
      "id": "tmvc9wgy3t3q",
@@ -1785,17 +1686,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 88.9,
-    "unresolved": 5,
+    "productionHours90d": 93.2,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 93.5,
+    "incidentHours90d": 94.6,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "airwallex",
@@ -2191,7 +2092,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "stripe",
@@ -3134,7 +3035,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "wise",
@@ -3155,7 +3056,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 193.25,
+     "durationHours": 193.75,
      "components": [
       "💸 Payments"
      ],
@@ -3233,7 +3134,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 193.25,
+     "durationHours": 193.75,
      "components": [
       "💸 Payments"
      ],
@@ -3394,7 +3295,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 557.9,
+    "incidentHours90d": 558.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3403,7 +3304,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "circle",
@@ -3455,7 +3356,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2180.54,
+     "durationHours": 2181.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3479,7 +3380,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2015.47,
+     "durationHours": 2015.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3509,7 +3410,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24576.59,
+     "durationHours": 24577.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4752,7 +4653,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2015.47,
+     "durationHours": 2015.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4785,7 +4686,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2910.0,
+    "incidentHours90d": 2910.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4795,7 +4696,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "paxos",
@@ -4823,7 +4724,7 @@
      "impact": "major",
      "createdAt": "2026-12-09T18:29:25.646Z",
      "resolvedAt": null,
-     "durationHours": 18.1,
+     "durationHours": 18.61,
      "components": [
       "Fiat Transfers"
      ],
@@ -4868,7 +4769,7 @@
      "impact": "major",
      "createdAt": "2026-12-09T18:29:25.646Z",
      "resolvedAt": null,
-     "durationHours": 18.1,
+     "durationHours": 18.61,
      "components": [
       "Fiat Transfers"
      ],
@@ -5456,7 +5357,7 @@
     "productionHours90d": 23.7,
     "unresolved": 1,
     "majorOrCritical90d": 4,
-    "incidentHours90d": 1.7,
+    "incidentHours90d": 2.2,
     "capped": false
    },
    "monthlyProduction": {
@@ -5466,7 +5367,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "coinbase",
@@ -5487,7 +5388,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 745.46,
+     "durationHours": 745.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6187,7 +6088,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 745.46,
+     "durationHours": 745.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -7091,7 +6992,7 @@
     "productionHours90d": 2371.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 3116.7,
+    "incidentHours90d": 3117.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -7101,7 +7002,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "fireblocks",
@@ -7584,7 +7485,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   },
   {
    "id": "chainalysis",
@@ -7612,7 +7513,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 908.75,
+     "durationHours": 909.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7904,7 +7805,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 908.75,
+     "durationHours": 909.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8291,7 +8192,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1213.2,
+    "incidentHours90d": 1213.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -8300,7 +8201,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T12:35:29.481944+00:00"
+   "retrievedAt": "2026-12-10T13:05:46.270316+00:00"
   }
  ]
 }
