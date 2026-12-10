@@ -1,16 +1,16 @@
 {
-  "reviewedAt": "2026-12-10T15:15:44.657Z",
-  "headline": "No verified Fazz impact; brief Xendit Indonesia payout incident resolved",
+  "reviewedAt": "2026-12-10T16:09:41.544Z",
+  "headline": "Second Xendit Indonesia payout disruption active; no verified Fazz impact",
   "items": [
     {
-      "title": "Xendit Indonesia payout disruption resolved",
+      "title": "Recurring Xendit Indonesia payout disruption active",
       "date": "2026-12-10",
-      "fact": "Xendit's official status feed recorded a minor production payout disruption in Indonesia from 21:40 to 21:50 WIB on 10 Dec. The incident was marked resolved after about ten minutes; the public record does not establish any Fazz impact.",
-      "implication": "Retain this as a partner-route dependency signal and check confirmed internal telemetry only if exposure is suspected; do not infer a Fazz outage.",
+      "fact": "Xendit's official status feed recorded a second minor production payout disruption in Indonesia at 22:30 WIB on 10 Dec, after an earlier 21:40–21:50 WIB incident was resolved. At the 22:36 WIB collection, the later incident remained identified. The public record does not establish any Fazz impact.",
+      "implication": "PMO should confirm whether any Fazz flow depends on the affected route and monitor the official incident to resolution; escalate only if confirmed internal evidence shows exposure.",
       "sources": [
         {
           "label": "Xendit official Indonesia payout incident status",
-          "url": "https://stspg.io/k2ktdrqqj249"
+          "url": "https://stspg.io/1t4h2cmbnt5f"
         }
       ]
     },
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 10 Dec 2026 ~22:14 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 22:04–22:07 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk was retained after an HTTP retrieval error. The prior 21:15 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and first-observed distinctions are retained."
+  "coverageNote": "Review snapshot 10 Dec 2026 ~23:08 WIB. News and status evidence was collected at 22:35–22:36 WIB; apps, sentiment and rankings at 22:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP retrieval errors. The prior 22:15 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and first-observed distinctions are retained."
 }
