@@ -1,7 +1,19 @@
 {
-  "reviewedAt": "2026-12-10T10:07:31.833Z",
-  "headline": "No material Fazz change; prior AI Notes refresh published",
+  "reviewedAt": "2026-12-10T13:13:54.567Z",
+  "headline": "Active Xendit QR payment disruption in Indonesia; no verified Fazz impact",
   "items": [
+    {
+      "title": "Xendit QR payments disruption active in Indonesia",
+      "date": "2026-12-10",
+      "fact": "Xendit's official status feed recorded a minor production disruption for XENDIT QR_CODE payments from 18:45 WIB. At the 20:05 WIB collection it remained identified: transactions could be initiated, but completion callbacks were likely delayed and the successful-payment rate was below its normal threshold. This is an official partner-status signal, not evidence of a Fazz outage or impact.",
+      "implication": "PMO should confirm whether any Fazz flow depends on the affected route and monitor the official incident to resolution; escalate only if internal operational evidence confirms exposure.",
+      "sources": [
+        {
+          "label": "Xendit official QR payment incident status",
+          "url": "https://stspg.io/43z6zp4p9x4s"
+        }
+      ]
+    },
     {
       "title": "Carry-forward — StraitsX planned agentic-card capabilities",
       "date": "2026-12-07",
@@ -27,21 +39,9 @@
       ]
     },
     {
-      "title": "Carry-forward — Xendit DANA QR interruptions resolved",
-      "date": "2026-12-10",
-      "fact": "Carry-forward from 10 Dec: Xendit's official status feed recorded four brief minor DANA QR payment interruptions in Indonesia between 04:05 and 05:33 WIB. Each production incident was marked resolved; the feed did not establish any Fazz impact.",
-      "implication": "Retain the recurrence as a partner-route signal and verify dependency exposure only through confirmed operational evidence; do not infer a Fazz outage.",
-      "sources": [
-        {
-          "label": "Xendit official latest DANA QR incident status",
-          "url": "https://stspg.io/p70gk3944yvx"
-        }
-      ]
-    },
-    {
       "title": "Carry-forward — Fazza v1.4.3 storefront signal",
       "date": "2026-12-04",
-      "fact": "Carry-forward from 4 Dec: the latest Indonesian Google Play collection showed Fazza v1.4.3, an aggregate rating of about 4.33 and rank 182 in the observed Top 200 free Finance chart at 16:07 WIB on 10 Dec. The newest 100-review sample remained 18% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
+      "fact": "Carry-forward from 4 Dec: the latest Indonesian Google Play collection showed Fazza v1.4.3, an aggregate rating of about 4.33 and rank 177 in the observed Top 200 free Finance chart at 20:06 WIB on 10 Dec. The newest 100-review sample remained 18% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
       "implication": "Continue monitoring release notes, verification/login themes and whether rating or chart movement persists; avoid treating the seven-review December slice as representative.",
       "sources": [
         {
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 10 Dec 2026 ~17:07 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 16:05–16:35 WIB; none exceeded 90 minutes. No new material Fazz-relevant change or verified internal result was found. News collection was partial: CoinDesk was retained after an HTTP retrieval error. The prior 16:11 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates and first-observed distinctions are retained, and no Fazz owner or approval is implied."
+  "coverageNote": "Review snapshot 10 Dec 2026 ~20:11 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 20:04–20:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk was retained after an HTTP retrieval error. The prior 17:07 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and first-observed distinctions are retained."
 }
