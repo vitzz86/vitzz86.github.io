@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-10T13:13:54.567Z",
-  "headline": "Active Xendit QR payment disruption in Indonesia; no verified Fazz impact",
+  "reviewedAt": "2026-12-10T14:15:47.809Z",
+  "headline": "Xendit QR incident resolved; no verified Fazz impact",
   "items": [
     {
-      "title": "Xendit QR payments disruption active in Indonesia",
+      "title": "Xendit QR payments disruption resolved in Indonesia",
       "date": "2026-12-10",
-      "fact": "Xendit's official status feed recorded a minor production disruption for XENDIT QR_CODE payments from 18:45 WIB. At the 20:05 WIB collection it remained identified: transactions could be initiated, but completion callbacks were likely delayed and the successful-payment rate was below its normal threshold. This is an official partner-status signal, not evidence of a Fazz outage or impact.",
-      "implication": "PMO should confirm whether any Fazz flow depends on the affected route and monitor the official incident to resolution; escalate only if internal operational evidence confirms exposure.",
+      "fact": "Xendit's official status feed marked the minor production disruption affecting XENDIT QR_CODE payments in Indonesia resolved at 20:17 WIB on 10 Dec, after starting at 18:45 WIB. The incident lasted about 1.5 hours; the public record does not establish any Fazz impact.",
+      "implication": "Close heightened monitoring for this incident while retaining it as a dependency signal; pursue internal follow-up only if confirmed operational evidence shows exposure.",
       "sources": [
         {
           "label": "Xendit official QR payment incident status",
@@ -41,7 +41,7 @@
     {
       "title": "Carry-forward — Fazza v1.4.3 storefront signal",
       "date": "2026-12-04",
-      "fact": "Carry-forward from 4 Dec: the latest Indonesian Google Play collection showed Fazza v1.4.3, an aggregate rating of about 4.33 and rank 177 in the observed Top 200 free Finance chart at 20:06 WIB on 10 Dec. The newest 100-review sample remained 18% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
+      "fact": "Carry-forward from 4 Dec: the latest Indonesian Google Play collection showed Fazza v1.4.3, an aggregate rating of about 4.33 and rank 177 in the observed Top 200 free Finance chart at 21:06 WIB on 10 Dec. The newest 100-review sample remained 18% one- or two-star; reviews and bounded rankings are not uptime, adoption or download evidence.",
       "implication": "Continue monitoring release notes, verification/login themes and whether rating or chart movement persists; avoid treating the seven-review December slice as representative.",
       "sources": [
         {
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 10 Dec 2026 ~20:11 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 20:04–20:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk was retained after an HTTP retrieval error. The prior 17:07 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and first-observed distinctions are retained."
+  "coverageNote": "Review snapshot 10 Dec 2026 ~21:14 WIB. News, apps, sentiment, rankings, regulations and status evidence was collected at 21:05–21:07 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk was retained after an HTTP retrieval error. The prior 20:13 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and first-observed distinctions are retained."
 }
