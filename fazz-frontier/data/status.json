@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-10T22:35:29.774070+00:00",
+ "collectedAt": "2026-12-10T23:05:34.384775+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -58,7 +58,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 809.88,
+     "durationHours": 810.38,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -80,7 +80,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1051.51,
+     "durationHours": 1052.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -113,7 +113,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1090.96,
+     "durationHours": 1091.46,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -135,7 +135,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1577.05,
+     "durationHours": 1577.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -169,7 +169,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1573.67,
+     "durationHours": 1574.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -1643,7 +1643,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "airwallex",
@@ -2039,7 +2039,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "stripe",
@@ -2054,16 +2054,6 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
-    {
-     "name": "Scheduled maintenance for TWINT - Finnova",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-10T22:45:00.000Z",
-     "scheduledUntil": "2026-12-11T00:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/7jqk6xp6ftsn"
-    },
     {
      "name": "Scheduled maintenance for BLIK",
      "status": "scheduled",
@@ -2105,16 +2095,6 @@
      "url": "https://stspg.io/0y3cms1p430b"
     },
     {
-     "name": "Scheduled maintenance for Bancontact",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-13T02:00:00.000Z",
-     "scheduledUntil": "2026-12-13T06:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/0gwc1dlql9fl"
-    },
-    {
      "name": "Scheduled maintenance for TWINT",
      "status": "scheduled",
      "scheduledFor": "2026-12-13T02:00:00.000Z",
@@ -2123,6 +2103,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/c1kxmqkyzhkq"
+    },
+    {
+     "name": "Scheduled maintenance for Bancontact",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-13T02:00:00.000Z",
+     "scheduledUntil": "2026-12-13T06:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/0gwc1dlql9fl"
     },
     {
      "name": "Scheduled maintenance for TWINT",
@@ -2153,6 +2143,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/t7q1t0pl7ttf"
+    },
+    {
+     "name": "Scheduled maintenance for Multibanco",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-14T03:00:00.000Z",
+     "scheduledUntil": "2026-12-14T04:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/7byf4nqm1bbr"
     }
    ],
    "incidents": [
@@ -2992,7 +2992,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "wise",
@@ -3013,7 +3013,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 203.25,
+     "durationHours": 203.75,
      "components": [
       "💸 Payments"
      ],
@@ -3091,7 +3091,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 203.25,
+     "durationHours": 203.75,
      "components": [
       "💸 Payments"
      ],
@@ -3252,7 +3252,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 567.9,
+    "incidentHours90d": 568.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3261,7 +3261,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "circle",
@@ -3313,7 +3313,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2190.54,
+     "durationHours": 2191.04,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3337,7 +3337,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2025.47,
+     "durationHours": 2025.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3367,7 +3367,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24586.59,
+     "durationHours": 24587.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4610,7 +4610,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2025.47,
+     "durationHours": 2025.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4635,7 +4635,7 @@
     }
    ],
    "stats": {
-    "incidents30d": 7,
+    "incidents30d": 6,
     "incidents90d": 41,
     "production90d": 34,
     "nonProduction90d": 7,
@@ -4643,7 +4643,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2920.0,
+    "incidentHours90d": 2920.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4653,101 +4653,36 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "paxos",
    "name": "Paxos",
    "role": "Stablecoin issuer",
    "url": "https://status.paxos.com",
-   "indicator": "minor",
-   "description": "Partially Degraded Service",
+   "indicator": "none",
+   "description": "All Systems Operational",
    "componentCount": 34,
-   "degraded": [
-    {
-     "name": "Fiat Transfers",
-     "group": "Paxos v2 API",
-     "status": "degraded_performance",
-     "environment": "production"
-    }
-   ],
-   "degradedCount": 1,
-   "degradedProduction": 1,
-   "active": [
-    {
-     "id": "7k0d8s6dkzqb",
-     "name": "Paxos - Delay Processing Wires",
-     "status": "identified",
-     "impact": "major",
-     "createdAt": "2026-12-10T17:26:53.000Z",
-     "resolvedAt": null,
-     "durationHours": 5.14,
-     "components": [
-      "Fiat Transfers"
-     ],
-     "environment": "production",
-     "latestUpdate": "We continue to experience delays processing RTP transfers through an affected banking partner. Our team has identified a solution and is actively working to implement it with affected partners.",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T15:15:33.430Z",
-       "body": "Wire withdrawal processing has been restored. RTP transfers are still experiencing issues. We will keep posting updates on the progress."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T17:26:53.898Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:27:29.406Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:28:29.722Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T20:19:04.459Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T21:42:44.403Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner. Our team has identified a solution and is actively working to implement it with affected partners."
-      }
-     ],
-     "url": "https://stspg.io/d3pz4m6325k1"
-    }
-   ],
+   "degraded": [],
+   "degradedCount": 0,
+   "degradedProduction": 0,
+   "active": [],
    "maintenance": [],
    "incidents": [
     {
      "id": "7k0d8s6dkzqb",
      "name": "Paxos - Delay Processing Wires",
-     "status": "identified",
+     "status": "resolved",
      "impact": "major",
      "createdAt": "2026-12-10T17:26:53.000Z",
-     "resolvedAt": null,
-     "durationHours": 5.14,
+     "resolvedAt": "2026-12-10T22:47:02.501Z",
+     "durationHours": 5.34,
      "components": [
       "Fiat Transfers"
      ],
      "environment": "production",
-     "latestUpdate": "We continue to experience delays processing RTP transfers through an affected banking partner. Our team has identified a solution and is actively working to implement it with affected partners.",
+     "latestUpdate": "This incident has been resolved.",
      "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:27:29.406Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-10T18:28:29.722Z",
-       "body": "We continue to experience delays processing RTP transfers through an affected banking partner."
-      },
       {
        "status": "identified",
        "at": "2026-12-10T20:19:04.459Z",
@@ -4757,6 +4692,16 @@
        "status": "identified",
        "at": "2026-12-10T21:42:44.403Z",
        "body": "We continue to experience delays processing RTP transfers through an affected banking partner. Our team has identified a solution and is actively working to implement it with affected partners."
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-10T22:46:39.520Z",
+       "body": "RTP issues persist with one affected banking partner, our team has implemented alternative paths and customer impact has been mitigated."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-10T22:47:02.501Z",
+       "body": "This incident has been resolved."
       }
      ],
      "url": "https://stspg.io/d3pz4m6325k1"
@@ -5316,10 +5261,10 @@
     "production90d": 15,
     "nonProduction90d": 3,
     "productionMajorOrCritical90d": 4,
-    "productionHours90d": 23.7,
-    "unresolved": 1,
+    "productionHours90d": 29.1,
+    "unresolved": 0,
     "majorOrCritical90d": 4,
-    "incidentHours90d": -11.2,
+    "incidentHours90d": -11.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -5329,7 +5274,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "coinbase",
@@ -5350,7 +5295,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 755.46,
+     "durationHours": 755.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6050,7 +5995,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 755.46,
+     "durationHours": 755.96,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6954,7 +6899,7 @@
     "productionHours90d": 2371.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 3126.7,
+    "incidentHours90d": 3127.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -6964,7 +6909,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "fireblocks",
@@ -7447,7 +7392,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   },
   {
    "id": "chainalysis",
@@ -7468,7 +7413,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 918.75,
+     "durationHours": 919.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7760,7 +7705,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 918.75,
+     "durationHours": 919.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8147,7 +8092,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1223.2,
+    "incidentHours90d": 1223.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -8156,7 +8101,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-10T22:35:29.774070+00:00"
+   "retrievedAt": "2026-12-10T23:05:34.384775+00:00"
   }
  ]
 }
