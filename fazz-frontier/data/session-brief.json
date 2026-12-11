@@ -1,24 +1,12 @@
 {
-  "reviewedAt": "2026-12-11T10:16:21.624Z",
-  "headline": "No material Fazz change; StraitsX publishes wallet-provisioning explainer and Fazza leaves the bounded Top 200",
+  "reviewedAt": "2026-12-11T11:11:56.679Z",
+  "headline": "No material Fazz change; app, news, regulatory and status signals remain stable",
   "items": [
     {
-      "title": "StraitsX publishes wallet-provisioning explainer",
+      "title": "Fazza remains outside the bounded Top 200",
       "date": "2026-12-11",
-      "fact": "StraitsX's 11 Dec official explainer distinguishes general Apple Pay support from in-app provisioning and says it supports in-app provisioning for eligible programmes across Apple Pay, Google Pay and Samsung Pay, subject to technical integration, approvals, market and programme eligibility. This is a product-positioning announcement, not evidence of a new pilot, regulatory approval or production launch.",
-      "implication": "Use the explainer to define due-diligence questions on wallet-by-wallet certification, responsibility allocation, eligible markets, programme scope and live-flow testing; do not treat it as delivery approval.",
-      "sources": [
-        {
-          "label": "StraitsX official wallet-provisioning explainer",
-          "url": "https://www.straitsx.com/blog-post/wallet-provisioning-certification-compared"
-        }
-      ]
-    },
-    {
-      "title": "Fazza moves outside the bounded Top 200",
-      "date": "2026-12-11",
-      "fact": "The 17:06 WIB Indonesian Google Play collection did not observe Fazza in the bounded Top 200 free Finance chart after rank 200 at 16:06 WIB. Version 1.4.3, aggregate rating about 4.32, 2,527 ratings and the newest 100-review sample's 18% one- or two-star share were unchanged; the 2026 corpus remained 17.3% negative through 10 Dec. Bounded chart absence does not establish downloads, usage or uptime.",
-      "implication": "Treat the move as chart-edge volatility, monitor persistence, and keep verification and account-access themes in product discovery without inferring operational performance.",
+      "fact": "The 18:06 WIB Indonesian Google Play collection again did not observe Fazza in the bounded Top 200 free Finance chart. Version 1.4.3, aggregate rating about 4.32 and the newest 100-review sample's 18% one- or two-star share were unchanged; the 2026 review corpus remained 17.3% negative through 10 Dec. Bounded chart absence and reviews do not establish downloads, usage or uptime.",
+      "implication": "Continue monitoring persistence and keep verification and account-access themes in product discovery; do not infer operational performance.",
       "sources": [
         {
           "label": "Google Play Indonesia free Finance chart",
@@ -29,8 +17,8 @@
     {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: Payfazz version 5.79.0 was first observed at 15:07 WIB on 11 Dec with the store listing dated 10 Dec. The 17:06 WIB collection still showed version 5.79.0, aggregate rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. This does not establish rollout completion, downloads, usage or uptime.",
-      "implication": "Confirm release scope and intended changes through normal release controls before drawing operational conclusions; continue monitoring storefront and review signals.",
+      "fact": "Carry-forward: the 18:06 WIB collection still showed Payfazz version 5.79.0, aggregate rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "implication": "Confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
           "label": "Google Play Indonesia Payfazz listing",
@@ -39,10 +27,22 @@
       ]
     },
     {
+      "title": "Carry-forward — StraitsX wallet-provisioning explainer",
+      "date": "2026-12-11",
+      "fact": "Carry-forward: StraitsX's 11 Dec official explainer distinguishes general wallet support from in-app provisioning and describes support for eligible programmes subject to integration, approvals, market and programme eligibility. This is a product-positioning announcement, not evidence of a new pilot, regulatory approval or production launch.",
+      "implication": "Use it to structure due diligence on certification, responsibilities, eligible markets, programme scope and live-flow testing; do not treat it as delivery approval.",
+      "sources": [
+        {
+          "label": "StraitsX official wallet-provisioning explainer",
+          "url": "https://www.straitsx.com/blog-post/wallet-provisioning-certification-compared"
+        }
+      ]
+    },
+    {
       "title": "Carry-forward — Xendit BNI virtual-account incident resolved",
       "date": "2026-12-11",
-      "fact": "Carry-forward: Xendit's official status feed records the Indonesia BNI virtual-account production incident as resolved at 13:04 WIB on 11 Dec after beginning at 11:59 WIB. The public record does not establish any Fazz impact.",
-      "implication": "Keep the external dependency watch closed unless confirmed internal evidence shows exposure; do not infer a Fazz outage from the partner incident.",
+      "fact": "Carry-forward: Xendit's official status record remains resolved at 13:04 WIB on 11 Dec for the Indonesia BNI virtual-account production incident that began at 11:59 WIB. The public record does not establish any Fazz impact.",
+      "implication": "Keep the external dependency watch closed unless confirmed internal evidence shows exposure; do not infer a Fazz outage.",
       "sources": [
         {
           "label": "Xendit official BNI virtual-account incident status",
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 11 Dec 2026 ~17:16 WIB. News, status, apps, sentiment and rankings were collected at 17:04–17:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after retrieval errors. The prior 16:12 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and announcement/production distinctions are retained."
+  "coverageNote": "Review snapshot 11 Dec 2026 ~18:12 WIB. News, status, apps, sentiment, rankings and regulations were collected at 18:04–18:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors, and Detik Finance after a URL error. The prior 17:16 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and announcement/production distinctions are retained."
 }
