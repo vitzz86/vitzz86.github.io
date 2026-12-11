@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-11T03:06:43.354604+00:00",
+ "collectedAt": "2026-12-11T03:35:53.755506+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -11,12 +11,6 @@
    "description": "Partial System Outage",
    "componentCount": 211,
    "degraded": [
-    {
-     "name": "E-Wallets - Dana",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
     {
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
@@ -42,6 +36,12 @@
      "environment": "production"
     },
     {
+     "name": "Direct Debit - UnionBank eADA",
+     "group": "Philippines - Payments",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -58,26 +58,26 @@
    "degradedProduction": 7,
    "active": [
     {
-     "id": "yvhx1mpzk8p0",
-     "name": "EWALLET DANA Indonesia Disruption",
+     "id": "v52l23mskqmf",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
      "status": "identified",
      "impact": "minor",
-     "createdAt": "2026-12-11T08:50:32.870+07:00",
+     "createdAt": "2026-12-11T10:34:28.852+07:00",
      "resolvedAt": null,
-     "durationHours": 1.27,
+     "durationHours": 0.02,
      "components": [
-      "E-Wallets - Dana"
+      "Direct Debit - UnionBank eADA"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Impact: callback latency is high within the last 10 minutes with latency up to 27.788s - First triggered at: 2026-12-11 08:48:28+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
      "updates": [
       {
        "status": "identified",
-       "at": "2026-12-11T08:50:33.021+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Impact: callback latency is high within the last 10 minutes with latency up to…"
+       "at": "2026-12-11T10:34:28.999+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
       }
      ],
-     "url": "https://stspg.io/tw2hgrj5pstl"
+     "url": "https://stspg.io/bjn7dx07dcp0"
     },
     {
      "id": "wlvt9l3yndfm",
@@ -86,7 +86,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 814.4,
+     "durationHours": 814.89,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -108,7 +108,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1056.03,
+     "durationHours": 1056.52,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -141,7 +141,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1095.48,
+     "durationHours": 1095.97,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -163,7 +163,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1581.57,
+     "durationHours": 1582.06,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -197,7 +197,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1578.19,
+     "durationHours": 1578.67,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -235,6 +235,16 @@
      "url": "https://stspg.io/d309qmr73452"
     },
     {
+     "name": "Announcement: Krungsri (BAY) Installment System Maintenance 16/12/2026",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-16T23:00:00.000+07:00",
+     "scheduledUntil": "2026-12-17T05:00:00.000+07:00",
+     "components": [
+      "Credit/Debit Cards"
+     ],
+     "url": "https://stspg.io/dqzgkfl23kpg"
+    },
+    {
      "name": "Scheduled Maintenance Notice: December 17, 2026",
      "status": "scheduled",
      "scheduledFor": "2026-12-17T03:00:00.000+07:00",
@@ -250,27 +260,64 @@
       "Disbursement - BRI"
      ],
      "url": "https://stspg.io/3w12jcvv0mcg"
+    },
+    {
+     "name": "Announcement: Krungsri (BAY) Installment System Maintenance 21/12/2026",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-21T23:00:00.000+07:00",
+     "scheduledUntil": "2026-12-22T07:35:00.000+07:00",
+     "components": [
+      "Credit/Debit Cards"
+     ],
+     "url": "https://stspg.io/ntc7mwp10j4p"
     }
    ],
    "incidents": [
     {
-     "id": "yvhx1mpzk8p0",
-     "name": "EWALLET DANA Indonesia Disruption",
+     "id": "v52l23mskqmf",
+     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
      "status": "identified",
      "impact": "minor",
-     "createdAt": "2026-12-11T08:50:32.870+07:00",
+     "createdAt": "2026-12-11T10:34:28.852+07:00",
      "resolvedAt": null,
-     "durationHours": 1.27,
+     "durationHours": 0.02,
+     "components": [
+      "Direct Debit - UnionBank eADA"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-11T10:34:28.999+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
+      }
+     ],
+     "url": "https://stspg.io/bjn7dx07dcp0"
+    },
+    {
+     "id": "yvhx1mpzk8p0",
+     "name": "EWALLET DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-11T08:50:32.870+07:00",
+     "resolvedAt": "2026-12-11T10:10:33.720+07:00",
+     "durationHours": 1.33,
      "components": [
       "E-Wallets - Dana"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Impact: callback latency is high within the last 10 minutes with latency up to 27.788s - First triggered at: 2026-12-11 08:48:28+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-11T08:50:33.021+07:00",
        "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Impact: callback latency is high within the last 10 minutes with latency up to…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-11T10:10:33.720+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/tw2hgrj5pstl"
@@ -1621,33 +1668,6 @@
       }
      ],
      "url": "https://stspg.io/3cm3f42xdp42"
-    },
-    {
-     "id": "nq4gkmlf55g9",
-     "name": "QR_CODE DANA Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-08T03:58:09.635+07:00",
-     "resolvedAt": "2026-12-08T03:59:09.315+07:00",
-     "durationHours": 0.02,
-     "components": [
-      "QR Payments - DANA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-08T03:58:09.773+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-08T03:59:09.315+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/8yqwl8yl0q0t"
     }
    ],
    "stats": {
@@ -1656,17 +1676,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 63.4,
+    "productionHours90d": 64.7,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 64.6,
+    "incidentHours90d": 64.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "airwallex",
@@ -2062,7 +2082,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "stripe",
@@ -3015,7 +3035,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "wise",
@@ -3036,7 +3056,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 207.77,
+     "durationHours": 208.26,
      "components": [
       "💸 Payments"
      ],
@@ -3114,7 +3134,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 207.77,
+     "durationHours": 208.26,
      "components": [
       "💸 Payments"
      ],
@@ -3275,7 +3295,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 572.4,
+    "incidentHours90d": 572.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -3284,7 +3304,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "circle",
@@ -3336,7 +3356,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2195.06,
+     "durationHours": 2195.55,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3360,7 +3380,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2029.99,
+     "durationHours": 2030.48,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3390,7 +3410,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24591.11,
+     "durationHours": 24591.59,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4633,7 +4653,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2029.99,
+     "durationHours": 2030.48,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4666,7 +4686,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2924.5,
+    "incidentHours90d": 2925.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -4676,7 +4696,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "paxos",
@@ -5297,7 +5317,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "coinbase",
@@ -5318,7 +5338,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 759.98,
+     "durationHours": 760.47,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6018,7 +6038,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 759.98,
+     "durationHours": 760.47,
      "components": [],
      "environment": "production",
      "latestUpdate": "INR withdrawals remain unavailable due to a banking partner outage. To withdraw, contact Coinbase Support and tell us how much INR you want to withdraw. We’ll send it to your linked bank account within 48-72 hours. Failed withdrawals since 9 Nov are being processed. Your funds are safe. https://x.com/CoinbaseIndia/status/2122731372163006536?a=LL49K1SDJF_evwhlCCU&s=20",
@@ -6922,7 +6942,7 @@
     "productionHours90d": 2371.3,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 3131.3,
+    "incidentHours90d": 3131.8,
     "capped": true
    },
    "monthlyProduction": {
@@ -6932,7 +6952,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "fireblocks",
@@ -7415,7 +7435,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   },
   {
    "id": "chainalysis",
@@ -7436,7 +7456,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 923.27,
+     "durationHours": 923.76,
      "components": [
       "KYT API",
       "Reactor",
@@ -7728,7 +7748,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 923.27,
+     "durationHours": 923.76,
      "components": [
       "KYT API",
       "Reactor",
@@ -8115,7 +8135,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1227.7,
+    "incidentHours90d": 1228.2,
     "capped": false
    },
    "monthlyProduction": {
@@ -8124,7 +8144,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T03:06:43.354604+00:00"
+   "retrievedAt": "2026-12-11T03:35:53.755506+00:00"
   }
  ]
 }
