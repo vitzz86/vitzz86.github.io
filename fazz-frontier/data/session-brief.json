@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-11T06:14:49.628Z",
-  "headline": "No material Fazz change; Xendit BNI incident resolved",
+  "reviewedAt": "2026-12-11T07:06:55.470Z",
+  "headline": "No material Fazz change; BNI incident resolved and app signals steady",
   "items": [
     {
-      "title": "Xendit BNI virtual-account production incident resolved",
+      "title": "Carry-forward — Xendit BNI virtual-account incident resolved",
       "date": "2026-12-11",
-      "fact": "Xendit's official status feed records the Indonesia BNI virtual-account production incident as resolved at 13:04 WIB on 11 Dec, after beginning at 11:59 WIB. The public record does not establish any Fazz impact.",
-      "implication": "Close the external dependency watch unless confirmed internal evidence shows exposure; do not infer a Fazz outage from the partner incident.",
+      "fact": "Carry-forward from the prior review: Xendit's official status feed records the Indonesia BNI virtual-account production incident as resolved at 13:04 WIB on 11 Dec, after beginning at 11:59 WIB. The public record does not establish any Fazz impact.",
+      "implication": "Keep the external dependency watch closed unless confirmed internal evidence shows exposure; do not infer a Fazz outage from the partner incident.",
       "sources": [
         {
           "label": "Xendit official BNI virtual-account incident status",
@@ -17,7 +17,7 @@
     {
       "title": "Fazza remains outside the bounded Top 200",
       "date": "2026-12-11",
-      "fact": "The 13:06 WIB Indonesian Google Play collection again did not observe Fazza within the bounded Top 200 free Finance chart, after rank 200 at 11:06 WIB. Version 1.4.3, the aggregate rating of about 4.33 and the newest 100-review sample's 18% one- or two-star share were unchanged. The year-to-date review corpus remained 17.3% negative through 9 Dec, with prominent negative terms concerning data, verification and account access. Bounded chart absence does not establish downloads, usage or uptime.",
+      "fact": "The latest 13:06 WIB Indonesian Google Play collection did not observe Fazza within the bounded Top 200 free Finance chart, after rank 200 at 11:06 WIB. Version 1.4.3, the aggregate rating of about 4.33 and the newest 100-review sample's 18% one- or two-star share were unchanged. The year-to-date review corpus remained 17.3% negative through 9 Dec, with prominent negative terms concerning data, verification and account access. Bounded chart absence does not establish downloads, usage or uptime.",
       "implication": "Monitor persistence and keep verification/account-access themes in product discovery; do not infer adoption or operational performance.",
       "sources": [
         {
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 11 Dec 2026 ~13:14 WIB. News, status, apps, sentiment and rankings were collected at 13:04–13:06 WIB; none exceeded 90 minutes. Xendit's BNI virtual-account incident resolved at 13:04 WIB. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: Decrypt, CoinDesk and Kontan Investasi were retained after retrieval errors. The prior 12:11 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and production-status distinctions are retained."
+  "coverageNote": "Review snapshot 11 Dec 2026 ~14:06 WIB. News and status were collected at 13:34–13:35 WIB; apps, sentiment and rankings at 13:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk was retained after an HTTP error. The prior 13:14 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and production-status distinctions are retained."
 }
