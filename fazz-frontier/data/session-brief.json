@@ -1,12 +1,36 @@
 {
-  "reviewedAt": "2026-12-11T08:12:55.081Z",
-  "headline": "No material Fazz change; Fazza re-enters bounded chart at rank 200",
+  "reviewedAt": "2026-12-11T09:13:33.119Z",
+  "headline": "No material Fazz change; Payfazz 5.79.0 first observed and StraitsX publishes a BIN-sponsorship explainer",
   "items": [
     {
-      "title": "Fazza re-enters the bounded Top 200 at rank 200",
+      "title": "Payfazz version 5.79.0 first observed",
+      "date": "2026-12-10",
+      "fact": "The 16:06 WIB Indonesian Google Play collection showed Payfazz version 5.79.0, first observed at 15:07 WIB on 11 Dec with the store listing dated 10 Dec. Its aggregate rating was about 4.58, the newest 100-review sample was 33% one- or two-star, and Payfazz was not observed in the bounded Top 200 free Finance chart. This is a storefront observation, not evidence of rollout completion, downloads, usage or uptime.",
+      "implication": "Confirm release scope and intended changes through normal release controls before drawing operational conclusions; monitor the next storefront and review collections.",
+      "sources": [
+        {
+          "label": "Google Play Indonesia Payfazz listing",
+          "url": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID"
+        }
+      ]
+    },
+    {
+      "title": "StraitsX publishes BIN-sponsorship model explainer",
       "date": "2026-12-11",
-      "fact": "The 15:07 WIB Indonesian Google Play collection observed Fazza at rank 200 in the bounded Top 200 free Finance chart, after it was not observed at 13:06 WIB. The aggregate rating edged from about 4.33 to 4.32 as the rating count rose by one to 2,527; version 1.4.3 and the newest 100-review sample's 18% one- or two-star share were unchanged. The year-to-date corpus added one review through 10 Dec and remained 17.3% negative, with prominent negative terms concerning data, verification and account access. These signals do not establish downloads, usage or uptime.",
-      "implication": "Treat the chart re-entry and small rating move as storefront volatility, monitor persistence, and keep verification/account-access themes in product discovery.",
+      "fact": "StraitsX's 11 Dec official explainer contrasts Principal Membership with BIN sponsorship and describes its integrated Visa BIN sponsorship, dedicated BINs, issuing, issuer processing, wallet provisioning and stablecoin settlement. This is a product-positioning announcement, not evidence of a new pilot, regulatory approval or production launch.",
+      "implication": "Use the explainer as discovery input for responsibility allocation, scheme control, settlement and market-coverage questions; do not treat it as delivery approval.",
+      "sources": [
+        {
+          "label": "StraitsX official BIN-sponsorship explainer",
+          "url": "https://www.straitsx.com/blog-post/bin-sponsorship-vs-principal-membership"
+        }
+      ]
+    },
+    {
+      "title": "Fazza storefront and sentiment signals unchanged",
+      "date": "2026-12-11",
+      "fact": "The 16:06 WIB collection kept Fazza at rank 200 in the bounded Indonesian Top 200 free Finance chart, with version 1.4.3, aggregate rating about 4.32, 2,527 ratings and an 18% one- or two-star share in the newest 100 reviews. The 2026 corpus remained 17.3% negative through 10 Dec, with data, verification and account-access terms prominent. These signals do not establish downloads, usage or uptime.",
+      "implication": "Continue monitoring persistence and keep verification and account access in product discovery without inferring operational performance.",
       "sources": [
         {
           "label": "Google Play Indonesia free Finance chart",
@@ -17,7 +41,7 @@
     {
       "title": "Carry-forward — Xendit BNI virtual-account incident resolved",
       "date": "2026-12-11",
-      "fact": "Carry-forward from the prior review: Xendit's official status feed records the Indonesia BNI virtual-account production incident as resolved at 13:04 WIB on 11 Dec, after beginning at 11:59 WIB. The public record does not establish any Fazz impact.",
+      "fact": "Carry-forward: Xendit's official status feed records the Indonesia BNI virtual-account production incident as resolved at 13:04 WIB on 11 Dec after beginning at 11:59 WIB. The public record does not establish any Fazz impact.",
       "implication": "Keep the external dependency watch closed unless confirmed internal evidence shows exposure; do not infer a Fazz outage from the partner incident.",
       "sources": [
         {
@@ -25,31 +49,7 @@
           "url": "https://stspg.io/v34vgpxv2zwj"
         }
       ]
-    },
-    {
-      "title": "Carry-forward — StraitsX planned agentic-card capabilities",
-      "date": "2026-12-07",
-      "fact": "Carry-forward from 7 Dec: StraitsX's official explainer says it is developing agentic-card capabilities with purpose-specific credentials, payment controls and potential XUSD/XSGD funding. This is a planned capability description, not evidence of a pilot, regulatory approval or production launch.",
-      "implication": "Keep discovery bounded to delegated authority, card controls, acceptance, settlement and jurisdictional requirements; do not treat the explainer as delivery approval.",
-      "sources": [
-        {
-          "label": "StraitsX official agentic-card explainer",
-          "url": "https://www.straitsx.com/blog-post/what-is-an-agentic-card"
-        }
-      ]
-    },
-    {
-      "title": "Carry-forward — OJK finance-company health rule",
-      "date": "2026-12-10",
-      "fact": "Carry-forward from first observation on 10 Dec: the official OJK library lists POJK 21/2026 on health assessments for finance companies, venture-capital companies, microfinance institutions and other financial-service institutions. The collected record still provides no publication or effective date.",
-      "implication": "Legal and Compliance should confirm the instrument, commencement date, affected entities and relevance to Fazz financing partners before implementation work.",
-      "sources": [
-        {
-          "label": "OJK official POJK 21/2026 listing",
-          "url": "https://www.ojk.go.id/id/regulasi/Pages/POJK-21-Tahun-2026-Penilaian-Tingkat-Kesehatan-Lembaga-Pembiayaan,-Perusahaan-Modal-Ventura,-Lembaga-Keuangan-Mikro.aspx"
-        }
-      ]
     }
   ],
-  "coverageNote": "Review snapshot 11 Dec 2026 ~15:13 WIB. News, status, apps, sentiment and rankings were collected at 15:05–15:07 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: Decrypt, CoinDesk and Kontan Investasi were retained after retrieval errors. The prior 14:06 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and production-status distinctions are retained."
+  "coverageNote": "Review snapshot 11 Dec 2026 ~16:12 WIB. News, status, apps, sentiment and rankings were collected at 16:04–16:06 WIB; none exceeded 90 minutes. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: Decrypt and CoinDesk were retained after retrieval errors. The prior 15:13 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and announcement/production distinctions are retained."
 }
