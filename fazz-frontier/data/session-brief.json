@@ -1,11 +1,11 @@
 {
-  "reviewedAt": "2026-12-11T15:10:19.894Z",
-  "headline": "Xendit resolves Indonesia payout disruption; no Fazz impact is established",
+  "reviewedAt": "2026-12-11T16:06:41.636Z",
+  "headline": "No material change; Xendit payout incident remains resolved and monitored signals are stable",
   "items": [
     {
-      "title": "Xendit resolves Indonesia payout disruption",
+      "title": "Carry-forward — Xendit Indonesia payout disruption resolved",
       "date": "2026-12-11",
-      "fact": "Xendit's official status page says the production incident identified at 19:50 WIB on 11 Dec was resolved at 20:40 WIB. It had reported delays in disbursements, remittance, escrow and payouts to specified IDR destinations because of a partner system issue, affecting BRI, other Indonesian banks and e-wallets, and remittance payouts. The resolution does not establish any Fazz impact.",
+      "fact": "Carry-forward: Xendit's official production incident identified at 19:50 WIB on 11 Dec was resolved at 20:40 WIB. It had reported delays in disbursements, remittance, escrow and payouts to specified IDR destinations because of a partner system issue, affecting BRI, other Indonesian banks and e-wallets, and remittance payouts. The resolution does not establish any Fazz impact.",
       "implication": "Verify whether any in-scope Fazz flows used the affected channels, reconcile relevant transactions through normal controls, and close the external watch only after confirming no internal impact.",
       "sources": [
         {
@@ -17,7 +17,7 @@
     {
       "title": "Carry-forward — Fazza remains outside the bounded Top 200",
       "date": "2026-12-11",
-      "fact": "Carry-forward: the 21:07 WIB Indonesian Google Play collection did not observe Fazza in the bounded Top 200 free Finance chart. Version 1.4.3, aggregate rating about 4.32, 2,527 ratings, the newest 100-review sample's 18% one- or two-star share and the 2026 corpus's 17.3% negative share through 10 Dec were unchanged. These signals do not establish downloads, usage or uptime.",
+      "fact": "Carry-forward: the 22:07 WIB Indonesian Google Play collection did not observe Fazza in the bounded Top 200 free Finance chart. Version 1.4.3, aggregate rating about 4.32, 2,527 ratings, the newest 100-review sample's 18% one- or two-star share and the 2026 corpus's 17.3% negative share through 10 Dec were unchanged. These signals do not establish downloads, usage or uptime.",
       "implication": "Continue monitoring persistence and keep verification and account-access themes in product discovery; do not infer operational performance.",
       "sources": [
         {
@@ -29,7 +29,7 @@
     {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: the 21:07 WIB collection still showed Payfazz version 5.79.0, aggregate rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "fact": "Carry-forward: the 22:07 WIB collection still showed Payfazz version 5.79.0, aggregate rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
       "implication": "Confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 11 Dec 2026 ~22:10 WIB. News and status were collected at 21:34–21:35 WIB; apps, sentiment, rankings and regulations at 21:06–21:07 WIB; none exceeded 90 minutes. One primary source was reviewed for the status change. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors, and Detik Finance after a URL error. The prior 21:08 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and identified/resolved/production distinctions are retained."
+  "coverageNote": "Review snapshot 11 Dec 2026 ~23:07 WIB. News and status were collected at 22:34–22:35 WIB; apps, sentiment, rankings and regulations at 22:05–22:07 WIB; none exceeded 90 minutes. No new primary source was required because the resolved Xendit incident and other retained evidence had no verified change. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors, and Detik Finance after a URL error. The prior 22:10 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates, carry-forward labels and announcement/resolved/production distinctions are retained."
 }
