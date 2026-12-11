@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-11T22:35:13.818379+00:00",
+ "collectedAt": "2026-12-11T23:05:43.763324+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -58,7 +58,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 833.88,
+     "durationHours": 834.39,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -80,7 +80,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1075.5,
+     "durationHours": 1076.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -113,7 +113,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1114.96,
+     "durationHours": 1115.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -135,7 +135,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1601.05,
+     "durationHours": 1601.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -169,7 +169,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1597.66,
+     "durationHours": 1598.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -1659,7 +1659,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "airwallex",
@@ -2065,7 +2065,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "stripe",
@@ -2080,16 +2080,6 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
-    {
-     "name": "Scheduled maintenance for Bancontact",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-11T23:00:00.000Z",
-     "scheduledUntil": "2026-12-12T02:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/4p4gp33x13v7"
-    },
     {
      "name": "Scheduled maintenance for TWINT",
      "status": "scheduled",
@@ -2179,6 +2169,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/t7q1t0pl7ttf"
+    },
+    {
+     "name": "Scheduled maintenance for Multibanco",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-14T03:00:00.000Z",
+     "scheduledUntil": "2026-12-14T04:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/7byf4nqm1bbr"
     }
    ],
    "incidents": [
@@ -3018,7 +3018,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "wise",
@@ -3039,7 +3039,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 227.24,
+     "durationHours": 227.75,
      "components": [
       "💸 Payments"
      ],
@@ -3117,7 +3117,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 227.24,
+     "durationHours": 227.75,
      "components": [
       "💸 Payments"
      ],
@@ -3278,7 +3278,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 591.9,
+    "incidentHours90d": 592.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3287,7 +3287,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "circle",
@@ -3339,7 +3339,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2214.54,
+     "durationHours": 2215.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3363,7 +3363,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2049.47,
+     "durationHours": 2049.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3393,7 +3393,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24610.58,
+     "durationHours": 24611.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4636,7 +4636,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2049.47,
+     "durationHours": 2049.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4669,7 +4669,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2944.0,
+    "incidentHours90d": 2944.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4679,7 +4679,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "paxos",
@@ -5300,7 +5300,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "coinbase",
@@ -5321,7 +5321,7 @@
      "impact": "none",
      "createdAt": "2026-12-11T07:53:06.860-08:00",
      "resolvedAt": null,
-     "durationHours": 6.7,
+     "durationHours": 7.21,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are currently investigating this issue.",
@@ -5356,7 +5356,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 779.46,
+     "durationHours": 779.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -5412,7 +5412,7 @@
      "impact": "none",
      "createdAt": "2026-12-11T07:53:06.860-08:00",
      "resolvedAt": null,
-     "durationHours": 6.7,
+     "durationHours": 7.21,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are currently investigating this issue.",
@@ -6096,7 +6096,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 779.46,
+     "durationHours": 779.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6972,7 +6972,7 @@
     "productionHours90d": 1851.8,
     "unresolved": 2,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2637.9,
+    "incidentHours90d": 2638.9,
     "capped": true
    },
    "monthlyProduction": {
@@ -6981,7 +6981,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "fireblocks",
@@ -7464,7 +7464,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   },
   {
    "id": "chainalysis",
@@ -7485,7 +7485,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 942.74,
+     "durationHours": 943.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -7777,7 +7777,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 942.74,
+     "durationHours": 943.25,
      "components": [
       "KYT API",
       "Reactor",
@@ -8164,7 +8164,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1247.2,
+    "incidentHours90d": 1247.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -8173,7 +8173,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-11T22:35:13.818379+00:00"
+   "retrievedAt": "2026-12-11T23:05:43.763324+00:00"
   }
  ]
 }
