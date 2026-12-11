@@ -1,14 +1,14 @@
 {
- "checkedAt": "2026-12-10T23:35:28.334336+00:00",
+ "checkedAt": "2026-12-11T00:07:58.098823+00:00",
  "cadenceMinutes": 60,
  "datasets": [
   {
    "id": "news",
    "label": "News and institution updates",
    "status": "partial",
-   "collectedAt": "2026-12-10T23:34:16.359473+00:00",
-   "ageMinutes": 1.2,
-   "retrieved": 369,
+   "collectedAt": "2026-12-11T00:04:38.587952+00:00",
+   "ageMinutes": 3.3,
+   "retrieved": 370,
    "total": 372,
    "cadenceMinutes": 15,
    "failures": [
@@ -21,11 +21,6 @@
      "name": "Kontan Investasi",
      "status": "retained",
      "error": "HTTPError"
-    },
-    {
-     "name": "Detik Finance",
-     "status": "retained",
-     "error": "URLError"
     }
    ]
   },
@@ -33,8 +28,8 @@
    "id": "apps",
    "label": "Ratings, versions and recent review signals",
    "status": "retrieved",
-   "collectedAt": "2026-12-10T23:06:36.487064+00:00",
-   "ageMinutes": 28.9,
+   "collectedAt": "2026-12-11T00:06:35.922373+00:00",
+   "ageMinutes": 1.4,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -44,8 +39,8 @@
    "id": "voice",
    "label": "Review sentiment, themes and word clouds",
    "status": "retrieved",
-   "collectedAt": "2026-12-10T23:06:40.199796+00:00",
-   "ageMinutes": 28.8,
+   "collectedAt": "2026-12-11T00:06:39.569019+00:00",
+   "ageMinutes": 1.3,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -55,8 +50,8 @@
    "id": "rankings",
    "label": "Indonesia Top free chart positions",
    "status": "retrieved",
-   "collectedAt": "2026-12-10T23:06:39.140Z",
-   "ageMinutes": 28.8,
+   "collectedAt": "2026-12-11T00:06:38.439Z",
+   "ageMinutes": 1.3,
    "retrieved": 3,
    "total": 3,
    "cadenceMinutes": 60,
@@ -66,8 +61,8 @@
    "id": "status",
    "label": "Competitor and infrastructure service status",
    "status": "retrieved",
-   "collectedAt": "2026-12-10T23:35:08.402733+00:00",
-   "ageMinutes": 0.3,
+   "collectedAt": "2026-12-11T00:05:34.285266+00:00",
+   "ageMinutes": 2.4,
    "retrieved": 9,
    "total": 9,
    "cadenceMinutes": 15,
@@ -83,17 +78,17 @@
     "name": "Payfazz",
     "group": "Fazz",
     "status": "retrieved",
-    "rating": 4.576494,
+    "rating": 4.57651,
     "version": "5.78.1",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.33,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "no_reports_in_sample",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 11,
+     "recentSampleSize": 8,
      "reliabilityReports": 0,
      "windowDays": 7
     }
@@ -105,15 +100,15 @@
     "status": "retrieved",
     "rating": 4.332016,
     "version": "1.4.3",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.18,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "no_reports_in_sample",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 7,
+     "recentSampleSize": 6,
      "reliabilityReports": 0,
      "windowDays": 7
     }
@@ -123,14 +118,14 @@
     "name": "Kasir Pintar",
     "group": "Fazz",
     "status": "retrieved",
-    "rating": 4.833957,
+    "rating": 4.833988,
     "version": "5.1.5",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.03,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "no_reports_in_sample",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 10,
@@ -143,17 +138,17 @@
     "name": "Mitra Bukalapak",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 4.768064,
+    "rating": 4.7679515,
     "version": "2.83.0",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
-    "recentNegativeShare": 0.12,
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
+    "recentNegativeShare": 0.13,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 86,
+     "recentSampleSize": 76,
      "reliabilityReports": 4,
      "windowDays": 7
     }
@@ -165,15 +160,15 @@
     "status": "retrieved",
     "rating": 4.6075215,
     "version": "Varies with device",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.32,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "no_reports_in_sample",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 11,
+     "recentSampleSize": 9,
      "reliabilityReports": 0,
      "windowDays": 7
     }
@@ -185,15 +180,15 @@
     "status": "retrieved",
     "rating": 3.1696956,
     "version": "3.93.1",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.71,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 48,
+     "recentSampleSize": 41,
      "reliabilityReports": 2,
      "windowDays": 7
     }
@@ -203,18 +198,18 @@
     "name": "DANA",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 4.6330214,
+    "rating": 4.633047,
     "version": "2.155.1",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
-    "recentNegativeShare": 0.21,
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
+    "recentNegativeShare": 0.18,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 100,
-     "reliabilityReports": 3,
+     "reliabilityReports": 2,
      "windowDays": 7
     }
    },
@@ -223,14 +218,14 @@
     "name": "OVO",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 3.3715575,
+    "rating": 3.3716033,
     "version": "3.174.0",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
-    "recentNegativeShare": 0.7,
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
+    "recentNegativeShare": 0.68,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 100,
@@ -245,12 +240,12 @@
     "status": "retrieved",
     "rating": 4.7053366,
     "version": "2.24.1",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.2,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 100,
@@ -263,14 +258,14 @@
     "name": "ShopeePay",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 4.75676,
+    "rating": 4.7567506,
     "version": "1.68.05",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
-    "recentNegativeShare": 0.07,
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
+    "recentNegativeShare": 0.08,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 100,
@@ -285,16 +280,16 @@
     "status": "retrieved",
     "rating": 4.645671,
     "version": "4.31.0",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.55,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 59,
-     "reliabilityReports": 5,
+     "recentSampleSize": 43,
+     "reliabilityReports": 4,
      "windowDays": 7
     }
    },
@@ -305,15 +300,15 @@
     "status": "retrieved",
     "rating": 3.967002,
     "version": "6.4.0-build.1",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.26,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 2,
+     "recentSampleSize": 1,
      "reliabilityReports": 1,
      "windowDays": 7
     }
@@ -325,16 +320,16 @@
     "status": "retrieved",
     "rating": 4.5802336,
     "version": "3.110.0",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.32,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 35,
-     "reliabilityReports": 4,
+     "recentSampleSize": 25,
+     "reliabilityReports": 3,
      "windowDays": 7
     }
    },
@@ -343,14 +338,14 @@
     "name": "Indodax",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 4.6587315,
+    "rating": 4.658748,
     "version": "5.10.7",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.1,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
      "recentSampleSize": 100,
@@ -365,15 +360,15 @@
     "status": "retrieved",
     "rating": 4.6887155,
     "version": "2.42.0",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.17,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 100,
+     "recentSampleSize": 98,
      "reliabilityReports": 2,
      "windowDays": 7
     }
@@ -385,15 +380,15 @@
     "status": "retrieved",
     "rating": 4.612503,
     "version": "4.6.00",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.37,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "no_reports_in_sample",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 8,
+     "recentSampleSize": 5,
      "reliabilityReports": 0,
      "windowDays": 7
     }
@@ -403,17 +398,17 @@
     "name": "Pluang",
     "group": "Competitor",
     "status": "retrieved",
-    "rating": 4.67065,
+    "rating": 4.6707287,
     "version": "7.8.5",
-    "retrievedAt": "2026-12-10T23:06:36.487064+00:00",
+    "retrievedAt": "2026-12-11T00:06:35.922373+00:00",
     "recentNegativeShare": 0.38,
     "sampleSize": 100,
     "operationalSignal": {
      "status": "review_reports",
-     "observedAt": "2026-12-10T23:06:36.487064+00:00",
+     "observedAt": "2026-12-11T00:06:35.922373+00:00",
      "officialStatus": "unavailable",
      "reason": "No verified public app-specific operational status feed configured. Review reports do not establish an outage or uptime.",
-     "recentSampleSize": 42,
+     "recentSampleSize": 37,
      "reliabilityReports": 2,
      "windowDays": 7
     }
@@ -426,11 +421,11 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "not_observed",
     "rank": null,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": null
    },
@@ -440,13 +435,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 195,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 196,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 0
+    "change": -1
    },
    {
     "id": "org.owline.kasirpintar",
@@ -454,13 +449,13 @@
     "category": "BUSINESS",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/BUSINESS?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 51,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 53,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 1
+    "change": -2
    },
    {
     "id": "com.bukalapak.mitra",
@@ -468,13 +463,13 @@
     "category": "SHOPPING",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/SHOPPING?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 32,
-    "observedAt": "2026-12-10T23:06:39.140Z",
-    "chartSize": 199,
-    "change": 2
+    "rank": 33,
+    "observedAt": "2026-12-11T00:06:38.439Z",
+    "chartSize": 200,
+    "change": -1
    },
    {
     "id": "com.shopee.mitra.id",
@@ -482,13 +477,13 @@
     "category": "SHOPPING",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/SHOPPING?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 28,
-    "observedAt": "2026-12-10T23:06:39.140Z",
-    "chartSize": 199,
-    "change": 0
+    "rank": 29,
+    "observedAt": "2026-12-11T00:06:38.439Z",
+    "chartSize": 200,
+    "change": -1
    },
    {
     "id": "com.bukuwarung",
@@ -496,13 +491,13 @@
     "category": "BUSINESS",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/BUSINESS?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 79,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 78,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 0
+    "change": 1
    },
    {
     "id": "id.dana",
@@ -510,11 +505,11 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
     "rank": 1,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": 0
    },
@@ -524,13 +519,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 8,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 9,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 0
+    "change": -1
    },
    {
     "id": "com.gojek.gopay",
@@ -538,11 +533,11 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
     "rank": 2,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": 0
    },
@@ -552,11 +547,11 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
     "rank": 3,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": 0
    },
@@ -566,13 +561,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 116,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 118,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 2
+    "change": -2
    },
    {
     "id": "com.innovecto.etalastic",
@@ -580,11 +575,11 @@
     "category": "BUSINESS",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/BUSINESS?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 69,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 68,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": 1
    },
@@ -594,13 +589,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 137,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 142,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 1
+    "change": -5
    },
    {
     "id": "id.co.bitcoin",
@@ -608,13 +603,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 108,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 110,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 2
+    "change": -2
    },
    {
     "id": "com.binance.cloud.tokocrypto",
@@ -622,13 +617,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 118,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 120,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 2
+    "change": -2
    },
    {
     "id": "com.rekeningku",
@@ -636,11 +631,11 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "not_observed",
     "rank": null,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
     "change": null
    },
@@ -650,13 +645,13 @@
     "category": "FINANCE",
     "country": "ID",
     "collection": "Top free",
-    "attemptedAt": "2026-12-10T23:06:39.140Z",
+    "attemptedAt": "2026-12-11T00:06:38.439Z",
     "sourceUrl": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID",
     "status": "ranked",
-    "rank": 168,
-    "observedAt": "2026-12-10T23:06:39.140Z",
+    "rank": 171,
+    "observedAt": "2026-12-11T00:06:38.439Z",
     "chartSize": 200,
-    "change": 0
+    "change": -3
    }
   ],
   "versionChanges": [
@@ -743,15 +738,15 @@
     "id": "xendit",
     "name": "Xendit",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "major",
-    "productionActive": 5
+    "productionActive": 6
    },
    {
     "id": "airwallex",
     "name": "Airwallex",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -759,7 +754,7 @@
     "id": "stripe",
     "name": "Stripe",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -767,7 +762,7 @@
     "id": "wise",
     "name": "Wise",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 1
    },
@@ -775,7 +770,7 @@
     "id": "circle",
     "name": "Circle",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "major",
     "productionActive": 2
    },
@@ -783,7 +778,7 @@
     "id": "paxos",
     "name": "Paxos",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -791,7 +786,7 @@
     "id": "coinbase",
     "name": "Coinbase",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 1
    },
@@ -799,7 +794,7 @@
     "id": "fireblocks",
     "name": "Fireblocks",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -807,7 +802,7 @@
     "id": "chainalysis",
     "name": "Chainalysis",
     "status": "retrieved",
-    "retrievedAt": "2026-12-10T23:35:08.402733+00:00",
+    "retrievedAt": "2026-12-11T00:05:34.285266+00:00",
     "indicator": "none",
     "productionActive": 1
    }
@@ -817,6 +812,11 @@
  "claudeMode": "Manual workflow opt-in only; routine collection and star/keyword sentiment require no AI tokens.",
  "method": "Successful retrieval and timestamp checks, not validation of source claims or transactional uptime. Exact download counts are unavailable; rankings are bounded public chart positions. Unknown app-specific operational status remains unavailable.",
  "runs": [
+  {
+   "at": "2026-12-11T00:07:58.098823+00:00",
+   "status": "complete",
+   "criticalFailures": []
+  },
   {
    "at": "2026-12-10T23:35:28.334336+00:00",
    "status": "complete",
@@ -1169,11 +1169,6 @@
   },
   {
    "at": "2026-12-09T14:09:27.243395+00:00",
-   "status": "complete",
-   "criticalFailures": []
-  },
-  {
-   "at": "2026-12-09T13:36:49.936194+00:00",
    "status": "complete",
    "criticalFailures": []
   }
