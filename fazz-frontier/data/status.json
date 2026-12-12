@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-12T04:35:15.047872+00:00",
+ "collectedAt": "2026-12-12T05:18:37.299678+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -36,12 +36,6 @@
      "environment": "production"
     },
     {
-     "name": "Over-The-Counter Payments - Mlhuillier",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -54,31 +48,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 7,
-   "degradedProduction": 7,
+   "degradedCount": 6,
+   "degradedProduction": 6,
    "active": [
-    {
-     "id": "03xyzt7kwl47",
-     "name": "Over-The-Counter MLHUILLIER Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-12T11:32:08.079+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.05,
-     "components": [
-      "Over-The-Counter Payments - Mlhuillier"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) MLHUILLIER payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) MLHUILLIER cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-12T11:32:08.218+07:00",
-       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) MLHUILLIER payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) MLHUILLIER cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will…"
-      }
-     ],
-     "url": "https://stspg.io/ykhykwl6565d"
-    },
     {
      "id": "wlvt9l3yndfm",
      "name": "Over-The-Counter PALAWAN Philippines Disruption",
@@ -86,7 +58,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 839.88,
+     "durationHours": 840.6,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -108,7 +80,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1081.51,
+     "durationHours": 1082.23,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -141,7 +113,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1120.96,
+     "durationHours": 1121.68,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -163,7 +135,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1607.05,
+     "durationHours": 1607.77,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -197,7 +169,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1603.66,
+     "durationHours": 1604.39,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -256,21 +228,26 @@
     {
      "id": "03xyzt7kwl47",
      "name": "Over-The-Counter MLHUILLIER Philippines Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-12T11:32:08.079+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.05,
+     "resolvedAt": "2026-12-12T11:49:08.221+07:00",
+     "durationHours": 0.28,
      "components": [
       "Over-The-Counter Payments - Mlhuillier"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) MLHUILLIER payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) MLHUILLIER cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-12T11:32:08.218+07:00",
        "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) MLHUILLIER payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) MLHUILLIER cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-12T11:49:08.221+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/ykhykwl6565d"
@@ -1672,17 +1649,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 60.1,
-    "unresolved": 1,
+    "productionHours90d": 60.4,
+    "unresolved": 0,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 60.2,
+    "incidentHours90d": 60.4,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "airwallex",
@@ -2088,7 +2065,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "stripe",
@@ -2988,60 +2965,28 @@
       }
      ],
      "url": "https://stspg.io/1pqrkshz4vdd"
-    },
-    {
-     "id": "hvy6s6zmp1mn",
-     "name": "Elevated Interac errors",
-     "status": "resolved",
-     "impact": "none",
-     "createdAt": "2026-09-13T04:45:27.883Z",
-     "resolvedAt": "2026-09-13T15:49:36.459Z",
-     "durationHours": 11.07,
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "environment": "production",
-     "latestUpdate": "The maintenance at Interac has concluded successfully. We’ve observed reduced error rates and improved response times with Interac payments in Canada. The issue is now resolved.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-09-13T04:45:27.984Z",
-       "body": "Since 03:46 UTC, we’ve observed elevated error rates and increased response times with Interac payments, affecting in-person transactions in Canada. We have reached out to Interac and will share updates as soon as they are available."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-09-13T05:17:56.455Z",
-       "body": "We have observed recovery since 04:50 UTC but have been advised by Interac that ongoing maintenance will occur until 15:00 UTC. During this period, there may be intermittent errors and increased response times with Interac payments. We are monitoring closely and will share updates as soon as they are available."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-09-13T15:49:36.459Z",
-       "body": "The maintenance at Interac has concluded successfully. We’ve observed reduced error rates and improved response times with Interac payments in Canada. The issue is now resolved."
-      }
-     ],
-     "url": "https://stspg.io/j5s6qs75yrjz"
     }
    ],
    "stats": {
     "incidents30d": 5,
-    "incidents90d": 27,
-    "production90d": 27,
+    "incidents90d": 26,
+    "production90d": 26,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 87.2,
+    "productionHours90d": 76.2,
     "unresolved": 0,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 87.2,
+    "incidentHours90d": 76.2,
     "capped": false
    },
    "monthlyProduction": {
-    "2026-09": 10,
+    "2026-09": 9,
     "2026-10": 11,
     "2026-11": 5,
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "wise",
@@ -3062,7 +3007,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 233.24,
+     "durationHours": 233.97,
      "components": [
       "💸 Payments"
      ],
@@ -3140,7 +3085,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 233.24,
+     "durationHours": 233.97,
      "components": [
       "💸 Payments"
      ],
@@ -3301,7 +3246,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 597.9,
+    "incidentHours90d": 598.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -3310,7 +3255,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "circle",
@@ -3362,7 +3307,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2220.54,
+     "durationHours": 2221.26,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3386,7 +3331,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2055.47,
+     "durationHours": 2056.19,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3416,7 +3361,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24616.58,
+     "durationHours": 24617.31,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4659,7 +4604,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2055.47,
+     "durationHours": 2056.19,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4692,7 +4637,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2950.0,
+    "incidentHours90d": 2950.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -4702,7 +4647,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "paxos",
@@ -5377,7 +5322,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "coinbase",
@@ -5398,7 +5343,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 785.46,
+     "durationHours": 786.18,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6138,7 +6083,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 785.46,
+     "durationHours": 786.18,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7014,7 +6959,7 @@
     "productionHours90d": 1863.1,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2648.6,
+    "incidentHours90d": 2649.3,
     "capped": true
    },
    "monthlyProduction": {
@@ -7023,7 +6968,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "fireblocks",
@@ -7469,7 +7414,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   },
   {
    "id": "chainalysis",
@@ -7490,7 +7435,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 948.74,
+     "durationHours": 949.47,
      "components": [
       "KYT API",
       "Reactor",
@@ -7782,7 +7727,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 948.74,
+     "durationHours": 949.47,
      "components": [
       "KYT API",
       "Reactor",
@@ -8169,7 +8114,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1253.2,
+    "incidentHours90d": 1253.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -8178,7 +8123,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T04:35:15.047872+00:00"
+   "retrievedAt": "2026-12-12T05:18:37.299678+00:00"
   }
  ]
 }
