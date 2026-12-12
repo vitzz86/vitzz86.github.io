@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-12T23:05:58.891549+00:00",
+ "collectedAt": "2026-12-12T23:35:20.554343+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -76,7 +76,7 @@
      "impact": "minor",
      "createdAt": "2026-12-13T02:10:15.931+07:00",
      "resolvedAt": null,
-     "durationHours": 3.93,
+     "durationHours": 4.42,
      "components": [
       "Disbursement - BNI",
       "Disbursement - BSI",
@@ -126,7 +126,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 858.39,
+     "durationHours": 858.88,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -148,7 +148,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1100.02,
+     "durationHours": 1100.51,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -181,7 +181,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1139.47,
+     "durationHours": 1139.96,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -203,7 +203,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1625.56,
+     "durationHours": 1626.05,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -237,7 +237,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1622.18,
+     "durationHours": 1622.67,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -293,6 +293,33 @@
     }
    ],
    "incidents": [
+    {
+     "id": "yvr2yd6mmzzd",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-13T06:22:11.559+07:00",
+     "resolvedAt": "2026-12-13T06:23:10.428+07:00",
+     "durationHours": 0.02,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-13T06:22:11.685+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-13T06:23:10.428+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/b4vx9ss9qcbq"
+    },
     {
      "id": "yhs5ksvhllns",
      "name": "QR_CODE DANA Indonesia Disruption",
@@ -462,7 +489,7 @@
      "impact": "minor",
      "createdAt": "2026-12-13T02:10:15.931+07:00",
      "resolvedAt": null,
-     "durationHours": 3.93,
+     "durationHours": 4.42,
      "components": [
       "Disbursement - BNI",
       "Disbursement - BSI",
@@ -1697,33 +1724,6 @@
       }
      ],
      "url": "https://stspg.io/9gkh0778fhr1"
-    },
-    {
-     "id": "wgcm2bw623vd",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-09T22:09:30.184+07:00",
-     "resolvedAt": "2026-12-09T22:52:01.145+07:00",
-     "durationHours": 0.71,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-09T22:09:30.394+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.252% of requests in the last 15 minutes…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-09T22:52:01.145+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/59g8psm4hmsm"
     }
    ],
    "stats": {
@@ -1732,17 +1732,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 57.1,
+    "productionHours90d": 56.4,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 61.0,
+    "incidentHours90d": 60.8,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "airwallex",
@@ -2128,7 +2128,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "stripe",
@@ -2143,26 +2143,6 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
-    {
-     "name": "Scheduled maintenance for P24",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-12T23:30:00.000Z",
-     "scheduledUntil": "2026-12-13T06:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/w5yrjw9qhqw5"
-    },
-    {
-     "name": "Scheduled maintenance for BLIK",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-12T23:30:00.000Z",
-     "scheduledUntil": "2026-12-13T04:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/6hs6vj5z2vq4"
-    },
     {
      "name": "Scheduled maintenance for Swish - SEB",
      "status": "scheduled",
@@ -2242,6 +2222,26 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/8k9lnf90y8px"
+    },
+    {
+     "name": "Scheduled maintenance for TWINT",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-14T22:45:00.000Z",
+     "scheduledUntil": "2026-12-14T23:45:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/2hnshdpv19m9"
+    },
+    {
+     "name": "Scheduled maintenance for TWINT",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-15T21:00:00.000Z",
+     "scheduledUntil": "2026-12-15T22:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/lv2kr3yg1crm"
     }
    ],
    "incidents": [
@@ -3077,7 +3077,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "wise",
@@ -3098,7 +3098,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 251.76,
+     "durationHours": 252.25,
      "components": [
       "💸 Payments"
      ],
@@ -3176,7 +3176,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 251.76,
+     "durationHours": 252.25,
      "components": [
       "💸 Payments"
      ],
@@ -3337,7 +3337,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 616.4,
+    "incidentHours90d": 616.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -3346,7 +3346,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "circle",
@@ -3398,7 +3398,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2239.05,
+     "durationHours": 2239.54,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3422,7 +3422,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2073.98,
+     "durationHours": 2074.47,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3452,7 +3452,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24635.09,
+     "durationHours": 24635.58,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4695,7 +4695,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2073.98,
+     "durationHours": 2074.47,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4728,7 +4728,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 2968.5,
+    "incidentHours90d": 2969.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -4738,7 +4738,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "paxos",
@@ -5413,7 +5413,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "coinbase",
@@ -5434,7 +5434,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 803.97,
+     "durationHours": 804.46,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6211,7 +6211,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 803.97,
+     "durationHours": 804.46,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7052,7 +7052,7 @@
     "productionHours90d": 1853.2,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 2657.2,
+    "incidentHours90d": 2657.7,
     "capped": true
    },
    "monthlyProduction": {
@@ -7061,7 +7061,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "fireblocks",
@@ -7507,7 +7507,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   },
   {
    "id": "chainalysis",
@@ -7528,7 +7528,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 967.26,
+     "durationHours": 967.75,
      "components": [
       "KYT API",
       "Reactor",
@@ -7820,7 +7820,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 967.26,
+     "durationHours": 967.75,
      "components": [
       "KYT API",
       "Reactor",
@@ -8207,7 +8207,7 @@
     "productionHours90d": 304.4,
     "unresolved": 1,
     "majorOrCritical90d": 8,
-    "incidentHours90d": 1271.7,
+    "incidentHours90d": 1272.2,
     "capped": false
    },
    "monthlyProduction": {
@@ -8216,7 +8216,7 @@
     "2026-11": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-12T23:05:58.891549+00:00"
+   "retrievedAt": "2026-12-12T23:35:20.554343+00:00"
   }
  ]
 }
