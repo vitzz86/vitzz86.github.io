@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-12T02:16:55.967Z",
-  "headline": "Paxos resolves Solana deposit incident; no verified Fazz impact",
+  "reviewedAt": "2026-12-12T04:13:36.590Z",
+  "headline": "No material change; Paxos deposit incidents remain resolved",
   "items": [
     {
-      "title": "Paxos Solana deposit incident resolved",
+      "title": "Carry-forward — Paxos Solana deposit incident resolved",
       "date": "2026-12-12",
-      "fact": "Paxos's official production status shows the Solana deposit-delay incident identified at 00:38 UTC on 12 Dec was resolved at 01:19 UTC. It affected Paxos v2 API Crypto Transfers. This does not establish any Fazz impact.",
-      "implication": "Close the external watch only after any in-scope dependency and transaction reconciliation checks are complete.",
+      "fact": "Carry-forward: Paxos's official production status shows the Solana deposit-delay incident identified at 00:38 UTC on 12 Dec was resolved at 01:19 UTC. It affected Paxos v2 API Crypto Transfers. This does not establish any Fazz impact.",
+      "implication": "Retain the closure record and complete any normal dependency or transaction reconciliation checks.",
       "sources": [
         {
           "label": "Paxos official Solana deposit incident",
@@ -29,7 +29,7 @@
     {
       "title": "Carry-forward — Fazza outside bounded Finance Top 200",
       "date": "2026-12-12",
-      "fact": "Carry-forward: the latest Indonesian Google Play collection at 09:04 WIB showed Fazza version 1.4.3, rating about 4.33 from 2,529 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
+      "fact": "Carry-forward: the latest Indonesian Google Play collection at 11:06 WIB showed Fazza version 1.4.3, rating about 4.33 from 2,529 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
       "implication": "Continue monitoring chart persistence and verification and account-access themes; do not treat a bounded-chart observation as a performance result.",
       "sources": [
         {
@@ -45,7 +45,7 @@
     {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: the latest collection at 09:04 WIB still showed Payfazz version 5.79.0, rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "fact": "Carry-forward: the latest collection at 11:06 WIB showed Payfazz version 5.79.0, rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
       "implication": "Confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
@@ -55,5 +55,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 12 Dec 2026 ~09:15 WIB. News was collected at 09:02 WIB; status at 09:03 WIB; apps, sentiment and rankings at 09:04 WIB; regulations were queried during review. None exceeded 90 minutes. One relevant primary source was opened: the Paxos Solana incident page, now resolved. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors, and Detik Finance after a URL error. The prior 08:15 WIB refresh is verified public; this refresh is pending the next collector cycle. Original dates and identified/resolved/production distinctions are retained."
+  "coverageNote": "Review snapshot 12 Dec 2026 ~11:12 WIB. News was collected at 11:04 WIB; status at 11:05 WIB; apps, sentiment and rankings at 11:06 WIB; regulations were queried during review. None exceeded 90 minutes. No new relevant primary source was opened and no material change was verified. No verified Fazz internal result, outage, owner or approval was found. Public monitoring.json and session-brief.json could not be read this cycle: connected repository reads returned not found and browser approval hit its usage limit. This is a source-access failure, not evidence of a site outage. Provider-level partial failures and prior publication status therefore could not be verified; this refresh is pending the next collector cycle. Original dates and resolved/production distinctions are retained."
 }
