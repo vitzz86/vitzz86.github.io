@@ -1,12 +1,24 @@
 {
-  "reviewedAt": "2026-12-12T00:07:25.068Z",
-  "headline": "Paxos reports identified Ethereum deposit delays; no verified Fazz impact",
+  "reviewedAt": "2026-12-12T01:15:09.490Z",
+  "headline": "Paxos identifies Solana deposit delays after resolving Ethereum incident; no verified Fazz impact",
   "items": [
     {
-      "title": "Paxos production incident — Ethereum deposits delayed",
-      "date": "2026-12-11",
-      "fact": "Paxos's official production status page posted at 23:24 UTC on 11 Dec that Ethereum deposits were delayed, the cause had been identified and a solution was in progress. The incident affects Paxos v2 API Crypto Transfers and was not resolved when reviewed. This does not establish any Fazz impact.",
-      "implication": "Check whether any in-scope flow depends on Paxos v2 Ethereum deposits; if so, verify transaction state through normal controls, manage affected deposits conservatively and track the official incident to resolution.",
+      "title": "Paxos production incident — Solana deposits delayed",
+      "date": "2026-12-12",
+      "fact": "Paxos's official production status identified Solana deposit delays at 00:38 UTC on 12 Dec; the cause was identified and a solution was in progress when reviewed. The incident affects Paxos v2 API Crypto Transfers. This does not establish any Fazz impact.",
+      "implication": "Check whether any in-scope flow depends on Paxos v2 Solana deposits; if so, verify transaction state through normal controls and track the official incident to resolution.",
+      "sources": [
+        {
+          "label": "Paxos official Solana deposit incident",
+          "url": "https://status.paxos.com/incidents/1rxsmrfms3nj"
+        }
+      ]
+    },
+    {
+      "title": "Paxos Ethereum deposit incident resolved",
+      "date": "2026-12-12",
+      "fact": "Paxos's official production status shows the Ethereum deposit-delay incident identified at 23:24 UTC on 11 Dec was resolved at 00:28 UTC on 12 Dec. It affected Paxos v2 API Crypto Transfers. This does not establish any Fazz impact.",
+      "implication": "Close the external watch only after any in-scope dependency and transaction reconciliation checks are complete.",
       "sources": [
         {
           "label": "Paxos official Ethereum deposit incident",
@@ -17,8 +29,8 @@
     {
       "title": "Carry-forward — Fazza outside bounded Finance Top 200",
       "date": "2026-12-12",
-      "fact": "Carry-forward: the latest Indonesian Google Play collection at 06:06 WIB showed Fazza version 1.4.3, aggregate rating about 4.33 from 2,528 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza remained unobserved in the bounded Top 200 free Finance chart after one #192 observation at 02:07 WIB. This does not establish sustained rank, downloads, usage or uptime.",
-      "implication": "Continue monitoring chart persistence and verification and account-access themes; do not treat either the one-cycle entry or its reversal as a performance result.",
+      "fact": "Carry-forward: the latest Indonesian Google Play collection at 08:06 WIB showed Fazza version 1.4.3, rating about 4.33 from 2,528 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
+      "implication": "Continue monitoring chart persistence and verification and account-access themes; do not treat a bounded-chart observation as a performance result.",
       "sources": [
         {
           "label": "Google Play Indonesia Fazza listing",
@@ -31,21 +43,9 @@
       ]
     },
     {
-      "title": "Carry-forward — Xendit Indonesia payout disruption resolved",
-      "date": "2026-12-11",
-      "fact": "Carry-forward: Xendit's official production incident identified at 19:50 WIB on 11 Dec was resolved at 20:40 WIB. It had reported delays in disbursements, remittance, escrow and payouts to specified IDR destinations because of a partner system issue. The resolution does not establish any Fazz impact.",
-      "implication": "Verify whether any in-scope Fazz flows used the affected channels and close the external watch only after normal reconciliation confirms no internal impact.",
-      "sources": [
-        {
-          "label": "Xendit official Indonesia payout incident",
-          "url": "https://status.xendit.co/incidents/l027gnxkf2vy"
-        }
-      ]
-    },
-    {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: the latest collection at 06:06 WIB still showed Payfazz version 5.79.0, aggregate rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "fact": "Carry-forward: the latest collection at 08:06 WIB still showed Payfazz version 5.79.0, rating about 4.58 and a 33% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
       "implication": "Confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
@@ -55,5 +55,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 12 Dec 2026 ~07:06 WIB. News was collected at 06:34 WIB; status at 06:35 WIB; apps, sentiment and rankings at 06:06 WIB; regulations were queried during this review. None exceeded 90 minutes. One new primary source was reviewed: the Paxos incident page. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors; Detik Finance was retained after a URL error. The prior 06:12 WIB refresh is verified on public session-brief.json; this refresh is pending the next collector cycle. Original dates and identified/resolved/production distinctions are retained."
+  "coverageNote": "Review snapshot 12 Dec 2026 ~08:13 WIB. News was collected at 08:04 WIB; status at 08:05 WIB; apps, sentiment and rankings at 08:06 WIB; regulations were queried during review. None exceeded 90 minutes. Two Paxos official incident records were reviewed: a new Solana incident and the resolved Ethereum incident. No verified Fazz internal result, outage, owner or approval was found. News collection was partial: CoinDesk and Kontan Investasi were retained after HTTP errors; Detik Finance recovered. The prior 07:07 WIB refresh is verified public; this refresh is pending the next collector cycle. Original dates and identified/resolved/production distinctions are retained."
 }
