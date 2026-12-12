@@ -1,13 +1,12 @@
 {
- "updatedAt": "2026-12-12T19:35:18.619758+00:00",
+ "updatedAt": "2026-12-12T20:35:31.411706+00:00",
  "sources": [
   {
    "regulator": "OJK",
    "url": "https://www.ojk.go.id/id/regulasi/Default.aspx",
-   "status": "retrieved",
-   "listed": 10,
-   "new": 0,
-   "retrievedAt": "2026-12-12T19:35:18.619758+00:00"
+   "status": "unavailable",
+   "error": "URLError: <urlopen error timed out>",
+   "attemptedAt": "2026-12-12T20:35:31.411706+00:00"
   },
   {
    "regulator": "BI",
@@ -15,7 +14,7 @@
    "status": "retrieved",
    "listed": 10,
    "new": 0,
-   "retrievedAt": "2026-12-12T19:35:18.619758+00:00"
+   "retrievedAt": "2026-12-12T20:35:31.411706+00:00"
   }
  ],
  "officialSearch": [
@@ -48,7 +47,7 @@
  "aiSummaries": {
   "enabled": false,
   "generatedLastRun": 0,
-  "at": "2026-12-12T19:35:18.619758+00:00"
+  "at": "2026-12-12T20:35:31.411706+00:00"
  },
  "method": "Official OJK and Bank Indonesia publication lists, read every run; new instruments are added permanently. Abstracts and summaries are quoted from the official detail page (Indonesian). The curated core set carries analyst plain-English explanations. Coverage grows from the first collection date; for older instruments use the official search links.",
  "items": [
@@ -347,7 +346,7 @@
    "url": "https://www.ojk.go.id/id/regulasi/Pages/PADK-19-Tahun-2026-Pedoman-Akuntansi-Perbankan-Syariah-Indonesia-Bagi-Bank-Umum-Syariah-dan-Unit-Usaha-Syariah.aspx",
    "origin": "collected",
    "firstSeenAt": "2026-12-08T10:05:54.411362+00:00",
-   "enrichError": "HTTPError",
+   "enrichError": "URLError",
    "topics": [
     "Banking"
    ],
@@ -1531,7 +1530,7 @@
     "Banking"
    ],
    "relevance": "other",
-   "enrichError": "HTTPError"
+   "enrichError": "URLError"
   },
   {
    "id": "id-pbi10",
