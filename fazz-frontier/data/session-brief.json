@@ -1,20 +1,20 @@
 {
-  "reviewedAt": "2026-12-13T19:08:59.219Z",
-  "headline": "Indonesia payouts disruption remains active; Permata newly listed in affected scope",
+  "reviewedAt": "2026-12-13T20:12:49.729Z",
+  "headline": "Thailand TrueMoney disruption resolved; Indonesia payouts disruption remains active",
   "items": [
     {
-      "title": "Xendit production watch — Indonesia payouts scope updated",
+      "title": "Xendit production watch — Thailand resolved, Indonesia active",
       "date": "2026-12-14",
-      "fact": "Xendit's official status, collected at 01:35 WIB, still identifies the Indonesia payouts disruption that began at 21:30 WIB on 13 December. The component list now includes BNI, BSI, Mandiri, Permata, other Indonesian banks and e-wallets, plus remittance; the narrative update also continues to reference BCA and escrow delays. No new incident appeared after the Philippines disruption resolved at 00:20 WIB. These are production-status observations and do not establish any Fazz impact.",
-      "implication": "Suggested PMO action: keep the Indonesia incident under active watch, note the updated destination scope, and review only independently evidenced transaction exposure.",
+      "fact": "Xendit's official status, collected at 02:35 WIB, shows a Thailand TrueMoney e-wallet disruption began at 02:29 WIB and resolved at 02:32 WIB. The separate Indonesia payouts disruption that began at 21:30 WIB on 13 December remained active across listed bank, e-wallet, remittance and escrow routes, including Permata in the current component scope. These are production-status observations and do not establish any Fazz impact.",
+      "implication": "Suggested PMO action: close the short Thailand incident watch, keep the Indonesia payouts incident under active observation, and review only independently evidenced transaction exposure.",
       "sources": [
+        {
+          "label": "Xendit official Thailand TrueMoney incident",
+          "url": "https://stspg.io/6lzsvj4jgh78"
+        },
         {
           "label": "Xendit official Indonesia payouts incident",
           "url": "https://stspg.io/90qn84m4jwzp"
-        },
-        {
-          "label": "Xendit official Philippines payouts incident",
-          "url": "https://stspg.io/mfs9j1jy382h"
         }
       ]
     },
@@ -33,7 +33,7 @@
     {
       "title": "Carry-forward — Fazza outside bounded Finance Top 200",
       "date": "2026-12-14",
-      "fact": "Carry-forward: the 14 December 01:05 WIB Indonesian storefront check showed Fazza version 1.4.3, rating about 4.32 from 2,532 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. This observation was about 62 minutes old at review and remained within 90 minutes. These signals do not establish downloads, usage or uptime.",
+      "fact": "Carry-forward: the 14 December 02:06 WIB Indonesian storefront check showed Fazza version 1.4.3, rating about 4.32 from 2,532 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
       "implication": "Suggested PMO action: continue monitoring chart persistence and login or verification themes; do not treat a bounded-chart observation as a performance result.",
       "sources": [
         {
@@ -49,7 +49,7 @@
     {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: the 14 December 01:05 WIB Indonesian storefront check showed Payfazz version 5.79.0, rating about 4.58 from 273,231 ratings and a 31% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 December. This observation was about 62 minutes old at review and remained within 90 minutes. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "fact": "Carry-forward: the 14 December 02:06 WIB Indonesian storefront check showed Payfazz version 5.79.0, rating about 4.58 from 273,232 ratings and a 31% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 December. These signals do not establish rollout completion, downloads, usage or uptime.",
       "implication": "Suggested PMO action: confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
@@ -59,5 +59,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 14 Dec 2026 ~02:07 WIB. News and regulations were refreshed in this review; official service status was collected at 01:35 WIB and apps at 01:05 WIB. These observations were within 90 minutes. The source monitor's regulatory page checks were last run at 07:59 WIB on 13 December and exceeded 90 minutes; its access-error and maintenance-page observations are stale. The updated destination scope for the still-active Indonesia payouts disruption is the material change; no Fazz impact is inferred. Media reports attribute a Q1 2027 rupiah-stablecoin target to an OJK official, but no matching new dated OJK publication was found; the claim remains an unverified lead, not approval, a final rule or production. Public monitoring.json and session-brief.json remained inaccessible through the public reader, and connected repository paths returned not found. These are source-access limitations, not evidence of legal change or a dashboard outage. Publication remains unverified pending the next collector cycle. No verified Fazz internal result, owner or approval was found."
+  "coverageNote": "Review snapshot 14 Dec 2026 ~03:11 WIB. News and regulations were refreshed in this review; official service status was collected at 02:35 WIB and apps at 02:06 WIB. These observations were within 90 minutes. The source monitor's regulatory page checks were last run at 07:59 WIB on 13 December and exceeded 90 minutes; its access-error and maintenance-page observations are stale. The resolved Thailand TrueMoney incident is the material change; the Indonesia payouts disruption remains active. No Fazz impact is inferred. Media reports attribute a Q1 2027 rupiah-stablecoin target to an OJK official, but no matching new dated OJK publication was found; the claim remains an unverified lead, not approval, a final rule or production. Public monitoring.json and session-brief.json remained inaccessible through the public reader, and connected repository paths returned not found. These are source-access limitations, not evidence of legal change or a dashboard outage. Publication remains unverified pending the next collector cycle. No verified Fazz internal result, owner or approval was found."
 }
