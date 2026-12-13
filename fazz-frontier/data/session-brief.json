@@ -1,12 +1,12 @@
 {
-  "reviewedAt": "2026-12-13T06:10:30.956Z",
-  "headline": "No new material change; Xendit Indonesia payouts disruption remains identified",
+  "reviewedAt": "2026-12-13T07:07:40.849Z",
+  "headline": "Xendit Indonesia payouts disruption resolved; no other material change",
   "items": [
     {
-      "title": "Xendit Indonesia payouts disruption remains identified",
+      "title": "Xendit Indonesia payouts disruption resolved",
       "date": "2026-12-13",
-      "fact": "Xendit's official production status, collected at 13:05 WIB, still reported a partial outage and an Indonesia payouts disruption identified since 02:10 WIB. The latest update cites delays for payouts, disbursements, remittance and escrow to certain Permata and other bank or e-wallet IDR destinations because of a partner system issue; it does not establish any Fazz impact.",
-      "implication": "Suggested PMO action: verify any dependency exposure through normal controls and reconcile queued or delayed payouts without assuming customer impact.",
+      "fact": "Xendit's official production status, collected at 13:35 WIB, shows the Indonesia payouts disruption was resolved at 13:30 WIB after being identified at 02:10 WIB. The incident had reported delays for payouts, disbursements, remittance and escrow to certain IDR destinations because of a partner system issue; this closure does not establish any Fazz impact.",
+      "implication": "Suggested PMO action: close the dependency watch after normal reconciliation of queued or delayed transactions and retain the incident record for partner-resilience review.",
       "sources": [
         {
           "label": "Xendit official Indonesia payouts incident",
@@ -55,5 +55,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 13 Dec 2026 ~13:10 WIB. News was collected at 13:04 WIB; regulations at 12:35 WIB; apps and official status at 13:05 WIB. These were within 90 minutes. The source monitor was last checked at 07:59 WIB and exceeded 90 minutes, so its access-error and maintenance-page observations are stale. No new relevant primary source was opened and no additional material change was verified. The reported roadmap launch remains unverified against a matching new official publication. Public monitoring.json and session-brief.json remained inaccessible through the public reader and connected repository paths. These are source-access limitations, not evidence of legal change or a dashboard outage. Publication remains unverified pending the next collector cycle. No verified Fazz internal result, owner or approval was found."
+  "coverageNote": "Review snapshot 13 Dec 2026 ~14:07 WIB. News was collected at 13:34 WIB; regulations and official status at 13:35 WIB; apps at 13:05 WIB. These were within 90 minutes. The source monitor was last checked at 07:59 WIB and exceeded 90 minutes, so its access-error and maintenance-page observations are stale. The Xendit resolution is the only material change; no new primary page was opened because the official status feed supplied the updated primary record. The reported roadmap launch remains unverified against a matching new official publication. Public monitoring.json and session-brief.json remained inaccessible through the public reader and connected repository paths. These are source-access limitations, not evidence of legal change or a dashboard outage. Publication remains unverified pending the next collector cycle. No verified Fazz internal result, owner or approval was found."
 }
