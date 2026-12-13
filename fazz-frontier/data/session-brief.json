@@ -1,36 +1,36 @@
 {
-  "reviewedAt": "2026-12-13T01:14:02.277Z",
-  "headline": "No material change; Paxos deposit incidents remain resolved",
+  "reviewedAt": "2026-12-13T02:13:07.275Z",
+  "headline": "Xendit reports active Indonesia payouts disruption; OJK stablecoin sandbox progress confirmed",
   "items": [
     {
-      "title": "Carry-forward — Paxos Solana deposit incident resolved",
-      "date": "2026-12-12",
-      "fact": "Carry-forward: Paxos's official production status shows the Solana deposit-delay incident identified at 00:38 UTC on 12 Dec was resolved at 01:19 UTC. It affected Paxos v2 Crypto Transfers. This does not establish any Fazz impact.",
-      "implication": "Retain the closure record and complete any normal dependency or transaction reconciliation checks.",
+      "title": "Xendit Indonesia payouts disruption remains identified",
+      "date": "2026-12-13",
+      "fact": "Xendit's official production status, collected at 09:05 WIB, reported a partial outage and an Indonesia payouts disruption identified since 02:10 WIB. The status record cites delays for disbursements, remittance and escrow to certain IDR destinations because of a partner system issue; it does not establish any Fazz impact.",
+      "implication": "Suggested PMO action: verify any dependency exposure through normal controls and reconcile queued or delayed payouts without assuming customer impact.",
       "sources": [
         {
-          "label": "Paxos official Solana deposit incident",
-          "url": "https://status.paxos.com/incidents/1rxsmrfms3nj"
+          "label": "Xendit official Indonesia payouts incident",
+          "url": "https://stspg.io/9r5dg23fnqx9"
         }
       ]
     },
     {
-      "title": "Carry-forward — Paxos Ethereum deposit incident resolved",
-      "date": "2026-12-12",
-      "fact": "Carry-forward: Paxos's official production status shows the Ethereum deposit-delay incident identified at 23:24 UTC on 11 Dec was resolved at 00:28 UTC on 12 Dec. It affected Paxos v2 Crypto Transfers. This does not establish any Fazz impact.",
-      "implication": "Retain the closure record and complete any normal dependency or transaction reconciliation checks.",
+      "title": "Carry-forward context — OJK says rupiah stablecoin issuer completed sandbox",
+      "date": "2026-12-08",
+      "fact": "OJK's 8 December announcement says that, as of 30 November, seven participants had completed sandbox testing and were declared passed across several categories, including a rupiah-stablecoin issuer; similar businesses may apply for registration without another sandbox test. This is a sandbox-completion announcement, not production launch, final rule, licence approval or a Fazz result.",
+      "implication": "Suggested PMO action: track registration, the payment-versus-digital-asset perimeter and any later effective instrument before treating the activity as launch-ready.",
       "sources": [
         {
-          "label": "Paxos official Ethereum deposit incident",
-          "url": "https://status.paxos.com/incidents/kfxtmy7c6pbj"
+          "label": "OJK November 2026 board meeting press release",
+          "url": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/RDKB-November-2026.aspx"
         }
       ]
     },
     {
       "title": "Carry-forward — Fazza outside bounded Finance Top 200",
       "date": "2026-12-13",
-      "fact": "Carry-forward: the latest Indonesian Google Play collection on 13 Dec at 07:05 WIB showed Fazza version 1.4.3, rating about 4.33 from 2,530 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
-      "implication": "Continue monitoring chart persistence and verification and account-access themes; do not treat a bounded-chart observation as a performance result.",
+      "fact": "Carry-forward: the 13 December 09:05 WIB Indonesian storefront check showed Fazza version 1.4.3, rating about 4.33 from 2,530 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
+      "implication": "Suggested PMO action: continue monitoring chart persistence and login or verification themes; do not treat a bounded-chart observation as a performance result.",
       "sources": [
         {
           "label": "Google Play Indonesia Fazza listing",
@@ -45,8 +45,8 @@
     {
       "title": "Carry-forward — Payfazz version 5.79.0",
       "date": "2026-12-10",
-      "fact": "Carry-forward: the latest Indonesian Google Play collection on 13 Dec at 07:05 WIB showed Payfazz version 5.79.0, rating about 4.58 from 273,225 ratings and a 32% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 Dec. These signals do not establish rollout completion, downloads, usage or uptime.",
-      "implication": "Confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
+      "fact": "Carry-forward: the 13 December 09:05 WIB Indonesian storefront check showed Payfazz version 5.79.0, rating about 4.58 from 273,227 ratings and a 32% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 December. These signals do not establish rollout completion, downloads, usage or uptime.",
+      "implication": "Suggested PMO action: confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
       "sources": [
         {
           "label": "Google Play Indonesia Payfazz listing",
@@ -55,5 +55,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 13 Dec 2026 ~08:14 WIB. News was collected at 07:34 WIB; regulations and status at 07:35 WIB; apps, sentiment and rankings at 07:05 WIB. None exceeded 90 minutes. No new relevant primary source was opened and no material change was verified. No verified Fazz internal result, outage, owner or approval was found. Public monitoring.json and session-brief.json remained unavailable: the public reader could not access either route and connected repository paths returned not found. This is a sustained partial source-access failure, not evidence of a site outage; publication remains unverified and pending the next collector cycle. Original incident and release dates and resolved/production distinctions are retained."
+  "coverageNote": "Review snapshot 13 Dec 2026 ~09:13 WIB. News was collected at 09:04 WIB; regulations at 08:35 WIB; apps and official status at 09:05 WIB; the source monitor at 07:59 WIB. None exceeded 90 minutes. Two relevant primary records were reviewed; the 8 December OJK item is retained with its original date and sandbox-stage distinction. Partial failures remain: some regulator sources returned access errors or a timeout, several MAS checks returned maintenance pages, and the Xendit shortlink could not be opened by the public reader. Public monitoring.json and session-brief.json also remained inaccessible through the public reader and connected repository paths. These are source-access limitations, not evidence of legal change or a dashboard outage. Publication remains unverified pending the next collector cycle. No verified Fazz internal result, owner or approval was found."
 }
