@@ -1,12 +1,24 @@
 {
-  "reviewedAt": "2026-12-14T09:08:21.919Z",
-  "headline": "No new material change; prior Indonesia payment incidents remain resolved",
+  "reviewedAt": "2026-12-14T10:16:17.080Z",
+  "headline": "New Philippines BPI Direct Bank payout disruption active; Indonesia incidents remain resolved",
   "items": [
     {
-      "title": "Carry-forward — prior DANA and Xendit QR disruptions resolved",
+      "title": "Xendit production watch — BPI Direct Bank payouts unavailable in the Philippines",
+      "date": "2026-12-10",
+      "fact": "Xendit's official status record, created on 14 December at 15:53 WIB, identifies an active production incident for payouts to PH_BPIDB in the Philippines and says the impact began on 10 December at 13:00 UTC+8. Disbursements, payouts, remittances and withdrawals to that destination return failed status because the bank is not accepting incoming InstaPay transfers; the record says other Philippine banks and e-wallets are unaffected. This does not establish any Fazz impact.",
+      "implication": "Suggested PMO action: open a destination-specific Philippines payout watch, preserve the 10 December impact date separately from the 14 December status publication, and assess only independently evidenced partner exposure.",
+      "sources": [
+        {
+          "label": "Xendit official Philippines payout incident",
+          "url": "https://stspg.io/3bwyfylrbm2z"
+        }
+      ]
+    },
+    {
+      "title": "Carry-forward — Indonesia DANA and Xendit QR disruptions resolved",
       "date": "2026-12-14",
-      "fact": "Carry-forward: Xendit's official incident records show the DANA e-wallet disruption that began at 11:46 WIB resolved at 13:51 WIB after about 2 hours 5 minutes, while the Xendit QR disruption that began at 11:55 WIB resolved at 13:24 WIB after about 1 hour 29 minutes. The fresh 15:35 WIB status check showed no active same-day recurrence for these two channels. These production-status observations do not establish any Fazz impact.",
-      "implication": "Suggested PMO action: keep the two incident watches closed, retain completion-delay and callback evidence for dependency review, and avoid assuming any internal exposure without transaction evidence.",
+      "fact": "Carry-forward: the DANA e-wallet disruption that began at 11:46 WIB resolved at 13:51 WIB, the Xendit QR disruption that began at 11:55 WIB resolved at 13:24 WIB, and a separate DANA recurrence from 13:55 WIB resolved at 14:05 WIB. These were production-status observations and do not establish any Fazz impact.",
+      "implication": "Suggested PMO action: keep the Indonesia incident watches closed, retain completion-delay and callback evidence for dependency review, and watch for repeated channel-specific recurrence.",
       "sources": [
         {
           "label": "Xendit official DANA e-wallet incident",
@@ -15,15 +27,7 @@
         {
           "label": "Xendit official QR incident",
           "url": "https://stspg.io/xrpjmb3rnq0p"
-        }
-      ]
-    },
-    {
-      "title": "Carry-forward — separate DANA recurrence resolved",
-      "date": "2026-12-14",
-      "fact": "Carry-forward: a separate DANA e-wallet production incident opened at 13:55 WIB and resolved at 14:05 WIB after about 10 minutes. The official record described payment-completion delays and successful-payment rates below normal thresholds. This was a distinct recurrence, not a continuation of the earlier incident, and does not establish any Fazz impact.",
-      "implication": "Suggested PMO action: retain the recurrence as a separate record and watch for repeated DANA completion or callback degradation before escalating dependency risk.",
-      "sources": [
+        },
         {
           "label": "Xendit official DANA recurrence incident",
           "url": "https://stspg.io/6y1r1hxxwgr8"
@@ -45,7 +49,7 @@
     {
       "title": "Carry-forward — Fazza and Payfazz public storefront signals",
       "date": "2026-12-14",
-      "fact": "Carry-forward: the 14 December 15:07 WIB Indonesian storefront check showed Fazza version 1.4.3 at about 4.33 from 2,533 ratings with a 19% one- or two-star share in the newest 100 reviews; Payfazz version 5.79.0 remained about 4.58 from 273,228 ratings with a 31% share. Neither was observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage, rollout completion or uptime.",
+      "fact": "Carry-forward: the 14 December 17:06 WIB Indonesian storefront check showed Fazza version 1.4.3 at about 4.33 from 2,533 ratings with a 19% one- or two-star share in the newest 100 reviews; Payfazz version 5.79.0 remained about 4.58 from 273,228 ratings with a 31% share. Neither was observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage, rollout completion or uptime.",
       "implication": "Suggested PMO action: continue storefront, bounded-chart and login or verification-theme monitoring; treat any release-scope conclusion as unverified until confirmed through normal controls.",
       "sources": [
         {
@@ -63,5 +67,5 @@
       ]
     }
   ],
-  "coverageNote": "Review snapshot 14 Dec 2026 ~16:08 WIB. No new material change was verified since the prior review. News and official service status were refreshed within 90 minutes; app listings, review sentiment and bounded category rankings were also current. The earlier Indonesia DANA and Xendit QR incidents and the short DANA recurrence remain resolved; no Fazz impact is inferred. The source monitor's last recorded newsroom receipt was about 14:01 WIB and exceeded 90 minutes, while regulatory page checks were last run at about 08:00 WIB. Several regulatory checks returned maintenance pages, HTTP 403 or a timeout. These are stale or partial source failures, not verified legal changes. The 14 December StraitsX card-infrastructure article remains educational analysis, not a launch, pilot, approval or production deployment. Media reports of a Q1 2027 rupiah-stablecoin target remain unverified against a matching new dated OJK publication. Public monitoring.json and session-brief.json were unavailable through the public reader, and the connected repository paths returned not found. This is a sustained source-access limitation, not evidence of a dashboard outage or collector failure. Publication remains pending verification on the next cycle. No verified Fazz internal result, owner or approval was found."
+  "coverageNote": "Review snapshot 14 Dec 2026 ~17:18 WIB. The active, destination-specific Philippines payout incident is the material change; its official record was published on 14 December but reports impact beginning 10 December. No Fazz impact is inferred. News, official service status, app listings, review sentiment and bounded category rankings were refreshed within 90 minutes. The latest newsroom receipt was fresh but reported 22 partial source failures. Regulatory page checks were last run at about 08:00 WIB and exceeded 90 minutes; several returned maintenance pages, HTTP 403 or a timeout. These are stale or partial source failures, not verified legal changes. The 14 December StraitsX card-infrastructure article remains educational analysis, not a launch, pilot, approval or production deployment. Media reports of a Q1 2027 rupiah-stablecoin target remain unverified against a matching new dated OJK publication. Public monitoring.json and session-brief.json were unavailable through the public reader, and the connected repository paths returned not found. This is a sustained source-access limitation, not evidence of a dashboard outage or collector failure. Publication remains pending verification on the next cycle. No verified Fazz internal result, owner or approval was found."
 }
