@@ -1,12 +1,24 @@
 {
-  "reviewedAt": "2026-12-14T02:09:40.649Z",
-  "headline": "Indonesia payouts disruption resolved at 08:10 WIB",
+  "reviewedAt": "2026-12-14T03:10:04.446Z",
+  "headline": "No material change; new StraitsX card-infrastructure article is analysis, not launch",
   "items": [
     {
-      "title": "Xendit production watch — Indonesia payouts disruption resolved",
+      "title": "StraitsX publishes stablecoin card-infrastructure comparison",
       "date": "2026-12-14",
-      "fact": "Xendit's official status says the Indonesia payouts disruption that began at 06:30 WIB was resolved at 08:10 WIB after about 1 hour 40 minutes. Earlier updates identified delays affecting BRI, other Indonesian bank or e-wallet destinations, remittance, escrow and payout processing. This is a production-status observation and does not establish any Fazz impact.",
-      "implication": "Suggested PMO action: close the active incident watch, retain the event timeline for dependency review, and assess only independently evidenced transaction exposure.",
+      "fact": "StraitsX published an Insights article comparing stablecoin card-issuing infrastructure approaches in 2026. It is an educational analysis publication, not an announcement of a new product, pilot, approval or production deployment.",
+      "implication": "Suggested PMO action: use the comparison as architecture input only; verify provider availability, legal-entity scope and live production references before treating any option as implementation-ready.",
+      "sources": [
+        {
+          "label": "StraitsX stablecoin card infrastructure comparison",
+          "url": "https://www.straitsx.com/blog-post/stablecoin-card-issuing-infrastructure-comparison-2026"
+        }
+      ]
+    },
+    {
+      "title": "Carry-forward — Indonesia payouts disruption resolved",
+      "date": "2026-12-14",
+      "fact": "Carry-forward: Xendit's official status says the Indonesia payouts disruption that began at 06:30 WIB was resolved at 08:10 WIB after about 1 hour 40 minutes. Earlier updates identified delays affecting BRI, other Indonesian bank or e-wallet destinations, remittance, escrow and payout processing. This production-status observation does not establish any Fazz impact.",
+      "implication": "Suggested PMO action: keep the active watch closed, retain the event timeline for dependency review, and assess only independently evidenced transaction exposure.",
       "sources": [
         {
           "label": "Xendit official Indonesia payouts incident",
@@ -27,33 +39,25 @@
       ]
     },
     {
-      "title": "Carry-forward — Fazza version 1.4.3 and bounded chart observation",
+      "title": "Carry-forward — Fazza and Payfazz public storefront signals",
       "date": "2026-12-14",
-      "fact": "Carry-forward: the 14 December 08:06 WIB Indonesian storefront check showed Fazza version 1.4.3, rating about 4.32 from 2,532 ratings and a 19% one- or two-star share in the newest 100 reviews. Fazza was not observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage or uptime.",
-      "implication": "Suggested PMO action: continue monitoring chart persistence and login or verification themes; do not treat a bounded-chart observation as a performance result.",
+      "fact": "Carry-forward: the 14 December 09:08 WIB Indonesian storefront check showed Fazza version 1.4.3 at about 4.32 from 2,532 ratings with a 19% one- or two-star share in the newest 100 reviews; Payfazz version 5.79.0 remained about 4.58 from 273,229 ratings with a 31% share. Neither was observed in the bounded Top 200 free Finance chart. These signals do not establish downloads, usage, rollout completion or uptime.",
+      "implication": "Suggested PMO action: continue storefront, bounded-chart and login or verification-theme monitoring; treat any release-scope conclusion as unverified until confirmed through normal controls.",
       "sources": [
         {
           "label": "Google Play Indonesia Fazza listing",
           "url": "https://play.google.com/store/apps/details?id=com.fazz.fazza_android&hl=id&gl=ID"
         },
         {
+          "label": "Google Play Indonesia Payfazz listing",
+          "url": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID"
+        },
+        {
           "label": "Google Play Indonesia free Finance chart",
           "url": "https://play.google.com/store/apps/top/category/FINANCE?hl=id&gl=ID"
         }
       ]
-    },
-    {
-      "title": "Carry-forward — Payfazz version 5.79.0",
-      "date": "2026-12-10",
-      "fact": "Carry-forward: the 14 December 08:06 WIB Indonesian storefront check showed Payfazz version 5.79.0, rating about 4.58 from 273,229 ratings and a 31% one- or two-star share in the newest 100 reviews; Payfazz was not observed in the bounded Top 200 free Finance chart. The listing date remains 10 December. These signals do not establish rollout completion, downloads, usage or uptime.",
-      "implication": "Suggested PMO action: confirm release scope and intended changes through normal release controls; continue storefront and review monitoring.",
-      "sources": [
-        {
-          "label": "Google Play Indonesia Payfazz listing",
-          "url": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID"
-        }
-      ]
     }
   ],
-  "coverageNote": "Review snapshot 14 Dec 2026 ~09:08 WIB. News, regulations, official service status, app listings, review sentiment, bounded category rankings and the source monitor were refreshed; all collection observations were within 90 minutes. Resolution of the Indonesia payouts disruption at 08:10 WIB is the material change. No Fazz impact is inferred. Source-monitor checks were current, but several MAS, OJK, government and FATF sources returned maintenance pages, HTTP 403 or a timeout; these are partial source failures, not verified legal changes. Media reports attribute a Q1 2027 rupiah-stablecoin target to an OJK official, but no matching new dated OJK publication was found; the claim remains an unverified lead, not approval, a final rule or production. Public monitoring.json and session-brief.json were unavailable through the public reader, and connected repository paths returned not found. These are source-access limitations, not evidence of a dashboard outage. Publication remains pending verification after the next collector interval. No verified Fazz internal result, owner or approval was found."
+  "coverageNote": "Review snapshot 14 Dec 2026 ~10:08 WIB. News, regulations, official service status, app listings, review sentiment and bounded category rankings were refreshed and were within 90 minutes. The source monitor's regulatory page checks were last run at about 08:00 WIB and exceeded 90 minutes; several of those checks also returned maintenance pages, HTTP 403 or a timeout. These are stale or partial source failures, not verified legal changes. The new StraitsX Insights article is not a material operational development. Media reports attribute a Q1 2027 rupiah-stablecoin target to an OJK official, but no matching new dated OJK publication was found; the claim remains an unverified lead, not approval, a final rule or production. Public monitoring.json and session-brief.json were unavailable through the public reader, and connected repository paths returned not found. These are source-access limitations, not evidence of a dashboard outage. Publication remains pending verification after the next collector interval. No verified Fazz internal result, owner or approval was found."
 }
