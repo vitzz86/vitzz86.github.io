@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-15T07:36:43.233015+00:00",
+ "collectedAt": "2026-12-15T08:07:03.622825+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -15,6 +15,12 @@
      "name": "Disbursement - Coins.ph",
      "group": "Philippines - Payouts",
      "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
+     "name": "E-Wallets - OVO",
+     "group": "Indonesia - Payments",
+     "status": "degraded_performance",
      "environment": "production"
     },
     {
@@ -48,9 +54,31 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 6,
-   "degradedProduction": 6,
+   "degradedCount": 7,
+   "degradedProduction": 7,
    "active": [
+    {
+     "id": "8xlfkxqh2089",
+     "name": "EWALLET OVO Indonesia Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-15T14:53:18.731+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.23,
+     "components": [
+      "E-Wallets - OVO"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with OVO EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 10.30% of requests in the last 15 minutes have been affected - First triggered at: 2026-12-15 14:45:13+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-15T14:53:18.876+07:00",
+       "body": "Dear Valued Customers, We have detected issues with OVO EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 10.30% of requests in the last 15 minutes have been…"
+      }
+     ],
+     "url": "https://stspg.io/w6jh3b36cwlq"
+    },
     {
      "id": "zvgmyt2mnffl",
      "name": "Payouts to PH_BPIDB unavailable in the Philippines",
@@ -58,7 +86,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 22.71,
+     "durationHours": 23.22,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -80,7 +108,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 914.9,
+     "durationHours": 915.41,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -102,7 +130,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1156.53,
+     "durationHours": 1157.04,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -135,7 +163,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1195.98,
+     "durationHours": 1196.49,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -157,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1682.07,
+     "durationHours": 1682.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -191,7 +219,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1678.69,
+     "durationHours": 1679.19,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -317,6 +345,28 @@
     }
    ],
    "incidents": [
+    {
+     "id": "8xlfkxqh2089",
+     "name": "EWALLET OVO Indonesia Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-15T14:53:18.731+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.23,
+     "components": [
+      "E-Wallets - OVO"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with OVO EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 10.30% of requests in the last 15 minutes have been affected - First triggered at: 2026-12-15 14:45:13+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-15T14:53:18.876+07:00",
+       "body": "Dear Valued Customers, We have detected issues with OVO EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 10.30% of requests in the last 15 minutes have been…"
+      }
+     ],
+     "url": "https://stspg.io/w6jh3b36cwlq"
+    },
     {
      "id": "6ss02qd23h7p",
      "name": "Payouts Disruption in Philippines",
@@ -851,7 +901,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 22.71,
+     "durationHours": 23.22,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -1684,33 +1734,6 @@
       }
      ],
      "url": "https://stspg.io/9r5dg23fnqx9"
-    },
-    {
-     "id": "ytwv2h4ys2h3",
-     "name": "VIRTUAL_ACCOUNT MANDIRI Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-13T09:43:44.336+07:00",
-     "resolvedAt": "2026-12-13T09:44:44.119+07:00",
-     "durationHours": 0.02,
-     "components": [
-      "Virtual Account - Mandiri"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-13T09:43:44.466+07:00",
-       "body": "Dear Valued Customers, We have detected issues with VIRTUAL_ACCOUNT MANDIRI payment due to disruption on our partner's end. Impact: - The created virtual accounts cannot be paid - The successful virtual accounts payment will take longer to process We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-13T09:44:44.119+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/2yqfcvrmmqpt"
     }
    ],
    "stats": {
@@ -1720,16 +1743,16 @@
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
     "productionHours90d": 31.5,
-    "unresolved": 1,
+    "unresolved": 2,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 54.2,
+    "incidentHours90d": 54.9,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "airwallex",
@@ -1757,7 +1780,7 @@
      "impact": "minor",
      "createdAt": "2026-12-15T01:11:53.332Z",
      "resolvedAt": null,
-     "durationHours": 6.41,
+     "durationHours": 6.92,
      "components": [
       "Payouts"
      ],
@@ -1793,7 +1816,7 @@
      "impact": "minor",
      "createdAt": "2026-12-15T01:11:53.332Z",
      "resolvedAt": null,
-     "durationHours": 6.41,
+     "durationHours": 6.92,
      "components": [
       "Payouts"
      ],
@@ -2156,7 +2179,7 @@
     "productionHours90d": 90.8,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 187.2,
+    "incidentHours90d": 187.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -2166,7 +2189,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "stripe",
@@ -3115,7 +3138,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "wise",
@@ -3136,7 +3159,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 308.27,
+     "durationHours": 308.77,
      "components": [
       "💸 Payments"
      ],
@@ -3198,7 +3221,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 308.27,
+     "durationHours": 308.77,
      "components": [
       "💸 Payments"
      ],
@@ -3359,7 +3382,7 @@
     "productionHours90d": 364.6,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 672.9,
+    "incidentHours90d": 673.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -3368,7 +3391,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "circle",
@@ -3420,7 +3443,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2295.56,
+     "durationHours": 2296.07,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3444,7 +3467,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2130.49,
+     "durationHours": 2131.0,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3474,7 +3497,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24691.61,
+     "durationHours": 24692.11,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -4717,7 +4740,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2130.49,
+     "durationHours": 2131.0,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -4750,7 +4773,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 3025.0,
+    "incidentHours90d": 3025.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4760,7 +4783,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "paxos",
@@ -5421,20 +5444,49 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "coinbase",
    "name": "Coinbase",
    "role": "Exchange & on/off-ramp",
    "url": "https://status.coinbase.com",
-   "indicator": "none",
-   "description": "All Systems Operational",
+   "indicator": "minor",
+   "description": "Partially Degraded Service",
    "componentCount": 170,
-   "degraded": [],
-   "degradedCount": 0,
-   "degradedProduction": 0,
+   "degraded": [
+    {
+     "name": "Blik (Poland)",
+     "group": "Payment Methods",
+     "status": "degraded_performance",
+     "environment": "production"
+    }
+   ],
+   "degradedCount": 1,
+   "degradedProduction": 1,
    "active": [
+    {
+     "id": "wzct5td1z5n7",
+     "name": "Degraded Performance - Direct Buys with BLIK",
+     "status": "investigating",
+     "impact": "minor",
+     "createdAt": "2026-12-14T23:51:45.000-08:00",
+     "resolvedAt": null,
+     "durationHours": 0.26,
+     "components": [
+      "Blik (Poland)"
+     ],
+     "environment": "production",
+     "latestUpdate": "Some users in Poland may experience latency or degraded performance when making direct buys with BLIK due to an issue with our payment provider. Our team is investigating this issue and will provide an update shortly. Your funds are safe.",
+     "updates": [
+      {
+       "status": "investigating",
+       "at": "2026-12-14T23:51:45.412-08:00",
+       "body": "Some users in Poland may experience latency or degraded performance when making direct buys with BLIK due to an issue with our payment provider. Our team is investigating this issue and will provide an update shortly. Your funds are safe."
+      }
+     ],
+     "url": "https://stspg.io/47mzgsdlh69j"
+    },
     {
      "id": "0tlgts8cn5y8",
      "name": "INR withdrawals are now available",
@@ -5442,7 +5494,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 860.48,
+     "durationHours": 860.99,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -5491,6 +5543,28 @@
     }
    ],
    "incidents": [
+    {
+     "id": "wzct5td1z5n7",
+     "name": "Degraded Performance - Buys with BLIK",
+     "status": "investigating",
+     "impact": "minor",
+     "createdAt": "2026-12-14T23:51:45.000-08:00",
+     "resolvedAt": null,
+     "durationHours": 0.26,
+     "components": [
+      "Blik (Poland)"
+     ],
+     "environment": "production",
+     "latestUpdate": "Some users in Poland may experience latency or degraded performance when making direct buys with BLIK due to an issue with our payment provider. Our team is investigating this issue and will provide an update shortly. Your funds are safe.",
+     "updates": [
+      {
+       "status": "investigating",
+       "at": "2026-12-14T23:51:45.412-08:00",
+       "body": "Some users in Poland may experience latency or degraded performance when making direct buys with BLIK due to an issue with our payment provider. Our team is investigating this issue and will provide an update shortly. Your funds are safe."
+      }
+     ],
+     "url": "https://stspg.io/47mzgsdlh69j"
+    },
     {
      "id": "xs8hs31w8674",
      "name": "Coinbase Support and Help Center",
@@ -6254,7 +6328,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 860.48,
+     "durationHours": 860.99,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7017,57 +7091,27 @@
       }
      ],
      "url": "https://stspg.io/m0gycfjv2jk1"
-    },
-    {
-     "id": "mh5hq2r1ccls",
-     "name": "Delayed Fiat Deposits — India",
-     "status": "resolved",
-     "impact": "none",
-     "createdAt": "2026-10-14T16:16:43.485-07:00",
-     "resolvedAt": "2026-10-14T17:38:31.858-07:00",
-     "durationHours": 1.36,
-     "components": [],
-     "environment": "production",
-     "latestUpdate": "This incident has been resolved.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-10-14T16:16:43.541-07:00",
-       "body": "Some users in India may experience delays or be unable to complete fiat deposit setup. Our team is investigating this issue and will provide an update shortly. Your funds are safe."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-10-14T17:38:26.426-07:00",
-       "body": "A fix has been implemented and we are monitoring the results."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-10-14T17:38:31.858-07:00",
-       "body": "This incident has been resolved."
-      }
-     ],
-     "url": "https://stspg.io/m2s1jrd6z8kg"
     }
    ],
    "stats": {
-    "incidents30d": 16,
+    "incidents30d": 17,
     "incidents90d": 50,
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 1853.8,
-    "unresolved": 1,
+    "productionHours90d": 1852.5,
+    "unresolved": 2,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2714.3,
+    "incidentHours90d": 2713.7,
     "capped": true
    },
    "monthlyProduction": {
-    "2026-10": 20,
+    "2026-10": 19,
     "2026-11": 24,
-    "2026-12": 6
+    "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "fireblocks",
@@ -7475,7 +7519,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   },
   {
    "id": "chainalysis",
@@ -7496,7 +7540,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 1023.77,
+     "durationHours": 1024.27,
      "components": [
       "KYT API",
       "Reactor",
@@ -7815,7 +7859,7 @@
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
      "resolvedAt": null,
-     "durationHours": 1023.77,
+     "durationHours": 1024.27,
      "components": [
       "KYT API",
       "Reactor",
@@ -8165,7 +8209,7 @@
     "productionHours90d": 300.6,
     "unresolved": 1,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1324.4,
+    "incidentHours90d": 1324.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -8175,7 +8219,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-15T07:36:43.233015+00:00"
+   "retrievedAt": "2026-12-15T08:07:03.622825+00:00"
   }
  ]
 }
