@@ -1,46 +1,48 @@
 {
   "schemaVersion": 1,
-  "collectedAt": "2026-12-16T06:34:46.426038+00:00",
+  "collectedAt": "2026-12-16T07:04:41.263795+00:00",
   "feeds": {
     "chains": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "stablecoins": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "supplyHistory": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "usdidr": {
-      "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "status": "retained",
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00",
+      "error": "ValueError",
+      "message": "Public source could not be validated in this run."
     },
     "usdsgd": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "btc": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "eth": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "ust10y": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "org.owline.kasirpintar": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "com.payfazz.android": {
       "status": "retrieved",
-      "attemptedAt": "2026-12-16T06:34:46.426038+00:00"
+      "attemptedAt": "2026-12-16T07:04:41.263795+00:00"
     }
   },
   "data": {
@@ -48,66 +50,66 @@
       {
         "name": "Ethereum",
         "layer": "L1",
-        "tvl": 67748263607.09758,
+        "tvl": 67670026389.08571,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Solana",
         "layer": "L1",
-        "tvl": 7814187665.673804,
+        "tvl": 7797397996.3363285,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Tron",
         "layer": "L1",
-        "tvl": 6642638159.8118305,
+        "tvl": 6649894655.498939,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Base",
         "layer": "L2",
-        "tvl": 5658234966.583281,
+        "tvl": 5646315898.449192,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Arbitrum",
         "layer": "L2",
-        "tvl": 1665014435.2546387,
+        "tvl": 1663790885.0789874,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Optimism",
         "layer": "L2",
-        "tvl": 986460567.5196917,
+        "tvl": 986187282.5247947,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Avalanche",
         "layer": "L1",
-        "tvl": 896156287.0527556,
+        "tvl": 896429107.0661826,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       },
       {
         "name": "Polygon",
         "layer": "Sidechain",
-        "tvl": 612084644.6758767,
+        "tvl": 611652355.1124902,
         "sourceUrl": "https://api.llama.fi/chains",
         "observedAt": null,
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
       }
     ],
     "stablecoins": [
@@ -254,7 +256,7 @@
           "Omni"
         ],
         "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
         "observedAt": null
       },
       {
@@ -434,7 +436,7 @@
           "Nero"
         ],
         "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
         "observedAt": null
       },
       {
@@ -451,7 +453,7 @@
           "Ethereum"
         ],
         "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
         "observedAt": null
       },
       {
@@ -473,7 +475,7 @@
           "XRPL"
         ],
         "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
         "observedAt": null
       },
       {
@@ -490,7 +492,7 @@
           "Polygon"
         ],
         "sourceUrl": "https://stablecoins.llama.fi/stablecoins?includePrices=true",
-        "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+        "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
         "observedAt": null
       }
     ],
@@ -1964,7 +1966,7 @@
       "unit": "USD",
       "scope": "USD-pegged stablecoins; provider aggregate",
       "sourceUrl": "https://stablecoins.llama.fi/stablecoincharts/all",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00"
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00"
     },
     "usdidr": {
       "id": "usdidr",
@@ -2513,8 +2515,8 @@
       "label": "USD / SGD",
       "unit": "SGD per USD",
       "value": 1.3016,
-      "observedAt": "2026-12-16T06:34:45+00:00",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "observedAt": "2026-12-16T07:04:40+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "sourceUrl": "https://finance.yahoo.com/quote/SGD%3DX",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/SGD%3DX?range=6mo&interval=1d",
       "points": [
@@ -3044,19 +3046,19 @@
         },
         {
           "date": "2026-12-16",
-          "value": 1.3015999794006348
+          "value": 1.3015799522399902
         }
       ],
-      "changePct": 0.19398075131729087,
+      "changePct": 0.19243910950732523,
       "marketState": "Provider daily observations; may be delayed"
     },
     "btc": {
       "id": "btc",
       "label": "Bitcoin",
       "unit": "USD",
-      "value": 44266.78,
-      "observedAt": "2026-12-16T06:34:44+00:00",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "value": 44163.08,
+      "observedAt": "2026-12-16T07:04:36+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "sourceUrl": "https://finance.yahoo.com/quote/BTC-USD",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=6mo&interval=1d",
       "points": [
@@ -3789,20 +3791,24 @@
           "value": 45696.640625
         },
         {
+          "date": "2026-12-15",
+          "value": 44234.39453125
+        },
+        {
           "date": "2026-12-16",
-          "value": 44266.78125
+          "value": 44163.078125
         }
       ],
-      "changePct": -3.12902514373834,
+      "changePct": -0.16122387794778037,
       "marketState": "Provider daily observations; may be delayed"
     },
     "eth": {
       "id": "eth",
       "label": "Ethereum",
       "unit": "USD",
-      "value": 1390.43,
-      "observedAt": "2026-12-16T06:34:41+00:00",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "value": 1387.29,
+      "observedAt": "2026-12-16T07:04:37+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "sourceUrl": "https://finance.yahoo.com/quote/ETH-USD",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?range=6mo&interval=1d",
       "points": [
@@ -4535,11 +4541,15 @@
           "value": 1383.436767578125
         },
         {
+          "date": "2026-12-15",
+          "value": 1379.5850830078125
+        },
+        {
           "date": "2026-12-16",
-          "value": 1390.4300537109375
+          "value": 1387.2900390625
         }
       ],
-      "changePct": 0.5055009594009174,
+      "changePct": 0.5584980694259833,
       "marketState": "Provider daily observations; may be delayed"
     },
     "ust10y": {
@@ -4548,7 +4558,7 @@
       "unit": "%",
       "value": 4.839,
       "observedAt": "2026-12-15T19:59:54+00:00",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "sourceUrl": "https://finance.yahoo.com/quote/%5ETNX",
       "apiUrl": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=6mo&interval=1d",
       "points": [
@@ -5073,7 +5083,7 @@
       "reviews": [],
       "sentiment": null,
       "sourceUrl": "https://play.google.com/store/apps/details?id=org.owline.kasirpintar&hl=id&gl=ID",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "observedAt": null,
       "scope": "Google Play Indonesia; aggregate rating, not sentiment. Review sample unavailable.",
       "logo": "assets/org.owline.kasirpintar.png"
@@ -5087,7 +5097,7 @@
       "reviews": [],
       "sentiment": null,
       "sourceUrl": "https://play.google.com/store/apps/details?id=com.payfazz.android&hl=id&gl=ID",
-      "retrievedAt": "2026-12-16T06:34:46.426038+00:00",
+      "retrievedAt": "2026-12-16T07:04:41.263795+00:00",
       "observedAt": null,
       "scope": "Google Play Indonesia; aggregate rating, not sentiment. Review sample unavailable.",
       "logo": "assets/com.payfazz.android.png"
