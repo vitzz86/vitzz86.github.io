@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-16T19:35:35.350659+00:00",
+ "collectedAt": "2026-12-16T20:05:46.475543+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -66,6 +66,12 @@
      "environment": "production"
     },
     {
+     "name": "Disbursement - BPI",
+     "group": "Philippines - Payouts",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
      "name": "Global Payouts - GBP",
      "group": "Global Payouts",
      "status": "under_maintenance",
@@ -84,6 +90,18 @@
      "environment": "production"
     },
     {
+     "name": "Disbursement - BNI",
+     "group": "Indonesia - Payouts",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - GCASH",
+     "group": "Philippines - Payouts",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
      "name": "Global Payouts - MYR",
      "group": "Global Payouts",
      "status": "under_maintenance",
@@ -92,6 +110,12 @@
     {
      "name": "Autowithdrawal",
      "group": "Dashboard",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - Paymaya",
+     "group": "Philippines - Payouts",
      "status": "under_maintenance",
      "environment": "production"
     },
@@ -132,8 +156,20 @@
      "environment": "production"
     },
     {
+     "name": "Disbursement - Other Philippines banks and E-Wallets",
+     "group": "Philippines - Payouts",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
      "name": "Payouts",
      "group": "Callback",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - Other Indonesia banks and E-Wallets",
+     "group": "Indonesia - Payouts",
      "status": "under_maintenance",
      "environment": "production"
     },
@@ -168,6 +204,12 @@
      "environment": "production"
     },
     {
+     "name": "Remittance Payouts",
+     "group": null,
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
      "name": "Credit/Debit Cards",
      "group": "Thailand - Payments",
      "status": "under_maintenance",
@@ -198,8 +240,8 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 31,
-   "degradedProduction": 31,
+   "degradedCount": 38,
+   "degradedProduction": 38,
    "active": [
     {
      "id": "zvgmyt2mnffl",
@@ -208,7 +250,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 58.7,
+     "durationHours": 59.2,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -230,7 +272,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 950.88,
+     "durationHours": 951.39,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -252,7 +294,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1192.51,
+     "durationHours": 1193.01,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -285,7 +327,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1231.96,
+     "durationHours": 1232.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -307,7 +349,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1718.05,
+     "durationHours": 1718.55,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -341,7 +383,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1714.67,
+     "durationHours": 1715.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -358,23 +400,6 @@
     }
    ],
    "maintenance": [
-    {
-     "name": "Scheduled Maintenance Notice: December 17, 2026",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-17T03:00:00.000+07:00",
-     "scheduledUntil": "2026-12-17T04:00:00.000+07:00",
-     "components": [
-      "Dashboard",
-      "Disbursement - BCA",
-      "Disbursement - BDO",
-      "TH All Destinations",
-      "Disbursement - UOB",
-      "Global Payouts - EUR",
-      "Disbursement - SPEI",
-      "Dashboard Withdrawals"
-     ],
-     "url": "https://stspg.io/3w12jcvv0mcg"
-    },
     {
      "name": "Scheduled Maintenance for BPI Direct Debit",
      "status": "scheduled",
@@ -444,6 +469,23 @@
       "Virtual Account - Mandiri"
      ],
      "url": "https://stspg.io/mtw4jmd4v5xl"
+    },
+    {
+     "name": "Scheduled Maintenance Notice: December 17, 2026",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-17T03:00:00.000+07:00",
+     "scheduledUntil": "2026-12-17T04:00:00.000+07:00",
+     "components": [
+      "Dashboard",
+      "Disbursement - BCA",
+      "Disbursement - BDO",
+      "TH All Destinations",
+      "Disbursement - UOB",
+      "Global Payouts - EUR",
+      "Disbursement - SPEI",
+      "Dashboard Withdrawals"
+     ],
+     "url": "https://stspg.io/3w12jcvv0mcg"
     },
     {
      "name": "Announcement: Krungsri (BAY) Installment System Maintenance 16/12/2026",
@@ -1906,7 +1948,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "airwallex",
@@ -2300,7 +2342,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "stripe",
@@ -2315,16 +2357,6 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
-    {
-     "name": "Scheduled maintenance for TWINT",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-16T20:00:00.000Z",
-     "scheduledUntil": "2026-12-16T21:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/n70wj1h7sx3s"
-    },
     {
      "name": "Scheduled maintenance for BLIK",
      "status": "scheduled",
@@ -2376,16 +2408,6 @@
      "url": "https://stspg.io/g1nf4tr6h3gs"
     },
     {
-     "name": "Scheduled maintenance for MB WAY",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-21T02:00:00.000Z",
-     "scheduledUntil": "2026-12-21T03:30:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/bwd7zw7k7zqv"
-    },
-    {
      "name": "Scheduled maintenance for Multibanco",
      "status": "scheduled",
      "scheduledFor": "2026-12-21T02:00:00.000Z",
@@ -2394,6 +2416,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/60s0h9twts61"
+    },
+    {
+     "name": "Scheduled maintenance for MB WAY",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-21T02:00:00.000Z",
+     "scheduledUntil": "2026-12-21T03:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/bwd7zw7k7zqv"
     },
     {
      "name": "Scheduled maintenance for TWINT",
@@ -2414,6 +2446,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/6ctr7n2hrhzg"
+    },
+    {
+     "name": "Scheduled maintenance for TWINT",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-16T20:00:00.000Z",
+     "scheduledUntil": "2026-12-16T21:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/n70wj1h7sx3s"
     }
    ],
    "incidents": [
@@ -3185,7 +3227,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "wise",
@@ -3206,7 +3248,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 344.25,
+     "durationHours": 344.75,
      "components": [
       "💸 Payments"
      ],
@@ -3268,7 +3310,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 344.25,
+     "durationHours": 344.75,
      "components": [
       "💸 Payments"
      ],
@@ -3387,7 +3429,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 708.0,
+    "incidentHours90d": 708.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3396,7 +3438,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "circle",
@@ -3448,7 +3490,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 25.53,
+     "durationHours": 26.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3476,7 +3518,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2331.54,
+     "durationHours": 2332.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3500,7 +3542,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2166.48,
+     "durationHours": 2166.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3530,7 +3572,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24727.59,
+     "durationHours": 24728.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3571,7 +3613,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 25.53,
+     "durationHours": 26.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4804,7 +4846,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 920.0,
+    "incidentHours90d": 920.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4814,7 +4856,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "paxos",
@@ -5447,7 +5489,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "coinbase",
@@ -5468,7 +5510,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 896.46,
+     "durationHours": 896.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6307,7 +6349,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 896.46,
+     "durationHours": 896.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7081,7 +7123,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2750.1,
+    "incidentHours90d": 2750.6,
     "capped": true
    },
    "monthlyProduction": {
@@ -7090,7 +7132,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "fireblocks",
@@ -7460,7 +7502,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   },
   {
    "id": "chainalysis",
@@ -8106,7 +8148,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T19:35:35.350659+00:00"
+   "retrievedAt": "2026-12-16T20:05:46.475543+00:00"
   }
  ]
 }
