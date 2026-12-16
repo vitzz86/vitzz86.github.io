@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-16T16:35:22.592513+00:00",
+ "collectedAt": "2026-12-16T17:06:02.881284+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -202,16 +202,10 @@
      "group": "Philippines - Payments",
      "status": "degraded_performance",
      "environment": "production"
-    },
-    {
-     "name": "QR Payments - QRPH",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
     }
    ],
-   "degradedCount": 33,
-   "degradedProduction": 33,
+   "degradedCount": 32,
+   "degradedProduction": 32,
    "active": [
     {
      "id": "p2xfvvw0lxts",
@@ -220,7 +214,7 @@
      "impact": "minor",
      "createdAt": "2026-12-16T23:31:58.929+07:00",
      "resolvedAt": null,
-     "durationHours": 0.06,
+     "durationHours": 0.57,
      "components": [
       "QR Payments - Xendit"
      ],
@@ -236,35 +230,13 @@
      "url": "https://stspg.io/w5nn04rymk3q"
     },
     {
-     "id": "yjsk6ynh1xjf",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-16T23:16:02.216+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.32,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-16T23:16:02.523+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
-      }
-     ],
-     "url": "https://stspg.io/glc8vd1s9k28"
-    },
-    {
      "id": "zvgmyt2mnffl",
      "name": "Payouts to PH_BPIDB unavailable in the Philippines",
      "status": "identified",
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 55.69,
+     "durationHours": 56.2,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -286,7 +258,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 947.88,
+     "durationHours": 948.39,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -308,7 +280,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1189.51,
+     "durationHours": 1190.02,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -341,7 +313,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1228.96,
+     "durationHours": 1229.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -363,7 +335,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1715.05,
+     "durationHours": 1715.56,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -397,7 +369,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1711.67,
+     "durationHours": 1712.18,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -510,19 +482,36 @@
       "Credit/Debit Cards"
      ],
      "url": "https://stspg.io/dqzgkfl23kpg"
-    },
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "in_progress",
-     "scheduledFor": "2026-12-16T22:55:00.667+07:00",
-     "scheduledUntil": "2026-12-17T00:05:00.667+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/8ygrcv7nv2lq"
     }
    ],
    "incidents": [
+    {
+     "id": "yjsk6ynh1xjf",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-16T23:16:02.216+07:00",
+     "resolvedAt": "2026-12-17T00:01:01.422+07:00",
+     "durationHours": 0.75,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-16T23:16:02.523+07:00",
+       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-17T00:01:01.422+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/glc8vd1s9k28"
+    },
     {
      "id": "p2xfvvw0lxts",
      "name": "QR_CODE XENDIT Indonesia Disruption",
@@ -530,7 +519,7 @@
      "impact": "minor",
      "createdAt": "2026-12-16T23:31:58.929+07:00",
      "resolvedAt": null,
-     "durationHours": 0.06,
+     "durationHours": 0.57,
      "components": [
       "QR Payments - Xendit"
      ],
@@ -575,28 +564,6 @@
       }
      ],
      "url": "https://stspg.io/c8zyf0ydw0v4"
-    },
-    {
-     "id": "yjsk6ynh1xjf",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-16T23:16:02.216+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.32,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-16T23:16:02.523+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
-      }
-     ],
-     "url": "https://stspg.io/glc8vd1s9k28"
     },
     {
      "id": "bgry995m8fxk",
@@ -1944,17 +1911,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 27.4,
-    "unresolved": 2,
+    "productionHours90d": 28.1,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 27.7,
+    "incidentHours90d": 28.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "airwallex",
@@ -1975,7 +1942,7 @@
      "impact": "minor",
      "createdAt": "2026-12-15T01:11:53.332Z",
      "resolvedAt": null,
-     "durationHours": 39.39,
+     "durationHours": 39.9,
      "components": [
       "Payouts"
      ],
@@ -2021,7 +1988,7 @@
      "impact": "minor",
      "createdAt": "2026-12-15T01:11:53.332Z",
      "resolvedAt": null,
-     "durationHours": 39.39,
+     "durationHours": 39.9,
      "components": [
       "Payouts"
      ],
@@ -2367,7 +2334,7 @@
     "productionHours90d": 90.8,
     "unresolved": 1,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 220.2,
+    "incidentHours90d": 220.7,
     "capped": false
    },
    "monthlyProduction": {
@@ -2376,7 +2343,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "stripe",
@@ -3261,7 +3228,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "wise",
@@ -3282,7 +3249,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 341.25,
+     "durationHours": 341.76,
      "components": [
       "💸 Payments"
      ],
@@ -3344,7 +3311,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 341.25,
+     "durationHours": 341.76,
      "components": [
       "💸 Payments"
      ],
@@ -3463,7 +3430,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 705.0,
+    "incidentHours90d": 705.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3472,7 +3439,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "circle",
@@ -3524,7 +3491,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 22.53,
+     "durationHours": 23.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3552,7 +3519,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2328.54,
+     "durationHours": 2329.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3576,7 +3543,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2163.47,
+     "durationHours": 2163.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3606,7 +3573,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24724.58,
+     "durationHours": 24725.1,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3647,7 +3614,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 22.53,
+     "durationHours": 23.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4880,7 +4847,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 917.0,
+    "incidentHours90d": 917.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4890,7 +4857,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "paxos",
@@ -5523,7 +5490,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "coinbase",
@@ -5544,7 +5511,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 893.46,
+     "durationHours": 893.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6383,7 +6350,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 893.46,
+     "durationHours": 893.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7157,7 +7124,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2747.1,
+    "incidentHours90d": 2747.6,
     "capped": true
    },
    "monthlyProduction": {
@@ -7166,7 +7133,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "fireblocks",
@@ -7536,7 +7503,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   },
   {
    "id": "chainalysis",
@@ -7549,15 +7516,17 @@
    "degraded": [],
    "degradedCount": 0,
    "degradedProduction": 0,
-   "active": [
+   "active": [],
+   "maintenance": [],
+   "incidents": [
     {
      "id": "wpnnvwyvcnkz",
      "name": "Security-related maintenance work",
-     "status": "investigating",
+     "status": "resolved",
      "impact": "major",
      "createdAt": "2026-11-02T15:50:35.000Z",
-     "resolvedAt": null,
-     "durationHours": 1056.75,
+     "resolvedAt": "2026-12-16T17:01:47.099Z",
+     "durationHours": 1057.19,
      "components": [
       "KYT API",
       "Reactor",
@@ -7568,23 +7537,8 @@
       "Sentinel"
      ],
      "environment": "production",
-     "latestUpdate": "Chainalysis Academy is now available. Enabled customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Customers continue to sign in with their usual Chainalysis credentials.",
+     "latestUpdate": "All Chainalysis products and services are fully operational, and we're closing this incident. Customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Our team at support@chainalysis.com is available.",
      "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-11-24T01:25:15.799Z",
-       "body": "IP allowlisting is no longer required for DS API access. Customers can now connect to the API from any network, and existing integrations continue to work as before. Signing in to the DS UI still requires an approved IP address. We’ll post an update when additional sign-in options become available."
-      },
-      {
-       "status": "investigating",
-       "at": "2026-11-25T01:54:38.265Z",
-       "body": "Customers can now sign in to the Data Solutions UI using email verification when connecting from outside an allowlisted network, provided their organization’s email domain has been approved for access. Signing in from an approved IP address works the same as before. Data Solutions API access remains available from any network, as noted in our previous update."
-      },
-      {
-       "status": "investigating",
-       "at": "2026-11-27T01:11:12.974Z",
-       "body": "Chain beta (EU) is now available to enabled customers connecting from an allowlisted IP address. Customers continue to sign in with their usual credentials. Chain beta (US) and email verification are not yet available. We'll post an update when they are. Sign-in to Chainalysis Academy is currently unavailable while maintenance continues. We'll post a further update when access resumes."
-      },
       {
        "status": "investigating",
        "at": "2026-12-02T00:53:45.955Z",
@@ -7599,13 +7553,15 @@
        "status": "investigating",
        "at": "2026-12-07T11:01:14.584Z",
        "body": "Chainalysis Academy is now available. Enabled customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Customers continue to sign in with their usual Chainalysis credentials."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-16T17:01:47.099Z",
+       "body": "All Chainalysis products and services are fully operational, and we're closing this incident. Customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Our team at support@chainalysis.com is available."
       }
      ],
      "url": "https://stspg.io/pvjrrlx7v6f5"
-    }
-   ],
-   "maintenance": [],
-   "incidents": [
+    },
     {
      "id": "xm71x7nh5fhs",
      "name": "Data Solutions API Unreachable",
@@ -7868,49 +7824,6 @@
       }
      ],
      "url": "https://stspg.io/qjq69nqgfjcs"
-    },
-    {
-     "id": "wpnnvwyvcnkz",
-     "name": "Security-related maintenance work",
-     "status": "investigating",
-     "impact": "major",
-     "createdAt": "2026-11-02T15:50:35.000Z",
-     "resolvedAt": null,
-     "durationHours": 1056.75,
-     "components": [
-      "KYT API",
-      "Reactor",
-      "Hexagate",
-      "KYT UI",
-      "Address Screening",
-      "Rapid Lookup",
-      "Sentinel"
-     ],
-     "environment": "production",
-     "latestUpdate": "Chainalysis Academy is now available. Enabled customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Customers continue to sign in with their usual Chainalysis credentials.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-11-27T01:11:12.974Z",
-       "body": "Chain beta (EU) is now available to enabled customers connecting from an allowlisted IP address. Customers continue to sign in with their usual credentials. Chain beta (US) and email verification are not yet available. We'll post an update when they are. Sign-in to Chainalysis Academy is currently unavailable while maintenance continues. We'll post a further update when access resumes."
-      },
-      {
-       "status": "investigating",
-       "at": "2026-12-02T00:53:45.955Z",
-       "body": "The Knowledge Base has been migrated and is now available at developers.chainalysis.com. Sign in through any Chainalysis product to access product documentation."
-      },
-      {
-       "status": "investigating",
-       "at": "2026-12-04T01:23:52.252Z",
-       "body": "Chain beta is now available in both the EU and US environments, in the Chain app and through MCP. Enabled customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Customers continue to sign in with their usual credentials. Chain within Reactor and KYT, and scheduled automations, are not yet available."
-      },
-      {
-       "status": "investigating",
-       "at": "2026-12-07T11:01:14.584Z",
-       "body": "Chainalysis Academy is now available. Enabled customers can sign in from an allowlisted IP address or, when connecting from outside an approved network, using email verification. Customers continue to sign in with their usual Chainalysis credentials."
-      }
-     ],
-     "url": "https://stspg.io/pvjrrlx7v6f5"
     },
     {
      "id": "xycff2qx53kq",
@@ -8223,10 +8136,10 @@
     "production90d": 19,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 9,
-    "productionHours90d": 300.6,
-    "unresolved": 1,
+    "productionHours90d": 1357.8,
+    "unresolved": 0,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1357.4,
+    "incidentHours90d": 1357.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -8236,7 +8149,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T16:35:22.592513+00:00"
+   "retrievedAt": "2026-12-16T17:06:02.881284+00:00"
   }
  ]
 }
