@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-16T18:35:57.083795+00:00",
+ "collectedAt": "2026-12-16T19:05:53.783394+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -208,7 +208,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 57.7,
+     "durationHours": 58.2,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -230,7 +230,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 949.89,
+     "durationHours": 950.39,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -252,7 +252,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1191.52,
+     "durationHours": 1192.02,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -285,7 +285,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1230.97,
+     "durationHours": 1231.47,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -307,7 +307,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1717.06,
+     "durationHours": 1717.56,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -341,7 +341,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1713.68,
+     "durationHours": 1714.17,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -1906,7 +1906,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "airwallex",
@@ -1919,40 +1919,7 @@
    "degraded": [],
    "degradedCount": 0,
    "degradedProduction": 0,
-   "active": [
-    {
-     "id": "82xtftjkt80k",
-     "name": "Third-party issue causing CAD direct debit payout failures",
-     "status": "monitoring",
-     "impact": "minor",
-     "createdAt": "2026-12-15T01:11:53.332Z",
-     "resolvedAt": null,
-     "durationHours": 41.4,
-     "components": [
-      "Payouts"
-     ],
-     "environment": "production",
-     "latestUpdate": "The issue affecting CAD direct debit payouts has been remediated. We are monitoring our own service metrics to ensure continued stability.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-12-15T01:11:53.466Z",
-       "body": "Since 20:00 UTC on 2 December 2026, we have observed an issue affecting CAD direct debit payouts resulting in debit funds failure. Initial investigation suggests the issue is external to Airwallex. We will provide an update as soon as more information is available."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-15T20:41:47.482Z",
-       "body": "We have identified that the service disruption affecting CAD direct debit payouts is due to an issue external to Airwallex. We will provide updates as more information becomes available."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-12-16T03:15:29.849Z",
-       "body": "The issue affecting CAD direct debit payouts has been remediated. We are monitoring our own service metrics to ensure continued stability."
-      }
-     ],
-     "url": "https://stspg.io/0mz4qn0db7v8"
-    }
-   ],
+   "active": [],
    "maintenance": [
     {
      "name": "Scheduled maintenance for FPX",
@@ -1969,16 +1936,16 @@
     {
      "id": "82xtftjkt80k",
      "name": "Third-party issue causing CAD direct debit payout failures",
-     "status": "monitoring",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-15T01:11:53.332Z",
-     "resolvedAt": null,
-     "durationHours": 41.4,
+     "resolvedAt": "2026-12-16T18:46:01.251Z",
+     "durationHours": 41.57,
      "components": [
       "Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "The issue affecting CAD direct debit payouts has been remediated. We are monitoring our own service metrics to ensure continued stability.",
+     "latestUpdate": "From 20:00 on 2 December 2026 to 18:54 UTC on 15 December 2026, we observed an issue external to Airwallex impacting CAD direct debit payouts. The issue is resolved and all affected systems are restored to full functionality.",
      "updates": [
       {
        "status": "investigating",
@@ -1994,6 +1961,11 @@
        "status": "monitoring",
        "at": "2026-12-16T03:15:29.849Z",
        "body": "The issue affecting CAD direct debit payouts has been remediated. We are monitoring our own service metrics to ensure continued stability."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-16T18:46:01.251Z",
+       "body": "From 20:00 on 2 December 2026 to 18:54 UTC on 15 December 2026, we observed an issue external to Airwallex impacting CAD direct debit payouts. The issue is resolved and all affected systems are restored to full functionality."
       }
      ],
      "url": "https://stspg.io/0mz4qn0db7v8"
@@ -2316,10 +2288,10 @@
     "production90d": 10,
     "nonProduction90d": 2,
     "productionMajorOrCritical90d": 2,
-    "productionHours90d": 90.8,
-    "unresolved": 1,
+    "productionHours90d": 132.3,
+    "unresolved": 0,
     "majorOrCritical90d": 2,
-    "incidentHours90d": 222.2,
+    "incidentHours90d": 222.3,
     "capped": false
    },
    "monthlyProduction": {
@@ -2328,7 +2300,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "stripe",
@@ -3213,7 +3185,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "wise",
@@ -3234,7 +3206,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 343.26,
+     "durationHours": 343.76,
      "components": [
       "💸 Payments"
      ],
@@ -3296,7 +3268,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 343.26,
+     "durationHours": 343.76,
      "components": [
       "💸 Payments"
      ],
@@ -3415,7 +3387,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 707.0,
+    "incidentHours90d": 707.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3424,7 +3396,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "circle",
@@ -3476,7 +3448,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 24.54,
+     "durationHours": 25.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3504,7 +3476,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2330.55,
+     "durationHours": 2331.05,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3528,7 +3500,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2165.48,
+     "durationHours": 2165.98,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3558,7 +3530,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24726.59,
+     "durationHours": 24727.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3599,7 +3571,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 24.54,
+     "durationHours": 25.04,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4832,7 +4804,7 @@
     "productionHours90d": 333.9,
     "unresolved": 1,
     "majorOrCritical90d": 39,
-    "incidentHours90d": 919.0,
+    "incidentHours90d": 919.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -4842,7 +4814,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "paxos",
@@ -4868,7 +4840,7 @@
      "name": "Paxos - USDG Rewards Migration",
      "status": "in_progress",
      "scheduledFor": "2026-12-16T16:00:00.000Z",
-     "scheduledUntil": "2026-12-16T22:00:00.000Z",
+     "scheduledUntil": "2026-12-17T22:00:00.000Z",
      "components": [
       "Smart Contract"
      ],
@@ -5475,7 +5447,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "coinbase",
@@ -5496,7 +5468,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 895.47,
+     "durationHours": 895.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6335,7 +6307,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 895.47,
+     "durationHours": 895.97,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -7109,7 +7081,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2749.1,
+    "incidentHours90d": 2749.6,
     "capped": true
    },
    "monthlyProduction": {
@@ -7118,7 +7090,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "fireblocks",
@@ -7488,7 +7460,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   },
   {
    "id": "chainalysis",
@@ -8134,7 +8106,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-16T18:35:57.083795+00:00"
+   "retrievedAt": "2026-12-16T19:05:53.783394+00:00"
   }
  ]
 }
