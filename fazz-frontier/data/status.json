@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-17T16:07:32.902447+00:00",
+ "collectedAt": "2026-12-17T16:31:02.755799+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -52,7 +52,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 79.23,
+     "durationHours": 79.62,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -74,7 +74,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 971.42,
+     "durationHours": 971.81,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -96,7 +96,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1213.04,
+     "durationHours": 1213.43,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -129,7 +129,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1252.5,
+     "durationHours": 1252.89,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -151,7 +151,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1738.58,
+     "durationHours": 1738.98,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -185,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1735.2,
+     "durationHours": 1735.59,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -264,6 +264,33 @@
     }
    ],
    "incidents": [
+    {
+     "id": "5p2p1zld68l7",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-17T23:12:31.511+07:00",
+     "resolvedAt": "2026-12-17T23:27:28.982+07:00",
+     "durationHours": 0.25,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-17T23:12:31.661+07:00",
+       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.119% of requests in the last 15 minutes…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-17T23:27:28.982+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/mgcptsykzwy3"
+    },
     {
      "id": "qgx5zk81qq9b",
      "name": "Payouts Disruption in Philippines",
@@ -1663,33 +1690,6 @@
       }
      ],
      "url": "https://stspg.io/sg562vwddylq"
-    },
-    {
-     "id": "1ggs8btr3lrb",
-     "name": "QR_CODE QRPH Philippines Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-15T21:52:30.049+07:00",
-     "resolvedAt": "2026-12-15T22:14:29.880+07:00",
-     "durationHours": 0.37,
-     "components": [
-      "QR Payments - QRPH"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-15T21:52:30.206+07:00",
-       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on QR_CODE for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Market: ph - Over 0.133% of requests in the last 15 minutes…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-15T22:14:29.880+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/vxjhvx3qz7lp"
     }
    ],
    "stats": {
@@ -1698,17 +1698,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 21.9,
+    "productionHours90d": 21.8,
     "unresolved": 0,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 21.9,
+    "incidentHours90d": 21.8,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "airwallex",
@@ -2102,7 +2102,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "stripe",
@@ -2148,14 +2148,14 @@
      "url": "https://stspg.io/g1nf4tr6h3gs"
     },
     {
-     "name": "Scheduled maintenance for Multibanco",
+     "name": "Scheduled maintenance for TWINT",
      "status": "scheduled",
-     "scheduledFor": "2026-12-21T02:00:00.000Z",
-     "scheduledUntil": "2026-12-21T03:30:00.000Z",
+     "scheduledFor": "2026-12-20T05:00:00.000Z",
+     "scheduledUntil": "2026-12-20T06:00:00.000Z",
      "components": [
       "Acquirers and payment methods"
      ],
-     "url": "https://stspg.io/60s0h9twts61"
+     "url": "https://stspg.io/gzvlz28mp7db"
     },
     {
      "name": "Scheduled maintenance for MB WAY",
@@ -2166,6 +2166,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/bwd7zw7k7zqv"
+    },
+    {
+     "name": "Scheduled maintenance for Multibanco",
+     "status": "scheduled",
+     "scheduledFor": "2026-12-21T02:00:00.000Z",
+     "scheduledUntil": "2026-12-21T03:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/60s0h9twts61"
     },
     {
      "name": "Scheduled maintenance for TWINT",
@@ -2957,7 +2967,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "wise",
@@ -2978,7 +2988,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 364.78,
+     "durationHours": 365.17,
      "components": [
       "💸 Payments"
      ],
@@ -3040,7 +3050,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 364.78,
+     "durationHours": 365.17,
      "components": [
       "💸 Payments"
      ],
@@ -3159,7 +3169,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 728.5,
+    "incidentHours90d": 728.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -3168,7 +3178,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "circle",
@@ -3179,6 +3189,12 @@
    "description": "Partial System Outage",
    "componentCount": 347,
    "degraded": [
+    {
+     "name": "Circle xReserve - Canton - Testnet",
+     "group": "Circle xReserve APIs",
+     "status": "under_maintenance",
+     "environment": "non-production"
+    },
     {
      "name": "Circle CCTP - Sandbox",
      "group": "Circle Cross-Chain Transfer Protocol",
@@ -3210,7 +3226,7 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 5,
+   "degradedCount": 6,
    "degradedProduction": 2,
    "active": [
     {
@@ -3220,7 +3236,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 46.07,
+     "durationHours": 46.46,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3248,7 +3264,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2352.08,
+     "durationHours": 2352.47,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3272,7 +3288,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2187.01,
+     "durationHours": 2187.4,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3302,7 +3318,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24748.12,
+     "durationHours": 24748.51,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3333,6 +3349,16 @@
       "Public Faucet – XLM Testnet"
      ],
      "url": "https://stspg.io/4nv8tz5thtgp"
+    },
+    {
+     "name": "Circle xReserve (USDCx) on Canton Testnet — Scheduled Maintenance",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-17T16:30:00.000Z",
+     "scheduledUntil": "2026-12-17T17:30:00.000Z",
+     "components": [
+      "Circle xReserve - Canton - Testnet"
+     ],
+     "url": "https://stspg.io/pg30q6c2lr3c"
     }
    ],
    "incidents": [
@@ -3343,7 +3369,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 46.07,
+     "durationHours": 46.46,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4548,7 +4574,7 @@
     "productionHours90d": 330.7,
     "unresolved": 1,
     "majorOrCritical90d": 38,
-    "incidentHours90d": 937.4,
+    "incidentHours90d": 937.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -4558,7 +4584,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "paxos",
@@ -5191,7 +5217,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "coinbase",
@@ -5212,7 +5238,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 917.0,
+     "durationHours": 917.39,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6051,7 +6077,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 917.0,
+     "durationHours": 917.39,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6825,7 +6851,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2770.7,
+    "incidentHours90d": 2771.1,
     "capped": true
    },
    "monthlyProduction": {
@@ -6834,7 +6860,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "fireblocks",
@@ -6862,7 +6888,7 @@
      "impact": "minor",
      "createdAt": "2026-12-17T13:35:40.000Z",
      "resolvedAt": null,
-     "durationHours": 2.53,
+     "durationHours": 2.92,
      "components": [
       "Polkadot"
      ],
@@ -6892,7 +6918,7 @@
      "impact": "minor",
      "createdAt": "2026-12-17T13:35:40.000Z",
      "resolvedAt": null,
-     "durationHours": 2.53,
+     "durationHours": 2.92,
      "components": [
       "Polkadot"
      ],
@@ -7257,7 +7283,7 @@
     "productionHours90d": 16.6,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 19.1,
+    "incidentHours90d": 19.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -7266,7 +7292,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   },
   {
    "id": "chainalysis",
@@ -7912,7 +7938,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T16:07:32.902447+00:00"
+   "retrievedAt": "2026-12-17T16:31:02.755799+00:00"
   }
  ]
 }
