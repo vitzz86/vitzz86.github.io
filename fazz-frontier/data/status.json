@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-17T22:07:22.629721+00:00",
+ "collectedAt": "2026-12-17T22:37:21.736348+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -52,7 +52,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 85.23,
+     "durationHours": 85.72,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -74,7 +74,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 977.41,
+     "durationHours": 977.91,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -96,7 +96,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1219.04,
+     "durationHours": 1219.54,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -129,7 +129,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1258.49,
+     "durationHours": 1258.99,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -151,7 +151,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1744.58,
+     "durationHours": 1745.08,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -185,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1741.2,
+     "durationHours": 1741.7,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -254,6 +254,33 @@
     }
    ],
    "incidents": [
+    {
+     "id": "0l367pkhl6g3",
+     "name": "QR_CODE DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-18T05:32:08.989+07:00",
+     "resolvedAt": "2026-12-18T05:35:10.095+07:00",
+     "durationHours": 0.05,
+     "components": [
+      "QR Payments - DANA"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-18T05:32:09.120+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-18T05:35:10.095+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/8v9bqcbmdrqy"
+    },
     {
      "id": "42zhww08qnb1",
      "name": "EWALLET TRUEMONEY Thailand Disruption",
@@ -1642,33 +1669,6 @@
       }
      ],
      "url": "https://stspg.io/d5msbcwxb2q3"
-    },
-    {
-     "id": "dc1xcqsdh9fr",
-     "name": "QR_CODE DANA Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-16T04:19:10.706+07:00",
-     "resolvedAt": "2026-12-16T04:22:10.386+07:00",
-     "durationHours": 0.05,
-     "components": [
-      "QR Payments - DANA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-16T04:19:10.849+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-16T04:22:10.386+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/yr2hg91l4mfw"
     }
    ],
    "stats": {
@@ -1687,7 +1687,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "airwallex",
@@ -2070,7 +2070,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "stripe",
@@ -2935,7 +2935,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "wise",
@@ -2956,7 +2956,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 370.78,
+     "durationHours": 371.28,
      "components": [
       "💸 Payments"
      ],
@@ -3018,7 +3018,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 370.78,
+     "durationHours": 371.28,
      "components": [
       "💸 Payments"
      ],
@@ -3137,7 +3137,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 734.5,
+    "incidentHours90d": 735.0,
     "capped": false
    },
    "monthlyProduction": {
@@ -3146,7 +3146,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "circle",
@@ -3155,7 +3155,7 @@
    "url": "https://status.circle.com",
    "indicator": "major",
    "description": "Partial System Outage",
-   "componentCount": 347,
+   "componentCount": 350,
    "degraded": [
     {
      "name": "Circle CCTP - Sandbox",
@@ -3186,7 +3186,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 52.06,
+     "durationHours": 52.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3214,7 +3214,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2358.07,
+     "durationHours": 2358.57,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3238,7 +3238,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2193.01,
+     "durationHours": 2193.5,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3268,7 +3268,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24754.12,
+     "durationHours": 24754.62,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3296,7 +3296,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 52.06,
+     "durationHours": 52.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4473,7 +4473,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 37,
-    "incidentHours90d": 943.1,
+    "incidentHours90d": 943.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -4483,7 +4483,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "paxos",
@@ -5098,7 +5098,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "coinbase",
@@ -5119,7 +5119,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 922.99,
+     "durationHours": 923.49,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -5958,7 +5958,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 922.99,
+     "durationHours": 923.49,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6732,7 +6732,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2776.7,
+    "incidentHours90d": 2777.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -6741,7 +6741,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "fireblocks",
@@ -7148,7 +7148,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   },
   {
    "id": "chainalysis",
@@ -7756,7 +7756,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-17T22:07:22.629721+00:00"
+   "retrievedAt": "2026-12-17T22:37:21.736348+00:00"
   }
  ]
 }
