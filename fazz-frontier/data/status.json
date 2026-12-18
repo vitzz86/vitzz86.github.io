@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-18T00:37:32.015318+00:00",
+ "collectedAt": "2026-12-18T01:07:41.402386+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -40,11 +40,39 @@
      "group": "Philippines - Payments",
      "status": "degraded_performance",
      "environment": "production"
+    },
+    {
+     "name": "QR Payments - QRPH",
+     "group": "Philippines - Payments",
+     "status": "degraded_performance",
+     "environment": "production"
     }
    ],
-   "degradedCount": 5,
-   "degradedProduction": 5,
+   "degradedCount": 6,
+   "degradedProduction": 6,
    "active": [
+    {
+     "id": "r10qrhtft56m",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-18T07:38:01.505+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.49,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-18T07:38:01.637+07:00",
+       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
+      }
+     ],
+     "url": "https://stspg.io/ry3mssfv2zxw"
+    },
     {
      "id": "zvgmyt2mnffl",
      "name": "Payouts to PH_BPIDB unavailable in the Philippines",
@@ -52,7 +80,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 87.73,
+     "durationHours": 88.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -74,7 +102,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 979.92,
+     "durationHours": 980.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -96,7 +124,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1221.54,
+     "durationHours": 1222.05,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -129,7 +157,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1261.0,
+     "durationHours": 1261.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -151,7 +179,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1747.08,
+     "durationHours": 1747.59,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -185,7 +213,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1743.7,
+     "durationHours": 1744.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -254,6 +282,28 @@
     }
    ],
    "incidents": [
+    {
+     "id": "r10qrhtft56m",
+     "name": "QR_CODE QRPH Philippines Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-18T07:38:01.505+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.49,
+     "components": [
+      "QR Payments - QRPH"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-18T07:38:01.637+07:00",
+       "body": "Dear Valued Customers, We have detected issues with QRPH QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on QRPH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
+      }
+     ],
+     "url": "https://stspg.io/ry3mssfv2zxw"
+    },
     {
      "id": "nvhvrnvwvzd0",
      "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
@@ -1642,33 +1692,6 @@
       }
      ],
      "url": "https://stspg.io/dwgkj72h1xgt"
-    },
-    {
-     "id": "3mt6677s9mkf",
-     "name": "QR_CODE DANA Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-16T04:35:09.742+07:00",
-     "resolvedAt": "2026-12-16T04:37:10.401+07:00",
-     "durationHours": 0.03,
-     "components": [
-      "QR Payments - DANA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-16T04:35:09.859+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-16T04:37:10.401+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/hd35n9v943rb"
     }
    ],
    "stats": {
@@ -1678,16 +1701,16 @@
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
     "productionHours90d": 14.2,
-    "unresolved": 0,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 14.2,
+    "incidentHours90d": 14.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "airwallex",
@@ -2070,7 +2093,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "stripe",
@@ -2154,16 +2177,6 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/6ctr7n2hrhzg"
-    },
-    {
-     "name": "Scheduled maintenance for TWINT",
-     "status": "in_progress",
-     "scheduledFor": "2026-12-17T21:00:00.000Z",
-     "scheduledUntil": "2026-12-18T01:00:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/wpd2sdfhzsmg"
     }
    ],
    "incidents": [
@@ -2935,7 +2948,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "wise",
@@ -2956,7 +2969,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 373.28,
+     "durationHours": 373.79,
      "components": [
       "💸 Payments"
      ],
@@ -3018,7 +3031,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 373.28,
+     "durationHours": 373.79,
      "components": [
       "💸 Payments"
      ],
@@ -3137,7 +3150,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 737.0,
+    "incidentHours90d": 737.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3146,7 +3159,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "circle",
@@ -3186,7 +3199,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 54.57,
+     "durationHours": 55.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3214,7 +3227,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2360.58,
+     "durationHours": 2361.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3238,7 +3251,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2195.51,
+     "durationHours": 2196.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3268,7 +3281,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24756.62,
+     "durationHours": 24757.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3296,7 +3309,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 54.57,
+     "durationHours": 55.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4473,7 +4486,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 37,
-    "incidentHours90d": 945.6,
+    "incidentHours90d": 946.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4483,7 +4496,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "paxos",
@@ -5098,7 +5111,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "coinbase",
@@ -5119,7 +5132,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 925.5,
+     "durationHours": 926.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -5958,7 +5971,7 @@
      "impact": "none",
      "createdAt": "2026-11-09T03:07:44.350-08:00",
      "resolvedAt": null,
-     "durationHours": 925.5,
+     "durationHours": 926.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "Due to delays at our banking partner, your money may take up to 72 hours to reach your bank account. Your funds are safe.",
@@ -6732,7 +6745,7 @@
     "productionHours90d": 1853.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2779.2,
+    "incidentHours90d": 2779.7,
     "capped": true
    },
    "monthlyProduction": {
@@ -6741,7 +6754,7 @@
     "2026-12": 7
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "fireblocks",
@@ -7148,7 +7161,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   },
   {
    "id": "chainalysis",
@@ -7756,7 +7769,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T00:37:32.015318+00:00"
+   "retrievedAt": "2026-12-18T01:07:41.402386+00:00"
   }
  ]
 }
