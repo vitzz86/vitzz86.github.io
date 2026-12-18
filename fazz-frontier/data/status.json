@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-18T16:50:06.198337+00:00",
+ "collectedAt": "2026-12-18T17:06:59.722591+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -58,7 +58,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 10.75,
+     "durationHours": 11.03,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -80,7 +80,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 103.94,
+     "durationHours": 104.22,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -102,7 +102,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 996.12,
+     "durationHours": 996.41,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -124,7 +124,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1237.75,
+     "durationHours": 1238.03,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -157,7 +157,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1277.21,
+     "durationHours": 1277.49,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -179,7 +179,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1763.29,
+     "durationHours": 1763.57,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -213,7 +213,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1759.91,
+     "durationHours": 1760.19,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -259,16 +259,6 @@
       "Virtual Account - Mandiri"
      ],
      "url": "https://stspg.io/mtw4jmd4v5xl"
-    },
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "in_progress",
-     "scheduledFor": "2026-12-18T22:55:00.663+07:00",
-     "scheduledUntil": "2026-12-19T00:05:00.663+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/kwzdp5pwy2f3"
     }
    ],
    "incidents": [
@@ -447,7 +437,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 10.75,
+     "durationHours": 11.03,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -1681,14 +1671,14 @@
     "productionHours90d": 11.0,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 21.8,
+    "incidentHours90d": 22.0,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "airwallex",
@@ -2071,7 +2061,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "stripe",
@@ -2926,7 +2916,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "wise",
@@ -2947,7 +2937,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 389.49,
+     "durationHours": 389.77,
      "components": [
       "💸 Payments"
      ],
@@ -3009,7 +2999,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 389.49,
+     "durationHours": 389.77,
      "components": [
       "💸 Payments"
      ],
@@ -3128,7 +3118,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 753.2,
+    "incidentHours90d": 753.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3137,7 +3127,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "circle",
@@ -3177,7 +3167,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 70.78,
+     "durationHours": 71.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3205,7 +3195,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2376.79,
+     "durationHours": 2377.07,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3229,7 +3219,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2211.72,
+     "durationHours": 2212.0,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3259,7 +3249,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24772.83,
+     "durationHours": 24773.11,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3287,7 +3277,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 70.78,
+     "durationHours": 71.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4464,7 +4454,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 37,
-    "incidentHours90d": 961.9,
+    "incidentHours90d": 962.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4474,7 +4464,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "paxos",
@@ -5089,7 +5079,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "coinbase",
@@ -6694,7 +6684,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "fireblocks",
@@ -7101,7 +7091,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   },
   {
    "id": "chainalysis",
@@ -7709,7 +7699,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T16:50:06.198337+00:00"
+   "retrievedAt": "2026-12-18T17:06:59.722591+00:00"
   }
  ]
 }
