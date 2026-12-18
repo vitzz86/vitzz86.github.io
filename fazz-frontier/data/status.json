@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-18T10:37:19.620087+00:00",
+ "collectedAt": "2026-12-18T11:07:16.285904+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -11,12 +11,6 @@
    "description": "Partial System Outage",
    "componentCount": 211,
    "degraded": [
-    {
-     "name": "E-Wallets - Dana",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
     {
      "name": "Payouts",
      "group": "API",
@@ -54,31 +48,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 7,
-   "degradedProduction": 7,
+   "degradedCount": 6,
+   "degradedProduction": 6,
    "active": [
-    {
-     "id": "mx3x4mnlchk2",
-     "name": "EWALLET DANA Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-18T17:22:20.203+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.25,
-     "components": [
-      "E-Wallets - Dana"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.50% of requests in the last 10 minutes have been affected - First triggered at: 2026-12-18 17:16:15+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-18T17:22:20.357+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.50% of requests in the last 10 minutes have been…"
-      }
-     ],
-     "url": "https://stspg.io/m5l8wbb27rqn"
-    },
     {
      "id": "7f621nntfbyh",
      "name": "Over-The-Counter CEBUANA Philippines Disruption",
@@ -86,7 +58,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 4.54,
+     "durationHours": 5.04,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -108,7 +80,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 97.72,
+     "durationHours": 98.22,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -130,7 +102,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 989.91,
+     "durationHours": 990.41,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -152,7 +124,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1231.54,
+     "durationHours": 1232.04,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -185,7 +157,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1270.99,
+     "durationHours": 1271.49,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -207,7 +179,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1757.08,
+     "durationHours": 1757.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -241,7 +213,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1753.7,
+     "durationHours": 1754.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -311,23 +283,55 @@
    ],
    "incidents": [
     {
-     "id": "mx3x4mnlchk2",
+     "id": "0n6j6mldw5cp",
      "name": "EWALLET DANA Indonesia Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
-     "createdAt": "2026-12-18T17:22:20.203+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.25,
+     "createdAt": "2026-12-18T17:55:20.150+07:00",
+     "resolvedAt": "2026-12-18T18:04:20.519+07:00",
+     "durationHours": 0.15,
      "components": [
       "E-Wallets - Dana"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.50% of requests in the last 10 minutes have been affected - First triggered at: 2026-12-18 17:16:15+07:00 We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-18T17:55:20.299+07:00",
+       "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.40% of requests in the last 10 minutes have been…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-18T18:04:20.519+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/2bswgtpqhmd9"
+    },
+    {
+     "id": "mx3x4mnlchk2",
+     "name": "EWALLET DANA Indonesia Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2026-12-18T17:22:20.203+07:00",
+     "resolvedAt": "2026-12-18T17:42:20.157+07:00",
+     "durationHours": 0.33,
+     "components": [
+      "E-Wallets - Dana"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-18T17:22:20.357+07:00",
        "body": "Dear Valued Customers, We have detected issues with DANA EWALLET payments due to a disruption on our partner's end. Impact: - Intermittent timeouts on EWALLET for creation of charge requests - Merchants will be able to initiate transactions, but will receive a CHANNEL_UNAVAILABLE error with a HTTP 503 response on a percent of requests. - Over 5.50% of requests in the last 10 minutes have been…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-18T17:42:20.157+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/m5l8wbb27rqn"
@@ -366,7 +370,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 4.54,
+     "durationHours": 5.04,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -1684,33 +1688,6 @@
       }
      ],
      "url": "https://stspg.io/m0ds8s9fxs6n"
-    },
-    {
-     "id": "0d10cltm56sb",
-     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-16T08:49:28.640+07:00",
-     "resolvedAt": "2026-12-16T08:59:28.677+07:00",
-     "durationHours": 0.17,
-     "components": [
-      "Direct Debit - UnionBank eADA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-16T08:49:28.771+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-16T08:59:28.677+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/pg1g0j26psvb"
     }
    ],
    "stats": {
@@ -1719,17 +1696,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 11.2,
-    "unresolved": 2,
+    "productionHours90d": 11.5,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 16.0,
+    "incidentHours90d": 16.5,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "airwallex",
@@ -2112,7 +2089,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "stripe",
@@ -2967,7 +2944,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "wise",
@@ -2988,7 +2965,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 383.28,
+     "durationHours": 383.78,
      "components": [
       "💸 Payments"
      ],
@@ -3050,7 +3027,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 383.28,
+     "durationHours": 383.78,
      "components": [
       "💸 Payments"
      ],
@@ -3169,7 +3146,7 @@
     "productionHours90d": 363.8,
     "unresolved": 1,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 747.0,
+    "incidentHours90d": 747.5,
     "capped": false
    },
    "monthlyProduction": {
@@ -3178,7 +3155,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "circle",
@@ -3218,7 +3195,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 64.56,
+     "durationHours": 65.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3246,7 +3223,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2370.57,
+     "durationHours": 2371.07,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3270,7 +3247,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2205.5,
+     "durationHours": 2206.0,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3300,7 +3277,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24766.62,
+     "durationHours": 24767.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3328,7 +3305,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 64.56,
+     "durationHours": 65.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4505,7 +4482,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 37,
-    "incidentHours90d": 955.6,
+    "incidentHours90d": 956.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4515,7 +4492,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "paxos",
@@ -5130,20 +5107,64 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "coinbase",
    "name": "Coinbase",
    "role": "Exchange & on/off-ramp",
    "url": "https://status.coinbase.com",
-   "indicator": "none",
-   "description": "All Systems Operational",
+   "indicator": "minor",
+   "description": "Partially Degraded Service",
    "componentCount": 170,
-   "degraded": [],
-   "degradedCount": 0,
-   "degradedProduction": 0,
-   "active": [],
+   "degraded": [
+    {
+     "name": "Coinbase - Website",
+     "group": null,
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
+     "name": "Coinbase - Mobile",
+     "group": null,
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
+     "name": "Solana",
+     "group": "Digital Currencies",
+     "status": "degraded_performance",
+     "environment": "production"
+    }
+   ],
+   "degradedCount": 3,
+   "degradedProduction": 3,
+   "active": [
+    {
+     "id": "tj28vdjjnpky",
+     "name": "Delayed Sends and Receives - Solana",
+     "status": "investigating",
+     "impact": "minor",
+     "createdAt": "2026-12-18T03:04:24.951-08:00",
+     "resolvedAt": null,
+     "durationHours": 0.05,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile",
+      "Solana"
+     ],
+     "environment": "production",
+     "latestUpdate": "We are aware that some users may be experiencing delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We are working on this issue and will provide updates as the situation changes. Your funds are safe.",
+     "updates": [
+      {
+       "status": "investigating",
+       "at": "2026-12-18T03:04:25.152-08:00",
+       "body": "We are aware that some users may be experiencing delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We are working on this issue and will provide updates as the situation changes. Your funds are safe."
+      }
+     ],
+     "url": "https://stspg.io/cpbbmx0hc8zs"
+    }
+   ],
    "maintenance": [
     {
      "name": "Scheduled Maintenance: Coinbase.com",
@@ -5164,6 +5185,30 @@
     }
    ],
    "incidents": [
+    {
+     "id": "tj28vdjjnpky",
+     "name": "Delayed Sends and Receives - Solana",
+     "status": "investigating",
+     "impact": "minor",
+     "createdAt": "2026-12-18T03:04:24.951-08:00",
+     "resolvedAt": null,
+     "durationHours": 0.05,
+     "components": [
+      "Coinbase - Website",
+      "Coinbase - Mobile",
+      "Solana"
+     ],
+     "environment": "production",
+     "latestUpdate": "We are aware that some users may be experiencing delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We are working on this issue and will provide updates as the situation changes. Your funds are safe.",
+     "updates": [
+      {
+       "status": "investigating",
+       "at": "2026-12-18T03:04:25.152-08:00",
+       "body": "We are aware that some users may be experiencing delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We are working on this issue and will provide updates as the situation changes. Your funds are safe."
+      }
+     ],
+     "url": "https://stspg.io/cpbbmx0hc8zs"
+    },
     {
      "id": "0tlgts8cn5y8",
      "name": "INR withdrawals are now available",
@@ -6692,52 +6737,27 @@
       }
      ],
      "url": "https://stspg.io/l50srpzg6mfb"
-    },
-    {
-     "id": "ty983bvb4xh4",
-     "name": "Delayed Sends/Receives - Kusama Network",
-     "status": "resolved",
-     "impact": "none",
-     "createdAt": "2026-10-14T18:57:48.884-07:00",
-     "resolvedAt": "2026-10-14T20:02:16.644-07:00",
-     "durationHours": 1.07,
-     "components": [],
-     "environment": "production",
-     "latestUpdate": "This incident has been resolved.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-10-14T18:57:48.953-07:00",
-       "body": "Some users may experience delayed sends and receives on the Kusama Network. Buys, Sells, and Fiat withdrawals/deposits are not affected. We are investigating this issue and will provide an update shortly. Rest assured, your funds are safe."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-10-14T20:02:16.644-07:00",
-       "body": "This incident has been resolved."
-      }
-     ],
-     "url": "https://stspg.io/m0gycfjv2jk1"
     }
    ],
    "stats": {
-    "incidents30d": 14,
+    "incidents30d": 15,
     "incidents90d": 50,
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 2785.7,
-    "unresolved": 0,
+    "productionHours90d": 2784.6,
+    "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2785.7,
+    "incidentHours90d": 2784.7,
     "capped": true
    },
    "monthlyProduction": {
-    "2026-10": 19,
+    "2026-10": 18,
     "2026-11": 24,
-    "2026-12": 7
+    "2026-12": 8
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "fireblocks",
@@ -7144,7 +7164,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   },
   {
    "id": "chainalysis",
@@ -7752,7 +7772,7 @@
     "2026-12": 1
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-18T10:37:19.620087+00:00"
+   "retrievedAt": "2026-12-18T11:07:16.285904+00:00"
   }
  ]
 }
