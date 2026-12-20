@@ -1,13 +1,13 @@
 {
- "checkedAt": "2026-12-20T10:09:29.518200+00:00",
+ "checkedAt": "2026-12-20T10:37:55.152264+00:00",
  "cadenceMinutes": 60,
  "datasets": [
   {
    "id": "news",
    "label": "News and institution updates",
    "status": "partial",
-   "collectedAt": "2026-12-20T10:06:17.949387+00:00",
-   "ageMinutes": 3.2,
+   "collectedAt": "2026-12-20T10:36:09.821270+00:00",
+   "ageMinutes": 1.8,
    "retrieved": 370,
    "total": 372,
    "cadenceMinutes": 15,
@@ -29,7 +29,7 @@
    "label": "Ratings, versions and recent review signals",
    "status": "retrieved",
    "collectedAt": "2026-12-20T10:07:18.899244+00:00",
-   "ageMinutes": 2.2,
+   "ageMinutes": 30.6,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -40,7 +40,7 @@
    "label": "Review sentiment, themes and word clouds",
    "status": "retrieved",
    "collectedAt": "2026-12-20T10:07:31.019832+00:00",
-   "ageMinutes": 2.0,
+   "ageMinutes": 30.4,
    "retrieved": 17,
    "total": 17,
    "cadenceMinutes": 60,
@@ -51,7 +51,7 @@
    "label": "Indonesia Top free chart positions",
    "status": "retrieved",
    "collectedAt": "2026-12-20T10:07:30.089Z",
-   "ageMinutes": 2.0,
+   "ageMinutes": 30.4,
    "retrieved": 3,
    "total": 3,
    "cadenceMinutes": 60,
@@ -61,8 +61,8 @@
    "id": "status",
    "label": "Competitor and infrastructure service status",
    "status": "retrieved",
-   "collectedAt": "2026-12-20T10:07:17.388576+00:00",
-   "ageMinutes": 2.2,
+   "collectedAt": "2026-12-20T10:36:54.334825+00:00",
+   "ageMinutes": 1.0,
    "retrieved": 9,
    "total": 9,
    "cadenceMinutes": 15,
@@ -771,7 +771,7 @@
     "id": "xendit",
     "name": "Xendit",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "major",
     "productionActive": 8
    },
@@ -779,7 +779,7 @@
     "id": "airwallex",
     "name": "Airwallex",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -787,7 +787,7 @@
     "id": "stripe",
     "name": "Stripe",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -795,7 +795,7 @@
     "id": "wise",
     "name": "Wise",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "minor",
     "productionActive": 2
    },
@@ -803,7 +803,7 @@
     "id": "circle",
     "name": "Circle",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "major",
     "productionActive": 2
    },
@@ -811,7 +811,7 @@
     "id": "paxos",
     "name": "Paxos",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -819,7 +819,7 @@
     "id": "coinbase",
     "name": "Coinbase",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -827,7 +827,7 @@
     "id": "fireblocks",
     "name": "Fireblocks",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 0
    },
@@ -835,7 +835,7 @@
     "id": "chainalysis",
     "name": "Chainalysis",
     "status": "retrieved",
-    "retrievedAt": "2026-12-20T10:07:17.388576+00:00",
+    "retrievedAt": "2026-12-20T10:36:54.334825+00:00",
     "indicator": "none",
     "productionActive": 1
    }
@@ -845,6 +845,11 @@
  "claudeMode": "Manual workflow opt-in only; routine collection and star/keyword sentiment require no AI tokens.",
  "method": "Successful retrieval and timestamp checks, not validation of source claims or transactional uptime. Exact download counts are unavailable; rankings are bounded public chart positions. Unknown app-specific operational status remains unavailable.",
  "runs": [
+  {
+   "at": "2026-12-20T10:37:55.152264+00:00",
+   "status": "complete",
+   "criticalFailures": []
+  },
   {
    "at": "2026-12-20T10:09:29.518200+00:00",
    "status": "complete",
@@ -1197,11 +1202,6 @@
   },
   {
    "at": "2026-12-19T02:08:21.029858+00:00",
-   "status": "complete",
-   "criticalFailures": []
-  },
-  {
-   "at": "2026-12-19T01:38:23.809590+00:00",
    "status": "complete",
    "criticalFailures": []
   }
