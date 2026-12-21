@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-21T13:19:28.540783+00:00",
+ "collectedAt": "2026-12-21T13:37:18.474288+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -64,7 +64,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 12.02,
+     "durationHours": 12.32,
      "components": [
       "Disbursement - UOB"
      ],
@@ -86,7 +86,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 79.24,
+     "durationHours": 79.54,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -108,7 +108,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 172.43,
+     "durationHours": 172.72,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -130,7 +130,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1064.61,
+     "durationHours": 1064.91,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -152,7 +152,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1306.24,
+     "durationHours": 1306.54,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -185,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1345.7,
+     "durationHours": 1345.99,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -207,7 +207,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1831.78,
+     "durationHours": 1832.08,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -241,7 +241,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1828.4,
+     "durationHours": 1828.7,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -551,7 +551,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 12.02,
+     "durationHours": 12.32,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1799,14 +1799,14 @@
     "productionHours90d": 27.9,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 39.9,
+    "incidentHours90d": 40.2,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "airwallex",
@@ -2189,20 +2189,50 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "stripe",
    "name": "Stripe",
    "role": "Global payments benchmark",
    "url": "https://www.stripestatus.com",
-   "indicator": "none",
-   "description": "All Systems Operational",
+   "indicator": "minor",
+   "description": "Minor Service Outage",
    "componentCount": 6,
-   "degraded": [],
-   "degradedCount": 0,
-   "degradedProduction": 0,
-   "active": [],
+   "degraded": [
+    {
+     "name": "Acquirers and payment methods",
+     "group": null,
+     "status": "partial_outage",
+     "environment": "production"
+    }
+   ],
+   "degradedCount": 1,
+   "degradedProduction": 1,
+   "active": [
+    {
+     "id": "flmqk6qgs9wp",
+     "name": "Elevated Swish errors",
+     "status": "monitoring",
+     "impact": "none",
+     "createdAt": "2026-12-21T13:25:05.205Z",
+     "resolvedAt": null,
+     "durationHours": 0.2,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "environment": "production",
+     "latestUpdate": "We're currently investigating a Partial Service disruption of the Swish payment method that began at 13:13 UTC. This issue is external to Stripe and is causing increased error rates for transactions processed through the Swish payment method. We are actively monitoring the situation and will provide updates as more information becomes available.",
+     "updates": [
+      {
+       "status": "monitoring",
+       "at": "2026-12-21T13:25:05.355Z",
+       "body": "We're currently investigating a Partial Service disruption of the Swish payment method that began at 13:13 UTC. This issue is external to Stripe and is causing increased error rates for transactions processed through the Swish payment method. We are actively monitoring the situation and will provide updates as more information becomes available."
+      }
+     ],
+     "url": "https://stspg.io/4d67gsp4mmbv"
+    }
+   ],
    "maintenance": [
     {
      "name": "Scheduled maintenance for TWINT",
@@ -2226,6 +2256,28 @@
     }
    ],
    "incidents": [
+    {
+     "id": "flmqk6qgs9wp",
+     "name": "Elevated Swish errors",
+     "status": "monitoring",
+     "impact": "none",
+     "createdAt": "2026-12-21T13:25:05.205Z",
+     "resolvedAt": null,
+     "durationHours": 0.2,
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "environment": "production",
+     "latestUpdate": "We're currently investigating a Partial Service disruption of the Swish payment method that began at 13:13 UTC. This issue is external to Stripe and is causing increased error rates for transactions processed through the Swish payment method. We are actively monitoring the situation and will provide updates as more information becomes available.",
+     "updates": [
+      {
+       "status": "monitoring",
+       "at": "2026-12-21T13:25:05.355Z",
+       "body": "We're currently investigating a Partial Service disruption of the Swish payment method that began at 13:13 UTC. This issue is external to Stripe and is causing increased error rates for transactions processed through the Swish payment method. We are actively monitoring the situation and will provide updates as more information becomes available."
+      }
+     ],
+     "url": "https://stspg.io/4d67gsp4mmbv"
+    },
     {
      "id": "ywd6bttqkfcf",
      "name": "Card payment failures in Mexico",
@@ -2949,25 +3001,25 @@
     }
    ],
    "stats": {
-    "incidents30d": 4,
-    "incidents90d": 24,
-    "production90d": 24,
+    "incidents30d": 5,
+    "incidents90d": 25,
+    "production90d": 25,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
     "productionHours90d": 63.2,
-    "unresolved": 0,
+    "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 63.2,
+    "incidentHours90d": 63.4,
     "capped": false
    },
    "monthlyProduction": {
     "2026-09": 5,
     "2026-10": 11,
     "2026-11": 5,
-    "2026-12": 3
+    "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "wise",
@@ -2988,7 +3040,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 66.48,
+     "durationHours": 66.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3011,7 +3063,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 457.98,
+     "durationHours": 458.28,
      "components": [
       "💸 Payments"
      ],
@@ -3063,7 +3115,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 66.48,
+     "durationHours": 66.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3123,7 +3175,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 457.98,
+     "durationHours": 458.28,
      "components": [
       "💸 Payments"
      ],
@@ -3242,7 +3294,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 888.2,
+    "incidentHours90d": 888.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3251,7 +3303,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "circle",
@@ -3291,7 +3343,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 139.27,
+     "durationHours": 139.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3319,7 +3371,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2445.28,
+     "durationHours": 2445.57,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3343,7 +3395,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2280.21,
+     "durationHours": 2280.5,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3373,7 +3425,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24841.32,
+     "durationHours": 24841.62,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3401,7 +3453,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 139.27,
+     "durationHours": 139.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4546,7 +4598,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 36,
-    "incidentHours90d": 1021.0,
+    "incidentHours90d": 1021.3,
     "capped": false
    },
    "monthlyProduction": {
@@ -4556,7 +4608,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "paxos",
@@ -5171,7 +5223,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "coinbase",
@@ -6758,7 +6810,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "fireblocks",
@@ -7202,7 +7254,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   },
   {
    "id": "chainalysis",
@@ -7838,7 +7890,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T13:19:28.540783+00:00"
+   "retrievedAt": "2026-12-21T13:37:18.474288+00:00"
   }
  ]
 }
