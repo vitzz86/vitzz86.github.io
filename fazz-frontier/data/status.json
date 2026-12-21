@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-21T12:37:02.999407+00:00",
+ "collectedAt": "2026-12-21T13:07:52.020022+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -36,12 +36,6 @@
      "environment": "production"
     },
     {
-     "name": "Direct Debit - UnionBank eADA",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - Cebuana",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -60,31 +54,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 8,
-   "degradedProduction": 8,
+   "degradedCount": 7,
+   "degradedProduction": 7,
    "active": [
-    {
-     "id": "tcwld0gtdmyf",
-     "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-21T19:28:28.030+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.14,
-     "components": [
-      "Direct Debit - UnionBank eADA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-21T19:28:28.160+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
-      }
-     ],
-     "url": "https://stspg.io/dpwqztq0rts4"
-    },
     {
      "id": "qr2ry2m3rs72",
      "name": "Malaysia (MYR) Payouts above RM10,000 Disruption",
@@ -92,7 +64,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 11.32,
+     "durationHours": 11.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -114,7 +86,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 78.53,
+     "durationHours": 79.05,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -136,7 +108,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 171.72,
+     "durationHours": 172.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -158,7 +130,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1063.91,
+     "durationHours": 1064.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -180,7 +152,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1305.54,
+     "durationHours": 1306.05,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -213,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1344.99,
+     "durationHours": 1345.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -235,7 +207,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1831.08,
+     "durationHours": 1831.59,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -269,7 +241,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1827.69,
+     "durationHours": 1828.21,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -391,21 +363,26 @@
     {
      "id": "tcwld0gtdmyf",
      "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-21T19:28:28.030+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.14,
+     "resolvedAt": "2026-12-21T19:39:27.914+07:00",
+     "durationHours": 0.18,
      "components": [
       "Direct Debit - UnionBank eADA"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Customers may use other payment methods in the meantime. - It is recommended to wait for the channel to stabilize before retrying the transaction. - If a customer encounters any failed…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-21T19:28:28.160+07:00",
        "body": "Dear Valued Customers, We have detected issues with DIRECT_DEBIT UBP_EADA payments due to disruption on our partner's end. Impact: - Merchants may encounter 5xx errors when creating Direct Debit payments. We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-21T19:39:27.914+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/dpwqztq0rts4"
@@ -574,7 +551,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 11.32,
+     "durationHours": 11.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1819,17 +1796,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 27.7,
-    "unresolved": 2,
+    "productionHours90d": 27.9,
+    "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 39.1,
+    "incidentHours90d": 39.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "airwallex",
@@ -2212,7 +2189,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "stripe",
@@ -2990,7 +2967,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "wise",
@@ -3011,7 +2988,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 65.77,
+     "durationHours": 66.29,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3034,7 +3011,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 457.27,
+     "durationHours": 457.79,
      "components": [
       "💸 Payments"
      ],
@@ -3086,7 +3063,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 65.77,
+     "durationHours": 66.29,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3146,7 +3123,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 457.27,
+     "durationHours": 457.79,
      "components": [
       "💸 Payments"
      ],
@@ -3265,7 +3242,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 886.8,
+    "incidentHours90d": 887.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3274,7 +3251,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "circle",
@@ -3314,7 +3291,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 138.56,
+     "durationHours": 139.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3342,7 +3319,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2444.57,
+     "durationHours": 2445.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3366,7 +3343,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2279.5,
+     "durationHours": 2280.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3396,7 +3373,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24840.61,
+     "durationHours": 24841.13,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3424,7 +3401,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 138.56,
+     "durationHours": 139.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4569,7 +4546,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 36,
-    "incidentHours90d": 1020.3,
+    "incidentHours90d": 1020.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -4579,7 +4556,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "paxos",
@@ -5194,7 +5171,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "coinbase",
@@ -6781,75 +6758,35 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "fireblocks",
    "name": "Fireblocks",
    "role": "Custody infrastructure",
    "url": "https://status.fireblocks.com",
-   "indicator": "minor",
-   "description": "Partially Degraded Service",
+   "indicator": "none",
+   "description": "All Systems Operational",
    "componentCount": 123,
-   "degraded": [
-    {
-     "name": "Web console",
-     "group": null,
-     "status": "degraded_performance",
-     "environment": "production"
-    }
-   ],
-   "degradedCount": 1,
-   "degradedProduction": 1,
-   "active": [
-    {
-     "id": "llg4zvnx0fjc",
-     "name": "FB571U: Platform Instability Impacting Console Login",
-     "status": "monitoring",
-     "impact": "minor",
-     "createdAt": "2026-12-21T11:48:23.000Z",
-     "resolvedAt": null,
-     "durationHours": 0.81,
-     "components": [
-      "Web console"
-     ],
-     "environment": "production",
-     "latestUpdate": "A fix has been implemented and we are monitoring the results.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-12-21T12:35:23.067Z",
-       "body": "We are currently investigating this issue."
-      },
-      {
-       "status": "identified",
-       "at": "2026-12-21T12:35:57.227Z",
-       "body": "The issue has been identified and a fix is being implemented."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-12-21T12:36:23.625Z",
-       "body": "A fix has been implemented and we are monitoring the results."
-      }
-     ],
-     "url": "https://stspg.io/klvg3l5w0z7r"
-    }
-   ],
+   "degraded": [],
+   "degradedCount": 0,
+   "degradedProduction": 0,
+   "active": [],
    "maintenance": [],
    "incidents": [
     {
      "id": "llg4zvnx0fjc",
      "name": "FB571U: Platform Instability Impacting Console Login",
-     "status": "monitoring",
+     "status": "resolved",
      "impact": "minor",
-     "createdAt": "2026-12-21T11:48:23.000Z",
-     "resolvedAt": null,
-     "durationHours": 0.81,
+     "createdAt": "2026-12-21T11:47:23.000Z",
+     "resolvedAt": "2026-12-21T11:51:28.000Z",
+     "durationHours": 0.07,
      "components": [
       "Web console"
      ],
      "environment": "production",
-     "latestUpdate": "A fix has been implemented and we are monitoring the results.",
+     "latestUpdate": "This incident has been resolved.",
      "updates": [
       {
        "status": "investigating",
@@ -6865,6 +6802,11 @@
        "status": "monitoring",
        "at": "2026-12-21T12:36:23.625Z",
        "body": "A fix has been implemented and we are monitoring the results."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-21T12:37:28.805Z",
+       "body": "This incident has been resolved."
       }
      ],
      "url": "https://stspg.io/klvg3l5w0z7r"
@@ -7249,9 +7191,9 @@
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
     "productionHours90d": 20.6,
-    "unresolved": 1,
+    "unresolved": 0,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 21.4,
+    "incidentHours90d": 20.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -7260,7 +7202,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   },
   {
    "id": "chainalysis",
@@ -7896,7 +7838,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T12:37:02.999407+00:00"
+   "retrievedAt": "2026-12-21T13:07:52.020022+00:00"
   }
  ]
 }
