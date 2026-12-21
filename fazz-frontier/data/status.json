@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-21T01:37:18.644309+00:00",
+ "collectedAt": "2026-12-21T02:07:28.929302+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -76,7 +76,7 @@
      "impact": "minor",
      "createdAt": "2026-12-20T17:00:33.479+07:00",
      "resolvedAt": null,
-     "durationHours": 15.61,
+     "durationHours": 16.12,
      "components": [
       "Disbursement - Permata",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -125,7 +125,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 0.32,
+     "durationHours": 0.82,
      "components": [
       "Disbursement - UOB"
      ],
@@ -147,7 +147,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 67.54,
+     "durationHours": 68.04,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -169,7 +169,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 160.72,
+     "durationHours": 161.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -191,7 +191,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1052.91,
+     "durationHours": 1053.41,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -213,7 +213,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1294.54,
+     "durationHours": 1295.04,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -246,7 +246,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1333.99,
+     "durationHours": 1334.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -268,7 +268,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1820.08,
+     "durationHours": 1820.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -302,7 +302,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1816.7,
+     "durationHours": 1817.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -428,7 +428,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 0.32,
+     "durationHours": 0.82,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1192,7 +1192,7 @@
      "impact": "minor",
      "createdAt": "2026-12-20T17:00:33.479+07:00",
      "resolvedAt": null,
-     "durationHours": 15.61,
+     "durationHours": 16.12,
      "components": [
       "Disbursement - Permata",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -1850,14 +1850,14 @@
     "productionHours90d": 9.2,
     "unresolved": 2,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 25.2,
+    "incidentHours90d": 26.2,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "airwallex",
@@ -2240,7 +2240,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "stripe",
@@ -2255,26 +2255,6 @@
    "degradedProduction": 0,
    "active": [],
    "maintenance": [
-    {
-     "name": "Scheduled maintenance for Multibanco",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-21T02:00:00.000Z",
-     "scheduledUntil": "2026-12-21T03:30:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/60s0h9twts61"
-    },
-    {
-     "name": "Scheduled maintenance for MB WAY",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-21T02:00:00.000Z",
-     "scheduledUntil": "2026-12-21T03:30:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/bwd7zw7k7zqv"
-    },
     {
      "name": "Scheduled maintenance for TWINT",
      "status": "scheduled",
@@ -2294,6 +2274,26 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/6ctr7n2hrhzg"
+    },
+    {
+     "name": "Scheduled maintenance for Multibanco",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-21T02:00:00.000Z",
+     "scheduledUntil": "2026-12-21T03:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/60s0h9twts61"
+    },
+    {
+     "name": "Scheduled maintenance for MB WAY",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-21T02:00:00.000Z",
+     "scheduledUntil": "2026-12-21T03:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/bwd7zw7k7zqv"
     }
    ],
    "incidents": [
@@ -3038,7 +3038,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "wise",
@@ -3059,7 +3059,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 54.78,
+     "durationHours": 55.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3082,7 +3082,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 446.28,
+     "durationHours": 446.78,
      "components": [
       "💸 Payments"
      ],
@@ -3134,7 +3134,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 54.78,
+     "durationHours": 55.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3194,7 +3194,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 446.28,
+     "durationHours": 446.78,
      "components": [
       "💸 Payments"
      ],
@@ -3313,7 +3313,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 864.8,
+    "incidentHours90d": 865.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3322,7 +3322,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "circle",
@@ -3362,7 +3362,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 127.56,
+     "durationHours": 128.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3390,7 +3390,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2433.57,
+     "durationHours": 2434.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3414,7 +3414,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2268.5,
+     "durationHours": 2269.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3444,7 +3444,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24829.62,
+     "durationHours": 24830.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3472,7 +3472,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 127.56,
+     "durationHours": 128.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4617,7 +4617,7 @@
     "productionHours90d": 330.5,
     "unresolved": 1,
     "majorOrCritical90d": 36,
-    "incidentHours90d": 1009.3,
+    "incidentHours90d": 1009.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -4627,7 +4627,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "paxos",
@@ -5242,7 +5242,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "coinbase",
@@ -6829,7 +6829,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "fireblocks",
@@ -7236,7 +7236,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   },
   {
    "id": "chainalysis",
@@ -7872,7 +7872,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T01:37:18.644309+00:00"
+   "retrievedAt": "2026-12-21T02:07:28.929302+00:00"
   }
  ]
 }
