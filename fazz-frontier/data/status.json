@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-21T23:37:04.490745+00:00",
+ "collectedAt": "2026-12-22T00:07:40.008295+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -82,13 +82,13 @@
      "impact": "minor",
      "createdAt": "2026-12-22T05:20:17.160+07:00",
      "resolvedAt": null,
-     "durationHours": 1.28,
+     "durationHours": 1.79,
      "components": [
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000, above 250000001",
      "updates": [
       {
        "status": "identified",
@@ -99,6 +99,11 @@
        "status": "identified",
        "at": "2026-12-22T05:30:17.827+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T06:50:08.330+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000, above 250000001"
       }
      ],
      "url": "https://stspg.io/4gnd3vyc1fb5"
@@ -110,7 +115,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 22.32,
+     "durationHours": 22.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -132,7 +137,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 89.53,
+     "durationHours": 90.04,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -154,7 +159,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 182.72,
+     "durationHours": 183.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -176,7 +181,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1074.91,
+     "durationHours": 1075.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -198,7 +203,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1316.54,
+     "durationHours": 1317.05,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -231,7 +236,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1355.99,
+     "durationHours": 1356.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -253,7 +258,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1842.08,
+     "durationHours": 1842.59,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -287,7 +292,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1838.69,
+     "durationHours": 1839.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -413,13 +418,13 @@
      "impact": "minor",
      "createdAt": "2026-12-22T05:20:17.160+07:00",
      "resolvedAt": null,
-     "durationHours": 1.28,
+     "durationHours": 1.79,
      "components": [
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000, above 250000001",
      "updates": [
       {
        "status": "identified",
@@ -430,6 +435,11 @@
        "status": "identified",
        "at": "2026-12-22T05:30:17.827+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T06:50:08.330+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. CIMB: 1-9999, 100000001-250000000, above 250000001"
       }
      ],
      "url": "https://stspg.io/4gnd3vyc1fb5"
@@ -1209,7 +1219,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 22.32,
+     "durationHours": 22.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1864,14 +1874,14 @@
     "productionHours90d": 31.3,
     "unresolved": 2,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 54.9,
+    "incidentHours90d": 55.9,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "airwallex",
@@ -2254,7 +2264,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "stripe",
@@ -3056,7 +3066,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "wise",
@@ -3077,7 +3087,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 76.77,
+     "durationHours": 77.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3100,7 +3110,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 468.27,
+     "durationHours": 468.78,
      "components": [
       "💸 Payments"
      ],
@@ -3152,7 +3162,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 76.77,
+     "durationHours": 77.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3212,7 +3222,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 468.27,
+     "durationHours": 468.78,
      "components": [
       "💸 Payments"
      ],
@@ -3331,7 +3341,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 908.8,
+    "incidentHours90d": 909.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3340,7 +3350,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "circle",
@@ -3380,7 +3390,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 149.56,
+     "durationHours": 150.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3408,7 +3418,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2455.57,
+     "durationHours": 2456.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3432,7 +3442,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2290.5,
+     "durationHours": 2291.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3462,7 +3472,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24851.61,
+     "durationHours": 24852.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3490,7 +3500,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 149.56,
+     "durationHours": 150.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4573,7 +4583,7 @@
     "productionHours90d": 278.1,
     "unresolved": 1,
     "majorOrCritical90d": 34,
-    "incidentHours90d": 978.9,
+    "incidentHours90d": 979.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -4583,7 +4593,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "paxos",
@@ -5198,7 +5208,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "coinbase",
@@ -6785,7 +6795,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "fireblocks",
@@ -7229,7 +7239,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   },
   {
    "id": "chainalysis",
@@ -7865,7 +7875,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-21T23:37:04.490745+00:00"
+   "retrievedAt": "2026-12-22T00:07:40.008295+00:00"
   }
  ]
 }
