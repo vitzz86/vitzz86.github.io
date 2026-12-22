@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-22T13:37:20.898420+00:00",
+ "collectedAt": "2026-12-22T14:07:47.896139+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -15,6 +15,12 @@
      "name": "Disbursement - UOB",
      "group": "Malaysia - Payouts",
      "status": "partial_outage",
+     "environment": "production"
+    },
+    {
+     "name": "Disbursement - BPI",
+     "group": "Philippines - Payouts",
+     "status": "degraded_performance",
      "environment": "production"
     },
     {
@@ -72,9 +78,32 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 10,
-   "degradedProduction": 10,
+   "degradedCount": 11,
+   "degradedProduction": 11,
    "active": [
+    {
+     "id": "nmnklj51k2wy",
+     "name": "Payouts Disruption in Philippines",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-22T21:00:26.897+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.12,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - Other Philippines banks and E-Wallets"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-22T21:00:27.065+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000"
+      }
+     ],
+     "url": "https://stspg.io/2c8mt5m762nw"
+    },
     {
      "id": "cmfvfsdzc7vw",
      "name": "Payouts Disruption in Indonesia",
@@ -82,7 +111,7 @@
      "impact": "minor",
      "createdAt": "2026-12-22T20:00:20.013+07:00",
      "resolvedAt": null,
-     "durationHours": 0.62,
+     "durationHours": 1.12,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -100,6 +129,16 @@
        "status": "identified",
        "at": "2026-12-22T20:30:13.444+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T20:50:15.238+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T21:00:22.547+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
       }
      ],
      "url": "https://stspg.io/d6fvzy21sjc2"
@@ -111,7 +150,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 36.32,
+     "durationHours": 36.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -133,7 +172,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 103.54,
+     "durationHours": 104.04,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -155,7 +194,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 196.72,
+     "durationHours": 197.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -177,7 +216,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1088.91,
+     "durationHours": 1089.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -199,7 +238,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1330.54,
+     "durationHours": 1331.05,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -232,7 +271,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1369.99,
+     "durationHours": 1370.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -254,7 +293,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1856.08,
+     "durationHours": 1856.59,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -288,7 +327,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1852.7,
+     "durationHours": 1853.21,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -305,16 +344,6 @@
     }
    ],
    "maintenance": [
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-22T20:55:00.595+07:00",
-     "scheduledUntil": "2026-12-22T21:35:00.595+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/66lps3f94c62"
-    },
     {
      "name": "Scheduled Maintenance for BPI Direct Debit",
      "status": "scheduled",
@@ -404,9 +433,42 @@
       "Virtual Account - Mandiri"
      ],
      "url": "https://stspg.io/mtw4jmd4v5xl"
+    },
+    {
+     "name": "Scheduled Maintenance for BPI Direct Debit",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-22T20:55:00.595+07:00",
+     "scheduledUntil": "2026-12-22T21:35:00.595+07:00",
+     "components": [
+      "Direct Debit - BPI"
+     ],
+     "url": "https://stspg.io/66lps3f94c62"
     }
    ],
    "incidents": [
+    {
+     "id": "nmnklj51k2wy",
+     "name": "Payouts Disruption in Philippines",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-22T21:00:26.897+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.12,
+     "components": [
+      "Disbursement - BPI",
+      "Disbursement - Other Philippines banks and E-Wallets"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-22T21:00:27.065+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000"
+      }
+     ],
+     "url": "https://stspg.io/2c8mt5m762nw"
+    },
     {
      "id": "cmfvfsdzc7vw",
      "name": "Payouts Disruption in Indonesia",
@@ -414,7 +476,7 @@
      "impact": "minor",
      "createdAt": "2026-12-22T20:00:20.013+07:00",
      "resolvedAt": null,
-     "durationHours": 0.62,
+     "durationHours": 1.12,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -431,6 +493,16 @@
       {
        "status": "identified",
        "at": "2026-12-22T20:30:13.444+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T20:50:15.238+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T21:00:22.547+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001 CIMB: above 250000001"
       }
      ],
@@ -1373,7 +1445,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 36.32,
+     "durationHours": 36.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1843,37 +1915,6 @@
       }
      ],
      "url": "https://stspg.io/xp4f3799nmch"
-    },
-    {
-     "id": "5d24kvj3dbbk",
-     "name": "Payouts Disruption in Philippines",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-20T22:30:17.280+07:00",
-     "resolvedAt": "2026-12-20T22:40:16.201+07:00",
-     "durationHours": 0.17,
-     "components": [
-      "Disbursement - BPI",
-      "Disbursement - GCASH",
-      "Disbursement - Paymaya",
-      "Disbursement - Other Philippines banks and E-Wallets",
-      "Remittance Payouts"
-     ],
-     "environment": "production",
-     "latestUpdate": "This incident has been resolved.",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-20T22:30:17.508+07:00",
-       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000 PH_GCASH: 1-50000 PH_PAYMAYA: 1-50000 PH_UBP: All amount Other banks and Ewallets: 1-50000"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-20T22:40:16.201+07:00",
-       "body": "This incident has been resolved."
-      }
-     ],
-     "url": "https://stspg.io/3qdpwqks5jnd"
     }
    ],
    "stats": {
@@ -1882,17 +1923,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 34.9,
-    "unresolved": 2,
+    "productionHours90d": 34.7,
+    "unresolved": 3,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 71.8,
+    "incidentHours90d": 72.8,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "airwallex",
@@ -2275,7 +2316,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "stripe",
@@ -3057,7 +3098,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "wise",
@@ -3078,7 +3119,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 90.78,
+     "durationHours": 91.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3106,7 +3147,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 482.28,
+     "durationHours": 482.79,
      "components": [
       "💸 Payments"
      ],
@@ -3158,7 +3199,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 90.78,
+     "durationHours": 91.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3223,7 +3264,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 482.28,
+     "durationHours": 482.79,
      "components": [
       "💸 Payments"
      ],
@@ -3342,7 +3383,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 936.8,
+    "incidentHours90d": 937.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3351,7 +3392,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "circle",
@@ -3391,7 +3432,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 163.56,
+     "durationHours": 164.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3419,7 +3460,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2469.57,
+     "durationHours": 2470.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3443,7 +3484,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2304.5,
+     "durationHours": 2305.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3473,7 +3514,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24865.62,
+     "durationHours": 24866.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3501,7 +3542,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 163.56,
+     "durationHours": 164.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4584,7 +4625,7 @@
     "productionHours90d": 278.1,
     "unresolved": 1,
     "majorOrCritical90d": 34,
-    "incidentHours90d": 992.9,
+    "incidentHours90d": 993.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -4594,7 +4635,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "paxos",
@@ -5209,7 +5250,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "coinbase",
@@ -6796,7 +6837,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "fireblocks",
@@ -7240,7 +7281,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   },
   {
    "id": "chainalysis",
@@ -7876,7 +7917,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T13:37:20.898420+00:00"
+   "retrievedAt": "2026-12-22T14:07:47.896139+00:00"
   }
  ]
 }
