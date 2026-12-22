@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-22T06:07:14.683351+00:00",
+ "collectedAt": "2026-12-22T06:36:47.114266+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -18,25 +18,7 @@
      "environment": "production"
     },
     {
-     "name": "Disbursement - BPI",
-     "group": "Philippines - Payouts",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Disbursement - GCASH",
-     "group": "Philippines - Payouts",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "Disbursement - Paymaya",
-     "group": "Philippines - Payouts",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "Disbursement - Other Philippines banks and E-Wallets",
      "group": "Philippines - Payouts",
      "status": "degraded_performance",
      "environment": "production"
@@ -60,12 +42,6 @@
      "environment": "production"
     },
     {
-     "name": "E-Wallets - GCash",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - Cebuana",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -84,8 +60,8 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 12,
-   "degradedProduction": 12,
+   "degradedCount": 8,
+   "degradedProduction": 8,
    "active": [
     {
      "id": "v8l56hq3vg9c",
@@ -94,7 +70,7 @@
      "impact": "minor",
      "createdAt": "2026-12-22T12:30:23.616+07:00",
      "resolvedAt": null,
-     "durationHours": 0.61,
+     "durationHours": 1.11,
      "components": [
       "Disbursement - BPI",
       "Disbursement - GCASH",
@@ -103,7 +79,7 @@
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000 PH_GCASH: 1-50000 PH_PAYMAYA: 1-50000 PH_UBP: All amount Other banks and Ewallets: 1-50000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_GCASH: 1-50000",
      "updates": [
       {
        "status": "identified",
@@ -114,31 +90,14 @@
        "status": "identified",
        "at": "2026-12-22T13:00:32.761+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000 PH_GCASH: 1-50000 PH_PAYMAYA: 1-50000 PH_UBP: All amount Other banks and Ewallets: 1-50000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T13:10:14.979+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_GCASH: 1-50000"
       }
      ],
      "url": "https://stspg.io/2y8412vknq7w"
-    },
-    {
-     "id": "8gyj9bv92kq4",
-     "name": "EWALLET GCASH Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-22T12:52:48.251+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.24,
-     "components": [
-      "E-Wallets - GCash"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with GCASH EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on GCASH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-22T12:52:48.464+07:00",
-       "body": "Dear Valued Customers, We have detected issues with GCASH EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on GCASH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
-      }
-     ],
-     "url": "https://stspg.io/9wg883sgj2fd"
     },
     {
      "id": "qr2ry2m3rs72",
@@ -147,7 +106,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 28.82,
+     "durationHours": 29.31,
      "components": [
       "Disbursement - UOB"
      ],
@@ -169,7 +128,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 96.04,
+     "durationHours": 96.53,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -191,7 +150,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 189.22,
+     "durationHours": 189.72,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -213,7 +172,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1081.41,
+     "durationHours": 1081.9,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -235,7 +194,7 @@
      "impact": "critical",
      "createdAt": "2026-10-28T10:04:56.885+07:00",
      "resolvedAt": null,
-     "durationHours": 1323.04,
+     "durationHours": 1323.53,
      "components": [
       "Direct Debit - RCBC",
       "Direct Debit - RCBC Online Banking"
@@ -268,7 +227,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1362.49,
+     "durationHours": 1362.98,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -290,7 +249,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1848.58,
+     "durationHours": 1849.07,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -324,7 +283,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1845.2,
+     "durationHours": 1845.69,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -446,21 +405,26 @@
     {
      "id": "8gyj9bv92kq4",
      "name": "EWALLET GCASH Philippines Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-22T12:52:48.251+07:00",
-     "resolvedAt": null,
-     "durationHours": 0.24,
+     "resolvedAt": "2026-12-22T13:15:49.074+07:00",
+     "durationHours": 0.38,
      "components": [
       "E-Wallets - GCash"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with GCASH EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on GCASH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal threshold We are currently in the process of investigating and will keep this page updated as we learn more and restore these services. In the meantime, we recommend that you take the following actions to…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-22T12:52:48.464+07:00",
        "body": "Dear Valued Customers, We have detected issues with GCASH EWALLET payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on GCASH - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Philippines - Impact: successful payment rate dropped below normal…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-22T13:15:49.074+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/9wg883sgj2fd"
@@ -472,7 +436,7 @@
      "impact": "minor",
      "createdAt": "2026-12-22T12:30:23.616+07:00",
      "resolvedAt": null,
-     "durationHours": 0.61,
+     "durationHours": 1.11,
      "components": [
       "Disbursement - BPI",
       "Disbursement - GCASH",
@@ -481,7 +445,7 @@
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000 PH_GCASH: 1-50000 PH_PAYMAYA: 1-50000 PH_UBP: All amount Other banks and Ewallets: 1-50000",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_GCASH: 1-50000",
      "updates": [
       {
        "status": "identified",
@@ -492,6 +456,11 @@
        "status": "identified",
        "at": "2026-12-22T13:00:32.761+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_BPI: 1-50000 PH_GCASH: 1-50000 PH_PAYMAYA: 1-50000 PH_UBP: All amount Other banks and Ewallets: 1-50000"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-22T13:10:14.979+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements to the following PHP destinations due to system issues with our partner. PH_GCASH: 1-50000"
       }
      ],
      "url": "https://stspg.io/2y8412vknq7w"
@@ -1309,7 +1278,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 28.82,
+     "durationHours": 29.31,
      "components": [
       "Disbursement - UOB"
      ],
@@ -1903,17 +1872,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 32.9,
-    "unresolved": 3,
+    "productionHours90d": 33.2,
+    "unresolved": 2,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 62.5,
+    "incidentHours90d": 63.7,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "airwallex",
@@ -2296,7 +2265,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "stripe",
@@ -3078,7 +3047,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "wise",
@@ -3099,7 +3068,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 83.27,
+     "durationHours": 83.77,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3122,7 +3091,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 474.78,
+     "durationHours": 475.27,
      "components": [
       "💸 Payments"
      ],
@@ -3174,7 +3143,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 83.27,
+     "durationHours": 83.77,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3234,7 +3203,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 474.78,
+     "durationHours": 475.27,
      "components": [
       "💸 Payments"
      ],
@@ -3353,7 +3322,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 921.8,
+    "incidentHours90d": 922.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3362,7 +3331,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "circle",
@@ -3402,7 +3371,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 156.06,
+     "durationHours": 156.55,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3430,7 +3399,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2462.07,
+     "durationHours": 2462.56,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3454,7 +3423,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2297.0,
+     "durationHours": 2297.5,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3484,7 +3453,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24858.12,
+     "durationHours": 24858.61,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3512,7 +3481,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 156.06,
+     "durationHours": 156.55,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4595,7 +4564,7 @@
     "productionHours90d": 278.1,
     "unresolved": 1,
     "majorOrCritical90d": 34,
-    "incidentHours90d": 985.4,
+    "incidentHours90d": 985.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -4605,7 +4574,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "paxos",
@@ -5220,7 +5189,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "coinbase",
@@ -6807,7 +6776,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "fireblocks",
@@ -7251,7 +7220,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   },
   {
    "id": "chainalysis",
@@ -7887,7 +7856,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-22T06:07:14.683351+00:00"
+   "retrievedAt": "2026-12-22T06:36:47.114266+00:00"
   }
  ]
 }
