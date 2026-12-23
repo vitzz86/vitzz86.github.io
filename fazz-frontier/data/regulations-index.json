@@ -1,20 +1,21 @@
 {
- "updatedAt": "2026-12-23T08:07:34.384168+00:00",
+ "updatedAt": "2026-12-23T09:07:26.781799+00:00",
  "sources": [
   {
    "regulator": "OJK",
    "url": "https://www.ojk.go.id/id/regulasi/Default.aspx",
-   "status": "unavailable",
-   "error": "URLError: <urlopen error timed out>",
-   "attemptedAt": "2026-12-23T08:07:34.384168+00:00"
+   "status": "retrieved",
+   "listed": 10,
+   "new": 0,
+   "retrievedAt": "2026-12-23T09:07:26.781799+00:00"
   },
   {
    "regulator": "BI",
    "url": "https://www.bi.go.id/id/publikasi/peraturan/default.aspx",
    "status": "retrieved",
    "listed": 10,
-   "new": 1,
-   "retrievedAt": "2026-12-23T08:07:34.384168+00:00"
+   "new": 0,
+   "retrievedAt": "2026-12-23T09:07:26.781799+00:00"
   }
  ],
  "officialSearch": [
@@ -47,7 +48,7 @@
  "aiSummaries": {
   "enabled": false,
   "generatedLastRun": 0,
-  "at": "2026-12-23T08:07:34.384168+00:00"
+  "at": "2026-12-23T09:07:26.781799+00:00"
  },
  "method": "Official OJK and Bank Indonesia publication lists, read every run; new instruments are added permanently. Abstracts and summaries are quoted from the official detail page (Indonesian). The curated core set carries analyst plain-English explanations. Coverage grows from the first collection date; for older instruments use the official search links.",
  "items": [
@@ -1844,7 +1845,7 @@
     "Banking"
    ],
    "relevance": "other",
-   "enrichError": "URLError"
+   "enrichError": "HTTPError"
   },
   {
    "id": "ojk-322c537c64bd9f23",
