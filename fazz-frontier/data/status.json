@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-23T15:37:42.774401+00:00",
+ "collectedAt": "2026-12-23T16:08:00.573802+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -30,6 +30,12 @@
      "environment": "production"
     },
     {
+     "name": "Virtual Account - Mandiri",
+     "group": "Indonesia - Payments",
+     "status": "under_maintenance",
+     "environment": "production"
+    },
+    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -42,8 +48,8 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 5,
-   "degradedProduction": 5,
+   "degradedCount": 6,
+   "degradedProduction": 6,
    "active": [
     {
      "id": "qr2ry2m3rs72",
@@ -52,7 +58,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 62.33,
+     "durationHours": 62.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -74,7 +80,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T13:05:06.724+07:00",
      "resolvedAt": null,
-     "durationHours": 129.54,
+     "durationHours": 130.05,
      "components": [
       "Over-The-Counter Payments - Cebuana"
      ],
@@ -96,7 +102,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 222.73,
+     "durationHours": 223.24,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -118,7 +124,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1114.92,
+     "durationHours": 1115.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -140,7 +146,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1396.0,
+     "durationHours": 1396.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -162,7 +168,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1882.09,
+     "durationHours": 1882.59,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -196,7 +202,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1878.7,
+     "durationHours": 1879.21,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -213,26 +219,6 @@
     }
    ],
    "maintenance": [
-    {
-     "name": "Scheduled Maintenance for BPI Direct Debit",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-23T22:55:00.592+07:00",
-     "scheduledUntil": "2026-12-24T00:05:00.592+07:00",
-     "components": [
-      "Direct Debit - BPI"
-     ],
-     "url": "https://stspg.io/2szvd91g7y7w"
-    },
-    {
-     "name": "Temporary Mandiri Virtual Account Service Disablement for Crypto Exchange Merchants",
-     "status": "scheduled",
-     "scheduledFor": "2026-12-23T23:00:00.000+07:00",
-     "scheduledUntil": "2026-12-27T23:00:00.000+07:00",
-     "components": [
-      "Virtual Account - Mandiri"
-     ],
-     "url": "https://stspg.io/fm5gqwfv3lyk"
-    },
     {
      "name": "Scheduled Maintenance for BPI Direct Debit",
      "status": "scheduled",
@@ -282,6 +268,26 @@
       "Virtual Account - Mandiri"
      ],
      "url": "https://stspg.io/mtw4jmd4v5xl"
+    },
+    {
+     "name": "Temporary Mandiri Virtual Account Service Disablement for Crypto Exchange Merchants",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-23T23:00:00.000+07:00",
+     "scheduledUntil": "2026-12-27T23:00:00.000+07:00",
+     "components": [
+      "Virtual Account - Mandiri"
+     ],
+     "url": "https://stspg.io/fm5gqwfv3lyk"
+    },
+    {
+     "name": "Scheduled Maintenance for BPI Direct Debit",
+     "status": "in_progress",
+     "scheduledFor": "2026-12-23T22:55:00.592+07:00",
+     "scheduledUntil": "2026-12-24T00:05:00.592+07:00",
+     "components": [
+      "Direct Debit - BPI"
+     ],
+     "url": "https://stspg.io/2szvd91g7y7w"
     }
    ],
    "incidents": [
@@ -1768,7 +1774,7 @@
     "2026-12": 49
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "airwallex",
@@ -2181,7 +2187,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "stripe",
@@ -2982,7 +2988,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "wise",
@@ -3003,7 +3009,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 116.78,
+     "durationHours": 117.29,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3036,7 +3042,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 508.29,
+     "durationHours": 508.79,
      "components": [
       "💸 Payments"
      ],
@@ -3088,7 +3094,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 116.78,
+     "durationHours": 117.29,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3158,7 +3164,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 508.29,
+     "durationHours": 508.79,
      "components": [
       "💸 Payments"
      ],
@@ -3277,7 +3283,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 988.8,
+    "incidentHours90d": 989.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3286,7 +3292,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "circle",
@@ -3326,7 +3332,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 189.57,
+     "durationHours": 190.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3354,7 +3360,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2495.58,
+     "durationHours": 2496.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3378,7 +3384,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2330.51,
+     "durationHours": 2331.02,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3408,7 +3414,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24891.62,
+     "durationHours": 24892.13,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3436,7 +3442,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 189.57,
+     "durationHours": 190.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4461,7 +4467,7 @@
     "productionHours90d": 277.1,
     "unresolved": 1,
     "majorOrCritical90d": 32,
-    "incidentHours90d": 901.6,
+    "incidentHours90d": 902.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4471,7 +4477,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "paxos",
@@ -5086,7 +5092,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "coinbase",
@@ -6673,7 +6679,7 @@
     "2026-12": 9
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "fireblocks",
@@ -7117,7 +7123,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   },
   {
    "id": "chainalysis",
@@ -7700,60 +7706,28 @@
       }
      ],
      "url": "https://stspg.io/7j696vd98x90"
-    },
-    {
-     "id": "22rbvl8t0bq0",
-     "name": "Login Page Outage",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-09-24T15:38:05.889Z",
-     "resolvedAt": "2026-09-24T16:00:07.488Z",
-     "durationHours": 0.37,
-     "components": [
-      "KYT UI"
-     ],
-     "environment": "production",
-     "latestUpdate": "This incident has been resolved. Please reach out to support@chainalysis.com if you have any questions or require further assistance.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-09-24T15:38:05.991Z",
-       "body": "We are currently experiencing an issue with the Login page to Reactor and KYT. We will provide further details as they become available. Next update at 17:00 UTC."
-      },
-      {
-       "status": "identified",
-       "at": "2026-09-24T15:45:25.443Z",
-       "body": "The issue has been identified and we are working on a fix. Users already logged in are not impacted. Next update at 17:00 UTC."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-09-24T16:00:07.488Z",
-       "body": "This incident has been resolved. Please reach out to support@chainalysis.com if you have any questions or require further assistance."
-      }
-     ],
-     "url": "https://stspg.io/f1cfhscg71mp"
     }
    ],
    "stats": {
     "incidents30d": 2,
-    "incidents90d": 19,
-    "production90d": 19,
+    "incidents90d": 18,
+    "production90d": 18,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 9,
-    "productionHours90d": 1123.1,
+    "productionHours90d": 1122.7,
     "unresolved": 0,
     "majorOrCritical90d": 9,
-    "incidentHours90d": 1123.1,
+    "incidentHours90d": 1122.7,
     "capped": false
    },
    "monthlyProduction": {
-    "2026-09": 2,
+    "2026-09": 1,
     "2026-10": 6,
     "2026-11": 9,
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-23T15:37:42.774401+00:00"
+   "retrievedAt": "2026-12-23T16:08:00.573802+00:00"
   }
  ]
 }
