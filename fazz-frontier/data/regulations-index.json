@@ -1,21 +1,20 @@
 {
- "updatedAt": "2026-12-23T07:07:35.407966+00:00",
+ "updatedAt": "2026-12-23T08:07:34.384168+00:00",
  "sources": [
   {
    "regulator": "OJK",
    "url": "https://www.ojk.go.id/id/regulasi/Default.aspx",
-   "status": "retrieved",
-   "listed": 10,
-   "new": 0,
-   "retrievedAt": "2026-12-23T07:07:35.407966+00:00"
+   "status": "unavailable",
+   "error": "URLError: <urlopen error timed out>",
+   "attemptedAt": "2026-12-23T08:07:34.384168+00:00"
   },
   {
    "regulator": "BI",
    "url": "https://www.bi.go.id/id/publikasi/peraturan/default.aspx",
    "status": "retrieved",
    "listed": 10,
-   "new": 0,
-   "retrievedAt": "2026-12-23T07:07:35.407966+00:00"
+   "new": 1,
+   "retrievedAt": "2026-12-23T08:07:34.384168+00:00"
   }
  ],
  "officialSearch": [
@@ -48,7 +47,7 @@
  "aiSummaries": {
   "enabled": false,
   "generatedLastRun": 0,
-  "at": "2026-12-23T07:07:35.407966+00:00"
+  "at": "2026-12-23T08:07:34.384168+00:00"
  },
  "method": "Official OJK and Bank Indonesia publication lists, read every run; new instruments are added permanently. Abstracts and summaries are quoted from the official detail page (Indonesian). The curated core set carries analyst plain-English explanations. Coverage grows from the first collection date; for older instruments use the official search links.",
  "items": [
@@ -558,6 +557,41 @@
     "Capital markets"
    ],
    "relevance": "other"
+  },
+  {
+   "id": "bi-6e120b4ac67b28d8",
+   "regulator": "BI",
+   "jurisdiction": "Indonesia",
+   "type": "Peraturan Anggota Dewan Gubernur",
+   "code": "PADG 42/2026",
+   "number": "42/2026",
+   "year": "2026",
+   "title": "Peraturan Anggota Dewan Gubernur Nomor 42 Tahun 2026 tentang Penyelenggara Jasa Pengolahan Uang Rupiah",
+   "sector": "Sistem Pembayaran dan Pengelolaan uang Rupiah",
+   "publishedAt": "2026-12-22",
+   "url": "https://www.bi.go.id/id/publikasi/peraturan/Pages/PADG_422026.aspx",
+   "origin": "collected",
+   "firstSeenAt": "2026-12-23T08:07:34.384168+00:00",
+   "documents": [
+    {
+     "label": "Full text",
+     "url": "https://www.bi.go.id/id/publikasi/peraturan/Documents/PADG-422026.pdf"
+    },
+    {
+     "label": "FAQ",
+     "url": "https://www.bi.go.id/id/publikasi/peraturan/Documents/FAQ-PADG-422026.pdf"
+    }
+   ],
+   "summary": "1 Tanya & Jawab / Frequently Asked Questions Peraturan Anggota Dewan Gubernur Nomo r 42 Tahun 2026 tentang Penyelenggara Jasa Pengolahan Uang Rupiah Q: Apakah latar belakang diterbitkannya Peraturan Anggota Dewan Gubernur Nomor 42 Tahun 2026 tentang Penyelenggara Jasa Pengolahan Uang Rupiah? A: Latar belakang dikeluarkannya Peraturan Anggota Dewan Gubernur ini adalah: a. implementasi Peraturan Bank Indonesia Nomor 3 Tahun 2026 tentang Uang Rupiah Kertas dan Logam memerlukan peraturan pelaksanaan; b. industri PJPUR yang memiliki posisi strategis dalam mendukung kebijakan menjaga kualitas Uang Rupiah yang beredar ( clean money policy ) perlu diperkuat dan ditata agar kuat, sehat, dan memiliki tata kelola yang baik; dan c. Peraturan Anggota Dewan Gubernur Nomor 22/6/PADG/2020 tentang Penyelenggara Jasa Pengolahan Uang Rupiah sudah tidak sesuai dengan perkembangan hukum dan lingkungan strategis. Q: Apakah PJPUR masih dibedakan berdasarkan kategori? A: Tidak. Sebelumnya PJPUR dibedakan menjadi kategori satu dan kategori dua dengan modal minimum Rp1,5 miliar atau Rp3 miliar. Saat ini hanya terdapat 1 (satu) izin usaha untuk seluruh kegiatan usaha PJPUR dengan modal minimum tunggal",
+   "summarySource": "Quoted from the official faq PDF",
+   "summaryLanguage": "id",
+   "enrichedAt": "2026-12-23T08:07:34.384168+00:00",
+   "topics": [
+    "Payments",
+    "Banking",
+    "Reporting & governance"
+   ],
+   "relevance": "relevant"
   },
   {
    "id": "bi-79da25723925917e",
@@ -1810,7 +1844,7 @@
     "Banking"
    ],
    "relevance": "other",
-   "enrichError": "HTTPError"
+   "enrichError": "URLError"
   },
   {
    "id": "ojk-322c537c64bd9f23",
