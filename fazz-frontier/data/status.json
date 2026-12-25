@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-25T07:37:03.477351+00:00",
+ "collectedAt": "2026-12-25T08:07:28.084894+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -64,19 +64,24 @@
      "impact": "minor",
      "createdAt": "2026-12-25T13:50:18.863+07:00",
      "resolvedAt": null,
-     "durationHours": 0.78,
+     "durationHours": 1.29,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-25T13:50:19.029+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-25T14:40:15.987+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001"
       }
      ],
      "url": "https://stspg.io/mzxkxv826m0k"
@@ -88,7 +93,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 102.32,
+     "durationHours": 102.82,
      "components": [
       "Disbursement - UOB"
      ],
@@ -115,7 +120,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 262.72,
+     "durationHours": 263.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -137,7 +142,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1154.91,
+     "durationHours": 1155.41,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -159,7 +164,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1435.99,
+     "durationHours": 1436.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -181,7 +186,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1922.08,
+     "durationHours": 1922.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -215,7 +220,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1918.69,
+     "durationHours": 1919.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -335,19 +340,24 @@
      "impact": "minor",
      "createdAt": "2026-12-25T13:50:18.863+07:00",
      "resolvedAt": null,
-     "durationHours": 0.78,
+     "durationHours": 1.29,
      "components": [
       "Disbursement - BNI",
       "Disbursement - Other Indonesia banks and E-Wallets",
       "Remittance Payouts"
      ],
      "environment": "production",
-     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-25T13:50:19.029+07:00",
        "body": "Dear valued customers, We are currently seeing delays in processing Payouts, Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BNI: above 250000001"
+      },
+      {
+       "status": "identified",
+       "at": "2026-12-25T14:40:15.987+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow, Payouts to the following IDR destinations due to system issues with our partner. BNI: above 250000001"
       }
      ],
      "url": "https://stspg.io/mzxkxv826m0k"
@@ -1674,14 +1684,14 @@
     "productionHours90d": 156.5,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 157.3,
+    "incidentHours90d": 157.8,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "airwallex",
@@ -2094,7 +2104,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "stripe",
@@ -2877,7 +2887,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "wise",
@@ -2898,7 +2908,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 156.77,
+     "durationHours": 157.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2931,7 +2941,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 548.27,
+     "durationHours": 548.78,
      "components": [
       "💸 Payments"
      ],
@@ -2983,7 +2993,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 156.77,
+     "durationHours": 157.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3053,7 +3063,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 548.27,
+     "durationHours": 548.78,
      "components": [
       "💸 Payments"
      ],
@@ -3172,7 +3182,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1068.8,
+    "incidentHours90d": 1069.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3181,7 +3191,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "circle",
@@ -3221,7 +3231,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 229.56,
+     "durationHours": 230.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3249,7 +3259,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2535.57,
+     "durationHours": 2536.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3273,7 +3283,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2370.5,
+     "durationHours": 2371.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3303,7 +3313,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24931.61,
+     "durationHours": 24932.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3331,7 +3341,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 229.56,
+     "durationHours": 230.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4356,7 +4366,7 @@
     "productionHours90d": 277.1,
     "unresolved": 1,
     "majorOrCritical90d": 32,
-    "incidentHours90d": 941.6,
+    "incidentHours90d": 942.1,
     "capped": false
    },
    "monthlyProduction": {
@@ -4366,7 +4376,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "paxos",
@@ -4946,7 +4956,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "coinbase",
@@ -4967,7 +4977,7 @@
      "impact": "none",
      "createdAt": "2026-12-24T17:01:55.000-08:00",
      "resolvedAt": null,
-     "durationHours": 6.59,
+     "durationHours": 7.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are aware that users are unable to send or receive on SEIEVM Network. Buys, Sells, and Fiat withdrawals/deposits are not affected. We are investigating this issue and will provide an update shortly. Rest assured, your funds are safe.",
@@ -4990,7 +5000,7 @@
      "impact": "none",
      "createdAt": "2026-12-24T17:01:55.000-08:00",
      "resolvedAt": null,
-     "durationHours": 6.59,
+     "durationHours": 7.09,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are aware that users are unable to send or receive on SEIEVM Network. Buys, Sells, and Fiat withdrawals/deposits are not affected. We are investigating this issue and will provide an update shortly. Rest assured, your funds are safe.",
@@ -6540,7 +6550,7 @@
     "productionHours90d": 2774.6,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2781.1,
+    "incidentHours90d": 2781.6,
     "capped": true
    },
    "monthlyProduction": {
@@ -6549,7 +6559,7 @@
     "2026-12": 10
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "fireblocks",
@@ -6993,7 +7003,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   },
   {
    "id": "chainalysis",
@@ -7597,7 +7607,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-25T07:37:03.477351+00:00"
+   "retrievedAt": "2026-12-25T08:07:28.084894+00:00"
   }
  ]
 }
