@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-27T14:06:53.035765+00:00",
+ "collectedAt": "2026-12-27T14:37:30.141620+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -12,6 +12,12 @@
    "componentCount": 211,
    "degraded": [
     {
+     "name": "Disbursement - BCA",
+     "group": "Indonesia - Payouts",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
      "name": "Disbursement - UOB",
      "group": "Malaysia - Payouts",
      "status": "partial_outage",
@@ -20,6 +26,12 @@
     {
      "name": "Payouts",
      "group": "API",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
+     "name": "Remittance Payouts",
+     "group": null,
      "status": "degraded_performance",
      "environment": "production"
     },
@@ -36,9 +48,33 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 4,
-   "degradedProduction": 4,
+   "degradedCount": 6,
+   "degradedProduction": 6,
    "active": [
+    {
+     "id": "brxqhbwrdsbl",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-27T21:20:13.202+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.29,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 5000-9999, 100000001-250000000",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-27T21:20:13.361+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 5000-9999, 100000001-250000000"
+      }
+     ],
+     "url": "https://stspg.io/3jlhybtn8txx"
+    },
     {
      "id": "qr2ry2m3rs72",
      "name": "Malaysia (MYR) Payouts above RM10,000 Disruption",
@@ -46,7 +82,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 156.81,
+     "durationHours": 157.32,
      "components": [
       "Disbursement - UOB"
      ],
@@ -73,7 +109,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 317.22,
+     "durationHours": 317.73,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -95,7 +131,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1209.4,
+     "durationHours": 1209.91,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -117,7 +153,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1490.49,
+     "durationHours": 1491.0,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -139,7 +175,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 1976.57,
+     "durationHours": 1977.08,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -173,7 +209,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 1973.19,
+     "durationHours": 1973.7,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -292,6 +328,30 @@
     }
    ],
    "incidents": [
+    {
+     "id": "brxqhbwrdsbl",
+     "name": "Payouts Disruption in Indonesia",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-27T21:20:13.202+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.29,
+     "components": [
+      "Disbursement - BCA",
+      "Disbursement - Other Indonesia banks and E-Wallets",
+      "Remittance Payouts"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 5000-9999, 100000001-250000000",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-27T21:20:13.361+07:00",
+       "body": "Dear valued customers, We are currently seeing delays in processing Disbursements, Remittance, Escrow to the following IDR destinations due to system issues with our partner. BCA: 5000-9999, 100000001-250000000"
+      }
+     ],
+     "url": "https://stspg.io/3jlhybtn8txx"
+    },
     {
      "id": "4hk6v7l0z4ty",
      "name": "Payouts Disruption in Indonesia",
@@ -1651,33 +1711,6 @@
       }
      ],
      "url": "https://stspg.io/8gp7rwvlt21d"
-    },
-    {
-     "id": "50lr54l0zzlb",
-     "name": "QR_CODE DANA Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-25T04:04:10.929+07:00",
-     "resolvedAt": "2026-12-25T04:05:09.110+07:00",
-     "durationHours": 0.02,
-     "components": [
-      "QR Payments - DANA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-25T04:04:11.049+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-25T04:05:09.110+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/j9tbfrxr90dr"
     }
    ],
    "stats": {
@@ -1687,16 +1720,16 @@
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
     "productionHours90d": 31.9,
-    "unresolved": 0,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 31.9,
+    "incidentHours90d": 32.2,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "airwallex",
@@ -2109,7 +2142,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "stripe",
@@ -2844,7 +2877,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "wise",
@@ -2865,7 +2898,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 211.27,
+     "durationHours": 211.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2898,7 +2931,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 602.77,
+     "durationHours": 603.28,
      "components": [
       "💸 Payments"
      ],
@@ -2950,7 +2983,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 211.27,
+     "durationHours": 211.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3020,7 +3053,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 602.77,
+     "durationHours": 603.28,
      "components": [
       "💸 Payments"
      ],
@@ -3139,7 +3172,7 @@
     "productionHours90d": 363.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1177.8,
+    "incidentHours90d": 1178.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3148,7 +3181,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "circle",
@@ -3188,7 +3221,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 284.06,
+     "durationHours": 284.57,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3216,7 +3249,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2590.07,
+     "durationHours": 2590.58,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3240,7 +3273,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2425.0,
+     "durationHours": 2425.51,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3270,7 +3303,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 24986.11,
+     "durationHours": 24986.62,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3325,7 +3358,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 284.06,
+     "durationHours": 284.57,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4323,7 +4356,7 @@
     "productionHours90d": 265.0,
     "unresolved": 1,
     "majorOrCritical90d": 32,
-    "incidentHours90d": 983.9,
+    "incidentHours90d": 984.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -4333,7 +4366,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "paxos",
@@ -4913,7 +4946,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "coinbase",
@@ -4928,33 +4961,13 @@
    "degradedProduction": 0,
    "active": [
     {
-     "id": "6yknf8kz188n",
-     "name": "Delayed Sends and Receives - Solana Network",
-     "status": "investigating",
-     "impact": "none",
-     "createdAt": "2026-12-26T15:18:16.545-08:00",
-     "resolvedAt": null,
-     "durationHours": 14.81,
-     "components": [],
-     "environment": "production",
-     "latestUpdate": "Some users may experience delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We’re working on this issue and will provide updates as soon as possible. Your funds are safe.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-12-26T15:18:16.619-08:00",
-       "body": "Some users may experience delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We’re working on this issue and will provide updates as soon as possible. Your funds are safe."
-      }
-     ],
-     "url": "https://stspg.io/kp580nb3ky3w"
-    },
-    {
      "id": "nvdtd2pb84tw",
      "name": "Disabled Sends/Receives - SEIEVM Network",
      "status": "investigating",
      "impact": "none",
      "createdAt": "2026-12-24T17:01:55.000-08:00",
      "resolvedAt": null,
-     "durationHours": 61.08,
+     "durationHours": 61.59,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are aware that users are unable to send or receive on SEIEVM Network. Buys, Sells, and Fiat withdrawals/deposits are not affected. We are investigating this issue and will provide an update shortly. Rest assured, your funds are safe.",
@@ -4970,6 +4983,31 @@
    ],
    "maintenance": [],
    "incidents": [
+    {
+     "id": "6yknf8kz188n",
+     "name": "Delayed Sends and Receives - Solana Network",
+     "status": "resolved",
+     "impact": "none",
+     "createdAt": "2026-12-26T15:18:16.545-08:00",
+     "resolvedAt": "2026-12-27T06:22:01.671-08:00",
+     "durationHours": 15.06,
+     "components": [],
+     "environment": "production",
+     "latestUpdate": "This incident has been resolved.",
+     "updates": [
+      {
+       "status": "investigating",
+       "at": "2026-12-26T15:18:16.619-08:00",
+       "body": "Some users may experience delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We’re working on this issue and will provide updates as soon as possible. Your funds are safe."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-27T06:22:01.671-08:00",
+       "body": "This incident has been resolved."
+      }
+     ],
+     "url": "https://stspg.io/kp580nb3ky3w"
+    },
     {
      "id": "bk5f2jylk4ww",
      "name": "Coinbase Developer Platform Payments - Degraded Performance",
@@ -5001,26 +5039,6 @@
       }
      ],
      "url": "https://stspg.io/h55d867gt82g"
-    },
-    {
-     "id": "6yknf8kz188n",
-     "name": "Delayed Sends and Receives - Solana Network",
-     "status": "investigating",
-     "impact": "none",
-     "createdAt": "2026-12-26T15:18:16.545-08:00",
-     "resolvedAt": null,
-     "durationHours": 14.81,
-     "components": [],
-     "environment": "production",
-     "latestUpdate": "Some users may experience delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We’re working on this issue and will provide updates as soon as possible. Your funds are safe.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-12-26T15:18:16.619-08:00",
-       "body": "Some users may experience delayed sends and receives on the Solana network. Buys, Sells, and Fiat withdrawals/deposits remain unaffected. We’re working on this issue and will provide updates as soon as possible. Your funds are safe."
-      }
-     ],
-     "url": "https://stspg.io/kp580nb3ky3w"
     },
     {
      "id": "597rkt6rvlgd",
@@ -5093,7 +5111,7 @@
      "impact": "none",
      "createdAt": "2026-12-24T17:01:55.000-08:00",
      "resolvedAt": null,
-     "durationHours": 61.08,
+     "durationHours": 61.59,
      "components": [],
      "environment": "production",
      "latestUpdate": "We are aware that users are unable to send or receive on SEIEVM Network. Buys, Sells, and Fiat withdrawals/deposits are not affected. We are investigating this issue and will provide an update shortly. Rest assured, your funds are safe.",
@@ -6511,10 +6529,10 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 1,
-    "productionHours90d": 2563.5,
-    "unresolved": 2,
+    "productionHours90d": 2578.6,
+    "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2639.4,
+    "incidentHours90d": 2640.2,
     "capped": true
    },
    "monthlyProduction": {
@@ -6523,7 +6541,7 @@
     "2026-12": 14
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "fireblocks",
@@ -7038,7 +7056,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   },
   {
    "id": "chainalysis",
@@ -7642,7 +7660,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-27T14:06:53.035765+00:00"
+   "retrievedAt": "2026-12-27T14:37:30.141620+00:00"
   }
  ]
 }
