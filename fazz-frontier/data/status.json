@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-29T01:53:32.067839+00:00",
+ "collectedAt": "2026-12-29T02:06:54.071575+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -24,6 +24,12 @@
      "environment": "production"
     },
     {
+     "name": "Over-The-Counter Payments - Alfamart",
+     "group": "Indonesia - Payments",
+     "status": "degraded_performance",
+     "environment": "production"
+    },
+    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -36,9 +42,31 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 4,
-   "degradedProduction": 4,
+   "degradedCount": 5,
+   "degradedProduction": 5,
    "active": [
+    {
+     "id": "lgzkkjg377z5",
+     "name": "Over-The-Counter ALFAMART Indonesia Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-29T09:02:21.493+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.08,
+     "components": [
+      "Over-The-Counter Payments - Alfamart"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-29T09:02:21.640+07:00",
+       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
+      }
+     ],
+     "url": "https://stspg.io/v0yjtz28xb1k"
+    },
     {
      "id": "qr2ry2m3rs72",
      "name": "Malaysia (MYR) Payouts above RM10,000 Disruption",
@@ -46,7 +74,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 192.59,
+     "durationHours": 192.81,
      "components": [
       "Disbursement - UOB"
      ],
@@ -73,7 +101,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 352.99,
+     "durationHours": 353.22,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -95,7 +123,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1245.18,
+     "durationHours": 1245.4,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -117,7 +145,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1526.26,
+     "durationHours": 1526.49,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -139,7 +167,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 2012.35,
+     "durationHours": 2012.57,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -173,7 +201,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 2008.97,
+     "durationHours": 2009.19,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -282,6 +310,28 @@
     }
    ],
    "incidents": [
+    {
+     "id": "lgzkkjg377z5",
+     "name": "Over-The-Counter ALFAMART Indonesia Disruption",
+     "status": "identified",
+     "impact": "minor",
+     "createdAt": "2026-12-29T09:02:21.493+07:00",
+     "resolvedAt": null,
+     "durationHours": 0.08,
+     "components": [
+      "Over-The-Counter Payments - Alfamart"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2026-12-29T09:02:21.640+07:00",
+       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
+      }
+     ],
+     "url": "https://stspg.io/v0yjtz28xb1k"
+    },
     {
      "id": "nmdpvy5dwfwy",
      "name": "DIRECT_DEBIT UBP_EADA Philippines Disruption",
@@ -1673,33 +1723,6 @@
       }
      ],
      "url": "https://stspg.io/4r4nlx80qfm1"
-    },
-    {
-     "id": "zmnv71fpzffk",
-     "name": "QR_CODE DANA Indonesia Disruption",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-12-27T04:49:09.260+07:00",
-     "resolvedAt": "2026-12-27T04:52:10.452+07:00",
-     "durationHours": 0.05,
-     "components": [
-      "QR Payments - DANA"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-27T04:49:09.408+07:00",
-       "body": "Dear Valued Customers, We have detected issues with DANA QR_CODE payments due to a disruption on our partner's end. Impact: - We are seeing issues with completion of payments on DANA - Merchants will be able to initiate transactions successfully, but are likely to receive delayed callbacks for payment completion. - Market: Indonesia - Impact: successful payment rate dropped below normal threshold…"
-      },
-      {
-       "status": "resolved",
-       "at": "2026-12-27T04:52:10.452+07:00",
-       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
-      }
-     ],
-     "url": "https://stspg.io/f2tdqmf3qd57"
     }
    ],
    "stats": {
@@ -1709,7 +1732,7 @@
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
     "productionHours90d": 24.7,
-    "unresolved": 0,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
     "incidentHours90d": 24.7,
     "capped": true
@@ -1718,7 +1741,7 @@
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "airwallex",
@@ -2131,7 +2154,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "stripe",
@@ -2862,58 +2885,27 @@
       }
      ],
      "url": "https://stspg.io/0cknvjm6mzq6"
-    },
-    {
-     "id": "drn27663z90v",
-     "name": "Visa authorization errors",
-     "status": "resolved",
-     "impact": "none",
-     "createdAt": "2026-09-30T02:00:58.246Z",
-     "resolvedAt": "2026-09-30T03:40:04.311Z",
-     "durationHours": 1.65,
-     "components": [],
-     "environment": "production",
-     "latestUpdate": "Between 00:42 and 02:24 UTC September 30th, we saw lower authorization rates on Visa network token transactions. This issue is now resolved.",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-09-30T02:00:58.313Z",
-       "body": "Some Visa transactions may experience lower authorization rates due to a network token processing issue, starting 00:53 UTC September 30th. Eligible payments can continue using card-number fallback. We're working to resolve the issue; no action is required."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-09-30T03:02:13.089Z",
-       "body": "We're seeing improvement with authorization rates on Visa network token transactions, starting 02:24 UTC September 30th. We're continuing to monitor until the issue is fully resolved. We will provide further updates once we have observed sustained recovery."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-09-30T03:40:04.311Z",
-       "body": "Between 00:42 and 02:24 UTC September 30th, we saw lower authorization rates on Visa network token transactions. This issue is now resolved."
-      }
-     ],
-     "url": "https://stspg.io/t5mhk2s9lbb1"
     }
    ],
    "stats": {
     "incidents30d": 6,
-    "incidents90d": 23,
-    "production90d": 23,
+    "incidents90d": 22,
+    "production90d": 22,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 64.1,
+    "productionHours90d": 62.4,
     "unresolved": 0,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 64.1,
+    "incidentHours90d": 62.4,
     "capped": false
    },
    "monthlyProduction": {
-    "2026-09": 1,
     "2026-10": 11,
     "2026-11": 5,
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "wise",
@@ -2934,7 +2926,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 247.05,
+     "durationHours": 247.27,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2967,7 +2959,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 638.55,
+     "durationHours": 638.77,
      "components": [
       "💸 Payments"
      ],
@@ -3019,7 +3011,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 247.05,
+     "durationHours": 247.27,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3089,7 +3081,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 638.55,
+     "durationHours": 638.77,
      "components": [
       "💸 Payments"
      ],
@@ -3176,7 +3168,7 @@
     "productionHours90d": 361.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1247.4,
+    "incidentHours90d": 1247.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3184,7 +3176,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "circle",
@@ -3224,7 +3216,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 319.83,
+     "durationHours": 320.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3252,7 +3244,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2625.84,
+     "durationHours": 2626.07,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3276,7 +3268,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2460.77,
+     "durationHours": 2461.0,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3306,7 +3298,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 25021.89,
+     "durationHours": 25022.11,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3361,7 +3353,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 319.83,
+     "durationHours": 320.06,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4326,7 +4318,7 @@
     "productionHours90d": 265.0,
     "unresolved": 1,
     "majorOrCritical90d": 31,
-    "incidentHours90d": 976.3,
+    "incidentHours90d": 976.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -4336,7 +4328,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "paxos",
@@ -4916,7 +4908,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "coinbase",
@@ -6514,7 +6506,7 @@
     "2026-12": 15
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "fireblocks",
@@ -7029,7 +7021,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   },
   {
    "id": "chainalysis",
@@ -7595,7 +7587,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-29T01:53:32.067839+00:00"
+   "retrievedAt": "2026-12-29T02:06:54.071575+00:00"
   }
  ]
 }
