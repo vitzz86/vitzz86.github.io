@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-30T09:36:54.942781+00:00",
+ "collectedAt": "2026-12-30T10:20:26.511060+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -30,12 +30,6 @@
      "environment": "production"
     },
     {
-     "name": "Over-The-Counter Payments - Alfamart",
-     "group": "Indonesia - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Over-The-Counter Payments - Palawan",
      "group": "Philippines - Payments",
      "status": "degraded_performance",
@@ -48,31 +42,9 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 6,
-   "degradedProduction": 6,
+   "degradedCount": 5,
+   "degradedProduction": 5,
    "active": [
-    {
-     "id": "sngvf5d7l58k",
-     "name": "Over-The-Counter ALFAMART Indonesia Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2026-12-30T15:21:21.089+07:00",
-     "resolvedAt": null,
-     "durationHours": 1.26,
-     "components": [
-      "Over-The-Counter Payments - Alfamart"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2026-12-30T15:21:21.191+07:00",
-       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
-      }
-     ],
-     "url": "https://stspg.io/nwjjw87bvjr4"
-    },
     {
      "id": "qr2ry2m3rs72",
      "name": "Malaysia (MYR) Payouts above RM10,000 Disruption",
@@ -80,7 +52,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 224.31,
+     "durationHours": 225.04,
      "components": [
       "Disbursement - UOB"
      ],
@@ -107,7 +79,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 384.72,
+     "durationHours": 385.44,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -129,7 +101,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1276.9,
+     "durationHours": 1277.63,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -151,7 +123,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1557.99,
+     "durationHours": 1558.71,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -173,7 +145,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 2044.07,
+     "durationHours": 2044.8,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -207,7 +179,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 2040.69,
+     "durationHours": 2041.42,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -309,21 +281,26 @@
     {
      "id": "sngvf5d7l58k",
      "name": "Over-The-Counter ALFAMART Indonesia Disruption",
-     "status": "identified",
+     "status": "resolved",
      "impact": "minor",
      "createdAt": "2026-12-30T15:21:21.089+07:00",
-     "resolvedAt": null,
-     "durationHours": 1.26,
+     "resolvedAt": "2026-12-30T17:07:23.886+07:00",
+     "durationHours": 1.77,
      "components": [
       "Over-The-Counter Payments - Alfamart"
      ],
      "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
      "updates": [
       {
        "status": "identified",
        "at": "2026-12-30T15:21:21.191+07:00",
        "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) ALFAMART payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) ALFAMART cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-30T17:07:23.886+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
       }
      ],
      "url": "https://stspg.io/nwjjw87bvjr4"
@@ -1715,17 +1692,17 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 44.7,
-    "unresolved": 1,
+    "productionHours90d": 46.4,
+    "unresolved": 0,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 45.9,
+    "incidentHours90d": 46.4,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "airwallex",
@@ -2138,7 +2115,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "stripe",
@@ -2174,16 +2151,6 @@
      "url": "https://stspg.io/zshnb8trczhn"
     },
     {
-     "name": "Scheduled maintenance for Multibanco",
-     "status": "scheduled",
-     "scheduledFor": "2027-01-04T03:00:00.000Z",
-     "scheduledUntil": "2027-01-04T04:30:00.000Z",
-     "components": [
-      "Acquirers and payment methods"
-     ],
-     "url": "https://stspg.io/pcmpcdcqhjmp"
-    },
-    {
      "name": "Scheduled maintenance for MB WAY",
      "status": "scheduled",
      "scheduledFor": "2027-01-04T03:00:00.000Z",
@@ -2192,6 +2159,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/m4jl7m22vj27"
+    },
+    {
+     "name": "Scheduled maintenance for Multibanco",
+     "status": "scheduled",
+     "scheduledFor": "2027-01-04T03:00:00.000Z",
+     "scheduledUntil": "2027-01-04T04:30:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/pcmpcdcqhjmp"
     },
     {
      "name": "Scheduled maintenance for TWINT",
@@ -2204,6 +2181,16 @@
      "url": "https://stspg.io/bgcym9rsfl1p"
     },
     {
+     "name": "Scheduled maintenance for Swish - Sparbanken Syd",
+     "status": "scheduled",
+     "scheduledFor": "2027-01-10T01:00:00.000Z",
+     "scheduledUntil": "2027-01-10T05:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/p1vjpkgbz3mg"
+    },
+    {
      "name": "Scheduled maintenance for Swish - SEB",
      "status": "scheduled",
      "scheduledFor": "2027-01-17T01:00:00.000Z",
@@ -2212,6 +2199,16 @@
       "Acquirers and payment methods"
      ],
      "url": "https://stspg.io/6ctr7n2hrhzg"
+    },
+    {
+     "name": "Scheduled maintenance for Swish - Nordea",
+     "status": "scheduled",
+     "scheduledFor": "2027-01-24T01:00:00.000Z",
+     "scheduledUntil": "2027-01-24T06:00:00.000Z",
+     "components": [
+      "Acquirers and payment methods"
+     ],
+     "url": "https://stspg.io/22hmlqsd5kmj"
     },
     {
      "name": "Scheduled maintenance for Swish - Svea Bank",
@@ -2872,7 +2869,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "wise",
@@ -2893,7 +2890,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 278.77,
+     "durationHours": 279.49,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2926,7 +2923,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 670.27,
+     "durationHours": 671.0,
      "components": [
       "💸 Payments"
      ],
@@ -2978,7 +2975,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 278.77,
+     "durationHours": 279.49,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3048,7 +3045,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 670.27,
+     "durationHours": 671.0,
      "components": [
       "💸 Payments"
      ],
@@ -3135,7 +3132,7 @@
     "productionHours90d": 361.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1310.8,
+    "incidentHours90d": 1312.2,
     "capped": false
    },
    "monthlyProduction": {
@@ -3143,7 +3140,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "circle",
@@ -3183,7 +3180,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 351.56,
+     "durationHours": 352.28,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3211,7 +3208,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2657.57,
+     "durationHours": 2658.29,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3235,7 +3232,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2492.5,
+     "durationHours": 2493.22,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3265,7 +3262,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 25053.61,
+     "durationHours": 25054.34,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3348,7 +3345,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 351.56,
+     "durationHours": 352.28,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4285,7 +4282,7 @@
     "productionHours90d": 265.8,
     "unresolved": 1,
     "majorOrCritical90d": 31,
-    "incidentHours90d": 1008.9,
+    "incidentHours90d": 1009.6,
     "capped": false
    },
    "monthlyProduction": {
@@ -4294,7 +4291,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "paxos",
@@ -4826,55 +4823,27 @@
       }
      ],
      "url": "https://stspg.io/9z1wyzj9fd3k"
-    },
-    {
-     "id": "f309fgpsqm10",
-     "name": "Paxos - Crypto Transfers Incident Resolved",
-     "status": "resolved",
-     "impact": "minor",
-     "createdAt": "2026-10-01T09:54:19.812Z",
-     "resolvedAt": "2026-10-01T12:54:06.631Z",
-     "durationHours": 3.0,
-     "components": [
-      "Crypto Transfers",
-      "Crypto Transfers"
-     ],
-     "environment": "production",
-     "latestUpdate": "This incident has been resolved.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-10-01T09:54:19.999Z",
-       "body": "At this time, we are experiencing an outage on the Transfers endpoints. As such, Crypto Deposits on the Robinhood chain are impacted and customers may experience delays in processing."
-      },
-      {
-       "status": "resolved",
-       "at": "2026-10-01T12:54:06.631Z",
-       "body": "This incident has been resolved."
-      }
-     ],
-     "url": "https://stspg.io/trq2vcy05tsk"
     }
    ],
    "stats": {
     "incidents30d": 6,
-    "incidents90d": 17,
-    "production90d": 14,
+    "incidents90d": 16,
+    "production90d": 13,
     "nonProduction90d": 3,
     "productionMajorOrCritical90d": 5,
-    "productionHours90d": 30.0,
+    "productionHours90d": 27.0,
     "unresolved": 0,
     "majorOrCritical90d": 5,
-    "incidentHours90d": -10.1,
+    "incidentHours90d": -13.1,
     "capped": false
    },
    "monthlyProduction": {
-    "2026-10": 4,
+    "2026-10": 3,
     "2026-11": 5,
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "coinbase",
@@ -4895,7 +4864,7 @@
      "impact": "none",
      "createdAt": "2026-12-29T23:20:15.000-08:00",
      "resolvedAt": null,
-     "durationHours": 2.28,
+     "durationHours": 3.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "Trading and staking are disabled and Sends/Receives are delayed for TAO. Fiat withdrawals/deposits remain unaffected. Our team is aware of this issue and will provide an update shortly.",
@@ -4927,7 +4896,7 @@
      "impact": "none",
      "createdAt": "2026-12-29T23:20:15.000-08:00",
      "resolvedAt": null,
-     "durationHours": 2.28,
+     "durationHours": 3.0,
      "components": [],
      "environment": "production",
      "latestUpdate": "Trading and staking are disabled and Sends/Receives are delayed for TAO. Fiat withdrawals/deposits remain unaffected. Our team is aware of this issue and will provide an update shortly.",
@@ -6477,7 +6446,7 @@
     "productionHours90d": 2657.7,
     "unresolved": 1,
     "majorOrCritical90d": 1,
-    "incidentHours90d": 2659.9,
+    "incidentHours90d": 2660.7,
     "capped": true
    },
    "monthlyProduction": {
@@ -6486,7 +6455,7 @@
     "2026-12": 16
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "fireblocks",
@@ -7001,7 +6970,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "retrievedAt": "2026-12-30T10:20:26.511060+00:00"
   },
   {
    "id": "chainalysis",
@@ -7566,8 +7535,10 @@
     "2026-11": 9,
     "2026-12": 2
    },
-   "status": "retrieved",
-   "retrievedAt": "2026-12-30T09:36:54.942781+00:00"
+   "status": "retained",
+   "retrievedAt": "2026-12-30T09:36:54.942781+00:00",
+   "error": "TimeoutError",
+   "attemptedAt": "2026-12-30T10:20:26.511060+00:00"
   }
  ]
 }
