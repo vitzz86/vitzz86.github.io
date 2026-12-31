@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-31T17:19:49.988202+00:00",
+ "collectedAt": "2026-12-31T17:37:18.600842+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -88,7 +88,7 @@
      "impact": "minor",
      "createdAt": "2026-12-31T23:40:13.874+07:00",
      "resolvedAt": null,
-     "durationHours": 0.66,
+     "durationHours": 0.95,
      "components": [
       "Disbursement - Mandiri",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -112,7 +112,7 @@
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 256.03,
+     "durationHours": 256.32,
      "components": [
       "Disbursement - UOB"
      ],
@@ -139,7 +139,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 416.43,
+     "durationHours": 416.72,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -161,7 +161,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1308.62,
+     "durationHours": 1308.91,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -183,7 +183,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1589.7,
+     "durationHours": 1589.99,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -205,7 +205,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 2075.79,
+     "durationHours": 2076.08,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -239,7 +239,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 2072.41,
+     "durationHours": 2072.7,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -317,7 +317,7 @@
      "impact": "minor",
      "createdAt": "2026-12-31T23:40:13.874+07:00",
      "resolvedAt": null,
-     "durationHours": 0.66,
+     "durationHours": 0.95,
      "components": [
       "Disbursement - Mandiri",
       "Disbursement - Other Indonesia banks and E-Wallets",
@@ -1714,14 +1714,14 @@
     "productionHours90d": 41.3,
     "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 41.9,
+    "incidentHours90d": 42.2,
     "capped": true
    },
    "monthlyProduction": {
     "2026-12": 50
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "airwallex",
@@ -2134,7 +2134,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "stripe",
@@ -2898,7 +2898,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "wise",
@@ -2919,7 +2919,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 310.48,
+     "durationHours": 310.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2952,7 +2952,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 701.99,
+     "durationHours": 702.28,
      "components": [
       "💸 Payments"
      ],
@@ -3004,7 +3004,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 310.48,
+     "durationHours": 310.78,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3074,7 +3074,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 701.99,
+     "durationHours": 702.28,
      "components": [
       "💸 Payments"
      ],
@@ -3161,7 +3161,7 @@
     "productionHours90d": 361.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1374.2,
+    "incidentHours90d": 1374.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3169,7 +3169,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "circle",
@@ -3203,59 +3203,11 @@
      "group": null,
      "status": "partial_outage",
      "environment": "production"
-    },
-    {
-     "name": "XLAYER - Cross-Chain Minting and Burning",
-     "group": "Circle Cross-Chain Transfer Protocol",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "USDC - XLAYER - Redeeming",
-     "group": "USDC",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
-     "name": "USDC - XLAYER - Minting",
-     "group": "USDC",
-     "status": "degraded_performance",
-     "environment": "production"
     }
    ],
-   "degradedCount": 7,
-   "degradedProduction": 5,
+   "degradedCount": 4,
+   "degradedProduction": 2,
    "active": [
-    {
-     "id": "rj47x7wn1ypf",
-     "name": "USDC on X Layer — Delayed mints and burns",
-     "status": "monitoring",
-     "impact": "major",
-     "createdAt": "2026-12-31T01:25:15.663Z",
-     "resolvedAt": null,
-     "durationHours": 15.91,
-     "components": [
-      "3rd Party Infrastructure & Systems",
-      "XLAYER - Cross-Chain Minting and Burning",
-      "USDC - XLAYER - Redeeming",
-      "USDC - XLAYER - Minting"
-     ],
-     "environment": "production",
-     "latestUpdate": "We have taken steps to mitigate the delays affecting USDC mints and burns on X Layer and are monitoring transaction finality.",
-     "updates": [
-      {
-       "status": "investigating",
-       "at": "2026-12-31T01:25:15.881Z",
-       "body": "USDC mints and burns on X Layer are delayed because transaction finality is lagging. We are working closely with the X Layer team to address the delays."
-      },
-      {
-       "status": "monitoring",
-       "at": "2026-12-31T05:48:47.630Z",
-       "body": "We have taken steps to mitigate the delays affecting USDC mints and burns on X Layer and are monitoring transaction finality."
-      }
-     ],
-     "url": "https://stspg.io/7rp86p4g47td"
-    },
     {
      "id": "d2yp6qz93dn4",
      "name": "USDC on ZKsync Testnet — Sandbox transactions paused",
@@ -3263,7 +3215,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 383.27,
+     "durationHours": 383.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3291,7 +3243,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2689.28,
+     "durationHours": 2689.57,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3315,7 +3267,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2524.21,
+     "durationHours": 2524.5,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3345,7 +3297,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 25085.33,
+     "durationHours": 25085.62,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3369,11 +3321,11 @@
     {
      "id": "rj47x7wn1ypf",
      "name": "USDC on X Layer — Delayed mints and burns",
-     "status": "monitoring",
+     "status": "resolved",
      "impact": "major",
      "createdAt": "2026-12-31T01:25:15.663Z",
-     "resolvedAt": null,
-     "durationHours": 15.91,
+     "resolvedAt": "2026-12-31T17:25:08.813Z",
+     "durationHours": 16.0,
      "components": [
       "3rd Party Infrastructure & Systems",
       "XLAYER - Cross-Chain Minting and Burning",
@@ -3381,7 +3333,7 @@
       "USDC - XLAYER - Minting"
      ],
      "environment": "production",
-     "latestUpdate": "We have taken steps to mitigate the delays affecting USDC mints and burns on X Layer and are monitoring transaction finality.",
+     "latestUpdate": "This incident has been resolved.",
      "updates": [
       {
        "status": "investigating",
@@ -3392,6 +3344,11 @@
        "status": "monitoring",
        "at": "2026-12-31T05:48:47.630Z",
        "body": "We have taken steps to mitigate the delays affecting USDC mints and burns on X Layer and are monitoring transaction finality."
+      },
+      {
+       "status": "resolved",
+       "at": "2026-12-31T17:25:08.813Z",
+       "body": "This incident has been resolved."
       }
      ],
      "url": "https://stspg.io/7rp86p4g47td"
@@ -3458,7 +3415,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 383.27,
+     "durationHours": 383.56,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4363,10 +4320,10 @@
     "production90d": 30,
     "nonProduction90d": 3,
     "productionMajorOrCritical90d": 28,
-    "productionHours90d": 265.8,
-    "unresolved": 2,
+    "productionHours90d": 281.8,
+    "unresolved": 1,
     "majorOrCritical90d": 31,
-    "incidentHours90d": 880.5,
+    "incidentHours90d": 880.9,
     "capped": false
    },
    "monthlyProduction": {
@@ -4375,7 +4332,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "paxos",
@@ -4927,7 +4884,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "coinbase",
@@ -6533,7 +6490,7 @@
     "2026-12": 16
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "fireblocks",
@@ -7048,7 +7005,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   },
   {
    "id": "chainalysis",
@@ -7614,7 +7571,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2026-12-31T17:19:49.988202+00:00"
+   "retrievedAt": "2026-12-31T17:37:18.600842+00:00"
   }
  ]
 }
