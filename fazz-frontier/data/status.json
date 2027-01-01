@@ -1,5 +1,5 @@
 {
- "collectedAt": "2027-01-01T04:36:47.733580+00:00",
+ "collectedAt": "2027-01-01T05:07:34.535718+00:00",
  "method": "Public Statuspage APIs (summary + incidents) published by each provider; incident text is the provider's own wording. Sandbox, testnet and staging components/incidents are classified as non-production by name. Production incident hours count resolved incidents only. Providers differ in how granularly they publish, so compare trends rather than absolute counts. The incidents feed returns at most 50 items (\"+\" marks a capped count).",
  "services": [
   {
@@ -36,12 +36,6 @@
      "environment": "production"
     },
     {
-     "name": "Over-The-Counter Payments - Cebuana",
-     "group": "Philippines - Payments",
-     "status": "degraded_performance",
-     "environment": "production"
-    },
-    {
      "name": "Virtual Account - Mandiri",
      "group": "Indonesia - Payments",
      "status": "under_maintenance",
@@ -66,8 +60,8 @@
      "environment": "production"
     }
    ],
-   "degradedCount": 9,
-   "degradedProduction": 9,
+   "degradedCount": 8,
+   "degradedProduction": 8,
    "active": [
     {
      "id": "vsvdp6ws342f",
@@ -76,7 +70,7 @@
      "impact": "minor",
      "createdAt": "2027-01-01T09:02:07.307+07:00",
      "resolvedAt": null,
-     "durationHours": 2.58,
+     "durationHours": 3.09,
      "components": [
       "Over-The-Counter Payments - Mlhuillier"
      ],
@@ -92,35 +86,13 @@
      "url": "https://stspg.io/clclpr3nyfvj"
     },
     {
-     "id": "vfktx3r0bv6y",
-     "name": "Over-The-Counter CEBUANA Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2027-01-01T09:02:05.900+07:00",
-     "resolvedAt": null,
-     "durationHours": 2.58,
-     "components": [
-      "Over-The-Counter Payments - Cebuana"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) CEBUANA payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) CEBUANA cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2027-01-01T09:02:06.045+07:00",
-       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) CEBUANA payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) CEBUANA cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
-      }
-     ],
-     "url": "https://stspg.io/xgjsw25036t2"
-    },
-    {
      "id": "qr2ry2m3rs72",
      "name": "Malaysia (MYR) Payouts above RM10,000 Disruption",
      "status": "identified",
      "impact": "major",
      "createdAt": "2026-12-21T08:18:02.871+07:00",
      "resolvedAt": null,
-     "durationHours": 267.31,
+     "durationHours": 267.83,
      "components": [
       "Disbursement - UOB"
      ],
@@ -147,7 +119,7 @@
      "impact": "minor",
      "createdAt": "2026-12-14T15:53:52.000+07:00",
      "resolvedAt": null,
-     "durationHours": 427.72,
+     "durationHours": 428.23,
      "components": [
       "Disbursement - Other Philippines banks and E-Wallets"
      ],
@@ -169,7 +141,7 @@
      "impact": "minor",
      "createdAt": "2026-11-07T11:42:37.716+07:00",
      "resolvedAt": null,
-     "durationHours": 1319.9,
+     "durationHours": 1320.42,
      "components": [
       "Over-The-Counter Payments - Palawan"
      ],
@@ -191,7 +163,7 @@
      "impact": "minor",
      "createdAt": "2026-10-26T18:37:43.000+07:00",
      "resolvedAt": null,
-     "durationHours": 1600.98,
+     "durationHours": 1601.5,
      "components": [
       "Credit/Debit Cards"
      ],
@@ -213,7 +185,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T12:32:31.710+07:00",
      "resolvedAt": null,
-     "durationHours": 2087.07,
+     "durationHours": 2087.58,
      "components": [
       "Disbursement - BDO",
       "Disbursement - BPI",
@@ -247,7 +219,7 @@
      "impact": "minor",
      "createdAt": "2026-10-06T15:55:24.929+07:00",
      "resolvedAt": null,
-     "durationHours": 2083.69,
+     "durationHours": 2084.2,
      "components": [
       "Virtual Account - BANK_TRANSFER"
      ],
@@ -319,6 +291,33 @@
    ],
    "incidents": [
     {
+     "id": "vfktx3r0bv6y",
+     "name": "Over-The-Counter CEBUANA Philippines Disruption",
+     "status": "resolved",
+     "impact": "minor",
+     "createdAt": "2027-01-01T09:02:05.900+07:00",
+     "resolvedAt": "2027-01-01T11:52:06.652+07:00",
+     "durationHours": 2.83,
+     "components": [
+      "Over-The-Counter Payments - Cebuana"
+     ],
+     "environment": "production",
+     "latestUpdate": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service",
+     "updates": [
+      {
+       "status": "identified",
+       "at": "2027-01-01T09:02:06.045+07:00",
+       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) CEBUANA payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) CEBUANA cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
+      },
+      {
+       "status": "resolved",
+       "at": "2027-01-01T11:52:06.652+07:00",
+       "body": "Dear Customers, This incident has been resolved. Sincerely, Xendit customer service"
+      }
+     ],
+     "url": "https://stspg.io/xgjsw25036t2"
+    },
+    {
      "id": "2fzd6zznvzqn",
      "name": "Payouts Disruption in Philippines",
      "status": "resolved",
@@ -381,7 +380,7 @@
      "impact": "minor",
      "createdAt": "2027-01-01T09:02:07.307+07:00",
      "resolvedAt": null,
-     "durationHours": 2.58,
+     "durationHours": 3.09,
      "components": [
       "Over-The-Counter Payments - Mlhuillier"
      ],
@@ -395,28 +394,6 @@
       }
      ],
      "url": "https://stspg.io/clclpr3nyfvj"
-    },
-    {
-     "id": "vfktx3r0bv6y",
-     "name": "Over-The-Counter CEBUANA Philippines Disruption",
-     "status": "identified",
-     "impact": "minor",
-     "createdAt": "2027-01-01T09:02:05.900+07:00",
-     "resolvedAt": null,
-     "durationHours": 2.58,
-     "components": [
-      "Over-The-Counter Payments - Cebuana"
-     ],
-     "environment": "production",
-     "latestUpdate": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) CEBUANA payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) CEBUANA cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep this page updated as we hear news from our partner. In the meantime, we recommend that you take the following actions to mitigate disruption during this incident: - Advise your payers to use other…",
-     "updates": [
-      {
-       "status": "identified",
-       "at": "2027-01-01T09:02:06.045+07:00",
-       "body": "Dear Valued Customers, We have detected issues with Over-The-Counter (OTC) CEBUANA payments due to disruption on our partner's end. Impact: - The created Over-The-Counter (OTC) CEBUANA cannot be paid - The successful Over-The-Counter (OTC) payment will take longer to process - Merchants will still be able to create/update Over-The-Counter (OTC) payment codes We are investigating and will keep…"
-      }
-     ],
-     "url": "https://stspg.io/xgjsw25036t2"
     },
     {
      "id": "nqwffwktg2z8",
@@ -1703,10 +1680,10 @@
     "production90d": 50,
     "nonProduction90d": 0,
     "productionMajorOrCritical90d": 0,
-    "productionHours90d": 36.2,
-    "unresolved": 2,
+    "productionHours90d": 39.1,
+    "unresolved": 1,
     "majorOrCritical90d": 0,
-    "incidentHours90d": 41.4,
+    "incidentHours90d": 42.1,
     "capped": true
    },
    "monthlyProduction": {
@@ -1714,7 +1691,7 @@
     "2027-01": 17
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "airwallex",
@@ -2127,7 +2104,7 @@
     "2026-12": 4
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "stripe",
@@ -2891,7 +2868,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "wise",
@@ -2912,7 +2889,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 321.77,
+     "durationHours": 322.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -2945,7 +2922,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 713.27,
+     "durationHours": 713.78,
      "components": [
       "💸 Payments"
      ],
@@ -2997,7 +2974,7 @@
      "impact": "minor",
      "createdAt": "2026-12-18T18:50:45.786+00:00",
      "resolvedAt": null,
-     "durationHours": 321.77,
+     "durationHours": 322.28,
      "components": [
       "💸 Payments",
       "🔗 API"
@@ -3067,7 +3044,7 @@
      "impact": "major",
      "createdAt": "2026-12-02T11:20:35.140+00:00",
      "resolvedAt": null,
-     "durationHours": 713.27,
+     "durationHours": 713.78,
      "components": [
       "💸 Payments"
      ],
@@ -3154,7 +3131,7 @@
     "productionHours90d": 361.8,
     "unresolved": 2,
     "majorOrCritical90d": 3,
-    "incidentHours90d": 1396.8,
+    "incidentHours90d": 1397.8,
     "capped": false
    },
    "monthlyProduction": {
@@ -3162,7 +3139,7 @@
     "2026-12": 3
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "circle",
@@ -3208,7 +3185,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 394.55,
+     "durationHours": 395.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -3236,7 +3213,7 @@
      "impact": "major",
      "createdAt": "2026-09-10T16:02:55.408Z",
      "resolvedAt": null,
-     "durationHours": 2700.56,
+     "durationHours": 2701.08,
      "components": [
       "NOBLE - Cross-Chain Minting and Burning",
       "USDC - NOBLE - Minting",
@@ -3260,7 +3237,7 @@
      "impact": "major",
      "createdAt": "2026-09-17T13:07:04.251Z",
      "resolvedAt": null,
-     "durationHours": 2535.5,
+     "durationHours": 2536.01,
      "components": [
       "Circle CCTP - Sandbox",
       "Circle Mint - Sandbox",
@@ -3290,7 +3267,7 @@
      "impact": "none",
      "createdAt": "2024-02-20T12:00:19.000Z",
      "resolvedAt": null,
-     "durationHours": 25096.61,
+     "durationHours": 25097.12,
      "components": [],
      "environment": "production",
      "latestUpdate": "Effective March 2025 - Circle is discontinuing support for USDC on TRON in a phased transition. For details, please see the blog. https://www.circle.com/blog/circle-is-discontinuing-support-for-usdc-on-the-tron-blockchain",
@@ -3408,7 +3385,7 @@
      "impact": "major",
      "createdAt": "2026-12-15T18:03:34.046Z",
      "resolvedAt": null,
-     "durationHours": 394.55,
+     "durationHours": 395.07,
      "components": [
       "Circle Mint - Sandbox",
       "3rd Party Infrastructure & Systems"
@@ -4316,7 +4293,7 @@
     "productionHours90d": 281.8,
     "unresolved": 1,
     "majorOrCritical90d": 31,
-    "incidentHours90d": 891.9,
+    "incidentHours90d": 892.4,
     "capped": false
    },
    "monthlyProduction": {
@@ -4325,7 +4302,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "paxos",
@@ -4877,7 +4854,7 @@
     "2026-12": 5
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "coinbase",
@@ -6483,7 +6460,7 @@
     "2026-12": 16
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "fireblocks",
@@ -6998,7 +6975,7 @@
     "2026-12": 6
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   },
   {
    "id": "chainalysis",
@@ -7564,7 +7541,7 @@
     "2026-12": 2
    },
    "status": "retrieved",
-   "retrievedAt": "2027-01-01T04:36:47.733580+00:00"
+   "retrievedAt": "2027-01-01T05:07:34.535718+00:00"
   }
  ]
 }
